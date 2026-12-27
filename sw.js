@@ -1,6 +1,6 @@
 /* Service worker adapted from Island Readers.
    Code (HTML/JS/CSS) is network-first so updates win; media (images/audio/fonts) is cache-first. */
-const CACHE = 'asr-20261226a';
+const CACHE = 'asr-20261227a';
 const ASSETS = [
   "./",
   "./index.html",

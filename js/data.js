@@ -18,6 +18,9 @@ window.ASR_DATA = {
     lessons: [
       {
         id: 'ep01',
+        pathTitle: 'The Road That Never Jams',
+        skill: 'Short vowels and blends',
+        skillDetail: 'Closed syllables',
         num: 1,
         title: 'The Road That Never Jams',
         discipline: 'Physics & Math',
@@ -144,6 +147,9 @@ window.ASR_DATA = {
       },
       {
         id: 'ep02',
+        pathTitle: 'How Ants Stop a Sickness',
+        skill: 'Consonant digraphs',
+        skillDetail: 'sh, ch, th, ck',
         num: 2,
         title: 'The Colony That Stopped an Outbreak',
         discipline: 'Biology',
@@ -269,6 +275,9 @@ window.ASR_DATA = {
       },
       {
         id: 'ep03',
+        pathTitle: 'The Fungus Farm',
+        skill: 'Silent-e',
+        skillDetail: 'Vowel-consonant-e',
         num: 3,
         title: 'Sixty-Six Million Years of Medicine',
         discipline: 'Chemistry & Medicine',
@@ -394,6 +403,9 @@ window.ASR_DATA = {
       },
       {
         id: 'ep04',
+        pathTitle: 'How Ants Pick a Home',
+        skill: 'R-controlled vowels',
+        skillDetail: 'ar, or, er, ir, ur',
         num: 4,
         title: 'How a Colony Decides Without a Boss',
         discipline: 'Systems & Math',
@@ -519,6 +531,9 @@ window.ASR_DATA = {
       },
       {
         id: 'ep05',
+        pathTitle: 'The Living Raft',
+        skill: 'Vowel teams',
+        skillDetail: 'Two-syllable attack',
         num: 5,
         title: 'Rescue Teams Made of Ants',
         discipline: 'Engineering',
@@ -647,7 +662,7 @@ window.ASR_DATA = {
   /* ---------- Sound Check: 2–3 minute age-respectful placement screener (12 items, 2 per skill band) ---------- */
   soundCheck: {
     title: 'Sound Check',
-    subtitle: '12 quick audio items to see which reading patterns are solid and where Code Lab can help. Takes about 2 minutes.',
+    subtitle: '12 quick audio items to see which reading skills are solid. Takes about 2 minutes.',
     items: [
       {
         id: 'sc01', band: 'basics', bandName: 'Letter-Sound Basics',

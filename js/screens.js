@@ -14,92 +14,84 @@
     const st = S();
     const lessons = DATA.unit1.lessons;
     const completedCount = lessons.filter((l) => isDone('lesson_' + l.id)).length;
-    const pct = Math.round((completedCount / lessons.length) * 100);
     const nextLesson = lessons.find((l) => !isDone('lesson_' + l.id)) || lessons[0];
+    const started = completedCount > 0;
 
-    /* Top utility bar */
     const topbar = h('header', { class: 'topbar' },
       h('div', { class: 'brand-mark' },
         h('span', { class: 'brand-dot', 'aria-hidden': 'true' }),
         h('span', { class: 'brand-name' }, CFG.APP_SHORT)
       ),
       h('div', { class: 'topbar-actions' },
-        h('span', { class: 'star-pill', 'aria-label': totalStars() + ' stars earned' }, icon('star', 'star-lit'), String(totalStars())),
-        h('button', { class: 'btn-ghost small-btn', type: 'button', onclick: () => nav('#/sources') }, icon('book'), 'Sources'),
-        h('button', { class: 'btn-icon', type: 'button', 'aria-label': 'Teacher and Grown-Up Settings', onclick: openTeacherModal }, icon('gear'))
+        h('button', { class: 'btn-icon', type: 'button', 'aria-label': 'Teacher settings', onclick: openTeacherModal }, icon('gear'))
       )
     );
 
-    /* Full-bleed dark cinematic hero */
-    const hero = h('section', { class: 'home-hero' },
-      h('div', { class: 'hero-bg ken-burns' },
-        h('img', { src: 'img/hero-scent.jpg', alt: 'Photorealistic black ant following a glowing cyan pheromone trail across a dewy leaf' }),
+    const hero = h('section', { class: 'home-hero compact-hero' },
+      h('div', { class: 'hero-bg' },
+        h('img', { src: 'img/ep01-road.jpg', alt: 'Rows of black ants crossing a wide track in neat lanes' }),
         h('div', { class: 'hero-scrim' })
       ),
       h('div', { class: 'hero-inner' },
-        h('h1', { class: 'hero-h1' }, CFG.APP_TITLE),
-        h('p', { class: 'hero-sub' }, CFG.APP_SUBTITLE),
+        h('h1', { class: 'hero-h1' }, 'Read real ant science'),
+        h('p', { class: 'hero-sub' }, 'Five lessons that teach decoding step by step, written for older readers.'),
         h('div', { class: 'btn-row' },
           h('button', {
             class: 'btn-primary', type: 'button',
             onclick: () => nav('#/lesson/' + nextLesson.id)
-          }, completedCount === 0 ? 'Start Lesson 1' : 'Continue Lesson ' + nextLesson.num),
-          !st.placement.done
-            ? h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, icon('wave'), '2-min Sound Check')
-            : h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/codelab') }, 'Open Code Lab')
+          }, started ? (completedCount === lessons.length ? 'Review Lesson 1' : 'Continue Lesson ' + nextLesson.num) : 'Start Lesson 1')
         )
       )
     );
 
-    /* Sound Check banner (prominent on first launch; compact profile once done) */
-    let scBanner;
-    if (!st.placement.done) {
-      scBanner = h('section', { class: 'sc-banner' },
+    /* Compact Sound Check card */
+    let scCard;
+    const pl = st.placement || {};
+    if (!pl.done) {
+      scCard = h('section', { class: 'sc-banner' },
         h('div', { class: 'sc-banner-copy' },
-          h('h2', null, 'Start with a 2-minute Sound Check'),
-          h('p', { class: 'muted small' }, 'Twelve quick audio items check letter sounds, short vowels, digraphs, blends, vowel teams, and syllables so Code Lab can target any gaps.')
+          h('h2', null, 'Sound Check'),
+          h('p', { class: 'muted small' }, 'Two minutes of listening questions to find the right lesson to start with.')
         ),
-        h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, 'Run Sound Check')
+        h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, 'Start Sound Check')
       );
     } else {
-      const recCount = (st.placement.recommended || []).length;
-      scBanner = h('section', { class: 'sc-banner done' },
+      const rec = recommendLesson(pl);
+      scCard = h('section', { class: 'sc-banner done' },
         h('div', { class: 'sc-banner-copy' },
-          h('strong', null, 'Sound Check complete'),
-          h('span', { class: 'muted small' },
-            recCount === 0
-              ? 'All 6 decoding bands checked out solid.'
-              : recCount + ' skill band' + (recCount > 1 ? 's' : '') + ' flagged for quick Code Lab practice.'
-          )
+          h('h2', null, 'Sound Check'),
+          h('p', { class: 'muted small' }, rec.num === 1 && rec.allSolid
+            ? 'All skills checked out solid. Start with Lesson 1 or pick any lesson.'
+            : 'Suggested start: Lesson ' + rec.num + ', ' + rec.title + '.')
         ),
-        h('button', { class: 'btn-ghost small-btn', type: 'button', onclick: () => nav('#/soundcheck') }, 'View profile')
+        h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, 'See results')
       );
     }
 
-    /* Unit 1: 5 Lesson Cards */
-    const lessonGrid = h('div', { class: 'lesson-grid' },
+    /* Unit 1 reading path */
+    const path = h('ol', { class: 'path-list' },
       lessons.map((l) => {
-        const stars = activityStars('lesson_' + l.id);
         const done = isDone('lesson_' + l.id);
-        return h('button', {
-          class: 'lesson-card' + (done ? ' done' : ''),
-          type: 'button',
-          onclick: () => nav('#/lesson/' + l.id)
-        },
-          h('div', { class: 'lesson-thumb' },
-            h('img', { src: l.heroImg, alt: l.heroAlt }),
-            h('div', { class: 'thumb-scrim' }),
-            h('span', { class: 'thumb-num' }, '0' + l.num)
-          ),
-          h('div', { class: 'lesson-card-body' },
-            h('div', { class: 'lesson-card-meta' },
-              h('span', { class: 'disc-tag' }, l.discipline),
-              h('span', { class: 'mini-stars', 'aria-label': stars + ' of 3 stars' },
-                [1, 2, 3].map((n) => icon(n <= stars ? 'star' : 'starOutline', n <= stars ? 'star-lit' : 'star-dim'))
-              )
+        const isNew = l.id === 'ep01';
+        return h('li', null,
+          h('button', {
+            class: 'path-card' + (done ? ' done' : '') + (isNew ? ' featured' : ''),
+            type: 'button',
+            onclick: () => nav('#/lesson/' + l.id)
+          },
+            h('span', { class: 'path-thumb' },
+              h('img', { src: l.heroImg, alt: '', loading: 'lazy' }),
+              h('span', { class: 'path-num', 'aria-hidden': 'true' }, String(l.num))
             ),
-            h('h3', null, l.title),
-            h('p', { class: 'muted small' }, l.hook)
+            h('span', { class: 'path-body' },
+              h('span', { class: 'path-skill' }, 'Lesson ' + l.num + ': ' + l.skill),
+              h('span', { class: 'path-title' }, l.pathTitle || l.title),
+              h('span', { class: 'path-detail' }, l.skillDetail),
+              h('span', { class: 'path-badges' },
+                isNew ? h('span', { class: 'badge-new' }, 'New, Grade 1–2 decodable') : null,
+                done ? h('span', { class: 'badge-done' }, icon('check'), 'Complete') : h('span', { class: 'badge-todo' }, 'Not started')
+              )
+            )
           )
         );
       })
@@ -108,53 +100,49 @@
     const unitSection = h('section', { class: 'home-section' },
       h('div', { class: 'section-head' },
         h('div', null,
-          h('h2', { class: 'section-title' }, DATA.unit1.title),
-          h('p', { class: 'muted small' }, completedCount + ' of ' + lessons.length + ' lessons completed')
-        ),
-        h('div', { class: 'unit-progress' },
-          h('div', { class: 'progress-bar' }, h('div', { class: 'progress-fill', style: 'width:' + pct + '%' }))
+          h('h2', { class: 'section-title' }, 'Unit 1 reading path'),
+          h('p', { class: 'muted small' }, 'Each lesson builds on the skill before it. ' + completedCount + ' of ' + lessons.length + ' complete.')
         )
       ),
-      lessonGrid
+      path
     );
 
-    /* Code Lab quick-access strip */
-    const recSet = new Set((st.placement && st.placement.recommended) || []);
-    const labStrip = h('section', { class: 'home-section' },
-      h('div', { class: 'section-head' },
-        h('div', null,
-          h('h2', { class: 'section-title' }, 'Code Lab'),
-          h('p', { class: 'muted small' }, 'Fast 3–5 minute explicit decoding lessons built with real ant science words.')
-        ),
-        h('button', { class: 'btn-ghost small-btn', type: 'button', onclick: () => nav('#/codelab') }, 'All 6 labs')
-      ),
-      h('div', { class: 'lab-strip' },
-        DATA.codeLab.map((lab) => {
-          const done = isDone('codelab_' + lab.id);
-          const rec = recSet.has(lab.id);
-          return h('button', {
-            class: 'lab-pill' + (rec ? ' recommended' : '') + (lab.status !== 'complete' ? ' stub' : ''),
-            type: 'button',
-            onclick: () => nav('#/codelab/' + lab.id)
-          },
-            h('strong', null, lab.title),
-            h('span', { class: 'muted small' },
-              done ? 'Completed' : rec ? 'Recommended' : lab.status === 'complete' ? lab.duration : 'Planned'
-            )
-          );
-        })
+    const notes = h('details', { class: 'teacher-notes' },
+      h('summary', null, 'Teacher notes'),
+      h('div', { class: 'teacher-notes-body' },
+        h('p', null, 'Unit 1 follows a Science of Reading progression, adapted for older students who read at a 1st or 2nd grade level. Skills build in order: short vowels and blends, consonant digraphs, silent-e, r-controlled vowels, then vowel teams and two-syllable words. The pacing is faster than a K–2 program, and syllable splitting starts early so students can attack longer science words.'),
+        h('p', null, 'Lesson 1 uses a six-step routine: hook and skill, sound mapping, word chain, student reading with tap-for-help, spelling, and a short check. All passages and activities are original ant science content.'),
+        h('p', null, 'Lessons 2 to 5 still use the earlier lesson format and will be rebuilt in the same six-step routine. Progress is saved only in this browser.')
       )
     );
 
-    const footer = h('footer', { class: 'home-footer' },
-      h('p', { class: 'muted small' }, 'Every fact is drawn from published ant research. Progress stays in this browser only.'),
+    const footer = h('footer', { class: 'home-footer stacked' },
+      notes,
       h('div', { class: 'footer-links' },
-        h('button', { class: 'btn-ghost small-btn', type: 'button', onclick: () => nav('#/sources') }, 'Sources & Citations'),
-        h('button', { class: 'btn-ghost small-btn', type: 'button', onclick: openTeacherModal }, 'Teacher & Grown-Up Corner')
+        h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/sources') }, icon('book'), 'Sources'),
+        h('button', { class: 'btn-ghost', type: 'button', onclick: openTeacherModal }, icon('gear'), 'Settings')
       )
     );
 
-    root.append(topbar, hero, scBanner, unitSection, labStrip, footer);
+    root.append(topbar, hero, scCard, unitSection, footer);
+  }
+
+  /* Map Sound Check bands to the first Unit 1 lesson that teaches that skill. */
+  function recommendLesson(pl) {
+    const order = [
+      ['basics', 1], ['short_vowels', 1], ['blends', 1],
+      ['digraphs', 2], ['vowels_r', 4], ['syllables', 5]
+    ];
+    const bands = (pl && pl.bands) || {};
+    let num = null;
+    for (const [band, lessonNum] of order) {
+      const b = bands[band];
+      if (b && b.needsLab) { num = lessonNum; break; }
+    }
+    const allSolid = num == null;
+    if (num == null) num = 1;
+    const l = DATA.unit1.lessons.find((x) => x.num === num);
+    return { num, id: l.id, title: l.pathTitle || l.title, allSolid };
   }
 
   /* ---------- Sources Screen ---------- */
@@ -258,7 +246,9 @@
       if (parts[1]) window.ASR_CODELAB.renderCodeLabLesson(root, parts[1], nav);
       else window.ASR_CODELAB.renderCodeLabHub(root, nav);
     } else if (parts[0] === 'lesson' && parts[1]) {
-      window.ASR_LESSON.renderLesson(root, parts[1], parseInt(parts[2] || '0', 10) || 0, nav);
+      const stp = parseInt(parts[2] || '0', 10) || 0;
+      if (parts[1] === 'ep01' && window.ASR_LESSON1) window.ASR_LESSON1.renderLesson1(root, stp, nav);
+      else window.ASR_LESSON.renderLesson(root, parts[1], stp, nav);
     } else if (parts[0] === 'sources') {
       renderSources(root);
     } else {

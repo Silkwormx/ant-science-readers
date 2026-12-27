@@ -25,7 +25,7 @@
         h('div', { class: 'band-chips' },
           DATA.codeLab.map((b) => h('span', { class: 'chip' }, b.title))
         ),
-        h('p', { class: 'muted' }, 'No timer and no grade. Your results stay on this device and point you straight to any Code Lab mini-lessons that will help.'),
+        h('p', { class: 'muted' }, 'No timer and no grade. Your results stay on this device and point you to the lesson to start with.'),
         h('div', { class: 'btn-row' },
           h('button', {
             class: 'btn-primary', type: 'button',
@@ -125,22 +125,22 @@
         const row = h('div', { class: 'sc-result-row ' + (solid ? 'solid' : 'focus') },
           h('div', { class: 'sc-result-info' },
             h('strong', null, lab.title),
-            h('span', { class: 'muted small' }, b.passed + ' of ' + b.total + ' matched · ' + (solid ? 'Solid' : 'Recommended in Code Lab'))
+            h('span', { class: 'muted small' }, b.passed + ' of ' + b.total + ' matched')
           ),
-          solid
-            ? h('span', { class: 'badge-solid' }, icon('check'), 'Solid')
-            : h('button', {
-                class: 'btn-small', type: 'button',
-                onclick: () => nav('#/codelab/' + lab.id)
-              }, lab.status === 'complete' ? 'Open Lab' : 'Preview')
+          h('span', { class: solid ? 'badge-solid' : 'badge-amber' }, solid ? icon('check') : null, solid ? 'Solid' : 'Practice')
         );
         list.append(row);
       });
 
-      const firstRec = (pl.recommended || []).find((id) => {
-        const lab = DATA.codeLab.find((l) => l.id === id);
-        return lab && lab.status === 'complete';
-      });
+      const order = [['basics', 1], ['short_vowels', 1], ['blends', 1], ['digraphs', 2], ['vowels_r', 4], ['syllables', 5]];
+      let num = null;
+      for (const [band, n] of order) {
+        const b = pl.bands && pl.bands[band];
+        if (b && b.needsLab) { num = n; break; }
+      }
+      const allSolid = num == null;
+      if (num == null) num = 1;
+      const lesson = DATA.unit1.lessons.find((l) => l.num === num);
 
       const view = h('section', { class: 'panel' },
         h('div', { class: 'top-row' },
@@ -148,17 +148,18 @@
           h('button', { class: 'btn-ghost', type: 'button', onclick: () => { idx = 0; showItem(); } }, 'Retake')
         ),
         h('h1', { class: 'page-title' }, 'Your Sound Check profile'),
-        h('p', { class: 'lead' },
-          pl.recommended.length === 0
-            ? 'Every skill band checked out solid. Jump straight into Unit 1.'
-            : 'Focus on the highlighted bands in Code Lab (3–5 minutes each), or start Unit 1 right away and hop into Code Lab whenever a pattern pops up.'
+        h('div', { class: 'sc-reco' },
+          h('span', { class: 'hud-label' }, 'Suggested start'),
+          h('strong', { class: 'sc-reco-title' }, 'Lesson ' + num + ': ' + (lesson.pathTitle || lesson.title)),
+          h('span', { class: 'muted small' }, 'Skill: ' + lesson.skill + ' (' + lesson.skillDetail + ')'),
+          h('p', { class: 'small' }, allSolid
+            ? 'Every skill checked out solid. You can start at Lesson 1 or choose any lesson on the reading path.'
+            : 'This is the first lesson that teaches a skill to practice. Earlier lessons are still good review.')
         ),
         list,
         h('div', { class: 'btn-row' },
-          firstRec
-            ? h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/codelab/' + firstRec) }, 'Start recommended Code Lab')
-            : h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/ep01') }, 'Start Lesson 1'),
-          h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/') }, 'Back to Home')
+          h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + lesson.id) }, 'Start Lesson ' + num),
+          h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/') }, 'Back to reading path')
         )
       );
       root.append(view);

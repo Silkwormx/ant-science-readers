@@ -25,3 +25,13 @@ WHAT IS INSIDE
 
 CREDITS
 Andika font (SIL Open Font License 1.1). Voices generated with edge-tts (en-US-AndrewNeural).
+
+UPDATE 2026-12-27 (v0.2)
+- Home screen is now a clean Unit 1 reading path with the reading skill for each lesson.
+  Code Lab is no longer shown on the home screen (its pages still work at #/codelab).
+- Lesson 1, The Road That Never Jams, is rebuilt as a 6-step Science of Reading loop for older
+  readers at a Grade 1-2 reading level: Hook, Map, Chain, Read, Spell, Check.
+  Passage: 115 words, Flesch-Kincaid grade 1.5, about 83% decodable with Lesson 1 patterns,
+  basic high-frequency words, and the power words.
+- Sound Check results now suggest a Unit 1 lesson to start with.
+- Lessons 2-5 keep the earlier lesson format.
