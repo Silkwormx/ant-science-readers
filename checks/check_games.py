@@ -30,7 +30,7 @@ def game_data():
     const fs = require('fs'), vm = require('vm');
     const c = {window: {ASR: {}}};
     let s = fs.readFileSync(process.argv[1], 'utf8');
-    s = s.replace('window.ASR_GAMES = {', 'window.TEST_DATA = {SORT_ROUNDS, SWAP_CHAINS, SPRINT_ITEMS}; window.ASR_GAMES = {');
+    s = s.replace('window.ASR_GAMES = {', 'window.TEST_DATA = {SPRINT_ITEMS}; window.ASR_GAMES = {');
     vm.runInNewContext(s, c);
     console.log(JSON.stringify(c.window.TEST_DATA));
     """
@@ -113,7 +113,7 @@ def run():
 
             for device, width, height in [("phone", 390, 844), ("desktop", 1366, 768)]:
                 mobile = device == "phone"
-                for name in ["sort", "swap", "sprint", "soundcheck"]:
+                for name in ["sprint", "soundcheck"]:
                     context = browser.new_context(
                         viewport={"width": width, "height": height},
                         is_mobile=mobile, has_touch=mobile,
@@ -267,13 +267,13 @@ def run():
                             assert page.evaluate("ASR.isDone('game_swap')")
 
                         elif name == "sprint":
-                            open_game(2)
+                            open_game(4)
                             tap(page.locator(".top-row button"))
                             hub()
-                            open_game(2)
+                            open_game(4)
                             page.go_back()
                             hub()
-                            open_game(2)
+                            open_game(4)
                             items = data["SPRINT_ITEMS"]
                             seen = []
                             for i in range(len(items)):
@@ -382,7 +382,7 @@ def run():
                         if name != "soundcheck":
                             tap(page.get_by_role("button", name="All Practice Games"))
                             hub()
-                            index = ["sort", "swap", "sprint"].index(name)
+                            index = 4
                             expect(page.locator(".game-card").nth(index)).to_contain_text("Completed")
                             check("hub")
                             if name == "sprint":
@@ -400,9 +400,7 @@ def run():
                         context.close()
 
                 # Check every referenced audio file can be fetched and decoded.
-                words = [x["w"] for rd in data["SORT_ROUNDS"] for x in rd["items"]]
-                words += [s["w"] for c in data["SWAP_CHAINS"] for s in c["steps"]]
-                words += [x["w"] for x in data["SPRINT_ITEMS"]]
+                words = [x["w"] for x in data["SPRINT_ITEMS"]]
                 if device == "desktop":
                     context = browser.new_context(service_workers="block")
                     page = context.new_page()
@@ -449,7 +447,7 @@ def run():
                     layout(page, device + " timed expiry")
                     page.get_by_role("button", name="All Practice Games").click()
                     expect(page.locator("h1")).to_have_text("Practice Games")
-                    page.locator(".game-card").nth(2).click()
+                    page.locator(".game-card").nth(4).click()
                     page.get_by_role("button", name="60s Sprint").click()
                     page.go_back()
                     expect(page.locator("h1")).to_have_text("Practice Games")

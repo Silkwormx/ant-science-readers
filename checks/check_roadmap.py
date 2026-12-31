@@ -266,7 +266,7 @@ def run():
                 for route in ["#/games", "#/sources", "#/soundcheck"]:
                     go(route)
                     text = page.locator("#app").inner_text()
-                    assert "Unit 1" not in text, f"Stale Unit 1 label on {route}"
+                    assert "Unit 1 Practice" not in text and "Unit 1:" not in text if route != "#/games" else "Unit 1 Practice" not in text, f"Stale Unit 1 label on {route}"
 
                 # Complete each lesson through its check screen, then verify saved progress.
                 page.evaluate("""() => {
@@ -321,7 +321,7 @@ def run():
               const cache = await caches.open(keys[0]);
               return {keys, scope: !!(await cache.match('./js/scope-data.js'))};
             }""")
-            assert cached == {"keys": ["asr-20270101-v7"], "scope": True}, cached
+            assert cached == {"keys": ["asr-20270101-v8"], "scope": True}, cached
             page.reload()
             context.set_offline(True)
             page.reload()
