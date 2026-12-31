@@ -1,5 +1,5 @@
 /* Service worker: code is network-first; media is cache-first. */
-const CACHE = 'asr-20270101-v6';
+const CACHE = 'asr-20270101-v7';
 const ASSETS = [
   "./",
   "./index.html",
