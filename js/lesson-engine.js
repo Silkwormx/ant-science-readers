@@ -1,4 +1,4 @@
-/* Generalized 6-step Science of Reading lesson engine for all Unit 1 lessons.
+/* Generalized 6-step Science of Reading lesson engine for all built lessons.
    Steps: 1 Hook, 2 Map, 3 Chain (word chain + power words + syllable preview),
    4 Read (student reads first, tap any word for help + optional read-along),
    5 Spell (dictation), 6 Check (2 skill + 2 meaning questions). */
@@ -20,7 +20,9 @@
   function mono(text, cls) { return h('span', { class: 'hud-label' + (cls ? ' ' + cls : '') }, text); }
 
   function renderLesson(root, lessonId, initialStep, nav) {
-    const L = (window.ASR_LESSONS || {})[lessonId];
+    const built = window.ASR_DATA.unit1.lessons;
+    const meta = built.find((l) => l.code === lessonId || l.id === lessonId);
+    const L = meta && (window.ASR_LESSONS || {})[meta.id];
     if (!L) { nav('#/'); return; }
 
     let step = Math.max(0, Math.min(5, initialStep || 0));
@@ -48,7 +50,7 @@
       const bar = h('header', { class: 'lesson-bar' },
         h('button', { class: 'btn-ghost', type: 'button', onclick: () => { closePop(); Snd.stop(); nav('#/'); } }, icon('back'), 'Home'),
         h('div', { class: 'lesson-bar-mid' },
-          mono('Lesson ' + L.num + ' · ' + L.topicLabel),
+          mono('Lesson ' + meta.code + ' · ' + L.topicLabel),
           h('strong', { class: 'lesson-bar-title' }, L.title)
         ),
         h('span', { class: 'step-count' }, (step + 1) + ' / ' + STEPS.length)
@@ -672,7 +674,7 @@
         wrap.innerHTML = '';
         const nextId = L.nextId;
         wrap.append(
-          head('Lesson ' + L.num + ' complete', 'You practiced ' + L.skillTitle.toLowerCase() + ' and read ' + L.title + '.'),
+          head('Lesson ' + meta.code + ' complete', 'You practiced ' + L.skillTitle.toLowerCase() + ' and read ' + L.title + '.'),
           h('div', { class: 'reward-card' },
             h('figure', { class: 'reward-fig' }, h('img', { src: L.hookImg, alt: L.hookAlt })),
             h('div', { class: 'reward-sim' },
@@ -686,7 +688,7 @@
           h('div', { class: 'btn-row sor-nav' },
             h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games') }, 'Practice Games'),
             nextId
-              ? h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + nextId) }, 'Start Lesson ' + (L.num + 1))
+              ? h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + built.find((l) => l.id === nextId).code) }, 'Start Lesson ' + built.find((l) => l.id === nextId).code)
               : h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/') }, 'Back to Home')
           )
         );

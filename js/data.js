@@ -1,4 +1,4 @@
-/* Code Lab — Program metadata, 6 topic worlds, Unit 1 lessons, verified sources, and Sound Check. */
+/* Code Lab — Program metadata, 6 topic worlds, built lessons, verified sources, and Sound Check. */
 window.ASR_DATA = {
   topics: [
     {
@@ -53,18 +53,17 @@ window.ASR_DATA = {
       alt: 'Translucent bioluminescent deep-sea comb jelly glowing cyan and amber in dark water',
       tagline: 'Bioluminescent sea life, strange physics, and real science records.',
       lessonIds: [],
-      status: 'upcoming',
-      upcomingNote: 'First passages arrive in Unit 2 (Complex vowel patterns and endings).'
+      status: 'upcoming'
     }
   ],
 
   unit1: {
     id: 'unit1',
-    title: 'Unit 1: Core Decoding Foundations',
+    title: 'Available lessons',
     subtitle: 'Five high-interest science lessons in Science of Reading order.',
     lessons: [
       {
-        id: 'ep01', num: 1,
+        id: 'ep01', num: 1, code: '1.1',
         topicId: 'ants', topicLabel: 'Ants',
         title: 'The Road That Never Jams',
         pathTitle: 'The Road That Never Jams',
@@ -74,7 +73,7 @@ window.ASR_DATA = {
         fkGrade: '1.5', decodablePct: '92%'
       },
       {
-        id: 'ep02', num: 2,
+        id: 'ep02', num: 2, code: '3.1',
         topicId: 'sharks', topicLabel: 'Sharks',
         title: 'The Fish With Teeth on Its Skin',
         pathTitle: 'The Fish With Teeth on Its Skin',
@@ -84,7 +83,7 @@ window.ASR_DATA = {
         fkGrade: '1.6', decodablePct: '92%'
       },
       {
-        id: 'ep03', num: 3,
+        id: 'ep03', num: 3, code: '5.1',
         topicId: 'survival', topicLabel: 'Survival',
         title: 'How to Stay Safe in a Tornado',
         pathTitle: 'How to Stay Safe in a Tornado',
@@ -94,7 +93,7 @@ window.ASR_DATA = {
         fkGrade: '1.9', decodablePct: '94%'
       },
       {
-        id: 'ep04', num: 4,
+        id: 'ep04', num: 4, code: '9.1',
         topicId: 'human-body', topicLabel: 'Human Body',
         title: 'The Pump Inside Your Chest',
         pathTitle: 'The Pump Inside Your Chest',
@@ -104,7 +103,7 @@ window.ASR_DATA = {
         fkGrade: '1.6', decodablePct: '94%'
       },
       {
-        id: 'ep05', num: 5,
+        id: 'ep05', num: 5, code: '11.2',
         topicId: 'weird-animals', topicLabel: 'Weird Animals',
         title: 'Three Hearts and Blue Blood',
         pathTitle: 'Three Hearts and Blue Blood',
@@ -118,42 +117,42 @@ window.ASR_DATA = {
 
   sources: [
     {
-      lesson: 'Lesson 1 · Ants',
+      lesson: 'Lesson 1.1 · Ants',
       title: 'Experimental investigation of ant traffic under crowded conditions',
       org: 'Poissonnier et al. (2019), eLife',
       url: 'https://elifesciences.org/articles/48945',
       note: 'Documents how Argentine ants avoid traffic jams on narrow bridges by maintaining steady speed and not overtaking.'
     },
     {
-      lesson: 'Lesson 2 · Sharks',
+      lesson: 'Lesson 3.1 · Sharks',
       title: '12 Shark Facts That May Surprise You',
       org: 'NOAA Fisheries',
       url: 'https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you',
       note: 'Verifies cartilage skeletons (no bones) and tooth-like dermal denticle scales pointing toward the tail that feel like sandpaper and reduce water drag.'
     },
     {
-      lesson: 'Lesson 2 · Sharks',
+      lesson: 'Lesson 3.1 · Sharks',
       title: 'A Great White Can Go Through 20,000 Teeth in Its Lifetime',
       org: 'Smithsonian Magazine',
       url: 'https://www.smithsonianmag.com/videos/a-great-white-can-go-through-20000-teeth-in-i/',
       note: 'Verifies continuous shedding and replacement of shark teeth from rows in the back.'
     },
     {
-      lesson: 'Lesson 3 · Survival',
+      lesson: 'Lesson 5.1 · Survival',
       title: 'What to do During a Tornado',
       org: 'NOAA National Weather Service (NWS)',
       url: 'https://www.weather.gov/safety/tornado-during',
       note: 'Official NWS guidance: basement or small interior windowless room on the lowest floor, avoid gyms/windows/mobile homes/sheds/tents, and car/ditch fallback.'
     },
     {
-      lesson: 'Lesson 4 · Human Body',
+      lesson: 'Lesson 9.1 · Human Body',
       title: 'How the Heart Works & How the Heart Beats',
       org: 'NIH National Heart, Lung, and Blood Institute (NHLBI)',
       url: 'https://www.nhlbi.nih.gov/health/heart',
       note: 'Verifies fist-sized heart, electrical system setting beat rate, blood vessels carrying oxygen and waste gas, and heart valves closing to create the lub-dub sound.'
     },
     {
-      lesson: 'Lesson 5 · Weird Animals',
+      lesson: 'Lesson 11.2 · Weird Animals',
       title: 'Octopuses keep surprising us — here are eight examples how',
       org: 'Natural History Museum, London',
       url: 'https://nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html',

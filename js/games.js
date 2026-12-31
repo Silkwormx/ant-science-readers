@@ -14,7 +14,7 @@
     {
       id: 'sort',
       title: 'Pattern Sort',
-      skill: 'All Unit 1 skills',
+      skill: 'Mixed phonics skills',
       desc: 'Hear a word and sort it into the right phonics pattern bucket.',
       tag: '3 rounds'
     },
@@ -39,10 +39,10 @@
     const view = h('section', { class: 'panel' },
       h('div', { class: 'top-row' },
         h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/') }, icon('back'), 'Home'),
-        h('span', { class: 'hud-label' }, 'Unit 1 Practice')
+        h('span', { class: 'hud-label' }, 'Phonics Practice')
       ),
       h('h1', { class: 'page-title' }, 'Practice Games'),
-      h('p', { class: 'muted' }, 'Quick, focused drills tied directly to Unit 1 phonics patterns. Play at your own pace.'),
+      h('p', { class: 'muted' }, 'Quick, focused drills tied directly to the phonics patterns in available lessons. Play at your own pace.'),
       h('div', { class: 'games-grid' },
         GAME_LIST.map((g) => {
           const done = isDone('game_' + g.id);

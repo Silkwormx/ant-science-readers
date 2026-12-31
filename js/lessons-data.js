@@ -128,7 +128,7 @@ window.ASR_LESSONS = {
         explain: 'Researchers study ant traffic to improve how real road traffic flows.'
       }
     ],
-    finishNote: 'Want to test ant traffic yourself? Try the interactive simulator, or move straight to Lesson 2 on sharks.',
+    finishNote: 'Want to test ant traffic yourself? Try the interactive simulator, or move straight to Lesson 3.1 on sharks.',
     simUrl: window.APP_CONFIG.SIM_PAGE_URL
   },
 
@@ -255,7 +255,7 @@ window.ASR_LESSONS = {
         explain: 'Sharks continuously replace shed teeth from rows lined up behind the jaw.'
       }
     ],
-    finishNote: 'Source: NOAA Fisheries & Smithsonian Magazine. Ready for Lesson 3 on tornado survival?',
+    finishNote: 'Source: NOAA Fisheries & Smithsonian Magazine. Ready for Lesson 5.1 on tornado survival?',
     simUrl: null
   },
 
@@ -380,7 +380,7 @@ window.ASR_LESSONS = {
         explain: 'NOAA warns that mobile homes, sheds, and tents do not protect you in a tornado.'
       }
     ],
-    finishNote: 'Source: NOAA National Weather Service. Next up: Lesson 4 on the human heart.',
+    finishNote: 'Source: NOAA National Weather Service. Next up: Lesson 9.1 on the human heart.',
     simUrl: null
   },
 
@@ -505,7 +505,7 @@ window.ASR_LESSONS = {
         explain: 'Closing heart valves prevent backflow and make the lub-dub sound.'
       }
     ],
-    finishNote: 'Source: NIH National Heart, Lung, and Blood Institute. Ready for Lesson 5 on the octopus?',
+    finishNote: 'Source: NIH National Heart, Lung, and Blood Institute. Ready for Lesson 11.2 on the octopus?',
     simUrl: null
   },
 
@@ -630,7 +630,7 @@ window.ASR_LESSONS = {
         explain: 'About two-thirds of an octopus’s neurons are in its arms, acting like mini brains.'
       }
     ],
-    finishNote: 'Unit 1 complete! Source: Natural History Museum, London. Try Practice Games to sharpen all five skills.',
+    finishNote: 'Source: Natural History Museum, London. Try Practice Games to sharpen all five skills.',
     simUrl: null
   }
 };

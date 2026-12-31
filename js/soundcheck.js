@@ -150,15 +150,15 @@
         h('h1', { class: 'page-title' }, 'Your Sound Check profile'),
         h('div', { class: 'sc-reco' },
           h('span', { class: 'hud-label' }, 'Suggested start'),
-          h('strong', { class: 'sc-reco-title' }, 'Lesson ' + num + ': ' + (lesson.pathTitle || lesson.title)),
+          h('strong', { class: 'sc-reco-title' }, 'Lesson ' + lesson.code + ': ' + (lesson.pathTitle || lesson.title)),
           h('span', { class: 'muted small' }, 'Skill: ' + lesson.skill + ' (' + lesson.skillDetail + ')'),
           h('p', { class: 'small' }, allSolid
-            ? 'Every skill checked out solid. You can start at Lesson 1 or choose any lesson on the reading path.'
+            ? 'Every skill checked out solid. You can start at Lesson 1.1 or choose any lesson on the reading path.'
             : 'This is the first lesson that teaches a skill to practice. Earlier lessons are still good review.')
         ),
         list,
         h('div', { class: 'btn-row' },
-          h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + lesson.id) }, 'Start Lesson ' + num),
+          h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + lesson.code) }, 'Start Lesson ' + lesson.code),
           h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/') }, 'Back to reading path')
         )
       );
