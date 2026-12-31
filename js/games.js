@@ -342,6 +342,7 @@
     let score = 0;
     let secsLeft = 60;
     let timerId = null;
+    let screen = null;
 
     function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
 
@@ -354,6 +355,7 @@
       secsLeft = 60;
       if (timed) {
         timerId = setInterval(() => {
+          if (!screen || !screen.isConnected) { stopTimer(); return; }
           secsLeft--;
           const el = $('#sprint-clock');
           if (el) el.textContent = secsLeft + 's';
@@ -424,7 +426,7 @@
         );
       }
 
-      root.append(h('section', { class: 'panel' },
+      screen = h('section', { class: 'panel' },
         h('div', { class: 'top-row' },
           h('button', { class: 'btn-ghost', type: 'button', onclick: () => { stopTimer(); nav('#/games'); } }, icon('back'), 'Practice Games'),
           h('span', { class: 'hud-label' }, 'Speed Read')
@@ -432,7 +434,8 @@
         h('h1', { class: 'page-title' }, 'Speed Read'),
         modeBar,
         stage
-      ));
+      );
+      root.append(screen);
     }
 
     draw();
