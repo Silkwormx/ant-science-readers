@@ -84,6 +84,21 @@
     }));
   }
 
+  function unitSpellingLinks(unitNum) {
+    const sp = window.ASR_SPELLING && window.ASR_SPELLING.units;
+    const su = sp && sp.find((x) => x.n === unitNum);
+    if (!su) return null;
+    const hasChoice = !!(su.choices && su.choices.length);
+    return h('div', { class: 'unit-games', 'data-unit-games': String(unitNum) },
+      h('span', { class: 'unit-games-label' }, 'Spelling games'),
+      h('div', { class: 'unit-games-links' },
+        h('a', { class: 'unit-game-link', href: '#/games/soundbox/' + unitNum }, 'Sound Box Fix'),
+        hasChoice ? h('a', { class: 'unit-game-link', href: '#/games/choice/' + unitNum }, 'Pattern Choice') : null,
+        h('a', { class: 'unit-game-link', href: '#/games/detective/' + unitNum }, 'Spelling Detective')
+      )
+    );
+  }
+
   function unitRoadmap(showOutcome) {
     return h('ol', { class: 'unit-grid' }, SCOPE.units.map((u) => {
       const available = u.lessons.map(builtLesson).filter(Boolean);
@@ -106,7 +121,8 @@
           ),
           h('div', { class: 'unit-content' },
             showOutcome ? h('p', { class: 'unit-outcome' }, u.outcome) : null,
-            curriculumList(u.lessons)
+            curriculumList(u.lessons),
+            unitSpellingLinks(u.n)
           )
         )
       );
@@ -401,7 +417,7 @@
     if (parts[0] === 'soundcheck') {
       window.ASR_SOUNDCHECK.renderSoundCheck(root, nav);
     } else if (parts[0] === 'games') {
-      if (parts[1]) window.ASR_GAMES.renderGame(root, parts[1], nav);
+      if (parts[1]) window.ASR_GAMES.renderGame(root, parts[1], nav, parts[2]);
       else window.ASR_GAMES.renderGamesHub(root, nav);
     } else if (parts[0] === 'topic' && parts[1]) {
       renderTopic(root, parts[1]);

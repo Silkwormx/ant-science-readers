@@ -1,8 +1,11 @@
-/* Practice Games — 3 quick, dark-science-styled Unit 1 phonics skill games.
-   Calm feedback, no streak pressure, no loot boxes, no FOMO. Uses recorded word audio. */
+/* Practice Games Hub + Speed Read decoding game.
+   Spelling games (Sound Box Fix, Pattern Choice, Spelling Detective, Review List) live in js/spelling-games.js.
+   Pattern Sort and Sound Swap were retired because Pattern Choice and Sound Box Fix cover those skills
+   with stronger, non-giveaway phonics practice across all 22 units. Speed Read is kept as a dedicated
+   audio-to-print visual discrimination drill. */
 (function () {
   'use strict';
-  const { h, $, $$, icon, Snd, speakerBtn, shuffle, recordActivity, isDone } = window.ASR;
+  const { h, $, icon, Snd, speakerBtn, shuffle, recordActivity, isDone } = window.ASR;
 
   function sayWord(w) {
     Snd.manual = true;
@@ -10,20 +13,36 @@
     finally { Snd.manual = false; }
   }
 
+  let selectedUnit = 1;
+
   const GAME_LIST = [
     {
-      id: 'sort',
-      title: 'Pattern Sort',
-      skill: 'Mixed phonics skills',
-      desc: 'Hear a word and sort it into the right phonics pattern bucket.',
-      tag: '3 rounds'
+      id: 'soundbox/1',
+      title: 'Sound Box Fix',
+      skill: 'Dictation & sound boxes',
+      desc: 'Hear a word, spell it with grapheme tiles, and fix only the wrong or missing sound box.',
+      tag: '22 units'
     },
     {
-      id: 'swap',
-      title: 'Sound Swap',
-      skill: 'Phoneme manipulation',
-      desc: 'Change one sound tile at a time to build a 4-word chain.',
-      tag: '4 chains'
+      id: 'choice/1',
+      title: 'Pattern Choice',
+      skill: 'Spelling rules',
+      desc: 'Hear a word and pick the right spelling pattern using the one-line rule.',
+      tag: '17 units'
+    },
+    {
+      id: 'detective/1',
+      title: 'Spelling Detective',
+      skill: 'Ant-fact editing',
+      desc: 'Find and fix the misspelled word in a real, verified ant-fact sentence.',
+      tag: '22 units'
+    },
+    {
+      id: 'review',
+      title: 'Review List',
+      skill: 'Spaced review',
+      desc: 'Quietly brings back missed words across sessions until you spell them right 3 times.',
+      tag: 'Spaced'
     },
     {
       id: 'sprint',
@@ -35,293 +54,120 @@
   ];
 
   function renderGamesHub(root, nav) {
+    const spelling = window.ASR_SPELLING;
+    const units = (spelling && spelling.units) || [];
+    const curUnit = units.find((u) => u.n === selectedUnit) || units[0];
+    const hasChoices = !!(curUnit && curUnit.choices && curUnit.choices.length);
+    const rev = window.ASR_REVIEW ? window.ASR_REVIEW.ensureReviewStore() : { session: 1, items: {} };
+    const dueCount = window.ASR_REVIEW ? window.ASR_REVIEW.getDue(rev).length : 0;
+    const totalSaved = window.ASR_REVIEW ? window.ASR_REVIEW.getAll(rev).length : 0;
+
     root.innerHTML = '';
+
+    const unitSelect = h('select', {
+      class: 'unit-select',
+      id: 'games-unit-select',
+      'aria-label': 'Choose unit for spelling games',
+      onchange: (e) => {
+        selectedUnit = parseInt(e.target.value, 10) || 1;
+        renderGamesHub(root, nav);
+      }
+    }, units.map((u) => h('option', { value: String(u.n), selected: curUnit && u.n === curUnit.n }, (() => { const su = window.ASR_SCOPE && window.ASR_SCOPE.units && window.ASR_SCOPE.units.find((x) => x.n === u.n); return 'Unit ' + u.n + ': ' + u.name + (su && su.patterns ? ' (' + su.patterns + ')' : ''); })())));
+
+    const spellingCards = [
+      h('button', {
+        class: 'game-card', type: 'button',
+        onclick: () => nav('#/games/soundbox/' + curUnit.n)
+      },
+        h('div', { class: 'game-card-top' },
+          h('span', { class: 'hud-label' }, 'Dictation'),
+          h('span', { class: 'game-tag' }, (curUnit.words || []).length + ' words')
+        ),
+        h('h2', { class: 'game-card-title' }, 'Sound Box Fix'),
+        h('p', { class: 'game-card-desc' }, 'Hear the word and spell it with grapheme tiles. On an error, fix only the wrong or missing box.'),
+        h('span', { class: 'game-card-cta' }, 'Play Unit ' + curUnit.n)
+      ),
+      hasChoices
+        ? h('button', {
+            class: 'game-card', type: 'button',
+            onclick: () => nav('#/games/choice/' + curUnit.n)
+          },
+            h('div', { class: 'game-card-top' },
+              h('span', { class: 'hud-label' }, 'Spelling rules'),
+              h('span', { class: 'game-tag' }, curUnit.choices.length + (curUnit.choices.length === 1 ? ' rule' : ' rules'))
+            ),
+            h('h2', { class: 'game-card-title' }, 'Pattern Choice'),
+            h('p', { class: 'game-card-desc' }, 'Hear a word and choose the right spelling pattern using the one-line rule.'),
+            h('span', { class: 'game-card-cta' }, 'Play Unit ' + curUnit.n)
+          )
+        : h('div', { class: 'game-card is-muted', 'aria-disabled': 'true' },
+            h('div', { class: 'game-card-top' },
+              h('span', { class: 'hud-label' }, 'Spelling rules'),
+              h('span', { class: 'game-tag' }, 'Not in Unit ' + curUnit.n)
+            ),
+            h('h2', { class: 'game-card-title' }, 'Pattern Choice'),
+            h('p', { class: 'game-card-desc' }, 'Unit ' + curUnit.n + ' teaches consistent patterns with no competing spelling choices.'),
+            h('span', { class: 'muted small' }, 'Available on 17 units')
+          ),
+      h('button', {
+        class: 'game-card', type: 'button',
+        onclick: () => nav('#/games/detective/' + curUnit.n)
+      },
+        h('div', { class: 'game-card-top' },
+          h('span', { class: 'hud-label' }, 'Ant-fact editing'),
+          h('span', { class: 'game-tag' }, (curUnit.detective || []).length + ' facts')
+        ),
+        h('h2', { class: 'game-card-title' }, 'Spelling Detective'),
+        h('p', { class: 'game-card-desc' }, 'Spot and fix the misspelled word in a real ant-fact sentence, with Sound Box Fix available.'),
+        h('span', { class: 'game-card-cta' }, 'Play Unit ' + curUnit.n)
+      ),
+      h('button', {
+        class: 'game-card', type: 'button',
+        onclick: () => nav('#/games/review')
+      },
+        h('div', { class: 'game-card-top' },
+          h('span', { class: 'hud-label' }, 'Spaced review'),
+          h('span', { class: 'game-tag' }, dueCount ? dueCount + ' ready' : (totalSaved ? totalSaved + ' saved' : 'Quiet list'))
+        ),
+        h('h2', { class: 'game-card-title' }, 'Review List'),
+        h('p', { class: 'game-card-desc' }, 'Missed words return next session, then +2 and +4 sessions later, and drop off after 3 correct sessions.'),
+        h('span', { class: 'game-card-cta' }, 'Open Review List')
+      )
+    ];
+
+    const sprintDone = isDone('game_sprint');
+    const decodingCard = h('button', {
+      class: 'game-card' + (sprintDone ? ' is-done' : ''), type: 'button',
+      onclick: () => nav('#/games/sprint')
+    },
+      h('div', { class: 'game-card-top' },
+        h('span', { class: 'hud-label' }, 'Word recognition'),
+        h('span', { class: 'game-tag' }, sprintDone ? 'Completed' : '10 words')
+      ),
+      h('h2', { class: 'game-card-title' }, 'Speed Read'),
+      h('p', { class: 'game-card-desc' }, 'Hear a word and tap the exact match from three close look-alikes. Untimed or 60s mode.'),
+      h('span', { class: 'game-card-cta' }, 'Play Speed Read')
+    );
+
     const view = h('section', { class: 'panel' },
       h('div', { class: 'top-row' },
         h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/') }, icon('back'), 'Home'),
         h('span', { class: 'hud-label' }, 'Phonics Practice')
       ),
       h('h1', { class: 'page-title' }, 'Practice Games'),
-      h('p', { class: 'muted' }, 'Quick, focused drills tied directly to the phonics patterns in available lessons. Play at your own pace.'),
-      h('div', { class: 'games-grid' },
-        GAME_LIST.map((g) => {
-          const done = isDone('game_' + g.id);
-          return h('button', {
-            class: 'game-card' + (done ? ' is-done' : ''), type: 'button',
-            onclick: () => nav('#/games/' + g.id)
-          },
-            h('div', { class: 'game-card-top' },
-              h('span', { class: 'hud-label' }, g.skill),
-              h('span', { class: 'game-tag' }, done ? 'Completed' : g.tag)
-            ),
-            h('h2', { class: 'game-card-title' }, g.title),
-            h('p', { class: 'game-card-desc' }, g.desc),
-            h('span', { class: 'game-card-cta' }, 'Play ' + g.title)
-          );
-        })
-      )
+      h('p', { class: 'muted' }, 'Spelling games for all 22 units, plus audio-to-print decoding practice. Calm feedback, no streaks.'),
+      h('div', { class: 'unit-picker-row' },
+        h('label', { for: 'games-unit-select', class: 'hud-label' }, 'Spelling unit'),
+        unitSelect
+      ),
+      h('div', { class: 'games-grid games-grid-2' }, spellingCards),
+      h('h2', { class: 'sec-h', style: 'margin-top:26px;margin-bottom:10px' }, 'Decoding Practice'),
+      h('div', { class: 'games-grid games-grid-1' }, decodingCard)
     );
     root.append(view);
   }
 
-  /* ---------------- GAME 1: Pattern Sort ---------------- */
-  const SORT_ROUNDS = [
-    {
-      name: 'Short vowel vs. Silent-e',
-      left: { label: 'Short vowel', hint: 'mad, hid, tap, tub' },
-      right: { label: 'Silent-e (long)', hint: 'made, hide, tape, tube' },
-      items: [
-        { w: 'mad', side: 'left' }, { w: 'made', side: 'right' },
-        { w: 'hid', side: 'left' }, { w: 'hide', side: 'right' },
-        { w: 'tap', side: 'left' }, { w: 'tape', side: 'right' },
-        { w: 'tub', side: 'left' }, { w: 'tube', side: 'right' }
-      ]
-    },
-    {
-      name: 'Digraphs vs. Blends',
-      left: { label: 'Digraph (sh, ch, th)', hint: 'fish, chin, thick, shed' },
-      right: { label: 'Blend (st, tr, sp, fl)', hint: 'stop, track, spin, flex' },
-      items: [
-        { w: 'fish', side: 'left' }, { w: 'stop', side: 'right' },
-        { w: 'chin', side: 'left' }, { w: 'track', side: 'right' },
-        { w: 'thick', side: 'left' }, { w: 'spin', side: 'right' },
-        { w: 'shed', side: 'left' }, { w: 'plan', side: 'right' }
-      ]
-    },
-    {
-      name: 'R-controlled vs. Vowel team',
-      left: { label: 'R-controlled (ar, ir, or)', hint: 'spark, firm, storm, hard' },
-      right: { label: 'Vowel team (ee, ea, ai, oo)', hint: 'deep, meal, brain, food' },
-      items: [
-        { w: 'spark', side: 'left' }, { w: 'deep', side: 'right' },
-        { w: 'firm', side: 'left' }, { w: 'meal', side: 'right' },
-        { w: 'storm', side: 'left' }, { w: 'brain', side: 'right' },
-        { w: 'hard', side: 'left' }, { w: 'food', side: 'right' }
-      ]
-    }
-  ];
-
-  function renderSortGame(root, nav) {
-    let roundIdx = 0;
-    let items = [];
-    let idx = 0;
-    let correct = 0;
-
-    function startRound(r) {
-      roundIdx = r;
-      items = shuffle(SORT_ROUNDS[r].items);
-      idx = 0;
-      correct = 0;
-      draw();
-    }
-
-    function draw() {
-      root.innerHTML = '';
-      const R = SORT_ROUNDS[roundIdx];
-      const done = idx >= items.length;
-
-      const tabs = h('div', { class: 'game-tabs', role: 'tablist' },
-        SORT_ROUNDS.map((rd, i) => h('button', {
-          class: 'game-tab' + (i === roundIdx ? ' active' : ''), type: 'button',
-          onclick: () => startRound(i)
-        }, rd.name))
-      );
-
-      let stage;
-      if (done) {
-        recordActivity('game_sort', 3);
-        stage = h('div', { class: 'sor-card game-done' },
-          h('span', { class: 'hud-label amber' }, 'Round complete'),
-          h('h2', { class: 'sor-h2' }, 'Sorted ' + correct + ' of ' + items.length + ' on the first try'),
-          h('p', { class: 'muted' }, 'Try another pattern pair or switch games.'),
-          h('div', { class: 'btn-row' },
-            h('button', { class: 'btn-primary', type: 'button', onclick: () => startRound((roundIdx + 1) % SORT_ROUNDS.length) }, 'Next pattern pair'),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games') }, 'All Practice Games')
-          )
-        );
-      } else {
-        const cur = items[idx];
-        let missedThis = false;
-        let locked = false;
-        const status = h('p', { class: 'sor-status', role: 'status', 'aria-live': 'polite' }, 'Tap the bucket that matches the pattern in this word.');
-
-        function pick(side, btn) {
-          if (locked) return;
-          if (side === cur.side) {
-            locked = true;
-            if (!missedThis) correct++;
-            btn.classList.add('bucket-ok');
-            status.textContent = cur.w + ' belongs in ' + (side === 'left' ? R.left.label : R.right.label) + '.';
-            setTimeout(() => { if (status.isConnected) { idx++; draw(); } }, 420);
-          } else {
-            missedThis = true;
-            btn.classList.add('miss');
-            setTimeout(() => btn.classList.remove('miss'), 420);
-            status.textContent = 'Check the spelling in ' + cur.w + ' and try the other bucket.';
-          }
-        }
-
-        stage = h('div', { class: 'sor-card game-stage' },
-          h('div', { class: 'card-top' },
-            h('span', { class: 'hud-label' }, 'Word ' + (idx + 1) + ' of ' + items.length),
-            speakerBtn(() => sayWord(cur.w), 'Hear ' + cur.w, 'Hear word')
-          ),
-          h('div', { class: 'sort-word-box', onclick: () => sayWord(cur.w) }, cur.w),
-          h('div', { class: 'bucket-row' },
-            h('button', { class: 'bucket-btn', type: 'button', onclick: (e) => pick('left', e.currentTarget) },
-              h('strong', null, R.left.label),
-              h('span', { class: 'muted small' }, R.left.hint)
-            ),
-            h('button', { class: 'bucket-btn', type: 'button', onclick: (e) => pick('right', e.currentTarget) },
-              h('strong', null, R.right.label),
-              h('span', { class: 'muted small' }, R.right.hint)
-            )
-          ),
-          status
-        );
-      }
-
-      root.append(h('section', { class: 'panel' },
-        h('div', { class: 'top-row' },
-          h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/games') }, icon('back'), 'Practice Games'),
-          h('span', { class: 'hud-label' }, 'Pattern Sort')
-        ),
-        h('h1', { class: 'page-title' }, 'Pattern Sort'),
-        tabs,
-        stage
-      ));
-    }
-
-    startRound(0);
-  }
-
-  /* ---------------- GAME 2: Sound Swap ---------------- */
-  const SWAP_CHAINS = [
-    {
-      name: 'Short vowels',
-      start: ['c', 'a', 'p'],
-      steps: [
-        { to: ['t', 'a', 'p'], w: 'tap', at: 0, tile: 't', choices: ['t', 's', 'm'], say: 'Change c to t.' },
-        { to: ['t', 'r', 'a', 'p'], w: 'trap', at: 1, add: true, tile: 'r', choices: ['r', 'l', 'n'], say: 'Add r after t.' },
-        { to: ['t', 'r', 'a', 'ck'], w: 'track', at: 3, tile: 'ck', choices: ['ck', 'sh', 'st'], say: 'Change p to ck.' },
-        { to: ['p', 'a', 'ck'], w: 'pack', at: 0, reset: ['p', 'a', 'ck'], tile: 'p', choices: ['p', 'b', 's'], say: 'Swap tr for p to make pack.' }
-      ]
-    },
-    {
-      name: 'Digraphs',
-      start: ['sh', 'o', 'p'],
-      steps: [
-        { to: ['sh', 'o', 'ck'], w: 'shock', at: 2, tile: 'ck', choices: ['ck', 'ch', 'th'], say: 'Change p to ck.' },
-        { to: ['ch', 'e', 'ck'], w: 'check', at: 0, reset: ['ch', 'e', 'ck'], tile: 'ch', choices: ['ch', 'sh', 'th'], say: 'Swap sh-o for ch-e to make check.' },
-        { to: ['ch', 'i', 'p'], w: 'chip', at: 2, reset: ['ch', 'i', 'p'], tile: 'p', choices: ['p', 'n', 'ck'], say: 'Make chip (ch - i - p).' },
-        { to: ['sh', 'i', 'p'], w: 'ship', at: 0, tile: 'sh', choices: ['sh', 'th', 'wh'], say: 'Change ch to sh.' }
-      ]
-    },
-    {
-      name: 'R-controlled',
-      start: ['c', 'ar'],
-      steps: [
-        { to: ['c', 'ar', 'd'], w: 'card', at: 2, add: true, tile: 'd', choices: ['d', 't', 'k'], say: 'Add d at the end.' },
-        { to: ['h', 'ar', 'd'], w: 'hard', at: 0, tile: 'h', choices: ['h', 'p', 'y'], say: 'Change c to h.' },
-        { to: ['p', 'ar', 't'], w: 'part', at: 2, reset: ['p', 'ar', 't'], tile: 't', choices: ['t', 'k', 'm'], say: 'Make part (p - ar - t).' },
-        { to: ['p', 'ar', 'k'], w: 'park', at: 2, tile: 'k', choices: ['k', 'm', 'n'], say: 'Change t to k.' }
-      ]
-    },
-    {
-      name: 'Vowel teams',
-      start: ['r', 'ai', 'n'],
-      steps: [
-        { to: ['m', 'ai', 'n'], w: 'main', at: 0, tile: 'm', choices: ['m', 'p', 'g'], say: 'Change r to m.' },
-        { to: ['b', 'r', 'ai', 'n'], w: 'brain', at: 0, reset: ['b', 'r', 'ai', 'n'], tile: 'b', choices: ['b', 't', 'd'], say: 'Add b before r to make brain.' },
-        { to: ['t', 'r', 'ai', 'n'], w: 'train', at: 0, tile: 't', choices: ['t', 'g', 's'], say: 'Change b to t.' },
-        { to: ['t', 'r', 'ai', 'l'], w: 'trail', at: 3, tile: 'l', choices: ['l', 'm', 'p'], say: 'Change n to l.' }
-      ]
-    }
-  ];
-
-  function renderSwapGame(root, nav) {
-    let ci = 0;
-    let si = 0;
-
-    function draw() {
-      root.innerHTML = '';
-      const C = SWAP_CHAINS[ci];
-      const done = si >= C.steps.length;
-
-      const tabs = h('div', { class: 'game-tabs', role: 'tablist' },
-        SWAP_CHAINS.map((ch, i) => h('button', {
-          class: 'game-tab' + (i === ci ? ' active' : ''), type: 'button',
-          onclick: () => { ci = i; si = 0; draw(); }
-        }, ch.name))
-      );
-
-      let stage;
-      if (done) {
-        recordActivity('game_swap', 3);
-        stage = h('div', { class: 'sor-card game-done' },
-          h('span', { class: 'hud-label amber' }, 'Chain built'),
-          h('h2', { class: 'sor-h2' }, C.name + ' chain complete'),
-          h('p', { class: 'muted' }, 'You built: ' + [C.start.join('')].concat(C.steps.map((s) => s.w)).join(' → ')),
-          h('div', { class: 'btn-row' },
-            h('button', { class: 'btn-primary', type: 'button', onclick: () => { ci = (ci + 1) % SWAP_CHAINS.length; si = 0; draw(); } }, 'Next chain'),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games') }, 'All Practice Games')
-          )
-        );
-      } else {
-        const st = C.steps[si];
-        const prev = si === 0 ? C.start : C.steps[si - 1].to;
-        const shown = st.reset ? st.reset.slice() : prev.slice();
-        if (st.add) shown.splice(st.at, 0, '');
-        else shown[st.at] = '';
-
-        const status = h('p', { class: 'sor-status', role: 'status', 'aria-live': 'polite' }, st.say);
-        const boxRow = h('div', { class: 'snd-boxes', role: 'group' },
-          shown.map((t, i) => h('div', { class: 'snd-box' + (t ? ' filled' : ' slot') + (t.length > 1 ? ' wide' : '') }, t || '?'))
-        );
-
-        const tiles = h('div', { class: 'tile-row' },
-          shuffle(st.choices).map((t) => h('button', {
-            class: 'letter-tile', type: 'button',
-            onclick: (e) => {
-              if (t === st.tile) {
-                sayWord(st.w);
-                si++;
-                draw();
-              } else {
-                const btn = e.currentTarget; if (btn) { btn.classList.add('miss'); setTimeout(() => btn.classList.remove('miss'), 420); }
-                status.textContent = 'Not that tile. ' + st.say;
-              }
-            }
-          }, t))
-        );
-
-        stage = h('div', { class: 'sor-card game-stage' },
-          h('div', { class: 'card-top' },
-            h('span', { class: 'hud-label' }, 'Step ' + (si + 1) + ' of ' + C.steps.length),
-            speakerBtn(() => sayWord(st.w), 'Hear ' + st.w, 'Hear target word')
-          ),
-          h('p', { class: 'chain-prompt' }, 'Build ', h('strong', null, st.w), '. ', st.say),
-          boxRow,
-          tiles,
-          status
-        );
-      }
-
-      root.append(h('section', { class: 'panel' },
-        h('div', { class: 'top-row' },
-          h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/games') }, icon('back'), 'Practice Games'),
-          h('span', { class: 'hud-label' }, 'Sound Swap')
-        ),
-        h('h1', { class: 'page-title' }, 'Sound Swap'),
-        tabs,
-        stage
-      ));
-    }
-
-    draw();
-  }
-
-  /* ---------------- GAME 3: Speed Read ---------------- */
+  /* ---------------- Speed Read (kept decoding drill) ---------------- */
   const SPRINT_ITEMS = [
     { w: 'track', choices: ['trap', 'track', 'trick'] },
     { w: 'thick', choices: ['thin', 'thick', 'chick'] },
@@ -441,12 +287,17 @@
     draw();
   }
 
-  function renderGame(root, gameId, nav) {
-    if (gameId === 'sort') renderSortGame(root, nav);
-    else if (gameId === 'swap') renderSwapGame(root, nav);
+  function renderGame(root, gameId, nav, param) {
+    const sp = window.ASR_SPELLING_ENGINE;
+    if (gameId === 'soundbox' && sp) sp.renderSoundBoxFix(root, param || selectedUnit, nav);
+    else if (gameId === 'choice' && sp) sp.renderPatternChoice(root, param || selectedUnit, nav);
+    else if (gameId === 'detective' && sp) sp.renderSpellingDetective(root, param || selectedUnit, nav);
+    else if (gameId === 'review' && sp) sp.renderReviewList(root, param || null, nav);
     else if (gameId === 'sprint') renderSprintGame(root, nav);
+    else if (gameId === 'sort' && sp) sp.renderPatternChoice(root, param || 1, nav);
+    else if (gameId === 'swap' && sp) sp.renderSoundBoxFix(root, param || 1, nav);
     else renderGamesHub(root, nav);
   }
 
-  window.ASR_GAMES = { renderGamesHub, renderGame, GAME_LIST };
+  window.ASR_GAMES = { renderGamesHub, renderGame, GAME_LIST, SPRINT_ITEMS };
 })();
