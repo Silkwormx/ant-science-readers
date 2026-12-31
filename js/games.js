@@ -142,14 +142,17 @@
       } else {
         const cur = items[idx];
         let missedThis = false;
+        let locked = false;
         const status = h('p', { class: 'sor-status', role: 'status', 'aria-live': 'polite' }, 'Tap the bucket that matches the pattern in this word.');
 
         function pick(side, btn) {
+          if (locked) return;
           if (side === cur.side) {
+            locked = true;
             if (!missedThis) correct++;
             btn.classList.add('bucket-ok');
             status.textContent = cur.w + ' belongs in ' + (side === 'left' ? R.left.label : R.right.label) + '.';
-            setTimeout(() => { if (location.hash === '#/games/sort') { idx++; draw(); } }, 420);
+            setTimeout(() => { if (status.isConnected) { idx++; draw(); } }, 420);
           } else {
             missedThis = true;
             btn.classList.add('miss');
@@ -385,17 +388,20 @@
       } else {
         const cur = items[idx];
         let missed = false;
+        let locked = false;
         const status = h('p', { class: 'sor-status', role: 'status', 'aria-live': 'polite' }, 'Tap Hear word, then pick the exact match.');
 
         const opts = h('div', { class: 'sprint-choices' },
           shuffle(cur.choices).map((ch) => h('button', {
             class: 'choice-btn read-choice', type: 'button',
             onclick: (e) => {
+              if (locked) return;
               if (ch === cur.w) {
+                locked = true;
                 if (!missed) score++;
                 const btn = e.currentTarget; if (btn) btn.classList.add('picked-right');
                 status.textContent = 'Matched: ' + cur.w + '.';
-                setTimeout(() => { if (location.hash === '#/games/sprint') { idx++; draw(); } }, 340);
+                setTimeout(() => { if (status.isConnected) { idx++; draw(); } }, 340);
               } else {
                 missed = true;
                 const btn = e.currentTarget; if (btn) { btn.classList.add('picked-wrong'); btn.disabled = true; }
