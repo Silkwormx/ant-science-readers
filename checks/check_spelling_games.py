@@ -266,17 +266,14 @@ def run():
                 layout(page, f"{device} games hub")
                 shot("01-phone-games-hub")
 
-                # Verify roadmap unit tiles link to spelling games (check U1 and U22)
-                go("#/")
-                page.locator('[data-unit="1"] summary').click()
-                expect(page.locator('[data-unit-games="1"] a')).to_have_count(3)
-                page.locator('[data-unit="2"] summary').click()
-                expect(page.locator('[data-unit-games="2"] a')).to_have_count(2) # U2 has no Pattern Choice
-                if mobile and args.screenshots:
-                    page.locator('[data-unit="1"]').evaluate("e => e.scrollIntoView({block: 'start'})")
-                    page.evaluate("window.scrollBy(0, -12)")
-                    (ROOT / args.screenshots).mkdir(parents=True, exist_ok=True)
-                    page.screenshot(path=str(ROOT / args.screenshots / "02-phone-roadmap-unit-games.png"))
+                # Verify Unit 1 & Unit 2 Landing pages link to per-unit spelling games
+                go("#/unit/1")
+                expect(page.get_by_role("button", name="Sound Box Fix")).to_be_visible()
+                expect(page.get_by_role("button", name="Pattern Choice")).to_be_visible()
+                expect(page.get_by_role("button", name="Spelling Detective")).to_be_visible()
+                go("#/unit/2")
+                expect(page.get_by_role("button", name="Sound Box Fix")).to_be_visible()
+                expect(page.get_by_role("button", name="Pattern Choice")).to_have_count(0)
 
                 # Play every unit's Sound Box Fix, Pattern Choice, and Spelling Detective to completion!
                 for u in units:

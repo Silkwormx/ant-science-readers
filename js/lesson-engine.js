@@ -699,7 +699,7 @@
       return box;
     }
 
-    /* ---------------- STOP 8: PASSAGE (HEART WORDS + SUNNY PHOTO + WOW SCIENCE DIVE) ---------------- */
+    /* ---------------- STOP 8: PASSAGE (SIGHT WORDS + SUNNY PHOTO + WOW SCIENCE DIVE) ---------------- */
     function buildStopPassage() {
       const p = lesson.passage || {};
       const passArt = (lesson.art || []).find((a) => a.kind === 'bright' && /passage/i.test(a.use || '')) || (lesson.art || [])[1];
@@ -731,7 +731,7 @@
       const box = h('div', { class: 'stop-body' },
         (lesson.heart_words_new && lesson.heart_words_new.length) ? h('div', { class: 'heart-box' },
           h('div', { class: 'heart-box-head' },
-            h('span', { class: 'kicker' }, 'Heart words first'),
+            h('span', { class: 'kicker' }, 'Words to know by sight'),
             h('span', { class: 'muted small' }, 'Tricky part underlined — tap to hear')
           ),
           h('div', { class: 'hw-grid' }, lesson.heart_words_new.map(renderHeartWord))

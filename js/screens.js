@@ -409,7 +409,7 @@
       app.append(NAV.renderTopBar('soundcheck', nav));
       const wrap = h('div', { class: 'page-wrap' });
       app.append(wrap);
-      window.ASR_SOUNDCHECK.render(wrap, nav);
+      window.ASR_SOUNDCHECK.renderSoundCheck(wrap, nav);
       return;
     }
 
@@ -418,19 +418,9 @@
       const wrap = h('div', { class: 'page-wrap' });
       app.append(wrap);
       const sub = hash.replace(/^#\/games\/?/, '');
-      if (!sub) { window.ASR_GAMES.renderHub(wrap, nav); return; }
-      if (sub === 'sprint') { window.ASR_GAMES.renderSprint(wrap, nav); return; }
-      if (sub === 'sort') { nav('#/games/choice/1'); return; }
-      if (sub === 'swap') { nav('#/games/soundbox/1'); return; }
-      const spM = /^(soundbox|choice|detective|review)(?:\/(\d+))?$/.exec(sub);
-      if (spM && window.ASR_SPELLING_GAMES) {
-        const g = spM[1], u = spM[2] ? Number(spM[2]) : 1;
-        if (g === 'soundbox') { window.ASR_SPELLING_GAMES.renderSoundBoxFix(wrap, u, nav); return; }
-        if (g === 'choice') { window.ASR_SPELLING_GAMES.renderPatternChoice(wrap, u, nav); return; }
-        if (g === 'detective') { window.ASR_SPELLING_GAMES.renderSpellingDetective(wrap, u, nav); return; }
-        if (g === 'review') { window.ASR_SPELLING_GAMES.renderReviewList(wrap, spM[2] || null, nav); return; }
-      }
-      window.ASR_GAMES.renderHub(wrap, nav);
+      if (!sub) { window.ASR_GAMES.renderGamesHub(wrap, nav); return; }
+      const parts = sub.split('/');
+      window.ASR_GAMES.renderGame(wrap, parts[0], nav, parts[1] ? Number(parts[1]) : null);
       return;
     }
 

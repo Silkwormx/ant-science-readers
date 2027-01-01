@@ -377,7 +377,7 @@ def run():
                             page.reload()
                             expect(page.locator("h1")).to_have_text("Your Sound Check profile")
                             tap(page.get_by_role("button", name="Back to reading path"))
-                            page.locator("#program-roadmap").wait_for()
+                            page.locator(".hero-title").wait_for()
 
                         if name != "soundcheck":
                             tap(page.get_by_role("button", name="All Practice Games"))

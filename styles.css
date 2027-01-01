@@ -37,7 +37,7 @@ html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font-ui); line-height: 1.55;
-  min-height: 100dvh; overflow-x: hidden;
+  min-height: 100dvh; overflow-x: clip;
 }
 img { max-width: 100%; display: block; }
 button, a, input, select { font-family: inherit; }
@@ -537,3 +537,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-family: var(--font-read); font-size: 1.15rem; font-weight: 700; cursor: pointer;
 }
 .sources-list { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 18px; }
+.sc-rec { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin: 12px 0; }
+.sc-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.sc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+
+.game-card { width: 100%; scroll-margin-top: 110px; }
+.game-card-title { margin: 2px 0; font-size: 1.1rem; color: var(--ink); }
+.game-card-desc { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+.game-card-cta { font-size: 0.9rem; font-weight: 700; color: var(--accent-dark); margin-top: 4px; }
+.sc-reco { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); margin: 12px 0; }
+.sc-reco-title { font-size: 1.12rem; color: var(--ink); }
+.sc-results-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.sc-result-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+.sc-result-info { display: flex; flex-direction: column; gap: 2px; }
+.badge-solid { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-weight: 700; font-size: 0.8rem; }
+.badge-amber { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-weight: 700; font-size: 0.8rem; }
+.badge-solid svg { width: 14px; height: 14px; }
+
+.unit-picker-row { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 16px; max-width: 420px; }
