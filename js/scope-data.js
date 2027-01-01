@@ -20,7 +20,8 @@ window.ASR_SCOPE = {
           "title": "The Road That Never Jams",
           "topicId": "ants",
           "lessonKey": "ep01",
-          "status": "built"
+          "status": "built",
+          "draftTopic": false
         },
         {
           "id": "1.2",
@@ -31,10 +32,11 @@ window.ASR_SCOPE = {
             "o"
           ],
           "blurb": "UFLI lessons 8 to 14. Short i, short o, then d and c.",
-          "title": null,
+          "title": "Why Your Eyes Blink All Day",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "placeholder"
+          "status": "built",
+          "draftTopic": true
         },
         {
           "id": "1.3",
@@ -45,15 +47,16 @@ window.ASR_SCOPE = {
             "e"
           ],
           "blurb": "UFLI lessons 15 to 19, then the rest of the single consonants. Still no blends.",
-          "title": null,
+          "title": "The Fish With No Bones",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "placeholder"
+          "status": "built",
+          "draftTopic": true
         },
         {
           "id": "1.4",
           "irKey": "u14",
-          "skill": "Floss",
+          "skill": "Floss: ff, ll, ss",
           "focus": [
             "ff",
             "ll",
@@ -61,10 +64,11 @@ window.ASR_SCOPE = {
             "zz"
           ],
           "blurb": "The FLSZ rule. After a short vowel, double f, l, s, or z.",
-          "title": null,
+          "title": "If You Get Lost, Stay Put",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "placeholder"
+          "status": "built",
+          "draftTopic": true
         }
       ]
     },

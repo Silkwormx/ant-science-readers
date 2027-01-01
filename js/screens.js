@@ -1,445 +1,451 @@
-/* Router, Multi-Topic Home Dashboard, Topic View, About, Sources, and Settings modal. */
+/* Code Lab Router & Screens: Home, 22-Unit Map, Unit Landing, About, Sources.
+   - Starts at Unit 1 (22 units, 59 lessons matching Island Readers; Foundations skipped).
+   - No separate "worlds" maze: topics are a data-driven theme picker/filter from window.ASR_TOPICS.
+   - Teacher Mode opens any unit, lesson, or stop; Student Mode unlocks in order. */
 (function () {
   'use strict';
-  const { CFG, h, $, icon, S, save, resetAll, isDone, applySettings, newScreen } = window.ASR;
+  const { h, $, icon, S, resetAll, applySettings, newScreen } = window.ASR;
+  const NAV = window.ASR_NAV;
   const DATA = window.ASR_DATA;
-  const SCOPE = window.ASR_SCOPE;
-  const CURRICULUM = SCOPE.units.flatMap((u) => u.lessons);
+
+  const SUNNY_BANNERS = [
+    'img/ep01-road.jpg',
+    'img/ep04-hero.jpg',
+    'img/hero-scent.jpg',
+    'img/ep01-hero.jpg',
+    'img/ep03-hero.jpg',
+    'img/ep05-hero.jpg'
+  ];
+
+  let activeTopicFilter = 'all';
 
   function nav(hash) {
     if (location.hash === hash) route();
     else location.hash = hash;
   }
 
-  function recommendLesson(pl) {
-    const order = [['basics', 1], ['short_vowels', 1], ['blends', 1], ['digraphs', 2], ['vowels_r', 4], ['syllables', 5]];
-    let num = null;
-    for (const [band, n] of order) {
-      const b = pl.bands && pl.bands[band];
-      if (b && b.needsLab) { num = n; break; }
-    }
-    const allSolid = num == null;
-    if (num == null) num = 1;
-    const lesson = DATA.unit1.lessons.find((l) => l.num === num) || DATA.unit1.lessons[0];
-    return { num, code: lesson.code, title: lesson.title, allSolid, id: lesson.id };
+  function unitProgress(u) {
+    const total = u.lessons.length;
+    const done = u.lessons.filter((l) => NAV.isLessonDone(l.id)).length;
+    return { done, total };
   }
 
-  function homeState() {
-    const st = S();
-    const lessons = DATA.unit1.lessons;
-    const completedCount = lessons.filter((l) => isDone('lesson_' + l.id)).length;
-    const nextLesson = lessons.find((l) => !isDone('lesson_' + l.id)) || lessons[0];
-    const pl = st.placement || {};
-    let startLabel = 'Start Lesson 1.1';
-    if (completedCount === lessons.length) startLabel = 'Review Lesson 1.1';
-    else if (completedCount > 0) startLabel = 'Continue Lesson ' + nextLesson.code;
-    else if (nextLesson.num !== 1) startLabel = 'Start Lesson ' + nextLesson.code;
-
-    let scLabel = '2-Min Sound Check';
-    let scNote = '';
-    if (pl.done) {
-      const rec = recommendLesson(pl);
-      scLabel = 'Sound Check Results';
-      scNote = rec.num === 1 && rec.allSolid
-        ? 'All skills checked out solid. Start at Lesson 1.1 or pick any topic.'
-        : 'Suggested start: Lesson ' + rec.code + ' — ' + rec.title + '.';
-    }
-    return { lessons, completedCount, nextLesson, startLabel, scLabel, scNote, placed: !!pl.done };
-  }
-
-  function teacherNotes() {
-    return h('details', { class: 'teacher-notes' },
-      h('summary', null, 'Teacher notes'),
-      h('div', { class: 'teacher-notes-body' },
-        h('p', null, 'Code Lab follows a Science of Reading progression accelerated for older kids, teens, and adults reading at a 1st–2nd grade level. Skills build in order: short vowels and blends, digraphs, silent-e, r-controlled vowels, and vowel teams with two-syllable attack.'),
-        h('p', null, 'Every available lesson runs the full six-step routine: Hook, Map, Chain, Read (with tap-for-help), Spell, and Check. Passages are 106–117 words at Flesch-Kincaid grade 1.5–1.9 using verified real-world science and safety sources.'),
-        h('p', null, 'Progress is saved locally in this browser only. Nothing is uploaded or tracked.')
-      )
-    );
-  }
-
-  function builtLesson(l) {
-    const match = DATA.unit1.lessons.find((b) => b.code === l.id);
-    return match && Object.prototype.hasOwnProperty.call(window.ASR_LESSONS, match.id) ? match : null;
-  }
-
-  function curriculumList(lessons) {
-    return h('ol', { class: 'unit-lessons' }, lessons.map((l) => {
-      const built = builtLesson(l);
-      const done = built && isDone('lesson_' + built.id);
-      const kids = [
-        h('span', { class: 'unit-lesson-id' }, l.id),
-        h('span', { class: 'unit-lesson-info' },
-          h('strong', { class: 'unit-lesson-title' }, l.title),
-          h('span', { class: 'unit-lesson-meta' }, l.topic + ' · ' + l.patterns)
-        ),
-        h('span', { class: 'unit-lesson-status' + (done ? ' is-done' : '') },
-          built ? (done ? 'Done' : 'Open') : 'Coming soon')
-      ];
-      return h('li', { 'data-lesson': l.id },
-        built
-          ? h('a', { class: 'unit-lesson available', href: '#/lesson/' + built.code }, kids)
-          : h('div', { class: 'unit-lesson coming-soon', 'aria-disabled': 'true' }, kids)
-      );
-    }));
-  }
-
-  function unitSpellingLinks(unitNum) {
-    const sp = window.ASR_SPELLING && window.ASR_SPELLING.units;
-    const su = sp && sp.find((x) => x.n === unitNum);
-    if (!su) return null;
-    const hasChoice = !!(su.choices && su.choices.length);
-    return h('div', { class: 'unit-games', 'data-unit-games': String(unitNum) },
-      h('span', { class: 'unit-games-label' }, 'Spelling games'),
-      h('div', { class: 'unit-games-links' },
-        h('a', { class: 'unit-game-link', href: '#/games/soundbox/' + unitNum }, 'Sound Box Fix'),
-        hasChoice ? h('a', { class: 'unit-game-link', href: '#/games/choice/' + unitNum }, 'Pattern Choice') : null,
-        h('a', { class: 'unit-game-link', href: '#/games/detective/' + unitNum }, 'Spelling Detective')
-      )
-    );
-  }
-
-  function unitRoadmap(showOutcome) {
-    return h('ol', { class: 'unit-grid' }, SCOPE.units.map((u) => {
-      const available = u.lessons.map(builtLesson).filter(Boolean);
-      const done = available.filter((l) => isDone('lesson_' + l.id)).length;
-      const status = !available.length ? 'Coming soon'
-        : !showOutcome && done ? done + ' of ' + u.lessons.length + ' completed'
-        : available.length + ' of ' + u.lessons.length + ' available';
-      return h('li', { class: 'unit-tile' + (available.length ? ' has-available' : ''), 'data-unit': u.n },
-        h('details', null,
-          h('summary', null,
-            h('span', { class: 'unit-number', 'aria-hidden': 'true' }, String(u.n).padStart(2, '0')),
-            h('span', { class: 'unit-summary' },
-              h('span', { class: 'unit-name' }, h('span', { class: 'unit-prefix' }, 'Unit ' + u.n), u.name),
-              h('span', { class: 'unit-patterns' }, u.patterns),
-              h('span', { class: 'unit-count' },
-                h('span', null, u.lessons.length + (u.lessons.length === 1 ? ' lesson' : ' lessons')),
-                h('span', { class: 'unit-status' }, status))
-            ),
-            h('span', { class: 'unit-chevron', 'aria-hidden': 'true' })
-          ),
-          h('div', { class: 'unit-content' },
-            showOutcome ? h('p', { class: 'unit-outcome' }, u.outcome) : null,
-            curriculumList(u.lessons),
-            unitSpellingLinks(u.n)
-          )
-        )
-      );
-    }));
-  }
-
-  /* ---------- Home Screen: Island Readers-inspired sidebar + grown-up multi-topic dashboard ---------- */
+  /* ======================================================================
+     HOME (#/ or #/home)
+     ====================================================================== */
   function renderHome(root) {
-    root.innerHTML = '';
-    document.body.classList.add('wide-layout');
-    const hs = homeState();
-    const lessons = hs.lessons;
-    const pct = Math.round((hs.completedCount / lessons.length) * 100);
+    const units = NAV.getUnits();
+    const allLessons = NAV.allScopeLessons();
+    const completedCount = allLessons.filter((l) => NAV.isLessonDone(l.id)).length;
+    const nextL = NAV.nextStudentLesson();
+    const u1 = NAV.getScopeUnit(1);
+    const topics = NAV.getTopics();
+    const pl = (S().placement) || {};
 
-    const sideFoot = (extra) => h('div', { class: 'side-foot ' + extra },
-      teacherNotes(),
-      h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/sources') }, icon('book'), 'Verified Sources')
-    );
+    const startLabel = completedCount === 0
+      ? 'Start Lesson ' + nextL.id
+      : 'Continue Lesson ' + nextL.id;
 
-    const side = h('aside', { class: 'homeside', 'aria-label': 'Code Lab navigation' },
-      h('div', { class: 'side-top' },
-        h('h1', { class: 'side-title' },
-          h('span', { class: 'brand-dot', 'aria-hidden': 'true' }),
-          'Code Lab'
-        ),
-        h('button', { class: 'btn-icon', type: 'button', 'aria-label': 'Settings', onclick: openTeacherModal }, icon('gear'))
-      ),
-      h('p', { class: 'side-caption' }, 'Real science. Step-by-step phonics for older kids, teens, and adults.'),
-      h('button', { class: 'aboutbtn', type: 'button', onclick: () => nav('#/about') }, icon('info'), 'About Code Lab'),
-      h('div', { class: 'side-actions' },
-        h('button', { class: 'btn-primary side-start', type: 'button', onclick: () => nav('#/lesson/' + hs.nextLesson.code) }, hs.startLabel),
-        h('button', { class: 'btn-secondary side-check', type: 'button', onclick: () => nav('#/soundcheck') }, hs.scLabel),
-        h('button', { class: 'btn-secondary side-games', type: 'button', onclick: () => nav('#/games') }, 'Practice Games'),
-        hs.scNote ? h('p', { class: 'side-note' }, hs.scNote) : null
-      ),
-      sideFoot('desktop-only')
-    );
-
-    const hero = h('section', { class: 'dash-hero' },
-      h('div', { class: 'dash-hero-media' },
-        h('img', { src: 'img/hero-codelab-multi.jpg', alt: 'Dark ocean wave lit with cyan bioluminescence, shark silhouette below, and amber storm glow above' }),
-        h('div', { class: 'dash-hero-scrim' })
-      ),
-      h('div', { class: 'dash-hero-body' },
-        h('h2', { class: 'dash-hero-title' }, 'Crack the reading code with real science'),
-        h('p', { class: 'dash-hero-sub' }, 'Structured phonics from short vowels to multi-syllable words, using sharks, ants, storms, and the human body.'),
-        h('div', { class: 'prog-wrap', 'aria-label': 'Progress in available lessons' },
-          h('div', { class: 'prog-meta' },
-            h('span', null, 'Your progress'),
-            h('span', { class: 'prog-num' }, hs.completedCount + ' of ' + lessons.length + ' available lessons')
+    root.append(
+      NAV.renderTopBar('home', nav),
+      h('section', { class: 'page-wrap' },
+        h('div', { class: 'hero-card' },
+          h('div', { class: 'hero-media' },
+            h('img', {
+              src: 'img/ep04-hero.jpg',
+              alt: 'Realistic black ants walking along a sunlit path into a miniature stone shelter built on an open book in green grass'
+            })
           ),
-          h('div', { class: 'prog-track' },
-            h('div', { class: 'prog-fill', style: 'width:' + pct + '%' })
-          )
-        )
-      )
-    );
-
-    /* Available lessons */
-    const lessonGrid = h('div', { class: 'path-list' },
-      lessons.map((l) => {
-        const done = isDone('lesson_' + l.id);
-        return h('button', {
-          class: 'path-card' + (done ? ' is-done' : ''), type: 'button',
-          onclick: () => nav('#/lesson/' + l.code)
-        },
-          h('div', { class: 'path-thumb' },
-            h('img', { src: l.thumb, alt: l.title, loading: 'lazy' })
-          ),
-          h('div', { class: 'path-info' },
-            h('div', { class: 'path-meta-row' },
-              h('span', { class: 'hud-label' }, 'Lesson ' + l.code),
-              h('span', { class: 'topic-pill' }, l.topicLabel),
-              done ? h('span', { class: 'done-pill' }, 'Done') : null
+          h('div', { class: 'hero-copy' },
+            h('span', { class: 'kicker' }, 'Science of Reading · Units 1–22'),
+            h('h1', { class: 'hero-title' }, 'Real science. Step-by-step phonics.'),
+            h('p', { class: 'lead-copy' }, 'Built for older kids, teens, and adults reading at a 1st–2nd grade level. Clear 10-stop lessons (~19.5 min each), zero babyish fluff.'),
+            h('div', { class: 'btn-row' },
+              h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + nextL.id) }, startLabel + ' →'),
+              h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/units') }, '22-Unit Map'),
+              h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, pl.done ? 'Sound Check Results' : '2-Min Sound Check')
             ),
-            h('strong', { class: 'path-title' }, l.title),
-            h('span', { class: 'path-skill' }, l.skill + ' — ' + l.skillDetail)
+            h('p', { class: 'muted small' }, completedCount + ' of ' + allLessons.length + ' lessons completed · ' + (NAV.isTeacherMode() ? 'Teacher Mode: all units open' : 'Student Mode: lessons unlock in order'))
           )
-        );
-      })
-    );
-
-    /* 6-topic browse library */
-    const topicGrid = h('div', { class: 'topic-grid' },
-      DATA.topics.map((t) => h('button', {
-        class: 'topic-card' + (t.status === 'upcoming' ? ' is-upcoming' : ''), type: 'button',
-        onclick: () => nav('#/topic/' + t.id)
-      },
-        h('div', { class: 'topic-cover' },
-          h('img', { src: t.cover, alt: t.alt, loading: 'lazy' }),
-          t.status === 'upcoming' ? h('span', { class: 'topic-badge upcoming' }, 'Coming soon') : h('span', { class: 'topic-badge' }, '1 lesson')
         ),
-        h('div', { class: 'topic-body' },
-          h('strong', { class: 'topic-name' }, t.name),
-          h('p', { class: 'topic-tag' }, t.tagline)
-        )
-      ))
-    );
 
-    /* Practice Games quick strip */
-    const gamesStrip = h('div', { class: 'games-strip' },
-      (window.ASR_GAMES ? window.ASR_GAMES.GAME_LIST : []).map((g) => h('button', {
-        class: 'game-mini', type: 'button',
-        onclick: () => nav('#/games/' + g.id)
-      },
-        h('span', { class: 'hud-label' }, g.skill),
-        h('strong', { class: 'game-mini-title' }, g.title),
-        h('span', { class: 'muted small' }, g.tag)
-      ))
-    );
-
-    const stage = h('div', { class: 'homestage' },
-      hero,
-      h('section', { class: 'dash-sec' },
-        h('div', { class: 'sec-head' },
-          h('h2', { class: 'sec-h' }, 'Available Lessons'),
-          h('span', { class: 'muted small' }, 'Science of Reading aligned')
-        ),
-        lessonGrid
-      ),
-      h('section', { class: 'dash-sec', id: 'program-roadmap' },
-        h('div', { class: 'sec-head' },
-          h('h2', { class: 'sec-h' }, 'Program Roadmap'),
-          h('span', { class: 'muted small' }, SCOPE.units.length + ' units · ' + CURRICULUM.length + ' lessons')
-        ),
-        unitRoadmap(false)
-      ),
-      h('section', { class: 'dash-sec' },
-        h('div', { class: 'sec-head' },
-          h('h2', { class: 'sec-h' }, 'Explore Topics'),
-          h('span', { class: 'muted small' }, '6 high-interest science worlds')
-        ),
-        topicGrid
-      ),
-      h('section', { class: 'dash-sec' },
-        h('div', { class: 'sec-head' },
-          h('h2', { class: 'sec-h' }, 'Practice Games'),
-          h('button', { class: 'btn-ghost small-link', type: 'button', onclick: () => nav('#/games') }, 'Open all games')
-        ),
-        gamesStrip
-      ),
-      sideFoot('mobile-only')
-    );
-
-    root.append(h('div', { class: 'homegrid' }, side, stage));
-  }
-
-  /* ---------- Topic Detail Screen ---------- */
-  function renderTopic(root, topicId) {
-    const t = DATA.topics.find((x) => x.id === topicId);
-    if (!t) { nav('#/'); return; }
-    const matching = DATA.unit1.lessons.filter((l) => t.lessonIds.includes(l.id));
-    const planned = CURRICULUM.filter((l) => l.topic === t.name && !builtLesson(l));
-
-    root.innerHTML = '';
-    root.append(h('section', { class: 'panel' },
-      h('div', { class: 'top-row' },
-        h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/') }, icon('back'), 'Home'),
-        h('span', { class: 'hud-label' }, 'Topic World')
-      ),
-      h('figure', { class: 'topic-hero-fig' },
-        h('img', { src: t.cover, alt: t.alt })
-      ),
-      h('h1', { class: 'page-title' }, t.name),
-      h('p', { class: 'muted' }, t.tagline),
-      matching.length ? h('div', { class: 'topic-lessons' },
-        h('h2', { class: 'sec-h' }, 'Available now'),
-        matching.map((l) => h('div', { class: 'sor-card' },
-          h('div', { class: 'card-top' },
-            h('span', { class: 'hud-label' }, 'Lesson ' + l.code),
-            h('span', { class: 'muted small' }, 'Grade ' + l.fkGrade + ' · ' + l.decodablePct + ' decodable')
+        /* Unit 1 Quick Start Card */
+        u1 ? h('div', { class: 'section-block' },
+          h('div', { class: 'section-head' },
+            h('div', null,
+              h('span', { class: 'kicker' }, 'Start Here · Unit 1'),
+              h('h2', { class: 'section-title' }, 'Unit 1: ' + u1.name),
+              h('p', { class: 'muted small' }, u1.patterns + ' · 4 lessons · ~19.5 min each')
+            ),
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/1') }, 'Open Unit 1 →')
           ),
-          h('h3', { class: 'sor-h2' }, l.title),
-          h('p', { class: 'muted small' }, 'Reading skill: ' + l.skill + ' (' + l.skillDetail + ')'),
-          h('div', { class: 'btn-row' },
-            h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + l.code) }, 'Start Lesson ' + l.code),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games') }, 'Practice Games')
+          h('div', { class: 'lesson-grid' },
+            u1.lessons.map((l) => renderLessonCard(u1, l))
           )
-        ))
-      ) : null,
-      planned.length ? h('div', { class: 'topic-lessons topic-planned' },
-        h('h2', { class: 'sec-h' }, 'Later lessons'),
-        curriculumList(planned)
-      ) : null
-    ));
-  }
+        ) : null,
 
-  /* ---------- Dedicated About Screen ---------- */
-  function renderAbout(root) {
-    const hs = homeState();
-    root.innerHTML = '';
-    root.append(h('section', { class: 'panel' },
-      h('div', { class: 'top-row' },
-        h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/') }, icon('back'), 'Home'),
-        h('span', { class: 'hud-label' }, 'Program Overview')
-      ),
-      h('h1', { class: 'page-title' }, 'About Code Lab'),
-      h('p', { class: 'muted' }, 'Code Lab teaches explicit, systematic phonics to older kids, teens, and adults reading at a 1st–2nd grade level—using real science and survival topics instead of babyish stories.'),
-      h('div', { class: 'sor-card' },
-        h('h2', { class: 'sor-h2' }, 'Who it is for & what they gain'),
-        h('p', { class: 'sor-copy' }, 'Built for learners ages 9+ who still guess at unfamiliar words. The goal is steady, independent decoding of both single-syllable and multi-syllable words.'),
-        h('p', { class: 'sor-copy' }, 'Every available lesson runs the same 6-step Science of Reading loop: Hook → Map sounds → Word chain & syllables → Read with tap-for-help → Spell → Quick check.')
-      ),
-      h('section', { class: 'dash-sec about-roadmap' },
-        h('div', { class: 'sec-head' },
-          h('h2', { class: 'sec-h' }, SCOPE.units.length + '-Unit Scope & Sequence'),
-          h('span', { class: 'muted small' }, CURRICULUM.length + ' lessons')
-        ),
-        unitRoadmap(true)
-      ),
-      h('div', { class: 'btn-row' },
-        h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + hs.nextLesson.code) }, hs.startLabel),
-        h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, hs.scLabel),
-        h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/sources') }, 'Verified Sources')
-      )
-    ));
-  }
+        /* Data-driven Topic Themes (picker filters Unit Map; no separate worlds maze) */
+        topics.length ? h('div', { class: 'section-block' },
+          h('div', { class: 'section-head' },
+            h('div', null,
+              h('span', { class: 'kicker' }, 'High-Interest Science Themes'),
+              h('h2', { class: 'section-title' }, 'Topic Themes'),
+              h('p', { class: 'muted small' }, 'Pick a theme to see which units and lessons feature it on the 22-Unit Map.')
+            )
+          ),
+          h('div', { class: 'topic-strip', 'data-testid': 'topic-picker' },
+            topics.map((t) => h('button', {
+              class: 'topic-card',
+              type: 'button',
+              'data-topic-id': t.id,
+              onclick: () => { activeTopicFilter = t.id; nav('#/units'); }
+            },
+              h('img', { class: 'topic-thumb', src: t.image, alt: t.alt || t.name, loading: 'lazy' }),
+              h('div', { class: 'topic-card-body' },
+                h('span', { class: 'topic-card-name' }, t.name),
+                h('span', { class: 'topic-card-blurb' }, t.blurb)
+              )
+            ))
+          )
+        ) : null,
 
-  /* ---------- Verified Sources Screen ---------- */
-  function renderSources(root) {
-    root.innerHTML = '';
-    root.append(h('section', { class: 'panel' },
-      h('div', { class: 'top-row' },
-        h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/') }, icon('back'), 'Home'),
-        h('span', { class: 'hud-label' }, 'Checked Science')
-      ),
-      h('h1', { class: 'page-title' }, 'Verified Science & Safety Sources'),
-      h('p', { class: 'muted' }, 'Every fact in Code Lab comes from a real, checkable source. We never invent science or safety claims.'),
-      h('div', { class: 'sources-list' },
-        DATA.sources.map((s) => h('article', { class: 'sor-card source-item' },
-          h('span', { class: 'hud-label' }, s.lesson),
-          h('h2', { class: 'source-title' }, s.title),
-          h('p', { class: 'muted small' }, s.org),
-          h('p', { class: 'sor-copy' }, s.note),
-          h('a', { class: 'source-link', href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.url)
-        ))
-      )
-    ));
-  }
-
-  /* ---------- Settings / Teacher Modal ---------- */
-  function openTeacherModal() {
-    const modalRoot = $('#modal-root');
-    modalRoot.innerHTML = '';
-    const st = S();
-    const close = () => { modalRoot.innerHTML = ''; };
-
-    const fontInput = h('input', {
-      type: 'checkbox', checked: !!(st.settings && st.settings.largeText),
-      onchange: (e) => { st.settings.largeText = e.target.checked; save(); applySettings(); }
-    });
-    const motionInput = h('input', {
-      type: 'checkbox', checked: !!(st.settings && st.settings.reduceMotion),
-      onchange: (e) => { st.settings.reduceMotion = e.target.checked; save(); applySettings(); }
-    });
-
-    const resetBtn = h('button', {
-      class: 'btn-ghost', type: 'button',
-      onclick: () => {
-        if (resetBtn.dataset.armed) { resetAll(); close(); nav('#/'); }
-        else { resetBtn.dataset.armed = '1'; resetBtn.textContent = 'Tap again to clear saved progress'; }
-      }
-    }, 'Reset local progress');
-
-    const overlay = h('div', { class: 'modal-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Settings' },
-      h('div', { class: 'modal-card' },
-        h('div', { class: 'modal-head' },
-          h('h2', null, 'Settings & Teacher Tools'),
-          h('button', { class: 'btn-icon', type: 'button', 'aria-label': 'Close', onclick: close }, icon('close'))
-        ),
-        h('label', { class: 'opt-row' }, h('span', null, 'Larger reading text'), fontInput),
-        h('label', { class: 'opt-row' }, h('span', null, 'Reduce motion'), motionInput),
-        h('div', { class: 'modal-actions' },
-          h('button', { class: 'btn-secondary', type: 'button', onclick: () => { close(); nav('#/soundcheck'); } }, 'Sound Check profile'),
-          h('button', { class: 'btn-secondary', type: 'button', onclick: () => { close(); nav('#/sources'); } }, 'Verified sources'),
-          resetBtn
+        /* Practice Games & Tools Row */
+        h('div', { class: 'section-block' },
+          h('div', { class: 'section-head' },
+            h('div', null,
+              h('span', { class: 'kicker' }, 'Daily Practice'),
+              h('h2', { class: 'section-title' }, 'Spelling Games & Tools')
+            )
+          ),
+          h('div', { class: 'tools-grid' },
+            h('button', { class: 'tool-card', type: 'button', onclick: () => nav('#/games') },
+              h('span', { class: 'kicker' }, 'All 22 Units'),
+              h('strong', null, '4 Spelling Games + Speed Read'),
+              h('span', { class: 'muted small' }, 'Sound Box Fix, Pattern Choice, Spelling Detective, and spaced Review List.')
+            ),
+            h('button', { class: 'tool-card', type: 'button', onclick: () => nav('#/games/review') },
+              h('span', { class: 'kicker' }, 'Spaced Review'),
+              h('strong', null, 'Review List'),
+              h('span', { class: 'muted small' }, 'Missed words return across sessions and drop off after 3 correct sessions.')
+            ),
+            h('button', { class: 'tool-card', type: 'button', onclick: () => nav('#/about') },
+              h('span', { class: 'kicker' }, 'Program Info'),
+              h('strong', null, 'How Code Lab Works & Sources'),
+              h('span', { class: 'muted small' }, 'Island Readers 22-unit scope & sequence, Science of Reading alignment, and citations.')
+            )
+          )
         )
       )
     );
-    overlay.addEventListener('click', (ev) => { if (ev.target === overlay) close(); });
-    modalRoot.append(overlay);
   }
 
-  /* ---------- Hash Router ---------- */
+  /* ======================================================================
+     SHARED LESSON CARD
+     ====================================================================== */
+  function renderLessonCard(u, l, noticeTarget) {
+    const done = NAV.isLessonDone(l.id);
+    const unlocked = NAV.isLessonUnlocked(l.id);
+    const topic = NAV.getTopicForLesson(l.id);
+    const stopsDone = NAV.getStopProgress(l.id).size;
+    const isBuilt = !!(window.ASR_LESSON_ENGINE && window.ASR_LESSON_ENGINE.findUnitLesson(l.id));
+    const statusLabel = done ? 'Done' : (!unlocked ? 'Locked' : (isBuilt ? 'Open' : 'Coming soon'));
+
+    return h('button', {
+      class: 'lesson-card' + (done ? ' is-done' : '') + (!unlocked ? ' is-locked' : ''),
+      type: 'button',
+      'data-lesson': l.id,
+      'data-unlocked': unlocked ? 'true' : 'false',
+      onclick: () => {
+        if (!unlocked) {
+          if (noticeTarget) {
+            noticeTarget.textContent = 'Lesson ' + l.id + ' is locked in Student Mode. Complete the previous lesson first, or switch on Teacher Mode in the top bar.';
+            noticeTarget.hidden = false;
+          }
+          return;
+        }
+        nav('#/lesson/' + l.id);
+      }
+    },
+      h('div', { class: 'lesson-card-top' },
+        h('span', { class: 'lesson-code' }, l.id),
+        h('span', { class: 'lesson-status' + (done ? ' is-done' : (!unlocked ? ' is-locked' : '')) }, statusLabel)
+      ),
+      h('strong', { class: 'lesson-card-title' }, l.title || l.skill),
+      h('span', { class: 'lesson-card-skill' }, l.skill),
+      h('div', { class: 'lesson-card-meta' },
+        topic ? h('span', { class: 'topic-pill' }, topic.name) : null,
+        l.draftTopic ? h('span', { class: 'art-badge is-draft' }, 'Draft topic') : null,
+        isBuilt ? h('span', { class: 'muted small' }, stopsDone + '/10 stops') : null
+      )
+    );
+  }
+
+  /* ======================================================================
+     22-UNIT MAP (#/units)
+     ====================================================================== */
+  function renderUnitsMap(root) {
+    const units = NAV.getUnits();
+    const topics = NAV.getTopics();
+    const teacher = NAV.isTeacherMode();
+    const lockNotice = h('p', { class: 'lock-notice', role: 'status', hidden: true });
+
+    const filteredUnits = activeTopicFilter === 'all'
+      ? units
+      : units.filter((u) => u.lessons.some((l) => {
+          const t = NAV.getTopicForLesson(l.id);
+          return t && t.id === activeTopicFilter;
+        }));
+
+    root.append(
+      NAV.renderTopBar('units', nav),
+      h('section', { class: 'page-wrap' },
+        h('div', { class: 'where-bar' },
+          h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/') }, icon('back'), 'Home'),
+          h('span', { class: 'where-crumb' }, '22 Units · 59 Lessons')
+        ),
+        h('div', { class: 'page-head' },
+          h('h1', { class: 'page-title' }, '22-Unit Map'),
+          h('p', { class: 'muted' }, teacher
+            ? 'Teacher Mode is ON — tap any unit or lesson to open it directly.'
+            : 'Follow the exact 22-unit phonics sequence starting at Unit 1. Switch on Teacher Mode above to jump anywhere.')
+        ),
+
+        /* Data-driven topic filter bar */
+        topics.length ? h('div', { class: 'filter-bar', role: 'group', 'aria-label': 'Filter by topic theme' },
+          h('button', {
+            class: 'filter-pill' + (activeTopicFilter === 'all' ? ' is-active' : ''),
+            type: 'button',
+            onclick: () => { activeTopicFilter = 'all'; route(); }
+          }, 'All units (22)'),
+          topics.map((t) => h('button', {
+            class: 'filter-pill' + (activeTopicFilter === t.id ? ' is-active' : ''),
+            type: 'button',
+            'data-filter-topic': t.id,
+            onclick: () => { activeTopicFilter = t.id; route(); }
+          }, t.name))
+        ) : null,
+
+        lockNotice,
+
+        h('div', { class: 'units-grid', id: 'units-map' },
+          filteredUnits.map((u) => {
+            const prog = unitProgress(u);
+            const unlocked = NAV.isUnitUnlocked(u.n);
+            const hasUnitData = !!(window.ASR_UNITS && window.ASR_UNITS[String(u.n)]);
+            return h('article', {
+              class: 'unit-card' + (!unlocked ? ' is-locked' : '') + (hasUnitData ? ' is-built' : ''),
+              'data-unit': String(u.n)
+            },
+              h('div', { class: 'unit-card-head' },
+                h('span', { class: 'unit-num' }, String(u.n).padStart(2, '0')),
+                h('div', { class: 'unit-card-titles' },
+                  h('span', { class: 'kicker' }, 'Unit ' + u.n + (hasUnitData ? ' · Ready' : ' · Games ready')),
+                  h('h2', { class: 'unit-card-name' }, u.name),
+                  h('p', { class: 'unit-card-patterns' }, u.patterns)
+                ),
+                h('span', { class: 'unit-prog-pill' }, prog.done + '/' + prog.total)
+              ),
+              h('div', { class: 'unit-card-lessons' },
+                u.lessons.map((l) => {
+                  const lUnlocked = NAV.isLessonUnlocked(l.id);
+                  const lDone = NAV.isLessonDone(l.id);
+                  return h('button', {
+                    class: 'mini-lesson-pill' + (lDone ? ' is-done' : '') + (!lUnlocked ? ' is-locked' : ''),
+                    type: 'button',
+                    'data-lesson': l.id,
+                    onclick: () => {
+                      if (!lUnlocked) {
+                        lockNotice.textContent = 'Unit ' + u.n + ' · Lesson ' + l.id + ' is locked in Student Mode. Turn on Teacher Mode to open any lesson.';
+                        lockNotice.hidden = false;
+                        return;
+                      }
+                      nav('#/lesson/' + l.id);
+                    }
+                  }, l.id + ' ' + l.skill);
+                })
+              ),
+              h('div', { class: 'unit-card-actions' },
+                h('button', {
+                  class: 'btn-primary btn-sm',
+                  type: 'button',
+                  onclick: () => nav('#/unit/' + u.n)
+                }, 'Open Unit ' + u.n),
+                h('button', {
+                  class: 'btn-secondary btn-sm',
+                  type: 'button',
+                  onclick: () => nav('#/games/soundbox/' + u.n)
+                }, 'Spelling Games')
+              )
+            );
+          })
+        )
+      )
+    );
+  }
+
+  /* ======================================================================
+     UNIT LANDING (#/unit/:n)
+     ====================================================================== */
+  function renderUnitLanding(root, unitNum) {
+    const u = NAV.getScopeUnit(unitNum);
+    if (!u) { nav('#/units'); return; }
+    const spellingUnit = window.ASR_SPELLING && (window.ASR_SPELLING.units || []).find((x) => x.n === u.n);
+    const hasChoices = !!(spellingUnit && spellingUnit.choices && spellingUnit.choices.length);
+    const banner = SUNNY_BANNERS[(u.n - 1) % SUNNY_BANNERS.length];
+    const lockNotice = h('p', { class: 'lock-notice', role: 'status', hidden: true });
+    const prevU = u.n > 1 ? u.n - 1 : null;
+    const nextU = u.n < 22 ? u.n + 1 : null;
+
+    root.append(
+      NAV.renderTopBar('units', nav),
+      h('section', { class: 'page-wrap' },
+        h('div', { class: 'where-bar' },
+          h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/units') }, icon('back'), 'All 22 Units'),
+          h('span', { class: 'where-crumb' }, 'Unit ' + u.n + ' of 22')
+        ),
+        h('div', { class: 'unit-banner' },
+          h('img', { src: banner, alt: 'Unit ' + u.n + ' science scene' }),
+          h('div', { class: 'unit-banner-ribbon' },
+            h('span', { class: 'kicker' }, 'Unit ' + u.n + ' · ' + u.lessons.length + ' lessons'),
+            h('h1', { class: 'unit-banner-title' }, 'Unit ' + u.n + ': ' + u.name),
+            h('p', { class: 'unit-banner-patterns' }, u.patterns)
+          )
+        ),
+        lockNotice,
+        h('div', { class: 'section-block' },
+          h('h2', { class: 'section-title' }, 'Lessons in Unit ' + u.n),
+          h('div', { class: 'lesson-grid' },
+            u.lessons.map((l) => renderLessonCard(u, l, lockNotice))
+          )
+        ),
+        h('div', { class: 'section-block' },
+          h('h2', { class: 'section-title' }, 'Unit ' + u.n + ' Spelling Games'),
+          h('p', { class: 'muted small' }, 'Uses only Unit ' + u.n + ' words and patterns. Calm feedback, no streaks.'),
+          h('div', { class: 'btn-row' },
+            h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/games/soundbox/' + u.n) }, 'Sound Box Fix'),
+            hasChoices ? h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/choice/' + u.n) }, 'Pattern Choice') : null,
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/detective/' + u.n) }, 'Spelling Detective'),
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/review/' + u.n) }, 'Review List')
+          )
+        ),
+        h('div', { class: 'stop-footer' },
+          prevU ? h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + prevU) }, '← Unit ' + prevU) : h('span'),
+          nextU ? h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + nextU) }, 'Unit ' + nextU + ' →') : h('span')
+        )
+      )
+    );
+  }
+
+  /* ======================================================================
+     ABOUT & SOURCES (#/about, #/sources)
+     ====================================================================== */
+  function renderAbout(root) {
+    root.append(
+      NAV.renderTopBar('home', nav),
+      h('section', { class: 'page-wrap' },
+        h('div', { class: 'where-bar' },
+          h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/') }, icon('back'), 'Home'),
+          h('span', { class: 'where-crumb' }, 'About Code Lab')
+        ),
+        h('div', { class: 'card' },
+          h('span', { class: 'kicker' }, 'About Code Lab'),
+          h('h1', { class: 'page-title' }, 'Older-reader phonics, built on real science.'),
+          h('p', { class: 'lead-copy' }, 'Code Lab uses Island Readers’ proven 22-unit phonics scope and sequence (59 lessons, starting at Unit 1) paired with grown-up science passages, 10-stop lessons (~19.5 min), and 4 spelling games across all 22 units.'),
+          h('div', { class: 'btn-row' },
+            h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/units') }, 'Browse all 22 units'),
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/sources') }, 'Science sources'),
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => { if (confirm('Reset all local Code Lab progress?')) { resetAll(); nav('#/'); } } }, 'Reset progress')
+          )
+        )
+      )
+    );
+  }
+
+  function renderSources(root) {
+    const sources = (DATA && DATA.sources) || [];
+    root.append(
+      NAV.renderTopBar('home', nav),
+      h('section', { class: 'page-wrap' },
+        h('div', { class: 'where-bar' },
+          h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/about') }, icon('back'), 'About'),
+          h('span', { class: 'where-crumb' }, 'Science Sources')
+        ),
+        h('div', { class: 'card' },
+          h('h1', { class: 'page-title' }, 'Checked Science Sources'),
+          h('ul', { class: 'sources-list' },
+            sources.map((s) => h('li', null,
+              h('strong', null, s.title || s.name || 'Source'),
+              s.url ? h('div', null, h('a', { class: 'source-link', href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.url)) : null
+            ))
+          )
+        )
+      )
+    );
+  }
+
+  /* ======================================================================
+     ROUTER
+     ====================================================================== */
   function route() {
     newScreen();
-    document.body.classList.remove('wide-layout');
     applySettings();
-    const root = $('#app');
+    NAV.applyBodyMode();
+    const app = $('#app');
+    app.innerHTML = '';
     const hash = location.hash || '#/';
-    const parts = hash.replace(/^#\/?/, '').split('/');
-    if (parts[0] === 'soundcheck') {
-      window.ASR_SOUNDCHECK.renderSoundCheck(root, nav);
-    } else if (parts[0] === 'games') {
-      if (parts[1]) window.ASR_GAMES.renderGame(root, parts[1], nav, parts[2]);
-      else window.ASR_GAMES.renderGamesHub(root, nav);
-    } else if (parts[0] === 'topic' && parts[1]) {
-      renderTopic(root, parts[1]);
-    } else if (parts[0] === 'lesson' && parts[1]) {
-      const stp = parseInt(parts[2] || '0', 10) || 0;
-      window.ASR_LESSON_ENGINE.renderLesson(root, parts[1], stp, nav);
-    } else if (parts[0] === 'sources') {
-      renderSources(root);
-    } else if (parts[0] === 'about') {
-      renderAbout(root);
-    } else {
-      renderHome(root);
+
+    const unitM = /^#\/unit\/(\d+)$/.exec(hash);
+    if (unitM) { renderUnitLanding(app, Number(unitM[1])); return; }
+
+    const lessonM = /^#\/lesson\/([0-9]+\.[0-9]+|ep\d+)(?:\/(\d+))?$/.exec(hash);
+    if (lessonM) {
+      window.ASR_LESSON_ENGINE.renderLesson(app, lessonM[1], lessonM[2] ? Number(lessonM[2]) : 0, nav);
+      return;
     }
-    window.scrollTo(0, 0);
+
+    if (hash === '#/units' || /^#\/topic\//.test(hash)) { renderUnitsMap(app); return; }
+
+    if (hash === '#/soundcheck') {
+      app.append(NAV.renderTopBar('soundcheck', nav));
+      const wrap = h('div', { class: 'page-wrap' });
+      app.append(wrap);
+      window.ASR_SOUNDCHECK.render(wrap, nav);
+      return;
+    }
+
+    if (hash === '#/games' || hash.startsWith('#/games/')) {
+      app.append(NAV.renderTopBar('games', nav));
+      const wrap = h('div', { class: 'page-wrap' });
+      app.append(wrap);
+      const sub = hash.replace(/^#\/games\/?/, '');
+      if (!sub) { window.ASR_GAMES.renderHub(wrap, nav); return; }
+      if (sub === 'sprint') { window.ASR_GAMES.renderSprint(wrap, nav); return; }
+      if (sub === 'sort') { nav('#/games/choice/1'); return; }
+      if (sub === 'swap') { nav('#/games/soundbox/1'); return; }
+      const spM = /^(soundbox|choice|detective|review)(?:\/(\d+))?$/.exec(sub);
+      if (spM && window.ASR_SPELLING_GAMES) {
+        const g = spM[1], u = spM[2] ? Number(spM[2]) : 1;
+        if (g === 'soundbox') { window.ASR_SPELLING_GAMES.renderSoundBoxFix(wrap, u, nav); return; }
+        if (g === 'choice') { window.ASR_SPELLING_GAMES.renderPatternChoice(wrap, u, nav); return; }
+        if (g === 'detective') { window.ASR_SPELLING_GAMES.renderSpellingDetective(wrap, u, nav); return; }
+        if (g === 'review') { window.ASR_SPELLING_GAMES.renderReviewList(wrap, spM[2] || null, nav); return; }
+      }
+      window.ASR_GAMES.renderHub(wrap, nav);
+      return;
+    }
+
+    if (hash === '#/about') { renderAbout(app); return; }
+    if (hash === '#/sources') { renderSources(app); return; }
+
+    renderHome(app);
   }
 
   window.addEventListener('hashchange', route);
-  window.addEventListener('DOMContentLoaded', () => {
-    document.title = CFG.APP_TITLE;
-    route();
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-  });
+  window.addEventListener('codelab:modechange', route);
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  route();
 })();
