@@ -321,7 +321,7 @@ def run():
               const cache = await caches.open(keys[0]);
               return {keys, scope: !!(await cache.match('./js/scope-data.js'))};
             }""")
-            assert cached == {"keys": ["asr-20270101-v8"], "scope": True}, cached
+            assert cached == {"keys": ["asr-20270101-v9"], "scope": True}, cached
             page.reload()
             context.set_offline(True)
             page.reload()

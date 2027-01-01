@@ -892,10 +892,8 @@
                   status.textContent = '"' + tk.core + '" is spelled right. Look for the word that does not match the sounds.';
                 }
               }
-            }, displayWord);
-            if (tk.lead) sentenceBox.append(document.createTextNode(tk.lead));
+            }, tk.lead + displayWord + tk.trail);
             sentenceBox.append(btn);
-            if (tk.trail) sentenceBox.append(document.createTextNode(tk.trail));
           });
         }
 

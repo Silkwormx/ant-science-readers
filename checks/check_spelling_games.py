@@ -356,6 +356,31 @@ def run():
                     expect(page.locator("h1")).to_have_text("Spelling Detective")
                     for di, det in enumerate(u["detective"]):
                         err = det["errors"][0]
+                        punctuation = page.locator(".det-sentence").evaluate(r"""el => {
+                          const gaps = [];
+                          for (const word of el.querySelectorAll('.det-word')) {
+                            const text = document.createTreeWalker(word, NodeFilter.SHOW_TEXT).nextNode();
+                            if (!text) continue;
+                            const s = text.textContent;
+                            const pairs = [];
+                            const end = /([A-Za-z])([.,])/.exec(s);
+                            if (end) pairs.push([text, end.index, text, end.index + 1]);
+                            const next = word.nextSibling;
+                            if (next && next.nodeType === Node.TEXT_NODE && /^[.,]/.test(next.textContent))
+                              pairs.push([text, s.length - 1, next, 0]);
+                            for (const [a, i, b, j] of pairs) {
+                              const r1 = document.createRange(), r2 = document.createRange();
+                              r1.setStart(a, i); r1.setEnd(a, i + 1);
+                              r2.setStart(b, j); r2.setEnd(b, j + 1);
+                              const x = r1.getBoundingClientRect(), y = r2.getBoundingClientRect();
+                              const gap = y.left - x.right;
+                              if (Math.abs(gap) > 2 || Math.abs(y.top - x.top) > 2) gaps.push(s + ': ' + gap);
+                            }
+                          }
+                          return {text: el.textContent, gaps};
+                        }""")
+                        assert punctuation["text"] == det["sentence_with_errors"], punctuation
+                        assert not punctuation["gaps"], (device, un, di, punctuation)
                         if un == 1 and di == 0:
                             # Tap a correct word first
                             first_ok = page.locator(".det-sentence .det-word").evaluate_all(
