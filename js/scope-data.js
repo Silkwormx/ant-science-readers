@@ -245,7 +245,7 @@ window.ASR_SCOPE = {
           "title": "Eighteen Minutes With No Oxygen",
           "topicId": "extreme-survivors",
           "lessonKey": "ep03",
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "5.2",
@@ -260,7 +260,7 @@ window.ASR_SCOPE = {
           "title": "Life With No Sunlight at All",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
