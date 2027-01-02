@@ -548,7 +548,7 @@ window.ASR_UNITS["5"] = {
       "sentences": [
         "A mole rat can hide in a hole.",
         "It is safe when oxygen is low.",
-        "It can make it for a time with no oxygen at all.",
+        "It can last for a time with no oxygen at all.",
         "This mole rat is safe.",
         "The gas in the hole can get thin.",
         "Most rats can not last long."
@@ -557,7 +557,7 @@ window.ASR_UNITS["5"] = {
         "title": "Eighteen Minutes With No Oxygen",
         "paragraphs": [
           "A mole rat can hide in a hole. The gas in the hole can get thin. Most rats can not last long if that gas is thin. But this mole rat can.",
-          "It is safe when oxygen is low. It can make it for a time with no oxygen at all.",
+          "It is safe when oxygen is low. It can last for a time with no oxygen at all.",
           "When oxygen is gone, it can switch. It can use a plant snack and still last.",
           "This mole rat is safe in a place that can kill most rats."
         ],
@@ -571,8 +571,8 @@ window.ASR_UNITS["5"] = {
         ],
         "teacher_note": "'Oxygen' is a topic heart word. The passage cannot say 18 minutes, fructose, or naked, because those use later patterns or number words. 'Plant snack' stands in for the plant sugar fructose. Give the 18 minutes and fructose in the spoken hook. 'live' is a tricky silent-e word taught in 5.2, so this passage uses 'last' instead.",
         "check": {
-          "word_count": 80,
-          "fk_grade": 0.56,
+          "word_count": 79,
+          "fk_grade": 0.53,
           "non_decodable": []
         }
       },

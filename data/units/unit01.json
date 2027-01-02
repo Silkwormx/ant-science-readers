@@ -503,8 +503,8 @@
     "title": "The Road That Never Jams",
     "paragraphs": [
      "Can an ant jam? A man can jam a van. A van can jam a cab. A cab can jam a van.",
-     "Can an ant jam? Ants can jam a gap? Ants jam a gap, and jam a gap? No jam.",
-     "The ants ran. The ants ran fast. The ants ran past. The ants ran past, and ran past. A jam? The ants ran.",
+     "Can ants jam a gap? No. The ants ran past the gap. No jam.",
+     "The ants ran fast. The ants ran past the gap. No jam. The ants ran.",
      "Can a man jam? A man can. Can an ant jam? The ants ran fast."
     ],
     "facts": [
@@ -517,8 +517,8 @@
     ],
     "teacher_note": "The passage asks the question and answers it with 'No jam.' Because 'why' and 'speed' are not decodable yet, the reason (ants adjust their speed) is given in the spoken hook and in question 4's explanation.",
     "check": {
-     "word_count": 79,
-     "fk_grade": -1.86,
+     "word_count": 66,
+     "fk_grade": -1.81,
      "non_decodable": []
     }
    },
@@ -531,7 +531,7 @@
     {
      "q": "Did the ants jam?",
      "a": "No. No jam.",
-     "evidence": "Ants jam a gap, and jam a gap? No jam."
+     "evidence": "Can ants jam a gap? No. The ants ran past the gap. No jam."
     },
     {
      "q": "Did the ants stop, or did the ants run fast?",
@@ -1218,6 +1218,15 @@
      "map": [
       "a",
       "n",
+      "t"
+     ]
+    },
+    {
+     "word": "spot",
+     "map": [
+      "s",
+      "p",
+      "o",
       "t"
      ]
     }
@@ -1984,6 +1993,14 @@
       "u",
       "d"
      ]
+    },
+    {
+     "word": "net",
+     "map": [
+      "n",
+      "e",
+      "t"
+     ]
     }
    ],
    "word_list_note": "dusk ends in sk; both letters keep their sound. lump ends in mp. crab, drop, and swim start with two consonants that each keep their sound.",
@@ -2033,15 +2050,15 @@
     "A crab can hunt it.",
     "A bug can gulp it.",
     "It is not a log, and it is not a bag.",
-    "The mud is dim, but it is not a dud."
+    "The mud is dim, but a whale in the mud is a big lump."
    ],
    "passage": {
     "title": "The Feast That Falls From Above",
     "paragraphs": [
-     "A whale is big, and a whale can swim. But a whale can not swim up. If a whale is at the end, it can drop.",
+     "A whale is big, and a whale can swim. But a whale can not swim up. If a whale is at its end, it can drop.",
      "A whale can drop to the mud. It is a big lump in the mud. It is not a log, and it is not a bag.",
      "A bug can hunt it. A crab can hunt it. A crab can gulp it, and a bug can gulp it.",
-     "The mud is dim, but it is not a dud. A whale in the mud is a big, big lump. A bug can hunt, and a crab can gulp."
+     "The mud is dim, but a whale in the mud is a big, big lump. A bug can hunt, and a crab can gulp."
     ],
     "facts": [
      {
@@ -2053,16 +2070,16 @@
     ],
     "teacher_note": "'Whale' is a topic heart word. 'Dead', 'sink', and 'ocean' are not decodable here, so the passage says a whale 'can not swim up' and 'can drop to the mud'. 'Bug' stands for the small animals that feed on a whale fall. Give the MBARI comparison in the spoken hook and the last question.",
     "check": {
-     "word_count": 102,
-     "fk_grade": -0.47,
+     "word_count": 97,
+     "fk_grade": -0.35,
      "non_decodable": []
     }
    },
    "questions": [
     {
-     "q": "Can a whale swim up if it is at the end?",
+     "q": "Can a whale swim up if it is at its end?",
      "a": "No. It can drop.",
-     "evidence": "But a whale can not swim up. If a whale is at the end, it can drop."
+     "evidence": "But a whale can not swim up. If a whale is at its end, it can drop."
     },
     {
      "q": "Where can a whale drop?",
@@ -2773,6 +2790,14 @@
       "u",
       "p"
      ]
+    },
+    {
+     "word": "hill",
+     "map": [
+      "h",
+      "i",
+      "ll"
+     ]
     }
    ],
    "word_list_note": "if ends in one f: a common exception to the floss rule, used as a contrast. split and slab start with consonants that each keep their sound. Code Lab Unit 1 lists ff, ll, ss only, so zz is not taught.",
@@ -2827,8 +2852,8 @@
    "passage": {
     "title": "The Wall That Fills Its Own Splits",
     "paragraphs": [
-     "A wall can split. A slab can split. If a wall is old, it can split, and if a slab is old, it can split.",
-     "Can a gap fill? It can. A gap can fill, and a gap can fill up. It is not a mess.",
+     "An old wall can split. An old slab can split. If a wall is old, it can split, and if a slab is old, it can split.",
+     "Can a gap fill? It can. A gap can fill up. It is not a mess.",
      "If a gap is in the slab, it can fill. If a gap is in the wall, it can fill. A gap can fill, and the wall is still.",
      "Is it a mess? No. The wall is still, and the slab is still. A gap can fill, and it can fill up."
     ],
@@ -2840,18 +2865,18 @@
       "checked": true
      }
     ],
-    "teacher_note": "'Crack' uses ck, taught in Unit 3, so the passage says 'split' and 'gap'. 'Concrete', 'Roman', and 'lime' are not decodable in Unit 1; name them in the spoken hook. The passage says a gap can fill; the MIT finding is that lime clasts can dissolve and recrystallize to fill cracks.",
+    "teacher_note": "'Crack' uses ck, taught in Unit 3, so the passage says 'split' and 'gap'. 'Concrete', 'Roman', and 'lime' are not decodable in Unit 1; name them in the spoken hook. The passage says a gap can fill; the MIT finding is that lime clasts can dissolve and recrystallize to fill cracks. The passage says 'an old wall' and 'an old slab' so it does not suggest that every wall heals itself. 'Roman' is not decodable in Unit 1, so the spoken hook names old Roman walls and Roman concrete.",
     "check": {
-     "word_count": 98,
-     "fk_grade": -0.6,
+     "word_count": 95,
+     "fk_grade": -0.7,
      "non_decodable": []
     }
    },
    "questions": [
     {
-     "q": "Can a wall split?",
-     "a": "Yes. A wall can split.",
-     "evidence": "A wall can split."
+     "q": "Can an old wall split?",
+     "a": "Yes. An old wall can split.",
+     "evidence": "An old wall can split."
     },
     {
      "q": "Can a gap fill?",

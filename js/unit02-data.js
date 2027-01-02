@@ -520,7 +520,7 @@ window.ASR_UNITS["2"] = {
           "Is it a plant? No. It is a blob. The blob is flat, and it can slip.",
           "The blob has no legs. It can slip on a log, and it can slip on a stem.",
           "Can a blob find a spot in a maze? It can. The blob can slip, and it can find the spot. It can slip left, and it can slip past a bend.",
-          "Is it lost? No. The blob can slip, and it can find the spot. It is a blob, and it is flat. The blob can slip in a maze, and it can find the spot."
+          "Is it lost? No. The blob can slip, and it can find the spot. It is a blob, and it is flat, and it can find the spot in a maze."
         ],
         "facts": [
           {
@@ -532,8 +532,8 @@ window.ASR_UNITS["2"] = {
         ],
         "teacher_note": "'Maze' is a topic heart word. 'Path' uses th, taught in Unit 3, so the passage says 'spot'. The slime mold has no brain; say that in the spoken hook.",
         "check": {
-          "word_count": 102,
-          "fk_grade": -0.47,
+          "word_count": 98,
+          "fk_grade": -0.32,
           "non_decodable": []
         }
       },
@@ -2031,19 +2031,19 @@ window.ASR_UNITS["2"] = {
       },
       "sentences": [
         "A hand can get lost.",
-        "The hand is not on.",
-        "It can still get felt.",
+        "The hand is lost.",
+        "It is still felt.",
         "It is lost.",
         "It is not a plan.",
-        "Can it still get felt?"
+        "Is it still felt?"
       ],
       "passage": {
         "title": "The Arm That Is Gone but Still Hurts",
         "paragraphs": [
-          "A hand can get lost. If a hand is lost, can it still get felt? It can.",
-          "The hand is not on. But it can still get felt. It can still get felt, and it can still get felt.",
-          "Is the hand on? No. It is lost. But it can still get felt. It is not a plan.",
-          "Can it still get felt? It can. The hand is lost, but it can still get felt. It is lost, and it can still get felt."
+          "A hand can get lost. If a hand is lost, is it still felt? It is.",
+          "The hand is lost. But it is still felt.",
+          "Is the hand lost? It is. But it is still felt. It is not a plan.",
+          "Is it still felt? It is. The hand is lost, but it is still felt. It is lost, and it is still felt."
         ],
         "facts": [
           {
@@ -2055,8 +2055,8 @@ window.ASR_UNITS["2"] = {
         ],
         "teacher_note": "'Phantom' and 'arm' are not decodable here. The passage uses 'hand' and 'lost'. The word phantom limb, and the fact that many patients feel they can move it, belong in the spoken hook and the last question. 'get felt' is the decodable way to say the missing hand can still be felt.",
         "check": {
-          "word_count": 84,
-          "fk_grade": -1.06,
+          "word_count": 64,
+          "fk_grade": -1.29,
           "non_decodable": []
         }
       },
@@ -2067,14 +2067,14 @@ window.ASR_UNITS["2"] = {
           "evidence": "A hand can get lost."
         },
         {
-          "q": "Is the hand on?",
-          "a": "No. It is lost.",
-          "evidence": "Is the hand on? No. It is lost."
+          "q": "Is the hand lost?",
+          "a": "Yes. It is lost.",
+          "evidence": "Is the hand lost? It is."
         },
         {
-          "q": "Can it still get felt?",
-          "a": "It can.",
-          "evidence": "Can it still get felt? It can."
+          "q": "Is it still felt?",
+          "a": "Yes. It is still felt.",
+          "evidence": "Is it still felt? It is."
         },
         {
           "q": "What is a phantom limb?",
@@ -2089,7 +2089,7 @@ window.ASR_UNITS["2"] = {
           "still",
           "hand"
         ],
-        "sentence": "The hand is lost, but it can still get felt.",
+        "sentence": "The hand is lost, but it is still felt.",
         "sentence_note": "Replaces spelling-games.json 'The stem can snap.' so the sentence matches this lesson's phantom-limb topic."
       },
       "games": {
