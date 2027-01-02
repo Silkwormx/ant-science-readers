@@ -241,7 +241,8 @@ window.ASR_UNITS["2"] = {
         "food",
         "brain",
         "shape"
-      ]
+      ],
+      "prompt": "Tap the words that start with two sounds blended together, like bl in blob."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a yellow slime mold spreading across damp bark. One soft highlight follows the shortest route through the maze paths between two bits of food. No dark background, no text, letters, or labels.",
     "sources": [

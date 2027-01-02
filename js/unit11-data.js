@@ -414,7 +414,8 @@ window.ASR_UNITS["11"] = {
         "jaws",
         "blink",
         "prey"
-      ]
+      ],
+      "prompt": "Tap the words with long a spelled ai or ay, like in trail and day."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a realistic trap-jaw ant with its long jaws held wide open. One soft highlight marks the spring-loaded joint at the base of the jaws. No dark background, no text, letters, or labels.",
     "sources": [

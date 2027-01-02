@@ -415,7 +415,8 @@ window.ASR_UNITS["22"] = {
         "storm",
         "current",
         "lines"
-      ]
+      ],
+      "prompt": "Tap the words that end in tion, like action."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic view of old telegraph wires crossing a bright sky. One soft highlight traces current moving along the wires after the batteries are disconnected. No dark background, no text, letters, or labels.",
     "sources": [

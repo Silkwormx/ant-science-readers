@@ -275,7 +275,8 @@ window.ASR_UNITS["4"] = {
         "bite",
         "stem",
         "nest"
-      ]
+      ],
+      "prompt": "Tap the words with the ng sound, like in hang."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic nature-documentary close-up of a realistic black ant clamped to the underside of a leaf, with a fungal stalk rising from its body. One soft highlight marks the stalk and the spores leaving it. No dark background, no text, letters, or labels.",
     "sources": [

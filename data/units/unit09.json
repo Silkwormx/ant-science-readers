@@ -399,7 +399,8 @@
         "brush",
         "touch",
         "hidden"
-      ]
+      ],
+      "prompt": "Tap the words with ar, like in arm."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic view of a table with a hidden real hand behind a card and a rubber hand in view, both being brushed. One soft highlight marks the rubber hand where the person begins to feel the touch. No dark background, no text, letters, or labels.",
     "sources": [

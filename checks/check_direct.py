@@ -196,6 +196,8 @@ def run():
                         def check():
                             page.evaluate("ASR_FIT.refresh()")
                             m=page.evaluate(MEASURE)
+                            from art_prompt_checks import ART_PROMPTS
+                            m["errors"].extend(page.evaluate(ART_PROMPTS))
                             assert not m["errors"], m["errors"]
                             assert m["fit"]["pages"] == 1, f'{m["fit"]["pages"]} pages'
                             layout(page, f"{device} {lid} {name}")

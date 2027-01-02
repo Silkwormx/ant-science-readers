@@ -1481,12 +1481,42 @@ body.fit-home #app .home-about button.about-link {
 .intro-story-title { margin: 0; color: var(--ink); font-size: 1.45rem; line-height: 1.2; }
 .intro-story-layout { display: flex; flex-direction: column; gap: 14px; }
 .intro-story-layout > .intro-story-art {
-  order: 2; padding: 12px 14px; background: linear-gradient(135deg, #FFF6D8, #DDF4FA);
-  border: 1px dashed #7FAFC0; color: var(--ink); min-height: 112px;
-  display: flex; align-items: center;
+  order: 2; margin: 0; display: flex; align-items: center; justify-content: center;
+}
+.intro-story-layout > .intro-story-art:not(.art-planned).is-placeholder {
+  padding: 12px 14px; background: linear-gradient(145deg, #FFF8E6, #EAF5F5);
+  border: 1px dashed #7FAFC0; color: var(--ink);
 }
 .intro-story-art .art-placeholder-kicker { color: #334155; font-size: .75rem; letter-spacing: .06em; }
 .intro-story-art .art-placeholder-prompt { margin-top: 4px; color: #334155; font-size: .85rem; line-height: 1.4; }
+#app .fit-content .intro-story-art img { display: block; width: 100%; height: 150px; max-height: 150px; object-fit: cover; }
+
+#app .fit-content .art-frame.art-planned, #app .art-frame.art-planned {
+  padding: 8px 10px; background: linear-gradient(145deg, #FFF8E6, #EAF5F5);
+  border: 1px solid var(--border); color: #334155;
+}
+#app .fit-content .art-frame.art-planned.is-wow { padding-top: 8px; }
+.art-planned-body {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 2px 8px; text-align: center;
+}
+#app .art-frame.art-planned .art-badges {
+  position: static; justify-content: center; margin-bottom: 2px;
+}
+#app .fit-content .art-frame.art-planned .art-caption,
+#app .art-frame.art-planned .art-caption {
+  margin: 8px -10px -8px; border-top: 1px solid var(--border);
+}
+#app .art-planned-body .speaker-btn {
+  width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 10px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--accent-dark);
+}
+.art-planned-body .speaker-btn svg { width: 22px; height: 22px; }
+
+.intro-check-title, #app .lesson-direction .intro-check-title {
+  flex: 1; min-width: 0; margin: 0 0 0 6px;
+  font-size: 1.2rem; line-height: 1.25; white-space: normal; overflow-wrap: break-word;
+}
 .intro-story-text { margin: 0; color: var(--ink); font-family: var(--font-read); font-size: 1.3rem; line-height: 1.85; overflow-wrap: anywhere; }
 .intro-word { padding: 1px 0; cursor: default; }
 #app .intro-word:hover { background: transparent; color: var(--ink); }
@@ -1504,16 +1534,21 @@ body.fit-home #app .home-about button.about-link {
   min-width: 0; min-height: 46px; padding: 6px 8px; text-align: center; justify-content: center;
   font-family: var(--font-read); font-size: 1.05rem; overflow-wrap: anywhere;
 }
-#app .intro-check-word.is-found { border-color: var(--ok); background: var(--ok-soft); color: var(--ink); }
-#app .intro-check-word.is-other { background: var(--surface-2); border-color: var(--border-strong); color: var(--muted); }
+#app .intro-check-word.is-selected {
+ border-color: var(--accent-dark); background: #CDEFF5; color: var(--ink);
+ box-shadow: inset 0 0 0 2px var(--accent-dark); font-weight: 700;
+}
 .intro-teacher-sources { margin-top: 4px; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
 .intro-teacher-sources .source-link { font-size: .85rem; min-height: 28px; }
 
 @media (min-width: 800px) {
  .intro-story-title { font-size: 1.85rem; }
  .intro-story-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
- .intro-story-layout > .intro-story-art { order: 0; min-height: 280px; padding: 24px; }
+ .intro-story-layout > .intro-story-art { order: 0; min-height: 0; align-self: center; }
+ .intro-story-layout > .intro-story-art:not(.art-planned).is-placeholder { padding: 24px; }
+ #app .fit-content .intro-story-art img { height: 280px; max-height: 280px; }
  .intro-story-art .art-placeholder-prompt { font-size: 1rem; }
+ #app .lesson-direction .intro-check-title { font-size: 1.65rem; }
  .intro-story-text { align-self: center; font-size: 1.45rem; line-height: 1.9; }
  .intro-check-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
  #app .intro-check-word { min-height: 60px; font-size: 1.2rem; }

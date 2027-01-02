@@ -410,7 +410,8 @@ window.ASR_UNITS["15"] = {
         "mind",
         "think",
         "shape"
-      ]
+      ],
+      "prompt": "Tap the words with the oi sound, like in coin and joy."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic still life of a red apple on a wooden table. One soft highlight outlines the apple, while a faint empty outline beside it suggests a mind that knows the apple but does not picture it. No dark background, no text, letters, or labels.",
     "sources": [

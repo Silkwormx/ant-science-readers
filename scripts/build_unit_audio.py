@@ -150,7 +150,9 @@ def collect_jobs():
             jobs[f"u{u}_intro_{i}_passage.mp3"] = page_text
         patterns = list(dict.fromkeys(f["pattern"].strip("-") for f in story["focus_words"]))
         sound = patterns[0] if len(patterns) == 1 else ", ".join(patterns[:-1]) + " or " + patterns[-1]
-        jobs[f"u{u}_intro_check.mp3"] = "Tap the words with " + sound + "."
+        custom = story["tap_check"].get("prompt")
+        jobs[f"u{u}_intro_check.mp3"] = (custom.strip() if isinstance(custom, str) and custom.strip()
+                                       else "Tap the words with " + sound + ".")
         for word in story["tap_check"]["targets"] + story["tap_check"]["distractors"]:
             nw = norm(word)
             if nw and f"w_{nw}.mp3" not in jobs:

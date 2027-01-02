@@ -400,7 +400,8 @@ window.ASR_UNITS["21"] = {
         "vine",
         "plant",
         "bud"
-      ]
+      ],
+      "prompt": "Tap the words with a prefix at the start, like un in unseen."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic cutaway of a host vine, showing thin strands of Rafflesia inside the vine and a huge flower emerging. One soft highlight traces the hidden strands inside the vine. No dark background, no text, letters, or labels.",
     "sources": [

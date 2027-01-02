@@ -415,7 +415,8 @@ window.ASR_UNITS["13"] = {
         "sound",
         "brain",
         "video"
-      ]
+      ],
+      "prompt": "Tap the words with oo, like in look."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a person's mouth forming a speech sound, with the face clearly lit. One soft highlight marks the lips, showing the visual cue that can change what is heard. No dark background, no text, letters, or labels.",
     "sources": [

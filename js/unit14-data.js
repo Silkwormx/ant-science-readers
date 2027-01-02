@@ -405,7 +405,8 @@ window.ASR_UNITS["14"] = {
         "blade",
         "pattern",
         "sword"
-      ]
+      ],
+      "prompt": "Tap the words with the aw sound, like in claw."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a Damascus steel blade on a table, showing the watered streaks. One soft highlight traces the wavy bands caused by varying carbon. No dark background, no text, letters, or labels.",
     "sources": [

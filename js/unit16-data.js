@@ -430,7 +430,8 @@ window.ASR_UNITS["16"] = {
         "nest",
         "body",
         "enemy"
-      ]
+      ],
+      "prompt": "Tap the words with the ei or eigh team, like in vein and eight."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a realistic black ant on a leaf near its nest, body tensed. One soft highlight marks the body wall where the toxic secretion is released. No dark background, no text, letters, or labels.",
     "sources": [

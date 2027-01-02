@@ -394,7 +394,8 @@ window.ASR_UNITS["12"] = {
         "sea",
         "food",
         "arms"
-      ]
+      ],
+      "prompt": "Tap the words with the oa team, like in boat."
     },
     "wow_image_subject": "Bright, clean, cinematic nature-documentary view of a vampire squid drifting in the deep sea, lit by bright lamps with natural color. One soft highlight traces a thin filament collecting bits of marine snow. No dark background, no text, letters, or labels.",
     "sources": [

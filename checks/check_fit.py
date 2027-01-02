@@ -14,6 +14,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "checks"))
+from art_prompt_checks import ART_PROMPTS
 DEVICES = {"phone": (390, 844), "desktop": (1366, 768)}
 
 MEASURE = r"""() => {
@@ -294,6 +296,8 @@ def run_job(job):
                 }""")
                 count += 1
                 d["errors"] = list(dict.fromkeys(d["errors"] + page.evaluate(OVERFLOW, width)))
+                if not i:
+                    d["errors"].extend(page.evaluate(ART_PROMPTS))
                 if "sources" in name.lower():
                     d["errors"].extend(page.evaluate("""() => {
                       const errors=[];

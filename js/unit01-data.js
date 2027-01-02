@@ -228,7 +228,8 @@ window.ASR_UNITS["1"] = {
         "moving",
         "speed",
         "flow"
-      ]
+      ],
+      "prompt": "Tap the words with the short a sound, like in ant."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic nature-documentary view of realistic black ants, all the same size, moving both ways on one narrow trail. One soft highlight traces the open path between the two streams, showing that the trail is crowded but still moving. No dark background, no text, letters, or labels.",
     "sources": [

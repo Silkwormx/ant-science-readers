@@ -418,7 +418,8 @@
         "months",
         "alive",
         "trip"
-      ]
+      ],
+      "prompt": "Tap the words that end in er or est, like faster and fastest."
     },
     "wow_image_subject": "Bright, clean, cinematic view of a lichen on a sunlit rock, with a space station in the bright sky above. One soft highlight outlines the lichen, the living patch that survived outside. No dark background, no text, letters, or labels.",
     "sources": [

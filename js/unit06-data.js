@@ -302,7 +302,8 @@ window.ASR_UNITS["6"] = {
         "rock",
         "blast",
         "crater"
-      ]
+      ],
+      "prompt": "Tap the words with an ending: s or es."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic aerial view of a Siberian forest with long lines of fallen trees. One soft highlight follows the lines of fallen trees across the blast area. No dark background, no text, letters, or labels.",
     "sources": [

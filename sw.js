@@ -1,5 +1,5 @@
 /* Service worker: code is network-first; media is cache-first. */
-const CACHE = 'asr-20270102-v32';
+const CACHE = 'asr-20270102-v33';
 const ASSETS = [
   "./",
   "index.html",
@@ -2995,7 +2995,8 @@ const ASSETS = [
   "audio/w_valley.mp3",
   "audio/w_video.mp3",
   "audio/w_written.mp3",
-  "js/unit-intro.js"
+  "js/unit-intro.js",
+  "audio/w_chipped.mp3"
 ];
 
 self.addEventListener('install', (e) => {

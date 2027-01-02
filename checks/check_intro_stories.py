@@ -100,7 +100,11 @@ def check_data():
                 errors.append(f"Unit {n}: distractor {w!r} contains {found}")
         for w in check["targets"] + check["distractors"]:
             clip(f"w_{norm(w)}.mp3")
-        clip(f"u{n}_intro_check.mp3")
+        check_clip = clip(f"u{n}_intro_check.mp3")
+        custom = check.get("prompt")
+        if custom and check_clip:
+            if audio_text.get(f"u{n}_intro_check.mp3") != custom.strip():
+                errors.append(f"Stale word-check audio: Unit {n}")
         for i, page_text in enumerate(s["pages"], 1):
             pages += 1
             fn = f"u{n}_intro_{i}_passage.mp3"
@@ -158,10 +162,12 @@ def finish_intro(page, lesson, layout=None, device=""):
         layout(page, f"{device} Unit {n} intro page {i+1}")
         page.locator('[data-action="intro-next"]').click()
     expect(page.locator(".intro-check-grid")).to_be_visible()
-    page.locator(f'.intro-check-word[data-intro-word="{story["tap_check"]["distractors"][0]}"]').click()
-    expect(page.locator(".intro-status")).to_contain_text("Try another word")
-    page.locator(f'.intro-check-word[data-intro-word="{story["tap_check"]["targets"][0]}"]').click()
-    expect(page.locator(".intro-status")).to_contain_text("Yes")
+    for w in (story["tap_check"]["distractors"][0], story["tap_check"]["targets"][0]):
+        tile = page.locator(f'.intro-check-word[data-intro-word="{w}"]')
+        tile.click()
+        expect(tile).to_have_attribute("aria-pressed", "true")
+    if story["tap_check"].get("prompt"):
+        expect(page.locator(".intro-check-title")).to_have_text(story["tap_check"]["prompt"])
     layout(page, f"{device} Unit {n} intro word check")
     page.locator('[data-action="intro-next"]').click()
     expect(intro).to_have_count(0)
@@ -242,7 +248,8 @@ def run(args):
                     nonlocal views
                     settle()
                     d = page.evaluate(MEASURE)
-                    errors = list(d["errors"]) + page.evaluate(OVERFLOW, width)
+                    from art_prompt_checks import ART_PROMPTS
+                    errors = list(d["errors"]) + page.evaluate(OVERFLOW, width) + page.evaluate(ART_PROMPTS)
                     if strict:
                         if page.locator(".fit-stage").count() and d["fit"]["pages"] != 1:
                             errors.append(f"intro needs {d['fit']['pages']} screens")
@@ -310,7 +317,23 @@ def run(args):
                           e.dataset.pattern,[...e.querySelectorAll('.intro-pattern')].map(m=>m.textContent).join('')])""")
                         assert [(a, b) for a, b, c in rendered] == expected, (n, i, rendered, expected)
                         assert all(c for a, b, c in rendered), (n, rendered)
-                        expect(page.locator(".intro-story-art")).to_contain_text(s["wow_image_subject"])
+                        art = page.evaluate("""id => {
+                          const t=ASR_NAV.getTopicForLesson(id);
+                          const a=t && t.lessonArt && t.lessonArt[id];
+                          return a ? (a.hook || a.passage || a.wow || null) : null;
+                        }""", first["id"])
+                        if n == 1:
+                            assert art == "img/hero-scent.jpg"
+                        figure = page.locator(".intro-story-art")
+                        if art:
+                            expect(figure.locator("img")).to_have_attribute("src", art)
+                            page.wait_for_function("""() => {
+                              const im=document.querySelector('.intro-story-art img');
+                              return im && im.complete && im.naturalWidth > 0;
+                            }""")
+                        else:
+                            expect(figure.locator(".home-planned-label")).to_have_text("Planned image")
+                        assert s["wow_image_subject"] not in page.locator("body").text_content()
                         measure(f"Unit {n} story page {i+1}")
                         if n == 1 or (n == 14 and i == 0):
                             shot(f"unit-{n}-intro-{i+1}")
@@ -324,20 +347,41 @@ def run(args):
                             page.wait_for_function("() => (window.__audioPlayed||[]).some(s=>s.endsWith('/audio/u1_intro_2_passage.mp3'))")
                             page.locator('[data-action="intro-play"]').click()
 
-                    expect(page.locator(".intro-check-title")).to_contain_text("Tap the words with")
+                    expected_prompt = s["tap_check"].get("prompt") or page.evaluate(
+                        "s => 'Tap the words with ' + ASR_INTRO_STORY.soundFor(s)", s)
+                    expect(page.locator(".lesson-direction h1.intro-check-title")).to_have_text(expected_prompt)
+                    expect(page.locator(".intro-check-title")).to_have_count(1)
+                    assert "Tap each word that fits" not in page.locator("#app").inner_text()
                     choices = page.locator(".intro-check-word").evaluate_all("els=>els.map(e=>e.dataset.introWord)")
                     assert sorted(choices) == sorted(s["tap_check"]["targets"] + s["tap_check"]["distractors"]), (n, choices)
                     measure(f"Unit {n} word check")
                     if n == 1:
                         shot("unit-1-intro-check")
                     before = page.evaluate("() => JSON.stringify([ASR.S().progress,ASR.S().stops])")
-                    for w in s["tap_check"]["distractors"][:1]:
-                        page.locator(f'.intro-check-word[data-intro-word="{w}"]').click()
-                        expect(page.locator(".intro-status")).to_contain_text("Try another word")
-                    for w in s["tap_check"]["targets"]:
-                        page.locator(f'.intro-check-word[data-intro-word="{w}"]').click()
-                    expect(page.locator(".intro-status")).to_have_text("Yes. You found all the words.")
-                    measure(f"Unit {n} word check feedback")
+                    if n in (7, 20):
+                        shot(f"unit-{n}-intro-check")
+
+                    def tap_tile(w, expected):
+                        tile = page.locator(f'.intro-check-word[data-intro-word="{w}"]')
+                        page.evaluate("window.__audioPlayed=[]")
+                        tile.click()
+                        page.wait_for_function("f => (window.__audioPlayed||[]).some(s=>s.endsWith(f))",
+                                               arg=f"/audio/w_{norm(w)}.mp3")
+                        expect(tile).to_have_attribute("aria-pressed", "true" if expected else "false")
+
+                    distractor = s["tap_check"]["distractors"][0]
+                    target = s["tap_check"]["targets"][0]
+                    tap_tile(distractor, True)
+                    tap_tile(distractor, False)
+                    tap_tile(target, True)
+                    if n == 1:
+                        tap_tile(target, False)
+                        tap_tile(target, True)
+                        page.evaluate("window.__audioPlayed=[]")
+                        page.locator(".lesson-direction .speaker-btn").click()
+                        page.wait_for_function("() => (window.__audioPlayed||[]).some(s=>s.endsWith('/audio/u1_intro_check.mp3'))")
+                    expect(page.locator(".intro-story")).not_to_contain_text("Try another word")
+                    measure(f"Unit {n} word check selection")
                     assert page.evaluate("() => JSON.stringify([ASR.S().progress,ASR.S().stops])") == before
                     page.locator('[data-action="intro-next"]').click()
                     expect(page.locator(".intro-story")).to_have_count(0)
@@ -458,6 +502,32 @@ def run(args):
                 for u in units():
                     for src in u["intro_story"]["sources"]:
                         assert src["url"] in hrefs, (u["unit"], src["url"])
+                go("#/story/14")
+                expect(page.locator(".intro-story-art")).to_contain_text(units()[13]["intro_story"]["wow_image_subject"])
+                measure("Unit 14 teacher story")
+                go("#/lesson/14.1/7")
+                lesson14 = units()[13]["lessons"][0]
+                wow14 = next(a for a in lesson14["art"] if a["kind"] == "wow")
+                expect(page.locator(".art-frame.is-wow")).to_contain_text(wow14["prompt"])
+
+                # A missing custom prompt falls back to the original heading.
+                page.evaluate("""() => {
+                  window.__savedPrompt=ASR_UNITS['14'].intro_story.tap_check.prompt;
+                  delete ASR_UNITS['14'].intro_story.tap_check.prompt;
+                }""")
+                fallback = page.evaluate("""() => [
+                  ASR_INTRO_STORY.checkPrompt(ASR_UNITS['14'].intro_story),
+                  'Tap the words with ' + ASR_INTRO_STORY.soundFor(ASR_UNITS['14'].intro_story)]""")
+                assert fallback[0] == fallback[1], fallback
+                go("#/story/14")
+                for _ in units()[13]["intro_story"]["pages"]:
+                    page.locator('[data-action="intro-next"]').click()
+                expect(page.locator(".intro-check-title")).to_have_text(fallback[1])
+                page.evaluate("""() => {
+                  if (window.__savedPrompt !== undefined)
+                    ASR_UNITS['14'].intro_story.tap_check.prompt=window.__savedPrompt;
+                }""")
+
                 go("#/story/1")
                 expect(page.locator(".intro-teacher-sources a")).to_have_count(1)
                 measure("Unit 1 teacher story")

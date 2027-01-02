@@ -395,7 +395,8 @@ window.ASR_UNITS["18"] = {
         "salt",
         "pool",
         "shore"
-      ]
+      ],
+      "prompt": "Tap the words with a silent letter, like the k in know."
     },
     "wow_image_subject": "Bright, clean, cinematic nature-documentary view of a brine pool on the seafloor, lit by bright lamps with natural color. One soft highlight traces the shoreline-like edge where the denser brine meets the seawater. No dark background, no text, letters, or labels.",
     "sources": [

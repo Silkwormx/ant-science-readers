@@ -356,7 +356,8 @@ window.ASR_UNITS["7"] = {
         "view",
         "brain",
         "gap"
-      ]
+      ],
+      "prompt": "Tap the compound words, two small words joined into one, like inside."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic cutaway of a human eye, showing the retina. One soft highlight marks the small patch where the optic nerve leaves and no rods or cones sit. No dark background, no text, letters, or labels.",
     "sources": [

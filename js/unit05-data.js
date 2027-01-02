@@ -303,7 +303,8 @@ window.ASR_UNITS["5"] = {
         "thin",
         "brain",
         "sugar"
-      ]
+      ],
+      "prompt": "Tap the words with a silent e at the end, like in hide."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic cutaway of an underground naked mole-rat tunnel, with the mole-rat in a chamber. One soft highlight marks the mole-rat as it keeps going when oxygen is gone. No dark background, no text, letters, or labels.",
     "sources": [

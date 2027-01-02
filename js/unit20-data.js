@@ -370,8 +370,8 @@ window.ASR_UNITS["20"] = {
     "title": "Stone Circles Before Cities",
     "pages": [
       "On a hill in southeastern Turkey, tall stones stand in circles. Some are shaped like a T, and some are taller than a person.",
-      "Göbekli Tepe is a Neolithic site marked by T-shaped limestone pillars arranged in circular formations. It is estimated to date to the 9th to 10th millennium BCE. Some pillars surpass 16 feet in height and weigh as much as 50 tons.",
-      "The stones were planned and set in place long before farming cities. Men dug there, and the digging showed the circles. Some pillars are bigger than a person, and some are carved with animals.",
+      "Scientists think the site is about 11,000 to 12,000 years old. Some pillars stand over 16 feet high and weigh as much as 50 tons.",
+      "The stones were planned and set in place long before farming cities. People dug there, and the digging showed the circles. Some pillars are bigger than a person, and some were chipped and carved with animals.",
       "The stones are not sitting loose. Each finished circle was later covered with dirt, and the work stopped there before a new circle began on top.",
       "Remains at the site indicate it was built by hunter-gatherers. People raised these circles very early. Who raised huge carved stone pillars long before cities?"
     ],
@@ -393,11 +393,11 @@ window.ASR_UNITS["20"] = {
         "pattern": "double"
       },
       {
-        "word": "taller",
+        "word": "stopped",
         "pattern": "double"
       },
       {
-        "word": "stopped",
+        "word": "chipped",
         "pattern": "double"
       }
     ],
@@ -407,15 +407,16 @@ window.ASR_UNITS["20"] = {
         "digging",
         "bigger",
         "sitting",
-        "taller",
-        "stopped"
+        "stopped",
+        "chipped"
       ],
       "distractors": [
         "stone",
         "circles",
         "site",
         "person"
-      ]
+      ],
+      "prompt": "Tap the words with a doubled letter before the ending, like bigger."
     },
     "wow_image_subject": "Bright, clean, sunlit, cinematic view of T-shaped stone pillars standing in a circle at an ancient hilltop site. One soft highlight traces one circular ring of pillars. No dark background, no text, letters, or labels.",
     "sources": [

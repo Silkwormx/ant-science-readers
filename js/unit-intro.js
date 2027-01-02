@@ -105,6 +105,11 @@
     return patterns.slice(0, -1).join(', ') + ' or ' + patterns[patterns.length - 1];
   }
 
+  function checkPrompt(story) {
+    const custom = story.tap_check && story.tap_check.prompt;
+    return typeof custom === 'string' && custom.trim() ? custom.trim() : 'Tap the words with ' + soundFor(story);
+  }
+
   function render(root, n, nav, replay) {
     const u = unit(n);
     if (!u || !u.intro_story) { nav('#/home'); return; }
@@ -169,6 +174,13 @@
       });
     }
 
+    let pendingSelection = null;
+    function flushSelection() {
+      const next = pendingSelection;
+      pendingSelection = null;
+      if (next) next();
+    }
+
     let speaker = null;
     function updateSpeaker(playing) {
       if (!speaker) return;
@@ -201,7 +213,7 @@
     }
 
     function prompt() {
-      return 'Tap the words with ' + soundFor(story);
+      return checkPrompt(story);
     }
 
     function finish() {
@@ -264,18 +276,18 @@
           words.push(word);
           para.append(word);
         });
+        const topic = NAV.getTopicForLesson(first.id);
+        const lessonArt = topic && topic.lessonArt && topic.lessonArt[first.id];
+        const photo = lessonArt && (lessonArt.hook || lessonArt.passage || lessonArt.wow);
+        const art = window.ASR_LESSON_ENGINE.artFrame(photo || null, story.wow_image_subject,
+          { label: story.title, topic: topic && topic.name });
+        art.classList.add('intro-story-art');
         body.append(
           h('h1', { class: 'intro-story-title' }, story.title),
-          h('div', { class: 'intro-story-layout' },
-            h('figure', { class: 'art-frame is-bright is-placeholder intro-story-art' },
-              h('div', { class: 'art-placeholder-body' },
-                h('span', { class: 'art-placeholder-kicker' }, 'Art placeholder'),
-                h('p', { class: 'art-placeholder-prompt' }, story.wow_image_subject))),
-            para)
+          h('div', { class: 'intro-story-layout' }, art, para)
         );
       } else {
-        const targets = new Set(story.tap_check.targets);
-        const found = new Set();
+        const selected = new Set();
         const choices = shuffle(story.tap_check.targets.concat(story.tap_check.distractors));
         const grid = h('div', { class: 'intro-check-grid' });
         choices.forEach(w => {
@@ -283,26 +295,25 @@
             class: 'choice-btn intro-check-word', type: 'button',
             'data-intro-word': w, 'aria-pressed': 'false',
             onclick: () => {
-              const f = focus.get(w.toLowerCase()) || story.focus_words.find(x => x.word === w);
-              if (targets.has(w)) {
-                found.add(w);
-                const pattern = f ? f.pattern : story.focus_words.map(x => x.pattern).find(p => patternPositions(w, p).length);
-                if (pattern) b.replaceChildren(...patterned(w, pattern));
-                b.classList.add('is-found');
-                b.setAttribute('aria-pressed', 'true');
-                status.textContent = found.size === targets.size
-                  ? 'Yes. You found all the words.'
-                  : 'Yes, "' + w + '" fits. Look for another.';
-              } else {
-                b.classList.add('is-other');
-                status.textContent = '"' + w + '" is a different sound. Try another word.';
-              }
-              sayWord(w);
+              flushSelection();
+              const playback = sayWord(w);
+              const toggleSelection = () => {
+                if (!b.isConnected || !screenAlive) return;
+                if (selected.has(w)) selected.delete(w);
+                else selected.add(w);
+                const on = selected.has(w);
+                b.classList.toggle('is-selected', on);
+                b.setAttribute('aria-pressed', String(on));
+              };
+              pendingSelection = toggleSelection;
+              Promise.resolve(playback).then(() => {
+                if (pendingSelection === toggleSelection) flushSelection();
+              });
             }
           }, w);
           grid.append(b);
         });
-        body.append(h('h1', { class: 'intro-story-title intro-check-title' }, prompt()), grid);
+        body.append(grid);
       }
       body.append(status);
       if (NAV.isTeacherMode()) {
@@ -315,7 +326,10 @@
       }
 
       if (check) {
-        speaker = speakerBtn(() => Snd.play('audio/u' + u.unit + '_intro_check.mp3', { manual: true }), 'Hear the instructions');
+        speaker = speakerBtn(() => {
+          flushSelection();
+          return Snd.play('audio/u' + u.unit + '_intro_check.mp3', { manual: true });
+        }, 'Hear the instructions');
       } else {
         speaker = h('button', { class: 'speaker-btn', type: 'button', 'data-action': 'intro-play', onclick: toggle });
         updateSpeaker(false);
@@ -336,7 +350,8 @@
         header,
         h('section', { class: 'page-wrap lesson-wrap intro-story', 'data-unit': String(u.unit), 'data-intro-page': String(page) },
           h('div', { class: 'lesson-direction' }, speaker,
-            h('span', null, check ? 'Tap each word that fits' : 'Listen to the story')),
+            check ? h('h1', { class: 'intro-story-title intro-check-title' }, prompt())
+                  : h('span', null, 'Listen to the story')),
           h('div', { class: 'card stop-card' }, body),
           h('div', { class: 'stop-footer lesson-footer' },
             h('div', { class: 'lesson-action-slot' }), next))
@@ -354,5 +369,5 @@
     draw(false);
   }
 
-  window.ASR_INTRO_STORY = { render, shouldOpen, patternPositions, pageFile, soundFor, seen, markSeen };
+  window.ASR_INTRO_STORY = { render, shouldOpen, patternPositions, pageFile, soundFor, checkPrompt, seen, markSeen };
 })();

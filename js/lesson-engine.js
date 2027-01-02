@@ -65,22 +65,37 @@
 
   function artFrame(imgSrc, promptText, opts) {
     const o = opts || {};
+    const teacher = NAV.isTeacherMode();
     const cls = 'art-frame' + (o.wow ? ' is-wow' : ' is-bright');
     const badges = [];
     if (o.wow) badges.push(h('span', { class: 'art-badge is-wow' }, 'Close-up'));
     if (!imgSrc) {
+      if (!teacher) {
+        const label = h('div', { class: 'art-planned-body' },
+          h('span', { class: 'home-planned-label' }, 'Planned image'),
+          o.topic ? h('span', { class: 'home-planned-world' }, o.topic) : null);
+        if (o.hear) {
+          label.append(speakerBtn(o.hear, 'Hear the word for this picture'));
+        }
+        return h('figure', { class: cls + ' is-placeholder is-planned art-planned' },
+          badges.length ? h('div', { class: 'art-badges' }, badges) : null,
+          label,
+          o.caption ? h('figcaption', { class: 'art-caption' }, o.caption) : null
+        );
+      }
       return h('figure', { class: cls + ' is-placeholder' },
         badges.length ? h('div', { class: 'art-badges' }, badges) : null,
         h('div', { class: 'art-placeholder-body' },
           h('span', { class: 'art-placeholder-kicker' }, 'Art placeholder'),
-          h('p', { class: 'art-placeholder-prompt' }, o.label || promptText || 'Image coming soon.')
+          h('p', { class: 'art-placeholder-prompt' }, promptText || o.label || 'Image coming soon.')
         ),
         o.caption ? h('figcaption', { class: 'art-caption' }, o.caption) : null
       );
     }
+    const alt = teacher ? (promptText || o.label || '') : (o.alt != null ? o.alt : (o.label || ''));
     return h('figure', { class: cls },
       badges.length ? h('div', { class: 'art-badges' }, badges) : null,
-      h('img', { src: imgSrc, alt: promptText || '' }),
+      h('img', { src: imgSrc, alt: alt }),
       o.caption ? h('figcaption', { class: 'art-caption' }, o.caption) : null
     );
   }
@@ -592,7 +607,7 @@
 
         if (beat === 1) {
           box.append(
-            artFrame(artCfg.hook, hookArt ? hookArt.prompt : '', { label: artLabel }),
+            artFrame(artCfg.hook, hookArt ? hookArt.prompt : '', { label: artLabel, topic: topicObj && topicObj.name }),
             h('div', { class: 'hook-block' },
               speakerBtn(() => say(audioPrefix + '_hook.mp3'), plain('Hear the question', 'Hear the hook')),
               h('p', { class: 'hook-question' }, lesson.hook || '')
@@ -776,7 +791,10 @@
 
         box.append(
           h('p', { class: 'muted small' }, 'Match ' + (idx + 1) + ' of ' + items.length),
-          artFrame(photo, it.image || it.word),
+          artFrame(photo, it.image || it.word, {
+            alt: 'Picture to match',
+            hear: () => say(wordAudio(norm(it.word)))
+          }),
           h('div', { class: 'choice-row' },
             choices.map((ch) => h('button', {
               class: 'choice-btn',
@@ -1313,7 +1331,7 @@
           h('div', { class: 'hw-grid' }, lesson.heart_words_new.map(renderHeartWord))
         ) : null,
 
-        artFrame(artCfg.passage, passArt ? passArt.prompt : '', { label: artLabel }),
+        artFrame(artCfg.passage, passArt ? passArt.prompt : '', { label: artLabel, topic: topicObj && topicObj.name }),
 
         card,
 
@@ -1321,6 +1339,7 @@
         wowArt ? artFrame(artCfg.wow, wowArt.prompt, {
           wow: true,
           label: artLabel,
+          topic: topicObj && topicObj.name,
           caption: (p.facts && p.facts[0]) ? p.facts[0].text : null
         }) : null,
 
@@ -1653,5 +1672,5 @@
     draw();
   }
 
-  window.ASR_LESSON_ENGINE = { renderLesson, findUnitLesson, taughtWords };
+  window.ASR_LESSON_ENGINE = { renderLesson, findUnitLesson, taughtWords, artFrame };
 })();
