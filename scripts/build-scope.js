@@ -64,6 +64,8 @@ for (const u of parsed.units) {
     if (source.titleDraft) l.titleDraft = true;
     else delete l.titleDraft;
     l.status = builtLessons.has(l.id) ? 'built' : 'upcoming';
+    if (source.cluster) l.cluster = source.cluster;
+    else delete l.cluster;
   }
 }
 parsed.contentSource = 'Ant Colony scope-and-sequence.json (topics and lesson titles)';

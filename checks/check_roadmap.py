@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v18) & offline load
+- Service worker precache (asr-20270102-v19) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -89,6 +89,15 @@ def check_no_hardcoded_topics():
                 hits.append(f"{path.relative_to(ROOT)}:{lineno}: {m}")
     assert not hits, "Hard-coded topic names found outside data files:\n" + "\n".join(hits)
     print(f"PASS topic guard: 0 current or retired topic names across {len(files)} code files.")
+
+
+def expected_topic_label(sl):
+    topics = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))["topics"]
+    name = next(t["name"] for t in topics if t["id"] == sl["topicId"])
+    c = sl.get("cluster")
+    if c:
+        return f"{name} · part {c['position']} of {c.get('total', c.get('of'))}"
+    return name
 
 
 def layout(page, label):
@@ -253,6 +262,7 @@ def run():
         assert u["n"] == cu["n"]
         for l, cl in zip(u["lessons"], cu["lessons"]):
             assert l["title"] == cl["title"] and not l.get("titleDraft"), l["id"]
+            assert l.get("cluster") == cl.get("cluster"), l["id"]
             imported = json.loads((ROOT / "data/imported-units.json").read_text(encoding="utf-8"))["units"]
             assert cl["status"] in ("written", "planned"), l["id"]
             if u["n"] in imported:
@@ -366,6 +376,11 @@ def run():
                         expect(pill.locator(".title-draft")).to_have_count(0)
                         if sl.get("title"):
                             expect(pill).to_contain_text(sl["title"])
+                        map_cluster = pill.locator(".mini-lesson-topic")
+                        if sl.get("cluster"):
+                            expect(map_cluster).to_have_text(expected_topic_label(sl))
+                        else:
+                            expect(map_cluster).to_have_count(0)
                 layout(page, f"{device} Unit Map")
                 expect(page.locator("#app .btn-primary")).to_have_count(1)
                 expect(page.locator(".map-current .btn-primary")).to_have_text("Continue →")
@@ -443,9 +458,30 @@ def run():
                         page.goto(base + f"#/unit/{l1['unit']}", wait_until="networkidle")
                         card = page.locator(f'.lesson-card[data-lesson="{lesson_id}"]')
                         expect(card).to_have_attribute("data-unlocked", "true")
+                        scoped_lesson = next(x for u in scope["units"] for x in u["lessons"] if x["id"] == lesson_id)
+                        expect(card.locator(".topic-pill")).to_have_text(expected_topic_label(scoped_lesson))
+                        if lesson_id == "15.2":
+                            card.scroll_into_view_if_needed()
+                            layout(page, f"{device} clustered lesson card")
+                            shot("cluster-lesson-card")
+                            page.goto(base + "#/home", wait_until="networkidle")
+                            expect(page.locator('[data-testid="current-lesson"] .topic-pill')).to_have_text(expected_topic_label(scoped_lesson))
+                            layout(page, f"{device} clustered home")
+                            shot("cluster-home")
+                            page.goto(base + "#/units", wait_until="networkidle")
+                            scroll_to(page, '#units-map .mini-lesson-pill[data-lesson="15.1"]')
+                            layout(page, f"{device} clustered unit map")
+                            shot("cluster-unit-map")
+                            page.goto(base + f"#/unit/{l1['unit']}", wait_until="networkidle")
                         card.click()
                         expect(page.locator(".lesson-head-card .page-title")).to_have_text(l1["title"])
-                    expect(page.locator(".lesson-head-card .topic-pill")).to_have_text(l1["topic"])
+                    scoped_lesson = next(x for u in scope["units"] for x in u["lessons"] if x["id"] == lesson_id)
+                    source_lesson = next(x for x in colony_lessons if x["id"] == lesson_id)
+                    assert source_lesson["topic"] == l1["topic"], lesson_id
+                    expect(page.locator(".lesson-head-card .topic-pill")).to_have_text(expected_topic_label(scoped_lesson))
+                    if lesson_id == "15.2":
+                        page.evaluate("window.scrollTo(0, 0)")
+                        shot("cluster-lesson-header")
                     # Stop 1: Mission (Beat 1 -> Beat 2 -> Beat 3)
                     layout(page, f"{device} {lesson_id} Stop 1")
                     page.locator(".keyword-row .word-chip").click()
@@ -691,10 +727,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v18')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v19')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v18" in keys, keys
-            print("PASS service worker: cache asr-20270102-v18 active.")
+            assert "asr-20270102-v19" in keys, keys
+            print("PASS service worker: cache asr-20270102-v19 active.")
             sw_ctx.close()
             browser.close()
     finally:

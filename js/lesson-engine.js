@@ -161,7 +161,7 @@
           h('div', { class: 'card placeholder-lesson-card' },
             h('div', { class: 'card-meta-row' },
               h('strong', { class: 'lesson-unit' }, 'Unit ' + scopeLesson.unit + ': ' + (u ? u.name : '')),
-              topic ? h('span', { class: 'topic-pill' }, topic.name) : null
+              topic ? h('span', { class: 'topic-pill' }, NAV.getTopicLabel(scopeLesson.id)) : null
             ),
             h('div', null, h('div', { class: 'sound-focus-chip' }, 'Sound focus: ' + scopeLesson.skill)),
             h('h1', { class: 'page-title' }, 'Lesson ' + scopeLesson.id + ': ' + (scopeLesson.title || scopeLesson.skill)),
@@ -183,7 +183,7 @@
     const topicObj = NAV.getTopicForLesson(lesson.id);
     const artCfg = (topicObj && topicObj.lessonArt && topicObj.lessonArt[lesson.id]) || { hook: null, passage: null, wow: null };
     const artLabel = (topicObj ? topicObj.name + ' · ' : '') + lesson.title;
-    const topicLabel = topicObj ? topicObj.name : (lesson.topic || '');
+    const topicLabel = NAV.getTopicLabel(lesson.id, lesson.topic || '');
     const wordMap = buildWordMapIndex(lesson);
     const audioPrefix = 'audio/u' + lesson.unit + '_' + lesson.lesson;
 

@@ -46,6 +46,22 @@
     return null;
   }
 
+  function getClusterLabel(code) {
+    const l = getScopeLesson(code);
+    const c = l && l.cluster;
+    if (!c) return '';
+    const total = c.total ?? c.of;
+    if (!Number.isInteger(c.position) || !Number.isInteger(total) || c.position < 1 || total < c.position) return '';
+    return 'part ' + c.position + ' of ' + total;
+  }
+
+  function getTopicLabel(code, fallback) {
+    const topic = getTopicForLesson(code);
+    const part = getClusterLabel(code);
+    const name = topic ? topic.name : (fallback || '');
+    return [name, part].filter(Boolean).join(' · ');
+  }
+
   /* ---------- 22-Unit Scope helpers ---------- */
   function getUnits() {
     return (window.ASR_SCOPE && window.ASR_SCOPE.units) || [];
@@ -185,7 +201,7 @@
 
   window.ASR_NAV = {
     isTeacherMode, setTeacherMode, applyBodyMode,
-    getTopics, getTopic, getTopicForLesson,
+    getTopics, getTopic, getTopicForLesson, getClusterLabel, getTopicLabel,
     getUnits, getScopeUnit, allScopeLessons, getScopeLesson,
     getStopProgress, markStopDone, isStopUnlocked,
     isLessonDone, markLessonDone, isLessonUnlocked, isUnitUnlocked, nextStudentLesson,

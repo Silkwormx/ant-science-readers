@@ -703,7 +703,7 @@ window.ASR_UNITS["11"] = {
         "title": "The Ant Whose Jaws Snap Faster Than a Blink",
         "paragraphs": [
           "Some ants have big jaws. They hold the jaws wide, like a trap.",
-          "When the ants hunt, the jaws stay open. The jaws are set like a spring. The ant stores force, and then it lets the jaws slam shut. The stored force is strong.",
+          "When the ants hunt, the jaws stay open. The jaws are set like a spring. The ant stores power, and then it lets the jaws slam shut. The stored power is strong.",
           "The jaws snap shut in a flash, far faster than a blink.",
           "The snap can hit prey."
         ],
@@ -1598,7 +1598,7 @@ window.ASR_UNITS["11"] = {
           "A jellyfish drifts in the sea. It is smaller than a nail.",
           "If it is hurt, or if it has no lunch, it can shift back. It sinks and turns back into an earlier step in its life.",
           "That step buds jellyfish. The jellyfish match the hurt one.",
-          "Cells in the jellyfish can switch jobs. Men test this, and it may help them see the fix for damaged cells."
+          "Cells in the jellyfish can switch jobs. Men test this, and it may help them see the fix for hurt cells."
         ],
         "facts": [
           {

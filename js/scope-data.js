@@ -682,7 +682,12 @@ window.ASR_SCOPE = {
           "title": "The Mind's Eye That Stays Dark",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built",
+          "cluster": {
+            "name": "What the Mind Misses",
+            "position": 1,
+            "of": 3
+          }
         },
         {
           "id": "15.2",
@@ -695,7 +700,12 @@ window.ASR_SCOPE = {
           "title": "The Gorilla Half the Viewers Missed",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built",
+          "cluster": {
+            "name": "What the Mind Misses",
+            "position": 2,
+            "of": 3
+          }
         },
         {
           "id": "15.3",
@@ -708,7 +718,12 @@ window.ASR_SCOPE = {
           "title": "The Stranger Who Was Swapped Behind a Door",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built",
+          "cluster": {
+            "name": "What the Mind Misses",
+            "position": 3,
+            "of": 3
+          }
         }
       ]
     },
@@ -729,7 +744,12 @@ window.ASR_SCOPE = {
           "title": "The Ant That Bursts to Defend the Nest",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built",
+          "cluster": {
+            "name": "Defending the Nest",
+            "position": 1,
+            "of": 3
+          }
         },
         {
           "id": "16.2",
@@ -742,7 +762,12 @@ window.ASR_SCOPE = {
           "title": "The Ant That Blocks the Door With Its Head",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built",
+          "cluster": {
+            "name": "Defending the Nest",
+            "position": 2,
+            "of": 3
+          }
         },
         {
           "id": "16.3",
@@ -755,7 +780,12 @@ window.ASR_SCOPE = {
           "title": "The Ants That Spray Acid to Defend the Nest",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built",
+          "cluster": {
+            "name": "Defending the Nest",
+            "position": 3,
+            "of": 3
+          }
         }
       ]
     },
@@ -777,7 +807,12 @@ window.ASR_SCOPE = {
           "title": "The Colony That Looks Like One Animal",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built",
+          "cluster": {
+            "name": "Strange Deep-Sea Homes",
+            "position": 1,
+            "of": 3
+          }
         },
         {
           "id": "17.2",
@@ -792,7 +827,12 @@ window.ASR_SCOPE = {
           "title": "The Worm That Lives on a Boiling Vent",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built",
+          "cluster": {
+            "name": "Strange Deep-Sea Homes",
+            "position": 2,
+            "of": 3
+          }
         }
       ]
     },
@@ -813,7 +853,12 @@ window.ASR_SCOPE = {
           "title": "The Lake That Sits on the Seafloor",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Strange Deep-Sea Homes",
+            "position": 3,
+            "of": 3
+          }
         },
         {
           "id": "18.2",
@@ -828,7 +873,12 @@ window.ASR_SCOPE = {
           "title": "The Dried Egg That Waits for Water",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Waiting Out the Extreme",
+            "position": 1,
+            "of": 2
+          }
         }
       ]
     },
@@ -849,7 +899,12 @@ window.ASR_SCOPE = {
           "title": "The Lichen That Lived Outside the Space Station",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Waiting Out the Extreme",
+            "position": 2,
+            "of": 2
+          }
         },
         {
           "id": "19.2",
@@ -863,7 +918,12 @@ window.ASR_SCOPE = {
           "title": "The Desert Drawings Made to Be Seen From Above",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Ancient Places People Built",
+            "position": 1,
+            "of": 2
+          }
         }
       ]
     },
@@ -896,7 +956,12 @@ window.ASR_SCOPE = {
           "title": "The Stone Circles Older Than Farming Cities",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Ancient Places People Built",
+            "position": 2,
+            "of": 2
+          }
         },
         {
           "id": "20.2",
@@ -912,7 +977,12 @@ window.ASR_SCOPE = {
           "title": "The Plant That Counts to Two",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Living Off Other Life",
+            "position": 1,
+            "of": 3
+          }
         },
         {
           "id": "20.3",
@@ -929,7 +999,12 @@ window.ASR_SCOPE = {
           "title": "The Eel That Leaps to Shock",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Living Off Other Life",
+            "position": 2,
+            "of": 3
+          }
         }
       ]
     },
@@ -950,7 +1025,12 @@ window.ASR_SCOPE = {
           "title": "The Flower With No Leaves, Roots, or Stem",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Living Off Other Life",
+            "position": 3,
+            "of": 3
+          }
         },
         {
           "id": "21.2",
@@ -964,7 +1044,12 @@ window.ASR_SCOPE = {
           "title": "The Secret Fire That Burned on Water",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "A Secret Weapon and a Solar Storm",
+            "position": 1,
+            "of": 2
+          }
         }
       ]
     },
@@ -984,7 +1069,12 @@ window.ASR_SCOPE = {
           "title": "The Night the Telegraphs Ran Without Batteries",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "A Secret Weapon and a Solar Storm",
+            "position": 2,
+            "of": 2
+          }
         },
         {
           "id": "22.2",
@@ -998,7 +1088,12 @@ window.ASR_SCOPE = {
           "title": "The Plant That Curls Up and Waits for Rain",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Dry Places, Living On",
+            "position": 1,
+            "of": 2
+          }
         },
         {
           "id": "22.3",
@@ -1013,7 +1108,12 @@ window.ASR_SCOPE = {
           "title": "The Desert Pool With Only One Kind of Fish",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "cluster": {
+            "name": "Dry Places, Living On",
+            "position": 2,
+            "of": 2
+          }
         }
       ]
     }

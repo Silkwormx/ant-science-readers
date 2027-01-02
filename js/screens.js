@@ -43,7 +43,7 @@
       ),
       h('div', { class: 'current-next' },
         h('div', { class: 'current-title' }, 'Lesson ' + nextL.id + ': ' + (nextL.title || nextL.skill)),
-        topic ? h('span', { class: 'topic-pill' }, topic.name) : null
+        topic ? h('span', { class: 'topic-pill' }, NAV.getTopicLabel(nextL.id)) : null
       ),
       h('button', {
         class: 'btn-primary current-continue',
@@ -141,7 +141,7 @@
       h('strong', { class: 'lesson-card-title' }, l.title || l.skill),
       h('span', { class: 'lesson-card-skill' }, l.skill),
       h('div', { class: 'lesson-card-meta' },
-        topic ? h('span', { class: 'topic-pill' }, topic.name) : null,
+        topic ? h('span', { class: 'topic-pill' }, NAV.getTopicLabel(l.id)) : null,
         l.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null,
         isBuilt ? h('span', { class: 'muted small' }, stopsDone + ' of 10 stops') : null
       )
@@ -247,6 +247,7 @@
                     }
                   },
                     h('span', { class: 'mini-lesson-skill' }, l.id + ' ' + l.skill),
+                    NAV.getClusterLabel(l.id) ? h('span', { class: 'mini-lesson-topic' }, NAV.getTopicLabel(l.id)) : null,
                     l.title ? h('span', { class: 'mini-lesson-title' }, l.title,
                       l.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null) : null
                   );

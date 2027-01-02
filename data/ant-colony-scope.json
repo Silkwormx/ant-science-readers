@@ -1221,7 +1221,7 @@
               "source": "https://www.quantamagazine.org/what-happens-in-a-mind-that-cant-see-mental-images-20240801/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "aphantasia",
           "cluster": {
             "name": "What the Mind Misses",
@@ -1252,7 +1252,7 @@
               "source": "https://www.scientificamerican.com/article/how-blind-are-we-2008-05/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "inattentional blindness",
           "cluster": {
             "name": "What the Mind Misses",
@@ -1283,7 +1283,7 @@
               "source": "https://www.newscientist.com/article/mg16822653-600-blind-to-change/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "change blindness",
           "cluster": {
             "name": "What the Mind Misses",
@@ -1324,7 +1324,7 @@
               "source": "https://www.smithsonianmag.com/smart-news/exploding-ant-ruptures-its-own-body-defend-its-nest-180968857/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "exploding ants",
           "cluster": {
             "name": "Defending the Nest",
@@ -1355,7 +1355,7 @@
               "source": "https://antark.net/species/cephalotes-texanus"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "turtle ant",
           "cluster": {
             "name": "Defending the Nest",
@@ -1386,7 +1386,7 @@
               "source": "https://www.nationalgeographic.com/animals/article/european-red-wood-ants-impact"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "red wood ants",
           "cluster": {
             "name": "Defending the Nest",
@@ -1426,10 +1426,10 @@
               "source": "https://oceanexplorer.noaa.gov/multimedia/siphonophore-6/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "siphonophore",
           "cluster": {
-            "name": "Deeper on the Seafloor",
+            "name": "Strange Deep-Sea Homes",
             "position": 1,
             "of": 3
           }
@@ -1457,10 +1457,10 @@
               "source": "https://www.sciencefocus.com/nature/pompeii-worm"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "Pompeii worm",
           "cluster": {
-            "name": "Deeper on the Seafloor",
+            "name": "Strange Deep-Sea Homes",
             "position": 2,
             "of": 3
           }
@@ -1497,10 +1497,10 @@
               "source": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200720/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "brine pool",
           "cluster": {
-            "name": "Deeper on the Seafloor",
+            "name": "Strange Deep-Sea Homes",
             "position": 3,
             "of": 3
           }
@@ -1528,7 +1528,7 @@
               "source": "https://www.fao.org/4/W3732E/w3732e0n.htm"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "brine shrimp cysts",
           "cluster": {
             "name": "Waiting Out the Extreme",
@@ -1568,7 +1568,7 @@
               "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Exobiology"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "lichens in space",
           "cluster": {
             "name": "Waiting Out the Extreme",
@@ -1599,7 +1599,7 @@
               "source": "https://www.britannica.com/topic/Nazca-Lines"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "Nazca Lines",
           "cluster": {
             "name": "Ancient Places People Built",
@@ -1639,7 +1639,7 @@
               "source": "https://www.britannica.com/place/Gobekli-Tepe"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "Göbekli Tepe",
           "cluster": {
             "name": "Ancient Places People Built",
@@ -1670,7 +1670,7 @@
               "source": "https://www.sciencenews.org/article/how-venus-flytraps-store-short-term-memories-prey"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "Venus flytrap",
           "cluster": {
             "name": "Living Off Other Life",
@@ -1701,7 +1701,7 @@
               "source": "https://www.scientificamerican.com/podcast/episode/electric-eels-increase-shock-by-leaving-water/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "electric eel",
           "cluster": {
             "name": "Living Off Other Life",
@@ -1741,7 +1741,7 @@
               "source": "https://www.britannica.com/plant/Rafflesia"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "Rafflesia",
           "cluster": {
             "name": "Living Off Other Life",
@@ -1772,10 +1772,10 @@
               "source": "https://www.worldhistory.org/Greek_Fire/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "Greek fire",
           "cluster": {
-            "name": "Secrets and Signals",
+            "name": "A Secret Weapon and a Solar Storm",
             "position": 1,
             "of": 2
           }
@@ -1812,10 +1812,10 @@
               "source": "https://www.wired.com/2011/09/0902magnetic-storm-disrupts-telegraphy-carrington-event/"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "Carrington event",
           "cluster": {
-            "name": "Secrets and Signals",
+            "name": "A Secret Weapon and a Solar Storm",
             "position": 2,
             "of": 2
           }
@@ -1843,7 +1843,7 @@
               "source": "https://www.britannica.com/plant/resurrection-plant"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "resurrection plant",
           "cluster": {
             "name": "Dry Places, Living On",
@@ -1874,7 +1874,7 @@
               "source": "https://www.nps.gov/deva/learn/nature/devils-hole.htm"
             }
           ],
-          "status": "planned",
+          "status": "written",
           "headline": "Devils Hole pupfish",
           "cluster": {
             "name": "Dry Places, Living On",

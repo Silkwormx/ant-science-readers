@@ -50,10 +50,24 @@ Generated from the current app data. Existing dark images are no longer used.
 - 13.3 (Ants): hook, passage, wow
 - 14.1 (Lost Tech & Earth Mysteries): hook, passage, wow
 - 14.2 (Weird Life): hook, passage, wow
+- 15.1 (Strange Brains): hook, passage, wow
+- 15.2 (Strange Brains): hook, passage, wow
+- 15.3 (Strange Brains): hook, passage, wow
+- 16.1 (Ants): hook, passage, wow
+- 16.2 (Ants): hook, passage, wow
+- 16.3 (Ants): hook, passage, wow
+- 17.1 (Deep Sea): hook, passage, wow
+- 17.2 (Deep Sea): hook, passage, wow
 
 ## Future lessons not yet imported
 
 These lessons do not yet render image slots in the app.
-- 20 lessons: 15.1, 15.2, 15.3, 16.1, 16.2, 16.3, 17.1, 17.2, 18.1, 18.2, 19.1, 19.2, 20.1, 20.2, 20.3, 21.1, 21.2, 22.1, 22.2, 22.3
+- 12 lessons: 18.1, 18.2, 19.1, 19.2, 20.1, 20.2, 20.3, 21.1, 21.2, 22.1, 22.2, 22.3
 
-Total missing rendered slots: 5 world covers + 114 lesson images.
+Total missing rendered slots: 5 world covers + 138 lesson images.
+
+## Other images
+
+- Ants: the only world with a bright cover. Lesson 1.1 also has bright hook and passage images; its close-up reuses the Ants cover and could get a dedicated lesson image.
+- Sound Check: its previous dark antenna image was removed. No image slot is currently displayed there; a bright image could be added back.
+- World-level default close-up data: Extreme Survivors, Deep Sea, Weird Life, Strange Brains, and Lost Tech & Earth Mysteries are empty. Lessons display their own close-up slots.

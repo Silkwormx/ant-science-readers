@@ -2323,7 +2323,7 @@ window.ASR_UNITS["9"] = {
       "sentences": [
         "A fish lives deep in the sea.",
         "A dome sits on top of the fish.",
-        "Under the dome, its eyes face up.",
+        "Under the dome, its eyes tilt up.",
         "The eyes can shift to the front.",
         "The fish has big, flat fins.",
         "Men seldom spot this fish."
@@ -2332,7 +2332,7 @@ window.ASR_UNITS["9"] = {
         "title": "The Fish With a See-Through Head",
         "paragraphs": [
           "A fish lives deep in the sea. A dome sits on top of the fish.",
-          "Under the dome, its eyes face up. The eyes can spot lunch up in the dim water.",
+          "Under the dome, its eyes tilt up. The eyes can spot lunch up in the dim water.",
           "The eyes can shift to the front. Then the fish can spot its lunch as it munches.",
           "The fish has big, flat fins. It can hang still in the water, or it can swim with skill. Men seldom spot this fish."
         ],
@@ -2344,7 +2344,7 @@ window.ASR_UNITS["9"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Barreleye', 'transparent', 'head', and 'green' are not decodable here. The passage says 'a fish', 'a dome', and 'its eyes face up'. The source says the eyes are green; give that in the spoken hook. No new heart words.",
+        "teacher_note": "'Barreleye', 'transparent', 'head', and 'green' are not decodable here. The passage says 'a fish', 'a dome', and 'its eyes tilt up'. The source says the eyes are green; give that in the spoken hook. No new heart words.",
         "check": {
           "word_count": 73,
           "fk_grade": 0.18,
@@ -2363,9 +2363,9 @@ window.ASR_UNITS["9"] = {
           "evidence": "A dome sits on top of the fish."
         },
         {
-          "q": "Which way do its eyes face?",
+          "q": "Which way do its eyes tilt?",
           "a": "Up.",
-          "evidence": "Under the dome, its eyes face up."
+          "evidence": "Under the dome, its eyes tilt up."
         },
         {
           "q": "Where can the eyes shift?",
@@ -2579,9 +2579,9 @@ window.ASR_UNITS["9"] = {
           },
           {
             "text": "Under the dome, its eyes ___ up.",
-            "answer": "face",
+            "answer": "tilt",
             "choices": [
-              "face",
+              "tilt",
               "fade",
               "fame"
             ]
@@ -3201,8 +3201,8 @@ window.ASR_UNITS["9"] = {
         "Big rocks sit on a flat desert bed.",
         "Long trails run from the rocks, as if the rocks slid.",
         "Then men set up trackers.",
-        "The sun melts it, and the wind shifts the ice.",
-        "The ice shoves the rocks.",
+        "The sun melts it, and the wind shifts the frozen film.",
+        "The frozen film shoves the rocks.",
         "The rocks cut trails in the wet mud."
       ],
       "passage": {
@@ -3210,8 +3210,8 @@ window.ASR_UNITS["9"] = {
         "paragraphs": [
           "Big rocks sit on a flat desert bed. Long trails run from the rocks, as if the rocks slid.",
           "For years, men did not spot the rocks as they slid. Then men set up trackers.",
-          "After a storm, a thin film of ice forms on the bed. The sun melts it, and the wind shifts the ice.",
-          "The ice shoves the rocks, and the rocks cut trails in the wet mud. The rocks slid just a bit at a time, but the trails last."
+          "After a storm, a thin frozen film forms on the bed. The sun melts it, and the wind shifts the frozen film.",
+          "The frozen film shoves the rocks, and the rocks cut trails in the wet mud. The rocks slid just a bit at a time, but the trails last."
         ],
         "facts": [
           {
@@ -3221,7 +3221,7 @@ window.ASR_UNITS["9"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Playa' is not decodable. The passage says 'a flat desert bed'. The source says a light breeze moved the ice; 'breeze' uses ee, so the passage says 'the wind shifts the ice'. No new heart words.",
+        "teacher_note": "'Playa' is not decodable. The passage says 'a flat desert bed'. The source says a light breeze moved the ice; 'breeze' uses ee, so the passage says 'the wind shifts the frozen film'. No new heart words.",
         "check": {
           "word_count": 84,
           "fk_grade": 0.73,
@@ -3241,13 +3241,13 @@ window.ASR_UNITS["9"] = {
         },
         {
           "q": "What forms on the bed after a storm?",
-          "a": "A thin film of ice.",
-          "evidence": "After a storm, a thin film of ice forms on the bed."
+          "a": "A thin frozen film.",
+          "evidence": "After a storm, a thin frozen film forms on the bed."
         },
         {
           "q": "What shoves the rocks?",
-          "a": "The ice.",
-          "evidence": "The ice shoves the rocks, and the rocks cut trails in the wet mud."
+          "a": "The frozen film.",
+          "evidence": "The frozen film shoves the rocks, and the rocks cut trails in the wet mud."
         }
       ],
       "dictation": {
@@ -3458,7 +3458,7 @@ window.ASR_UNITS["9"] = {
             ]
           },
           {
-            "text": "The ice ___ the rocks.",
+            "text": "The frozen film ___ the rocks.",
             "answer": "shoves",
             "choices": [
               "shoves",

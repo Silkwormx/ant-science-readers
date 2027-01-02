@@ -1742,8 +1742,8 @@ window.ASR_UNITS["8"] = {
         "note": "Not used in these lessons."
       },
       "sentences": [
-        "The fungi link up with the roots of trees.",
-        "The trees give the fungi sugar.",
+        "The fungus links up with the roots of trees.",
+        "The trees give the fungus sugar.",
         "Big trees can send lunch to the saplings.",
         "Lunch can pass from root to root.",
         "It can pass in the soil.",
@@ -1752,9 +1752,9 @@ window.ASR_UNITS["8"] = {
       "passage": {
         "title": "The Fungus Network Under the Forest: What Is Proven?",
         "paragraphs": [
-          "In the soil, thin strings of fungi link up with the roots of trees. The fungi help the trees get bits from the soil. The trees give the fungi sugar.",
-          "A tale tells us that the fungi link tree to tree, and big trees can send lunch to the saplings.",
-          "But a test in 2023 said the facts are not as strong as the tale. Fungi link up with roots. It is not proven that the fungi send lunch from tree to tree.",
+          "In the soil, thin strings of fungus link up with the roots of trees. The fungus helps the trees get bits from the soil. The trees give the fungus sugar.",
+          "A tale tells us that the fungus links tree to tree, and big trees can send lunch to the saplings.",
+          "But a test in 2023 said the facts are not as strong as the tale. Fungus links up with roots. It is not proven that the fungus sends lunch from tree to tree.",
           "Lunch can pass from root to root. It can pass in the soil. Some tests hint that wet stuff can pass in the strings. This is still an open problem."
         ],
         "facts": [
@@ -1780,14 +1780,14 @@ window.ASR_UNITS["8"] = {
       },
       "questions": [
         {
-          "q": "What do the fungi link up with?",
+          "q": "What does the fungus link up with?",
           "a": "The roots of trees.",
-          "evidence": "In the soil, thin strings of fungi link up with the roots of trees."
+          "evidence": "In the soil, thin strings of fungus link up with the roots of trees."
         },
         {
-          "q": "What do the trees give the fungi?",
+          "q": "What do the trees give the fungus?",
           "a": "Sugar.",
-          "evidence": "The trees give the fungi sugar."
+          "evidence": "The trees give the fungus sugar."
         },
         {
           "q": "What did a test in 2023 say?",
@@ -1985,7 +1985,7 @@ window.ASR_UNITS["8"] = {
         ],
         "read_and_choose": [
           {
-            "text": "The fungi link up with the ___ of trees.",
+            "text": "The fungus links up with the ___ of trees.",
             "answer": "roots",
             "choices": [
               "roots",
@@ -1994,7 +1994,7 @@ window.ASR_UNITS["8"] = {
             ]
           },
           {
-            "text": "The trees give the fungi ___.",
+            "text": "The trees give the fungus ___.",
             "answer": "sugar",
             "choices": [
               "sugar",

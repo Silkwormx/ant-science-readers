@@ -2000,7 +2000,7 @@
       "topic": "Ants",
       "title": "The Ants That Store Food in Their Bodies",
       "hook": "Why would some ants swell up like grapes and hang in the nest?",
-      "hook_note": "Spoken hook with the photo. Say the fuller fact: some honeypot ant workers, called repletes, develop hugely swollen abdomens that store sugary liquid, which they share with hungry nestmates when food is scarce.",
+      "hook_note": "Spoken hook with the photo. Say the fuller fact: some honeypot ant workers, called repletes, develop hugely swollen abdomens that store sugary liquid, which they share with hungry nestmates when food is low.",
       "teaching": {
         "rule": "ew, ui, and ue say the same sound as oo in moon: new, fruit, glue.",
         "why": "Three more spellings can say the long oo sound.",
@@ -2326,8 +2326,8 @@
         "paragraphs": [
           "Some ants hang in the nest. The bellies swell up, like grapes.",
           "These ants store sweet stuff in the swollen part. They are a living store.",
-          "When food is scarce, an ant in need comes to one of them. The swollen ant gives the sweet stuff to that ant.",
-          "The nest can last when food is scarce. These ants share the stuff they stored."
+          "When food is low, an ant in need comes to one of them. The swollen ant gives the sweet stuff to that ant.",
+          "The nest can last when food is low. These ants share the stuff they stored."
         ],
         "facts": [
           {
@@ -2357,8 +2357,8 @@
         },
         {
           "q": "When does an ant in need come to one of them?",
-          "a": "When food is scarce.",
-          "evidence": "When food is scarce, an ant in need comes to one of them."
+          "a": "When food is low.",
+          "evidence": "When food is low, an ant in need comes to one of them."
         },
         {
           "q": "What does the swollen ant give?",
@@ -2579,9 +2579,9 @@
           },
           {
             "text": "When food is ___, an ant in need comes to one of them.",
-            "answer": "scarce",
+            "answer": "low",
             "choices": [
-              "scarce",
+              "low",
               "scare",
               "scarf"
             ]
