@@ -20,8 +20,7 @@ window.ASR_SCOPE = {
           "title": "The Road That Never Jams",
           "topicId": "ants",
           "lessonKey": "ep01",
-          "status": "built",
-          "draftTopic": false
+          "status": "built"
         },
         {
           "id": "1.2",
@@ -32,11 +31,10 @@ window.ASR_SCOPE = {
             "o"
           ],
           "blurb": "UFLI lessons 8 to 14. Short i, short o, then d and c.",
-          "title": "Why Your Eyes Blink All Day",
-          "topicId": "ants",
+          "title": "The Tiny Animal That Survived Open Space",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "built",
-          "draftTopic": true
+          "status": "built"
         },
         {
           "id": "1.3",
@@ -47,11 +45,10 @@ window.ASR_SCOPE = {
             "e"
           ],
           "blurb": "UFLI lessons 15 to 19, then the rest of the single consonants. Still no blends.",
-          "title": "The Fish With No Bones",
-          "topicId": "ants",
+          "title": "The Feast That Falls From Above",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "built",
-          "draftTopic": true
+          "status": "built"
         },
         {
           "id": "1.4",
@@ -64,11 +61,10 @@ window.ASR_SCOPE = {
             "zz"
           ],
           "blurb": "The FLSZ rule. After a short vowel, double f, l, s, or z.",
-          "title": "If You Get Lost, Stay Put",
-          "topicId": "ants",
+          "title": "The Wall That Fills Its Own Splits",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "built",
-          "draftTopic": true
+          "status": "built"
         }
       ]
     },
@@ -90,10 +86,11 @@ window.ASR_SCOPE = {
             "sl"
           ],
           "blurb": "bl, cl, fl, gl, pl, sl. The second sound is l.",
-          "title": null,
-          "topicId": null,
+          "title": "The Blob With No Brain That Solves a Maze",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "2.2",
@@ -109,10 +106,11 @@ window.ASR_SCOPE = {
             "tr"
           ],
           "blurb": "br, cr, dr, fr, gr, pr, tr. The second sound is r.",
-          "title": null,
-          "topicId": null,
+          "title": "The Leaf That Outweighs the Ant",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "2.3",
@@ -128,10 +126,11 @@ window.ASR_SCOPE = {
             "sw"
           ],
           "blurb": "sc, sk, sm, sn, sp, st, sw. Start with a long hiss.",
-          "title": null,
-          "topicId": null,
+          "title": "The Arm That Is Gone but Still Hurts",
+          "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "2.4",
@@ -147,10 +146,11 @@ window.ASR_SCOPE = {
             "ft"
           ],
           "blurb": "-nd, -nt, -mp, -st, -sk, -lt, -ft. Two sounds at the end.",
-          "title": null,
-          "topicId": null,
+          "title": "Frozen Solid, Heart Stopped, Still Alive",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -169,10 +169,11 @@ window.ASR_SCOPE = {
             "th"
           ],
           "blurb": "Two letters, one sound: sh, ch, and th (both th sounds).",
-          "title": "The Fish With Teeth on Its Skin",
-          "topicId": "sharks",
+          "title": "The Male That Fuses to His Mate for Life",
+          "topicId": "deep-sea",
           "lessonKey": "ep02",
-          "status": "legacy-built"
+          "status": "legacy-built",
+          "titleDraft": true
         },
         {
           "id": "3.2",
@@ -183,10 +184,11 @@ window.ASR_SCOPE = {
             "wh"
           ],
           "blurb": "ck after a short vowel. wh at the start. Then mix every digraph.",
-          "title": null,
-          "topicId": null,
+          "title": "The Computer Pulled From a Shipwreck",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -206,10 +208,11 @@ window.ASR_SCOPE = {
             "ung"
           ],
           "blurb": "UFLI glued sounds ang, ing, ong, ung.",
-          "title": null,
-          "topicId": null,
+          "title": "The Fungus That Makes an Ant Bite and Die",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "4.2",
@@ -222,10 +225,11 @@ window.ASR_SCOPE = {
             "unk"
           ],
           "blurb": "UFLI glued sounds ank, ink, onk, unk, then mix ng and nk.",
-          "title": null,
-          "topicId": null,
+          "title": "The Alarm Signal Ants Can Smell",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -246,10 +250,11 @@ window.ASR_SCOPE = {
             "e_e"
           ],
           "blurb": "UFLI silent e: a_e, i_e, o_e, u_e, e_e.",
-          "title": "How to Stay Safe in a Tornado",
-          "topicId": "tornado",
+          "title": "Eighteen Minutes With No Oxygen",
+          "topicId": "extreme-survivors",
           "lessonKey": "ep03",
-          "status": "legacy-built"
+          "status": "legacy-built",
+          "titleDraft": true
         },
         {
           "id": "5.2",
@@ -261,10 +266,11 @@ window.ASR_SCOPE = {
             "i_e"
           ],
           "blurb": "UFLI tricky silent e: have, give, come, some, love, done.",
-          "title": null,
-          "topicId": null,
+          "title": "Life With No Sunlight at All",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -282,10 +288,11 @@ window.ASR_SCOPE = {
             "s"
           ],
           "blurb": "UFLI endings -s and -es: more than one.",
-          "title": null,
-          "topicId": null,
+          "title": "The Blast That Flattened a Forest and Left No Crater",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "6.2",
@@ -295,10 +302,11 @@ window.ASR_SCOPE = {
             "ed"
           ],
           "blurb": "UFLI ending -ed: it already happened.",
-          "title": null,
-          "topicId": null,
+          "title": "The Beetle That Fires Boiling Liquid",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "6.3",
@@ -308,10 +316,11 @@ window.ASR_SCOPE = {
             "ing"
           ],
           "blurb": "UFLI ending -ing: it is happening now.",
-          "title": null,
-          "topicId": null,
+          "title": "Farming, Cutting, and Carrying Leaves",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -326,10 +335,11 @@ window.ASR_SCOPE = {
           "skill": "Compound words",
           "focus": [],
           "blurb": "UFLI compound words: two small words make one big word.",
-          "title": null,
-          "topicId": null,
+          "title": "The Hole in Your Vision You Never Notice",
+          "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "7.2",
@@ -337,10 +347,11 @@ window.ASR_SCOPE = {
           "skill": "Two closed syllables",
           "focus": [],
           "blurb": "UFLI closed syllables: chop the word in the middle.",
-          "title": null,
-          "topicId": null,
+          "title": "The Fish That Sleeps in a Cocoon of Mucus",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "7.3",
@@ -348,10 +359,11 @@ window.ASR_SCOPE = {
           "skill": "Open and closed",
           "focus": [],
           "blurb": "UFLI open syllables: the vowel says its name.",
-          "title": null,
-          "topicId": null,
+          "title": "The Shark That Can Live for Centuries",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -368,10 +380,11 @@ window.ASR_SCOPE = {
             "tch"
           ],
           "blurb": "UFLI tch: three letters, one sound, right after a short vowel.",
-          "title": null,
-          "topicId": null,
+          "title": "The Lake That Released a Deadly Cloud",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "8.2",
@@ -381,10 +394,11 @@ window.ASR_SCOPE = {
             "dge"
           ],
           "blurb": "UFLI dge: three letters, the sound j, right after a short vowel.",
-          "title": null,
-          "topicId": null,
+          "title": "The Fungus Network Under the Forest: What Is Proven?",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "8.3",
@@ -398,10 +412,11 @@ window.ASR_SCOPE = {
             "ost"
           ],
           "blurb": "UFLI long vowel patterns: the vowel says its name before these endings.",
-          "title": null,
-          "topicId": null,
+          "title": "How Ants Find the Way to Food",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -418,10 +433,11 @@ window.ASR_SCOPE = {
             "ar"
           ],
           "blurb": "UFLI r-controlled ar: the bossy r changes the a.",
-          "title": "The Pump Inside Your Chest",
-          "topicId": "heart",
+          "title": "The Rubber Hand Your Brain Adopts",
+          "topicId": "strange-brains",
           "lessonKey": "ep04",
-          "status": "legacy-built"
+          "status": "legacy-built",
+          "titleDraft": true
         },
         {
           "id": "9.2",
@@ -432,10 +448,11 @@ window.ASR_SCOPE = {
             "or"
           ],
           "blurb": "UFLI r-controlled or and ore: the bossy r changes the o.",
-          "title": null,
-          "topicId": null,
+          "title": "The Bacterium That Survives Extreme Radiation",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "9.3",
@@ -445,10 +462,11 @@ window.ASR_SCOPE = {
             "er"
           ],
           "blurb": "UFLI r-controlled er: the bossy r changes the e.",
-          "title": null,
-          "topicId": null,
+          "title": "The Fish With a See-Through Head",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "9.4",
@@ -461,10 +479,11 @@ window.ASR_SCOPE = {
             "er"
           ],
           "blurb": "UFLI r-controlled ir, ur, er, and wor: different spellings, one sound.",
-          "title": null,
-          "topicId": null,
+          "title": "The Rocks That Slide and Leave Trails",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -482,10 +501,11 @@ window.ASR_SCOPE = {
             "air"
           ],
           "blurb": "UFLI r-controlled air and are: two spellings, one sound.",
-          "title": null,
-          "topicId": null,
+          "title": "The Shrimp That Snaps and Makes a Shock Wave",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "10.2",
@@ -495,10 +515,11 @@ window.ASR_SCOPE = {
             "ear"
           ],
           "blurb": "UFLI r-controlled ear: the sound in hear.",
-          "title": null,
-          "topicId": null,
+          "title": "Why Illusions Fool You Every Time",
+          "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -516,10 +537,11 @@ window.ASR_SCOPE = {
             "ay"
           ],
           "blurb": "UFLI vowel teams ai and ay: they say the name of the letter a.",
-          "title": null,
-          "topicId": null,
+          "title": "The Trail an Ant Leaves for the Next Ant",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "11.2",
@@ -531,10 +553,11 @@ window.ASR_SCOPE = {
             "ey"
           ],
           "blurb": "UFLI vowel teams ee, ea, and ey: they say the name of the letter e.",
-          "title": "Three Hearts and Blue Blood",
-          "topicId": "octopus",
+          "title": "The Jellyfish That Can Grow Young Again",
+          "topicId": "extreme-survivors",
           "lessonKey": "ep05",
-          "status": "legacy-built"
+          "status": "legacy-built",
+          "titleDraft": true
         }
       ]
     },
@@ -552,10 +575,11 @@ window.ASR_SCOPE = {
             "oe"
           ],
           "blurb": "UFLI vowel teams oa and oe: they say the name of the letter o.",
-          "title": null,
-          "topicId": null,
+          "title": "The Squid That Eats Falling Snow",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "12.2",
@@ -565,10 +589,11 @@ window.ASR_SCOPE = {
             "ow"
           ],
           "blurb": "UFLI long o spelled ow, as in snow.",
-          "title": null,
-          "topicId": null,
+          "title": "The Gears That Tracked the Moon",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "12.3",
@@ -579,10 +604,11 @@ window.ASR_SCOPE = {
             "ie"
           ],
           "blurb": "UFLI long i spelled ie and igh: they say the name of the letter i.",
-          "title": null,
-          "topicId": null,
+          "title": "The Ant That Becomes a Launchpad for Spores",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -599,10 +625,11 @@ window.ASR_SCOPE = {
             "oo"
           ],
           "blurb": "UFLI oo and u as in book: the short oo sound.",
-          "title": null,
-          "topicId": null,
+          "title": "The Spot Where Your Eye Sees Nothing",
+          "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "13.2",
@@ -612,10 +639,11 @@ window.ASR_SCOPE = {
             "oo"
           ],
           "blurb": "UFLI oo as in moon: the long oo sound.",
-          "title": null,
-          "topicId": null,
+          "title": "The Frog Whose Eyes Turn White in Winter",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "13.3",
@@ -627,10 +655,11 @@ window.ASR_SCOPE = {
             "ue"
           ],
           "blurb": "UFLI ew, ui, and ue: they say the sound in moon.",
-          "title": null,
-          "topicId": null,
+          "title": "The Ants That Store Food in Their Bodies",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -649,10 +678,11 @@ window.ASR_SCOPE = {
             "au"
           ],
           "blurb": "UFLI aw, au, and augh: the sound in saw.",
-          "title": null,
-          "topicId": null,
+          "title": "The Lime Chunks That Heal Roman Concrete",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "14.2",
@@ -662,10 +692,11 @@ window.ASR_SCOPE = {
             "ea"
           ],
           "blurb": "UFLI ea as in bread: the short e sound.",
-          "title": null,
-          "topicId": null,
+          "title": "The Larvae Weaver Ants Use as Glue",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -683,10 +714,11 @@ window.ASR_SCOPE = {
             "oy"
           ],
           "blurb": "UFLI oi and oy: the sound in coin and boy.",
-          "title": null,
-          "topicId": null,
+          "title": "When One Sense Sets Off Another",
+          "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "15.2",
@@ -696,10 +728,11 @@ window.ASR_SCOPE = {
             "ou"
           ],
           "blurb": "UFLI ou as in out and cloud. (Not the ow team yet.)",
-          "title": null,
-          "topicId": null,
+          "title": "The Water Bear That Survived Open Space",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "15.3",
@@ -709,10 +742,11 @@ window.ASR_SCOPE = {
             "ow"
           ],
           "blurb": "UFLI ow as in cow: cow, how, down, town, owl, clown.",
-          "title": null,
-          "topicId": null,
+          "title": "The Worm That Lives on a Boiling Vent",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -730,10 +764,11 @@ window.ASR_SCOPE = {
             "ei"
           ],
           "blurb": "UFLI ei and eigh: the long A sound in vein and eight.",
-          "title": null,
-          "topicId": null,
+          "title": "Eight Times Its Own Weight",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "16.2",
@@ -743,10 +778,11 @@ window.ASR_SCOPE = {
             "ew"
           ],
           "blurb": "UFLI ew: a tricky team that can say the sound in new and the sound in few.",
-          "title": null,
-          "topicId": null,
+          "title": "The Gearwork Older Than Any Clock",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "16.3",
@@ -756,10 +792,11 @@ window.ASR_SCOPE = {
             "ough"
           ],
           "blurb": "UFLI ough: a very tricky team that can say many sounds you already know.",
-          "title": null,
-          "topicId": null,
+          "title": "The Fungus That Grows Out of an Ant's Head",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -778,10 +815,11 @@ window.ASR_SCOPE = {
             "cy"
           ],
           "blurb": "When c is followed by e, i, or y, it is soft. It says /s/, as in ice and cents.",
-          "title": null,
-          "topicId": null,
+          "title": "The Illusion That Makes a Fake Hand Feel Real",
+          "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "17.2",
@@ -814,10 +852,11 @@ window.ASR_SCOPE = {
             "wr"
           ],
           "blurb": "Some letters stay quiet at the start of a word. kn says /n/, as in knot and knee. wr says /r/, as in wrap and write.",
-          "title": null,
-          "topicId": null,
+          "title": "The Desert Pool With Only One Kind of Fish",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "18.2",
@@ -829,10 +868,11 @@ window.ASR_SCOPE = {
             "gh"
           ],
           "blurb": "Some letters stay quiet at the end of a word, or in a team. mb says /m/, as in lamb. gn says /n/, as in sign. gh can say /g/, as in ghost.",
-          "title": null,
-          "topicId": null,
+          "title": "The Bones That Feed the Deep for Decades",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -850,10 +890,11 @@ window.ASR_SCOPE = {
             "er"
           ],
           "blurb": "A suffix is a word part at the end of a word. -er compares two things, as in taller. -est compares three or more, as in tallest.",
-          "title": null,
-          "topicId": null,
+          "title": "The Workers That Run the Colony",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "19.2",
@@ -864,10 +905,11 @@ window.ASR_SCOPE = {
             "ly"
           ],
           "blurb": "-ly tells how something is done, as in slowly and softly. -ful means full of, as in helpful and careful.",
-          "title": null,
-          "topicId": null,
+          "title": "The Slime Mold That Maps the Shortest Route",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -897,10 +939,11 @@ window.ASR_SCOPE = {
             "tter"
           ],
           "blurb": "When a short word ends in one vowel and one consonant, double the last letter before -ing, -ed, -er, or -est: hop, hopping. Big, bigger.",
-          "title": null,
-          "topicId": null,
+          "title": "The Ant That Blocks the Door With Its Head",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "20.2",
@@ -913,10 +956,11 @@ window.ASR_SCOPE = {
             "er"
           ],
           "blurb": "When a word ends in a silent e, drop the e before an ending that starts with a vowel: hope, hoping. Cute, cutest.",
-          "title": null,
-          "topicId": null,
+          "title": "The Harbor Walls That Grew Stronger in Seawater",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "20.3",
@@ -930,10 +974,11 @@ window.ASR_SCOPE = {
             "ily"
           ],
           "blurb": "When a word ends in a consonant and y, change the y to i before -es, -ed, -er, -est, or -ly: happy, happiest. Cry, cried. Keep the y before -ing: crying.",
-          "title": null,
-          "topicId": null,
+          "title": "The Fungus Network: Separating Proof From Story",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -951,10 +996,11 @@ window.ASR_SCOPE = {
             "un"
           ],
           "blurb": "The prefixes un- and dis- mean not, or the opposite: lock, unlock. Agree, disagree. Cover the prefix and a real word is left.",
-          "title": null,
-          "topicId": null,
+          "title": "The Animal That Can Dry Out and Wait",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "21.2",
@@ -965,10 +1011,11 @@ window.ASR_SCOPE = {
             "re"
           ],
           "blurb": "The prefix re- means again: build, rebuild. The prefix pre- means before: heat, preheat. Cover the prefix and a real word is left.",
-          "title": null,
-          "topicId": null,
+          "title": "The Anglerfish Pair That Becomes One Body",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     },
@@ -985,10 +1032,11 @@ window.ASR_SCOPE = {
             "tion"
           ],
           "blurb": "The ending -tion says /shun/. Read the first part, then /shun/: act, action. Mo, motion. Sta, station.",
-          "title": null,
-          "topicId": null,
+          "title": "The Sensation of a Limb That Is Gone",
+          "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "22.2",
@@ -999,10 +1047,11 @@ window.ASR_SCOPE = {
             "ture"
           ],
           "blurb": "The ending -ture says /cher/. Read the first part, then /cher/: pic, picture. Na, nature. Ad, ven, adventure.",
-          "title": null,
-          "topicId": null,
+          "title": "The Structure of an Underground Nest",
+          "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         },
         {
           "id": "22.3",
@@ -1014,12 +1063,14 @@ window.ASR_SCOPE = {
             "ture"
           ],
           "blurb": "The ending -ment goes on a base word: pay, payment. Move, movement. Cover -ment and a real word is left.",
-          "title": null,
-          "topicId": null,
+          "title": "The Creature That Is Neither Squid nor Hunter",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "upcoming",
+          "titleDraft": true
         }
       ]
     }
-  ]
+  ],
+  "contentSource": "Ant Colony scope-and-sequence.json (topics and lesson titles)"
 };
