@@ -435,7 +435,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
 }
 .fact-text { margin: 0 0 4px; font-size: 0.92rem; }
-.source-link { color: var(--accent-dark); word-break: break-word; font-size: .94rem; font-weight: 600; }
+.source-link {
+  box-sizing: border-box; max-width: 100%; min-width: 0;
+  color: var(--accent-dark); white-space: normal; overflow-wrap: break-word; overflow-wrap: anywhere;
+  font-size: .94rem; font-weight: 600;
+}
 
 .q-card { padding: 14px 16px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); }
 .q-text { margin: 0 0 10px; font-weight: 700; font-size: 1.02rem; }
@@ -538,6 +542,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-family: var(--font-read); font-size: 1.15rem; font-weight: 700; cursor: pointer;
 }
 .sources-list { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+.sources-list li, .sources-list li * {
+  box-sizing: border-box; min-width: 0; max-width: 100%;
+  white-space: normal; overflow-wrap: break-word; overflow-wrap: anywhere;
+}
 
 .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 18px; }
 .sc-rec { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin: 12px 0; }

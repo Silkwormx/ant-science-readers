@@ -971,7 +971,7 @@
     const sources = Object.values(window.ASR_UNITS || {}).flatMap((u) =>
       (u.lessons || []).flatMap((l) =>
         ((l.passage && l.passage.facts) || []).filter((f) => f.source).map((f) => ({
-          title: (NAV.isTeacherMode() ? ('Lesson ' + l.id + ' · ') : '') + (f.source_name || l.title),
+          title: (NAV.isTeacherMode() ? ('Lesson ' + l.id + ' · ') : '') + window.ASR.sourceLabel(f.source_name, f.source),
           url: f.source
         }))));
     root.append(
@@ -985,8 +985,7 @@
           h('h1', { class: 'page-title' }, 'Checked Science Sources'),
           h('ul', { class: 'sources-list' },
             sources.map((s) => h('li', null,
-              h('strong', null, s.title || s.name || 'Source'),
-              s.url ? h('div', null, h('a', { class: 'source-link', href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.url)) : null
+              s.url ? h('a', { class: 'source-link', href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title || 'Source') : h('strong', null, s.title || 'Source')
             ))
           )
         )

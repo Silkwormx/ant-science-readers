@@ -22,7 +22,7 @@ MEASURE = r"""() => {
   const doc = document.scrollingElement;
   if (doc.scrollHeight > innerHeight + 1) errors.push('page height ' + doc.scrollHeight + ' > ' + innerHeight);
   if (/(^|\n)\s*(null|undefined)\s*(\n|$)/.test(document.querySelector('#app').innerText)) errors.push('literal null or undefined in UI');
-  if (doc.scrollWidth > innerWidth + 1) errors.push('page width ' + doc.scrollWidth + ' > ' + innerWidth);
+  if (doc.scrollWidth > innerWidth) errors.push('page width ' + doc.scrollWidth + ' > ' + innerWidth);
   const visible = e => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
   const lesson = document.querySelector('.lesson-focus-bar');
   let primary = null;
@@ -188,6 +188,58 @@ MEASURE = r"""() => {
 }"""
 
 
+OVERFLOW = r"""expected => {
+  const width=Math.min(innerWidth,expected || innerWidth);
+  const errors=[];
+  for(const d of new Set([document.documentElement,document.scrollingElement,document.body])) {
+    if(d && d.scrollWidth>width)
+      errors.push('horizontal overflow: '+d.tagName.toLowerCase()+' scrollWidth '+d.scrollWidth+' > '+width);
+  }
+  // Hidden pages remain in the DOM; every page is checked when it is displayed.
+  function shownHere(e,r) {
+    if(e.closest('[hidden], .visually-hidden, script, style')) return false;
+    if(e.checkVisibility && !e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})) return false;
+    const pane=e.closest('.fit-content');
+    if(pane && pane.parentElement) {
+      const v=pane.parentElement.getBoundingClientRect();
+      if(r.bottom<=v.top+0.5 || r.top>=v.bottom-0.5) return false;
+    }
+    return true;
+  }
+  const outside=[];
+  for(const e of document.body.querySelectorAll('*')) {
+    const r=e.getBoundingClientRect();
+    if(!r.width || !r.height) continue;
+    if(r.right<=width+0.5) continue;
+    if(!shownHere(e,r)) continue;
+    outside.push(e);
+  }
+  const set=new Set(outside);
+  for(const e of outside) {
+    if(set.has(e.parentElement)) continue;
+    const r=e.getBoundingClientRect();
+    const cls=typeof e.className==='string' && e.className ? '.'+e.className.trim().split(/\s+/).join('.') : '';
+    errors.push('horizontal overflow: '+e.tagName.toLowerCase()+cls+' right '+Math.round(r.right)+' > '+width+
+      ' ('+(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,70)+')');
+  }
+  // Text itself can spill out even when its containing element stays in bounds.
+  const walker=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()) {
+    const n=walker.currentNode, e=n.parentElement;
+    if(!e || !n.textContent.trim() || set.has(e)) continue;
+    const range=document.createRange();range.selectNodeContents(n);
+    const right=Math.max(0,...[...range.getClientRects()].filter(r=>r.width && r.height && shownHere(e,r)).map(r=>r.right));
+    if(right>width+0.5) {
+      let ancestor=e.parentElement, covered=false;
+      while(ancestor){if(set.has(ancestor)){covered=true;break;}ancestor=ancestor.parentElement;}
+      if(!covered) errors.push('horizontal overflow: text right '+Math.round(right)+' > '+width+
+        ' ('+n.textContent.trim().replace(/\s+/g,' ').slice(0,70)+')');
+    }
+  }
+  return [...new Set(errors)];
+}"""
+
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -241,6 +293,42 @@ def run_job(job):
                     return (""" + MEASURE + """)();
                 }""")
                 count += 1
+                d["errors"] = list(dict.fromkeys(d["errors"] + page.evaluate(OVERFLOW, width)))
+                if "sources" in name.lower():
+                    d["errors"].extend(page.evaluate("""() => {
+                      const errors=[];
+                      const expected=[];
+                      for(const u of Object.values(ASR_UNITS || {}))
+                        for(const l of u.lessons || [])
+                          for(const f of (l.passage && l.passage.facts) || [])
+                            if(f.source) expected.push(f.source);
+                      const links=[...document.querySelectorAll('.sources-list a')];
+                      if(!links.length) errors.push('Sources has no links');
+                      for(const a of links) {
+                        const text=a.textContent.trim();
+                        if(!text || text.includes('://') || text.toLowerCase().startsWith('www.'))
+                          errors.push('Sources link has no short label: '+text);
+                        if(!expected.includes(a.getAttribute('href')))
+                          errors.push('Sources link changed destination: '+a.getAttribute('href'));
+                        const r=a.getBoundingClientRect();
+                        const card=a.closest('.card');
+                        const v=a.closest('.fit-viewport');
+                        if(v) {
+                          const vr=v.getBoundingClientRect();
+                          if(r.bottom<=vr.top+0.5 || r.top>=vr.bottom-0.5) continue;
+                        }
+                        if(card && r.width && r.height) {
+                          const c=card.getBoundingClientRect();
+                          if(r.right>c.right+0.5 || r.left<c.left-0.5)
+                            errors.push('Sources link outside card: '+text);
+                          const range=document.createRange();range.selectNodeContents(a);
+                          for(const t of range.getClientRects())
+                            if(t.right>c.right+0.5 || t.left<c.left-0.5)
+                              errors.push('Sources text outside card: '+text);
+                        }
+                      }
+                      return [...new Set(errors)];
+                    }"""))
                 for e in d["errors"]:
                     fail((f"page {i+1}/{pages}: " if pages > 1 else "") + e)
 
@@ -317,6 +405,14 @@ def run_job(job):
                 page.locator(".home-panel-pager button").first.click()
                 page.get_by_role("button", name="Science sources").click()
                 check("Home science sources panel")
+                n = 1
+                while True:
+                    more = page.locator(".home-panel-pager button").last
+                    if more.is_disabled():
+                        break
+                    more.click()
+                    n += 1
+                    check(f"Home science sources panel {n}")
                 page.locator('[data-action="home-panel-back"]').click()
             else:
                 mode = "student" if kind == "student" else "teacher"

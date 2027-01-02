@@ -1286,7 +1286,7 @@
           h('span', { class: 'kicker' }, plain('Where these facts come from', 'Verified science sources')),
           p.facts.map((f) => h('div', { class: 'fact-row' },
             h('p', { class: 'fact-text' }, f.text),
-            f.source ? h('a', { class: 'source-link', href: f.source, target: '_blank', rel: 'noopener noreferrer' }, f.source_name || f.source) : null
+            f.source ? h('a', { class: 'source-link', href: f.source, target: '_blank', rel: 'noopener noreferrer' }, window.ASR.sourceLabel(f.source_name, f.source)) : null
           ))
         ) : null,
 

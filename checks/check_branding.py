@@ -87,10 +87,9 @@ def run(screenshots=None):
                     verify("help")
 
                     go("#/sources")
-                    # Check Sources content separately because this page has unrelated overflow.
+                    verify("sources")
                     source_content = page.evaluate("() => document.body.textContent + ' ' + [...document.querySelectorAll('a')].map(a=>a.getAttribute('href')).join(' ')")
                     assert not BRAND.search(source_content), f"{device} {mode}: old program name in Sources"
-                    views += 1
 
                     found = False
                     for stop in range(10):

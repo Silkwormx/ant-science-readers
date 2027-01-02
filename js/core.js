@@ -17,6 +17,16 @@
       .replace(/Island[\s_-]*Readers?(?:[’']s)?/gi, 'built on Science of Reading phonics');
   }
 
+  function sourceLabel(title, url) {
+    const text = String(title || '').trim();
+    if (text && !/^(?:https?:)?\/\//i.test(text) && !/^www\./i.test(text)) return text;
+    try {
+      return new URL(String(url || text)).hostname.replace(/^www\./i, '') || 'Source';
+    } catch (_) {
+      return 'Source';
+    }
+  }
+
   function h(tag, attrs, ...kids) {
     const el = document.createElement(tag);
     if (attrs) for (const k in attrs) {
@@ -312,7 +322,7 @@
   }
 
   window.ASR = {
-    CFG, h, $, $$, sleep, shuffle, pick, icon, ICON,
+    CFG, h, sourceLabel, $, $$, sleep, shuffle, pick, icon, ICON,
     S: () => S, save, load, resetAll, hasStarted, markStarted, touchStreak,
     recordActivity, isDone, activityStars, totalStars,
     applySettings, reduced, Snd, newScreen, speakerBtn
