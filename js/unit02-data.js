@@ -554,9 +554,9 @@ window.ASR_UNITS["2"] = {
           "evidence": "Is it lost? No."
         },
         {
-          "q": "What can the slime mold find in a maze?",
-          "a": "The shortest path.",
-          "evidence": "Spoken hook; Nature."
+          "q": "Can the blob find the spot in a maze?",
+          "a": "It can.",
+          "evidence": "Can a blob find a spot in a maze? It can."
         }
       ],
       "dictation": {
@@ -1313,9 +1313,9 @@ window.ASR_UNITS["2"] = {
           "evidence": "The ant is not big."
         },
         {
-          "q": "How heavy a leaf can some leafcutter ants carry?",
-          "a": "A leaf up to eight times the ant's body weight.",
-          "evidence": "Spoken hook; STRI."
+          "q": "Can an ant drag a big leaf?",
+          "a": "Yes. The leaf is big, but an ant can drag it.",
+          "evidence": "The leaf is big. The ant is not big. But the ant can drag the leaf, and the ant can grab it."
         }
       ],
       "dictation": {
@@ -2034,7 +2034,7 @@ window.ASR_UNITS["2"] = {
         "The hand is lost.",
         "It is still felt.",
         "It is lost.",
-        "It is not a plan.",
+        "It can still hurt.",
         "Is it still felt?"
       ],
       "passage": {
@@ -2042,7 +2042,7 @@ window.ASR_UNITS["2"] = {
         "paragraphs": [
           "A hand can get lost. If a hand is lost, is it still felt? It is.",
           "The hand is lost. But it is still felt.",
-          "Is the hand lost? It is. But it is still felt. It is not a plan.",
+          "Is the hand lost? It is. But it is still felt. It can still hurt.",
           "Is it still felt? It is. The hand is lost, but it is still felt. It is lost, and it is still felt."
         ],
         "facts": [
@@ -2055,8 +2055,8 @@ window.ASR_UNITS["2"] = {
         ],
         "teacher_note": "'Phantom' and 'arm' are not decodable here. The passage uses 'hand' and 'lost'. The word phantom limb, and the fact that many patients feel they can move it, belong in the spoken hook and the last question. 'get felt' is the decodable way to say the missing hand can still be felt.",
         "check": {
-          "word_count": 64,
-          "fk_grade": -1.29,
+          "word_count": 63,
+          "fk_grade": -1.33,
           "non_decodable": []
         }
       },
@@ -2077,9 +2077,9 @@ window.ASR_UNITS["2"] = {
           "evidence": "Is it still felt? It is."
         },
         {
-          "q": "What is a phantom limb?",
-          "a": "The feeling that a lost arm or hand is still there, and many patients feel they can move it.",
-          "evidence": "Spoken hook; Scientific American."
+          "q": "Is the lost hand still felt?",
+          "a": "Yes. The hand is lost, but it is still felt.",
+          "evidence": "The hand is lost, but it is still felt."
         }
       ],
       "dictation": {
@@ -2368,8 +2368,8 @@ window.ASR_UNITS["2"] = {
                 "type": "missing sound"
               }
             ],
-            "fact": "All six legs attach to the thorax.",
-            "fact_source": "https://onlineentomology.ifas.ufl.edu/ant-anatomy-and-morphology-diagram-and-body-parts-explained/"
+            "fact": "When an arm is amputated, a patient can continue to feel its presence vividly, a syndrome called phantom limb, and many patients feel they can move the phantom.",
+            "fact_source": "https://www.scientificamerican.com/article/its-all-done-with-mirrors/"
           }
         ]
       },
@@ -2482,19 +2482,20 @@ window.ASR_UNITS["2"] = {
       "id": "2.4",
       "unit": 2,
       "lesson": 4,
-      "skill": "Ending blends (-nd, -mp, -nt, -ft, -lt, -st)",
+      "skill": "Ending blends (-nd, -mp, -nt, -ft, -lt, -st, -sk)",
       "patterns_new": [
         "nd",
         "mp",
         "nt",
         "ft",
         "lt",
-        "st"
+        "st",
+        "sk"
       ],
       "topic": "Extreme Survivors",
       "title": "Frozen Solid, Heart Stopped, Still Alive",
       "hook": "How can a frog freeze solid, stop its heart, and live?",
-      "hook_note": "Spoken hook with the photo. Say the fuller fact: as temperatures drop below freezing, the wood frog freezes solid, with about 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives. Its liver makes glucose that keeps ice from forming inside the cells.",
+      "hook_note": "Spoken hook with the photo. Say the fuller fact: as temperatures drop below freezing, the wood frog freezes solid, with up to 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives. Its liver makes glucose that keeps ice from forming inside the cells.",
       "teaching": {
         "rule": "An ending blend is two consonants at the end of a word: nd, mp, nt, ft, lt, st. Say both sounds. In jump, you hear /m/ and /p/.",
         "why": "Each letter in an ending blend keeps its own sound. Do not drop the last sound.",
@@ -2793,12 +2794,12 @@ window.ASR_UNITS["2"] = {
         "paragraphs": [
           "A frog can jump. A frog can bend, and a frog can hop.",
           "If it is cold, the frog can stop. It can stop, and it can stand still. It is not a nap.",
-          "The frog is stiff. It can not jump, and it can not hop. But it is not at its end. It can stop, and it can still last.",
+          "The frog is stiff. It will not jump, and it will not hop. But it is not at its end. It can stop, and it can still last.",
           "Is it at its end? No. The frog can stop, and it can stand still. If it is cold, the frog can stop. It can jump, and it can hop."
         ],
         "facts": [
           {
-            "text": "As temperatures drop below freezing, the wood frog freezes solid, with about 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives.",
+            "text": "As temperatures drop below freezing, the wood frog freezes solid, with up to 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives.",
             "source": "https://www.discoverwildlife.com/animal-facts/amphibians/wood-frog-facts",
             "source_name": "Discover Wildlife, Wood frog facts",
             "checked": true
@@ -2834,9 +2835,9 @@ window.ASR_UNITS["2"] = {
           "evidence": "Is it at its end? No."
         },
         {
-          "q": "What happens to a wood frog when it freezes?",
-          "a": "About 70% of the water in its body turns to ice, and it stops breathing and its heart stops, yet it survives. Glucose helps protect its cells.",
-          "evidence": "Spoken hook; Discover Wildlife and Earth.com."
+          "q": "Is the stiff frog at its end?",
+          "a": "No. It can stop, and it can still last.",
+          "evidence": "The frog is stiff. It will not jump, and it will not hop. But it is not at its end. It can stop, and it can still last."
         }
       ],
       "dictation": {

@@ -510,7 +510,7 @@ window.ASR_UNITS["4"] = {
         "title": "The Fungus That Makes an Ant Bite and Die",
         "paragraphs": [
           "An ant can cling to a stem and hang on. But a fungus can get in the ant.",
-          "Then the ant will rush off from its nest. It will climb up a stem, and it will chomp on a leaf. It will hang on, and it can not drop off.",
+          "Then the ant will rush off from its nest. It will climb up a stem, and it will chomp on a leaf. It will hang on, and it will not drop.",
           "The fungus kills the ant. Then a long stalk can spring up from the ant. The stalk is strong, and it can drop bits on ants that pass.",
           "The ant is stuck, and the fungus can get to the next ant. It is grim, but it is a fact. The fungus uses the ant to get to the next ants."
         ],
@@ -524,8 +524,8 @@ window.ASR_UNITS["4"] = {
         ],
         "teacher_note": "'Fungus' is a topic heart word. 'Spore' and 'infect' are not used; the passage says the stalk can drop bits on ants that pass. Give the species name and the spore fact in the spoken hook.",
         "check": {
-          "word_count": 110,
-          "fk_grade": 0.65,
+          "word_count": 109,
+          "fk_grade": 0.62,
           "non_decodable": []
         }
       },
@@ -546,9 +546,9 @@ window.ASR_UNITS["4"] = {
           "evidence": "Then a long stalk can spring up from the ant."
         },
         {
-          "q": "What does the fungus do after it kills the ant?",
-          "a": "It grows out of the ant's body and releases spores that infect more ants.",
-          "evidence": "Spoken hook; National Geographic."
+          "q": "What can the stalk do?",
+          "a": "It can drop bits on ants that pass.",
+          "evidence": "The stalk is strong, and it can drop bits on ants that pass."
         }
       ],
       "dictation": {
@@ -855,7 +855,8 @@ window.ASR_UNITS["4"] = {
               }
             ],
             "note": "Adapted from spelling-games.json 'Some ants hag in the nest and store food.' Some, store, and food are not decodable yet.",
-            "fact_source": "https://www.britannica.com/animal/ant"
+            "fact_source": "https://www.britannica.com/animal/ant",
+            "fact": "Honey ant repletes hang as living honey jugs from the ceiling of the nest, to be used as a food source when fresh food is scarce."
           }
         ]
       },
@@ -1277,7 +1278,7 @@ window.ASR_UNITS["4"] = {
       "passage": {
         "title": "The Alarm Signal Ants Can Smell",
         "paragraphs": [
-          "An ant can not yell, but it can send an alarm. The alarm is a smell.",
+          "An ant has no yell, but it can send an alarm. The alarm is a smell.",
           "If an ant is at risk, it can let off a scent. The scent is strong, but it will not last long.",
           "The rest of the ants can smell it. They stop, and they turn. Lots rush in, and lots run back to the nest.",
           "An ant can warn the rest with no yell. The scent is the alarm, and the alarm will not hang on for long."
@@ -1314,9 +1315,9 @@ window.ASR_UNITS["4"] = {
           "evidence": "They stop, and they turn. Lots rush in, and lots run back to the nest."
         },
         {
-          "q": "What is an alarm pheromone like?",
-          "a": "It is highly volatile and quickly dissipates, so it warns other ants of danger and then fades.",
-          "evidence": "Spoken hook; Britannica."
+          "q": "Will the alarm hang on for long?",
+          "a": "No. The alarm will not hang on for long.",
+          "evidence": "The scent is the alarm, and the alarm will not hang on for long."
         }
       ],
       "dictation": {
@@ -1633,7 +1634,8 @@ window.ASR_UNITS["4"] = {
               }
             ],
             "note": "Adapted from spelling-games.json 'Army ants lik bodies and rest in that nest.' Army and bodies are not decodable yet. The army-ant fact stays in the teacher note only.",
-            "fact_source": "https://www.britannica.com/animal/army-ant"
+            "fact_source": "https://www.britannica.com/animal/army-ant",
+            "fact": "Army ants do not build permanent nests; they form temporary shelters called bivouacs made of their own bodies."
           }
         ]
       },

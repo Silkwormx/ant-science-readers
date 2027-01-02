@@ -543,28 +543,28 @@
     "It can last for a time with no oxygen at all.",
     "This mole rat is safe.",
     "The gas in the hole can get thin.",
-    "Most rats can not last long."
+    "Most rats will not last long."
    ],
    "passage": {
     "title": "Eighteen Minutes With No Oxygen",
     "paragraphs": [
-     "A mole rat can hide in a hole. The gas in the hole can get thin. Most rats can not last long if that gas is thin. But this mole rat can.",
+     "A mole rat can hide in a hole. The gas in the hole can get thin. Most rats will not last long if that gas is thin. But this mole rat can.",
      "It is safe when oxygen is low. It can last for a time with no oxygen at all.",
-     "When oxygen is gone, it can switch. It can use a plant snack and still last.",
+     "When oxygen is gone, it can switch. It can use sap from a plant and still last.",
      "This mole rat is safe in a place that can kill most rats."
     ],
     "facts": [
      {
-      "text": "Naked mole-rats can tolerate hours of very low oxygen and survive up to 18 minutes with no oxygen, and they can switch to using fructose, a plant sugar, as fuel.",
+      "text": "Naked mole-rats can survive up to 18 minutes with no oxygen, and they can switch to using fructose, a plant sugar, as fuel.",
       "source": "https://www.livescience.com/58765-naked-mole-rats-survive-without-oxygen.html",
       "source_name": "Live Science, How Naked Mole Rats Can Survive Without Oxygen for 18 Minutes",
       "checked": true
      }
     ],
-    "teacher_note": "'Oxygen' is a topic heart word. The passage cannot say 18 minutes, fructose, or naked, because those use later patterns or number words. 'Plant snack' stands in for the plant sugar fructose. Give the 18 minutes and fructose in the spoken hook. 'live' is a tricky silent-e word taught in 5.2, so this passage uses 'last' instead.",
+    "teacher_note": "'Oxygen' is a topic heart word. The passage cannot say 18 minutes, fructose, or naked, because those use later patterns or number words. 'Sap from a plant' stands in for the plant sugar fructose. Give the 18 minutes and fructose in the spoken hook. 'live' is a tricky silent-e word taught in 5.2, so this passage uses 'last' instead.",
     "check": {
-     "word_count": 79,
-     "fk_grade": 0.53,
+     "word_count": 80,
+     "fk_grade": 0.56,
      "non_decodable": []
     }
    },
@@ -581,13 +581,13 @@
     },
     {
      "q": "What can it use when oxygen is gone?",
-     "a": "A plant snack.",
-     "evidence": "It can use a plant snack and still last."
+     "a": "Sap from a plant.",
+     "evidence": "It can use sap from a plant and still last."
     },
     {
-     "q": "How long can a naked mole-rat live with no oxygen?",
-     "a": "Up to 18 minutes, with no lasting effects. It can switch to fructose, a plant sugar.",
-     "evidence": "Spoken hook; Live Science."
+     "q": "Can this mole rat last with no oxygen at all?",
+     "a": "Yes. It can last for a time with no oxygen at all.",
+     "evidence": "It can last for a time with no oxygen at all."
     }
    ],
    "dictation": {
@@ -924,7 +924,8 @@
        }
       ],
       "note": "Adapted from spelling-games.json 'Ants mak fungus gardens.' gardens is not decodable yet.",
-      "fact_source": "https://www.britannica.com/animal/leafcutter-ant"
+      "fact_source": "https://www.britannica.com/animal/leafcutter-ant",
+      "fact": "Leafcutter ants cultivate subterranean fungus gardens on the chewed leaves, which they feed on."
      }
     ]
    },
@@ -1369,7 +1370,7 @@
    },
    "sentences": [
     "Life can live in the dark.",
-    "Hot mud and hot wet stuff come up from cracks.",
+    "Hot mud and hot gas come up from cracks.",
     "These spots have a name: vents.",
     "Those specks give lunch to crabs and clams.",
     "Some have no sun.",
@@ -1378,8 +1379,8 @@
    "passage": {
     "title": "Life With No Sunlight at All",
     "paragraphs": [
-     "Far down, the sun can not shine. But life can live in the dark.",
-     "Hot mud and hot wet stuff come up from cracks. These spots have a name: vents.",
+     "Far down, the sun will not shine. But life can live in the dark.",
+     "Hot mud and hot gas come up from cracks. These spots have a name: vents.",
      "Small specks of life use the stuff in the vents. They can live with no sun.",
      "Those specks give lunch to crabs and clams. Tube worms live at the vents. Fish can live at the vents as well.",
      "Life can live with no sun at all. The vents give lunch in the dark."
@@ -1392,10 +1393,10 @@
       "checked": true
      }
     ],
-    "teacher_note": "'Microbes', 'chemicals', 'chemosynthesis', 'sunlight', and 'energy' are not decodable yet. The passage says 'small specks of life' and 'hot wet stuff'. 'Lunch' stands in for food, because food is a vowel team. Give the words microbes and chemosynthesis in the spoken hook. A line saying tubeworms have no mouth was left out because that detail was not on the NOAA page checked.",
+    "teacher_note": "'Microbes', 'chemicals', 'chemosynthesis', 'sunlight', and 'energy' are not decodable yet. The passage says 'small specks of life' and 'hot gas'. 'Lunch' stands in for food, because food is a vowel team. Give the words microbes and chemosynthesis in the spoken hook. A line saying tubeworms have no mouth was left out because that detail was not on the NOAA page checked.",
     "check": {
-     "word_count": 83,
-     "fk_grade": -0.85,
+     "word_count": 82,
+     "fk_grade": -0.88,
      "non_decodable": []
     }
    },
@@ -1407,8 +1408,8 @@
     },
     {
      "q": "What comes up from cracks?",
-     "a": "Hot mud and hot wet stuff.",
-     "evidence": "Hot mud and hot wet stuff come up from cracks."
+     "a": "Hot mud and hot gas.",
+     "evidence": "Hot mud and hot gas come up from cracks."
     },
     {
      "q": "What do the small specks give to crabs and clams?",
@@ -1416,9 +1417,9 @@
      "evidence": "Those specks give lunch to crabs and clams."
     },
     {
-     "q": "How do vent microbes get energy?",
-     "a": "They use chemicals from the vent, not sunlight. That process is chemosynthesis.",
-     "evidence": "Spoken hook; NOAA."
+     "q": "Can life live with no sun at all?",
+     "a": "Yes. Life can live with no sun at all.",
+     "evidence": "Life can live with no sun at all."
     }
    ],
    "dictation": {
@@ -1630,7 +1631,7 @@
       ]
      },
      {
-      "text": "Hot wet stuff ___ up from cracks.",
+      "text": "Hot gas ___ up from cracks.",
       "answer": "come",
       "choices": [
        "come",
@@ -1743,7 +1744,7 @@
     {
      "kind": "bright",
      "use": "Hook / Stop 1",
-     "prompt": "Bright photoreal photograph of a rocky seafloor model-like real vent chimney in clear water with sunlight from above, crabs and clams nearby, vivid natural colors, no text, no letters."
+     "prompt": "Bright photoreal photograph of a rocky seafloor vent chimney in clear water with sunlight from above, crabs and clams nearby, vivid natural colors, no text, no letters."
     },
     {
      "kind": "bright",

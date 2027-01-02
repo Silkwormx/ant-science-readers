@@ -154,7 +154,7 @@
   {
    "n": 2,
    "name": "Blends",
-   "patterns": "bl st tr -nd -mp",
+   "patterns": "bl st tr -nd -mp -sk",
    "outcome": "Reads words with l-, r-, and s-blends and ending blends without dropping a sound.",
    "splitNote": "Real split from Island Readers data_u123: 2.1 l-blends · 2.2 r-blends · 2.3 s-blends · 2.4 Ending blends.",
    "lessons": [
@@ -239,7 +239,7 @@
     },
     {
      "id": "2.4",
-     "patterns": "Ending blends (-nd, -mp, -nt, -ft, -lt, -st)",
+     "patterns": "Ending blends (-nd, -mp, -nt, -ft, -lt, -st, -sk)",
      "topic": "Extreme Survivors",
      "title": "Frozen Solid, Heart Stopped, Still Alive",
      "hook": "How can a frog freeze solid, stop its heart, and live?",
@@ -256,7 +256,7 @@
      ],
      "facts": [
       {
-       "text": "As temperatures drop below freezing, the wood frog freezes solid, with about 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives.",
+       "text": "As temperatures drop below freezing, the wood frog freezes solid, with up to 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives.",
        "source": "https://www.discoverwildlife.com/animal-facts/amphibians/wood-frog-facts"
       },
       {
@@ -422,7 +422,7 @@
      ],
      "facts": [
       {
-       "text": "Naked mole-rats can tolerate hours of very low oxygen and survive up to 18 minutes with no oxygen, and they can switch to using fructose, a plant sugar, as fuel.",
+       "text": "Naked mole-rats can survive up to 18 minutes with no oxygen, and they can switch to using fructose, a plant sugar, as fuel.",
        "source": "https://www.livescience.com/58765-naked-mole-rats-survive-without-oxygen.html"
       }
      ],
@@ -487,7 +487,7 @@
        "source": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "Tunguska"
     },
     {
@@ -513,7 +513,7 @@
        "source": "https://www.nationalgeographic.com/science/article/how-this-beetle-creates-500-explosions-per-second-in-its-bum"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "bombardier beetle"
     },
     {
@@ -539,7 +539,7 @@
        "source": "https://www.britannica.com/animal/leafcutter-ant"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "leafcutter farming"
     }
    ]
@@ -574,7 +574,7 @@
        "source": "https://www.britannica.com/science/blind-spot"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "blind spot"
     },
     {
@@ -600,7 +600,7 @@
        "source": "https://www.the-scientist.com/lungfish-cocoons-are-alive-sort-of-69437"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "lungfish cocoon"
     },
     {
@@ -626,7 +626,7 @@
        "source": "https://www.science.org/doi/10.1126/science.aaf1703"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "Greenland shark lifespan"
     }
    ]
@@ -661,7 +661,7 @@
        "source": "https://volcanoes.sdsu.edu/Nyos.html"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "Lake Nyos"
     },
     {
@@ -687,7 +687,7 @@
        "source": "https://www.scientificamerican.com/article/do-trees-support-each-other-through-a-network-of-fungi/"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "mycorrhizal networks"
     },
     {
@@ -714,7 +714,7 @@
        "source": "https://www.britannica.com/animal/ant"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "ant trail pheromone"
     }
    ]

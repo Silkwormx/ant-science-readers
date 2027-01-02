@@ -520,17 +520,17 @@
     "This fish is odd.",
     "It is an anglerfish.",
     "The small fish can grip on.",
-    "Its skin can mesh with the big fish.",
-    "It can not swim off.",
+    "Its skin can grip the big fish.",
+    "It will not swim off.",
     "The big fish can hunt."
    ],
    "passage": {
     "title": "The Male That Fuses to His Mate for Life",
     "paragraphs": [
      "A fish can swim, and a fish can hunt. But this fish is odd. It is an anglerfish.",
-     "The small fish must find a big fish. If it can, it will grip on. Then its skin can mesh with the big fish.",
-     "It can not swim off. It is with the big fish. The big fish can hunt, and the small fish can get fed from it.",
-     "This is an odd fish. The small fish and the big fish can mesh, and then both fish can act as if it is just a fish. It is a fact, but it is odd."
+     "The small fish must find a big fish. If it can, it will grip on. Then its skin can grip the big fish.",
+     "It will not swim off. It is with the big fish. The big fish can hunt, and the small fish can get fed from it.",
+     "This is an odd fish. The small fish and the big fish can grip, and then both fish can act as if it is just a fish. It is a fact, but it is odd."
     ],
     "facts": [
      {
@@ -540,10 +540,10 @@
       "checked": true
      }
     ],
-    "teacher_note": "'Anglerfish' is a topic heart word because ng is taught in Unit 4. 'Male', 'female', and 'fuse' use silent e, taught in Unit 5, so the passage says 'the small fish' and 'the big fish' and 'mesh'. Give the immune-system fact in the spoken hook and the last question.",
+    "teacher_note": "'Anglerfish' is a topic heart word because ng is taught in Unit 4. 'Male', 'female', and 'fuse' use silent e, taught in Unit 5, so the passage says 'the small fish' and 'the big fish' and 'grip'. Give the immune-system fact in the spoken hook and the last question.",
     "check": {
-     "word_count": 102,
-     "fk_grade": -0.24,
+     "word_count": 101,
+     "fk_grade": -0.27,
      "non_decodable": []
     }
    },
@@ -560,13 +560,13 @@
     },
     {
      "q": "Can the small fish swim off?",
-     "a": "No. It can not swim off.",
-     "evidence": "It can not swim off."
+     "a": "No. It will not swim off.",
+     "evidence": "It will not swim off."
     },
     {
-     "q": "What happens when the male fuses with the female?",
-     "a": "They share a respiratory and digestive system, and the male stays for life. These anglerfish lost a key part of the immune system, so the bodies can join.",
-     "evidence": "Spoken hook; WIRED."
+     "q": "Can the small fish get fed from the big fish?",
+     "a": "Yes. The small fish can get fed from it.",
+     "evidence": "The big fish can hunt, and the small fish can get fed from it."
     }
    ],
    "dictation": {
@@ -786,12 +786,12 @@
       ]
      },
      {
-      "text": "Its skin can ___ with the big fish.",
-      "answer": "mesh",
+      "text": "Its skin can ___ the big fish.",
+      "answer": "grip",
       "choices": [
-       "mesh",
-       "mess",
-       "mash"
+       "grip",
+       "grin",
+       "grit"
       ]
      },
      {
@@ -871,7 +871,7 @@
     {
      "kind": "bright",
      "use": "Hook / Stop 1",
-     "prompt": "Bright, sunny photoreal underwater photograph of a deep-sea anglerfish model-like real specimen in clear blue water near the surface light, realistic teeth and lure, vivid natural colors, no text, no letters."
+     "prompt": "Bright, sunny photoreal underwater photograph of a deep-sea anglerfish, a real specimen in clear blue water near the surface light, realistic teeth and lure, vivid natural colors, no text, no letters."
     },
     {
      "kind": "bright",
@@ -1269,13 +1269,13 @@
     "It is a mechanism.",
     "Which stuff can it track?",
     "It can track the path of the moon.",
-    "It can check when the sun will get shut from us."
+    "It can check when the sun will get dark."
    ],
    "passage": {
     "title": "The Computer Pulled From a Shipwreck",
     "paragraphs": [
      "When a ship went down, it left a lump in the wreck. The lump is black, and it is not just a rock. It is a mechanism.",
-     "Which stuff can it track? It can track the path of the moon. It can track the sun. It can check when the sun or the moon will get shut from us.",
+     "Which stuff can it track? It can track the path of the moon. It can track the sun. It can check when the sun or the moon will get dark.",
      "The lump has a lot of cogs in it. When a shaft is spun, the cogs turn, and a disk can shift.",
      "It is a lump from a wreck, but it can tell when the sun will shift. That is a shock. It is old, but it is rich with skill."
     ],
@@ -1293,10 +1293,10 @@
       "checked": true
      }
     ],
-    "teacher_note": "'Mechanism' and 'moon' are topic heart words. 'Antikythera', 'gear', 'eclipse', and 'bronze' are not decodable yet; the passage says 'mechanism', 'cogs', and 'the sun or the moon will get shut from us' for an eclipse. Give the name Antikythera and the 30 gear wheels in the spoken hook.",
+    "teacher_note": "'Mechanism' and 'moon' are topic heart words. 'Antikythera', 'gear', 'eclipse', and 'bronze' are not decodable yet; the passage says 'mechanism', 'cogs', and 'the sun or the moon will get dark' for an eclipse. Give the name Antikythera and the 30 gear wheels in the spoken hook.",
     "check": {
-     "word_count": 110,
-     "fk_grade": 0.11,
+     "word_count": 108,
+     "fk_grade": 0.05,
      "non_decodable": []
     }
    },
@@ -1317,9 +1317,9 @@
      "evidence": "The lump has a lot of cogs in it."
     },
     {
-     "q": "What was the Antikythera mechanism?",
-     "a": "A Greek geared device that tracked the Moon and a calendar and predicted eclipses. It had 30 gear wheels.",
-     "evidence": "Spoken hook; Nature and Britannica."
+     "q": "What can the lump tell?",
+     "a": "When the sun will shift.",
+     "evidence": "It is a lump from a wreck, but it can tell when the sun will shift."
     }
    ],
    "dictation": {
