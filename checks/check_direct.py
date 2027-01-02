@@ -242,12 +242,12 @@ def run():
                             expect(page.locator(".rule-text, .rule-why, .direct-teacher")).to_have_count(0)
                             expect(page.locator(".direct-caption")).to_have_text(d["caption"])
                             assert page.locator(".direct-glyph").all_text_contents()==plan["display"]
-                            expected_intro=plan["caption"] + ([] if any("/ph_" in x for x in plan["caption"]) else plan["sounds"])
+                            expected_intro=plan["caption"] + ([] if any("/ph_" in x or x.startswith("audio/sounds/") for x in plan["caption"]) else plan["sounds"])
                             page.evaluate("window.__requests=[]")
                             page.locator('[data-action="hear-again"]').click()
                             assert requested()==expected_intro[:1], (lid,requested(),expected_intro)
                             for src in plan["sounds"]:
-                                assert re.fullmatch(r"audio/ph_[a-z]+\.mp3",src) and (ROOT/src).is_file(),src
+                                assert re.fullmatch(r"audio/(?:ph_[a-z]+|sounds/(?:phonemes|snd)/[a-z_]+)\.mp3",src) and (ROOT/src).is_file(),src
                             for src in plan["caption"]:
                                 assert (ROOT/src).is_file(),src
                             if plan.get("image"):

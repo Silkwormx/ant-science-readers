@@ -6,11 +6,11 @@
         "a"
       ],
       "sounds": [
-        "audio/ph_a.mp3"
+        "audio/sounds/phonemes/a.mp3"
       ],
       "caption": [
         "audio/u1_1_direct_0.mp3",
-        "audio/ph_a.mp3",
+        "audio/sounds/phonemes/a.mp3",
         "audio/u1_1_direct_2.mp3"
       ]
     },
@@ -21,14 +21,14 @@
         "o"
       ],
       "sounds": [
-        "audio/ph_i.mp3",
-        "audio/ph_o.mp3"
+        "audio/sounds/phonemes/i.mp3",
+        "audio/sounds/phonemes/o.mp3"
       ],
       "caption": [
         "audio/u1_2_direct_0.mp3",
-        "audio/ph_i.mp3",
+        "audio/sounds/phonemes/i.mp3",
         "audio/u1_2_direct_2.mp3",
-        "audio/ph_o.mp3",
+        "audio/sounds/phonemes/o.mp3",
         "audio/u1_2_direct_4.mp3"
       ]
     },
@@ -39,14 +39,14 @@
         "e"
       ],
       "sounds": [
-        "audio/ph_u.mp3",
-        "audio/ph_e.mp3"
+        "audio/sounds/phonemes/u.mp3",
+        "audio/sounds/phonemes/e.mp3"
       ],
       "caption": [
         "audio/u1_3_direct_0.mp3",
-        "audio/ph_u.mp3",
+        "audio/sounds/phonemes/u.mp3",
         "audio/u1_3_direct_2.mp3",
-        "audio/ph_e.mp3",
+        "audio/sounds/phonemes/e.mp3",
         "audio/u1_3_direct_4.mp3"
       ]
     },
@@ -58,9 +58,9 @@
         "ss"
       ],
       "sounds": [
-        "audio/ph_ll.mp3",
-        "audio/ph_ff.mp3",
-        "audio/ph_ss.mp3"
+        "audio/sounds/phonemes/l.mp3",
+        "audio/sounds/phonemes/f.mp3",
+        "audio/sounds/phonemes/s.mp3"
       ],
       "caption": [
         "audio/u1_4_direct.mp3"
@@ -76,8 +76,8 @@
         "cl"
       ],
       "sounds": [
-        "audio/ph_b.mp3",
-        "audio/ph_l.mp3"
+        "audio/sounds/phonemes/b.mp3",
+        "audio/sounds/phonemes/l.mp3"
       ],
       "caption": [
         "audio/u2_1_direct.mp3"
@@ -92,8 +92,8 @@
         "tr"
       ],
       "sounds": [
-        "audio/ph_c.mp3",
-        "audio/ph_r.mp3"
+        "audio/sounds/phonemes/c.mp3",
+        "audio/sounds/phonemes/r.mp3"
       ],
       "caption": [
         "audio/u2_2_direct.mp3"
@@ -109,8 +109,8 @@
         "sk"
       ],
       "sounds": [
-        "audio/ph_s.mp3",
-        "audio/ph_t.mp3"
+        "audio/sounds/phonemes/s.mp3",
+        "audio/sounds/phonemes/t.mp3"
       ],
       "caption": [
         "audio/u2_3_direct.mp3"
@@ -126,8 +126,8 @@
         "nt"
       ],
       "sounds": [
-        "audio/ph_m.mp3",
-        "audio/ph_p.mp3"
+        "audio/sounds/phonemes/m.mp3",
+        "audio/sounds/phonemes/p.mp3"
       ],
       "caption": [
         "audio/u2_4_direct.mp3"
@@ -142,7 +142,7 @@
       ],
       "sounds": [
         "audio/ph_sh.mp3",
-        "audio/ph_ch.mp3",
+        "audio/sounds/snd/ch.mp3",
         "audio/ph_th.mp3"
       ],
       "caption": [
@@ -161,9 +161,9 @@
       ],
       "caption": [
         "audio/u3_2_direct_0.mp3",
-        "audio/ph_k.mp3",
+        "audio/sounds/phonemes/k.mp3",
         "audio/u3_2_direct_2.mp3",
-        "audio/ph_w.mp3",
+        "audio/sounds/phonemes/w.mp3",
         "audio/u3_2_direct_4.mp3"
       ]
     },
@@ -205,7 +205,11 @@
         "o_e",
         "u_e"
       ],
-      "sounds": [],
+      "sounds": [
+        "audio/sounds/snd/long_a.mp3",
+        "audio/sounds/snd/long_i.mp3",
+        "audio/sounds/snd/long_o.mp3"
+      ],
       "caption": [
         "audio/u5_1_direct.mp3"
       ]
@@ -229,7 +233,7 @@
         "es"
       ],
       "sounds": [
-        "audio/ph_s.mp3",
+        "audio/sounds/phonemes/s.mp3",
         "audio/ph_es.mp3"
       ],
       "caption": [
@@ -298,11 +302,11 @@
         "tch"
       ],
       "sounds": [
-        "audio/ph_tch.mp3"
+        "audio/sounds/snd/ch.mp3"
       ],
       "caption": [
         "audio/u8_1_direct_0.mp3",
-        "audio/ph_ch.mp3",
+        "audio/sounds/snd/ch.mp3",
         "audio/u8_1_direct_2.mp3"
       ]
     },
@@ -312,11 +316,11 @@
         "dge"
       ],
       "sounds": [
-        "audio/ph_dge.mp3"
+        "audio/sounds/phonemes/j.mp3"
       ],
       "caption": [
         "audio/u8_2_direct_0.mp3",
-        "audio/ph_j.mp3",
+        "audio/sounds/phonemes/j.mp3",
         "audio/u8_2_direct_2.mp3"
       ]
     },
@@ -329,7 +333,13 @@
         "olt",
         "ost"
       ],
-      "sounds": [],
+      "sounds": [
+        "audio/sounds/snd/ild.mp3",
+        "audio/sounds/snd/old.mp3",
+        "audio/sounds/snd/ind.mp3",
+        "audio/sounds/snd/olt.mp3",
+        "audio/sounds/snd/ost.mp3"
+      ],
       "caption": [
         "audio/u8_3_direct.mp3"
       ]
@@ -340,11 +350,11 @@
         "ar"
       ],
       "sounds": [
-        "audio/ph_ar.mp3"
+        "audio/sounds/snd/ar.mp3"
       ],
       "caption": [
         "audio/u9_1_direct_0.mp3",
-        "audio/ph_ar.mp3",
+        "audio/sounds/snd/ar.mp3",
         "audio/u9_1_direct_2.mp3"
       ]
     },
@@ -355,13 +365,13 @@
         "ore"
       ],
       "sounds": [
-        "audio/ph_or.mp3"
+        "audio/sounds/snd/or.mp3"
       ],
       "caption": [
         "audio/u9_2_direct_0.mp3",
-        "audio/ph_or.mp3",
+        "audio/sounds/snd/or.mp3",
         "audio/u9_2_direct_2.mp3",
-        "audio/ph_or.mp3",
+        "audio/sounds/snd/or.mp3",
         "audio/u9_2_direct_4.mp3"
       ]
     },
@@ -371,11 +381,11 @@
         "er"
       ],
       "sounds": [
-        "audio/ph_er.mp3"
+        "audio/sounds/snd/er.mp3"
       ],
       "caption": [
         "audio/u9_3_direct_0.mp3",
-        "audio/ph_er.mp3",
+        "audio/sounds/snd/er.mp3",
         "audio/u9_3_direct_2.mp3"
       ]
     },
@@ -387,13 +397,11 @@
         "er"
       ],
       "sounds": [
-        "audio/ph_ir.mp3",
-        "audio/ph_ur.mp3",
-        "audio/ph_er.mp3"
+        "audio/sounds/snd/er.mp3"
       ],
       "caption": [
         "audio/u9_4_direct_0.mp3",
-        "audio/ph_er.mp3",
+        "audio/sounds/snd/er.mp3",
         "audio/u9_4_direct_2.mp3"
       ]
     },
@@ -404,12 +412,11 @@
         "are"
       ],
       "sounds": [
-        "audio/ph_air.mp3",
-        "audio/ph_are.mp3"
+        "audio/sounds/snd/air.mp3"
       ],
       "caption": [
         "audio/u10_1_direct_0.mp3",
-        "audio/ph_air.mp3",
+        "audio/sounds/snd/air.mp3",
         "audio/u10_1_direct_2.mp3"
       ]
     },
@@ -419,11 +426,11 @@
         "ear"
       ],
       "sounds": [
-        "audio/ph_ear.mp3"
+        "audio/sounds/snd/ear.mp3"
       ],
       "caption": [
         "audio/u10_2_direct_0.mp3",
-        "audio/ph_ear.mp3",
+        "audio/sounds/snd/ear.mp3",
         "audio/u10_2_direct_2.mp3"
       ]
     },
@@ -434,8 +441,7 @@
         "ay"
       ],
       "sounds": [
-        "audio/ph_ai.mp3",
-        "audio/ph_ay.mp3"
+        "audio/sounds/snd/long_a.mp3"
       ],
       "caption": [
         "audio/u11_1_direct.mp3"
@@ -449,9 +455,7 @@
         "ey"
       ],
       "sounds": [
-        "audio/ph_ee.mp3",
-        "audio/ph_ea.mp3",
-        "audio/ph_ey.mp3"
+        "audio/sounds/snd/long_e.mp3"
       ],
       "caption": [
         "audio/u11_2_direct.mp3"
@@ -464,8 +468,7 @@
         "oe"
       ],
       "sounds": [
-        "audio/ph_oa.mp3",
-        "audio/ph_oe.mp3"
+        "audio/sounds/snd/long_o.mp3"
       ],
       "caption": [
         "audio/u12_1_direct.mp3"
@@ -477,7 +480,7 @@
         "ow"
       ],
       "sounds": [
-        "audio/ph_ow.mp3"
+        "audio/sounds/snd/long_o.mp3"
       ],
       "caption": [
         "audio/u12_2_direct.mp3"
@@ -490,8 +493,7 @@
         "ie"
       ],
       "sounds": [
-        "audio/ph_igh.mp3",
-        "audio/ph_ie.mp3"
+        "audio/sounds/snd/long_i.mp3"
       ],
       "caption": [
         "audio/u12_3_direct.mp3"
@@ -502,9 +504,12 @@
       "display": [
         "oo"
       ],
-      "sounds": [],
+      "sounds": [
+        "audio/sounds/snd/oo_short.mp3"
+      ],
       "caption": [
         "audio/u13_1_direct_0.mp3",
+        "audio/sounds/snd/oo_short.mp3",
         "audio/u13_1_direct_2.mp3"
       ]
     },
@@ -514,7 +519,7 @@
         "oo"
       ],
       "sounds": [
-        "audio/ph_oo.mp3"
+        "audio/sounds/snd/oo_long.mp3"
       ],
       "caption": [
         "audio/u13_2_direct.mp3"
@@ -528,13 +533,11 @@
         "ew"
       ],
       "sounds": [
-        "audio/ph_ui.mp3",
-        "audio/ph_ue.mp3",
-        "audio/ph_ew.mp3"
+        "audio/sounds/snd/oo_long.mp3"
       ],
       "caption": [
         "audio/u13_3_direct_0.mp3",
-        "audio/ph_oo.mp3",
+        "audio/sounds/snd/oo_long.mp3",
         "audio/u13_3_direct_2.mp3"
       ]
     },
@@ -546,13 +549,11 @@
         "augh"
       ],
       "sounds": [
-        "audio/ph_aw.mp3",
-        "audio/ph_au.mp3",
-        "audio/ph_augh.mp3"
+        "audio/sounds/snd/aw.mp3"
       ],
       "caption": [
         "audio/u14_1_direct_0.mp3",
-        "audio/ph_aw.mp3",
+        "audio/sounds/snd/aw.mp3",
         "audio/u14_1_direct_2.mp3"
       ]
     },
@@ -562,7 +563,7 @@
         "ea"
       ],
       "sounds": [
-        "audio/ph_e.mp3"
+        "audio/sounds/snd/short_e.mp3"
       ],
       "caption": [
         "audio/u14_2_direct.mp3"
@@ -575,12 +576,11 @@
         "oy"
       ],
       "sounds": [
-        "audio/ph_oi.mp3",
-        "audio/ph_oy.mp3"
+        "audio/sounds/snd/oi.mp3"
       ],
       "caption": [
         "audio/u15_1_direct_0.mp3",
-        "audio/ph_oi.mp3",
+        "audio/sounds/snd/oi.mp3",
         "audio/u15_1_direct_2.mp3"
       ]
     },
@@ -590,11 +590,11 @@
         "ou"
       ],
       "sounds": [
-        "audio/ph_ou.mp3"
+        "audio/sounds/snd/ow.mp3"
       ],
       "caption": [
         "audio/u15_2_direct_0.mp3",
-        "audio/ph_ou.mp3",
+        "audio/sounds/snd/ow.mp3",
         "audio/u15_2_direct_2.mp3"
       ]
     },
@@ -604,11 +604,11 @@
         "ow"
       ],
       "sounds": [
-        "audio/ph_ou.mp3"
+        "audio/sounds/snd/ow.mp3"
       ],
       "caption": [
         "audio/u15_3_direct_0.mp3",
-        "audio/ph_ou.mp3",
+        "audio/sounds/snd/ow.mp3",
         "audio/u15_3_direct_2.mp3"
       ]
     },
@@ -619,8 +619,7 @@
         "eigh"
       ],
       "sounds": [
-        "audio/ph_ei.mp3",
-        "audio/ph_eigh.mp3"
+        "audio/sounds/snd/long_a.mp3"
       ],
       "caption": [
         "audio/u16_1_direct.mp3"
@@ -632,11 +631,11 @@
         "ew"
       ],
       "sounds": [
-        "audio/ph_ew.mp3"
+        "audio/sounds/snd/oo_long.mp3"
       ],
       "caption": [
         "audio/u16_2_direct_0.mp3",
-        "audio/ph_oo.mp3",
+        "audio/sounds/snd/oo_long.mp3",
         "audio/u16_2_direct_2.mp3"
       ]
     },
@@ -658,11 +657,11 @@
         "c"
       ],
       "sounds": [
-        "audio/ph_s.mp3"
+        "audio/sounds/phonemes/s.mp3"
       ],
       "caption": [
         "audio/u17_1_direct_0.mp3",
-        "audio/ph_s.mp3",
+        "audio/sounds/phonemes/s.mp3",
         "audio/u17_1_direct_2.mp3"
       ]
     },
@@ -672,11 +671,11 @@
         "g"
       ],
       "sounds": [
-        "audio/ph_j.mp3"
+        "audio/sounds/phonemes/j.mp3"
       ],
       "caption": [
         "audio/u17_2_direct_0.mp3",
-        "audio/ph_j.mp3",
+        "audio/sounds/phonemes/j.mp3",
         "audio/u17_2_direct_2.mp3"
       ]
     },
@@ -704,7 +703,7 @@
       "sounds": [
         "audio/ph_mb.mp3",
         "audio/ph_gn.mp3",
-        "audio/ph_igh.mp3"
+        "audio/sounds/snd/long_i.mp3"
       ],
       "caption": [
         "audio/u18_2_direct.mp3"
@@ -717,7 +716,7 @@
         "est"
       ],
       "sounds": [
-        "audio/ph_er.mp3",
+        "audio/sounds/snd/er.mp3",
         "audio/ph_est.mp3"
       ],
       "caption": [

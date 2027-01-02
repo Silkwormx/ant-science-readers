@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Direct Instruction audio. Isolated sounds reuse existing audio/ph_*.mp3 clips.
+"""Generate Direct Instruction audio. Isolated sounds use the mapping in js/sound-map.js.
 Run: python3 scripts/build-direct-audio.py [--check]
 """
 import asyncio
@@ -18,20 +18,32 @@ def norm(w):
     return re.sub(r"[^a-z]", "", str(w or "").lower())
 
 
+def load_sound_map():
+    text = (ROOT / "js/sound-map.js").read_text(encoding="utf-8")
+    return json.loads(text.split("/* SOUND-MAP-BEGIN */", 1)[1].split("/* SOUND-MAP-END */", 1)[0])
+
+
+SOUND_MAP = load_sound_map()
+
+
 def available():
-    return {p.stem[3:] for p in (ROOT / "audio").glob("ph_*.mp3")}
+    return set(SOUND_MAP["defaults"])
+
+
+def sound_file(key):
+    return SOUND_MAP["defaults"][key]
 
 
 # Existing clips that better match a spelling with another sound in this lesson.
 CONTEXT = {
-    "13.1": {"oo": None},  # The existing ph_oo clip is the long oo in "food".
-    "14.2": {"ea": "e"},
+    "13.1": {"oo": "oo_short"},
+    "14.2": {"ea": "short_e"},
     "15.3": {"ow": "ou"},
     "17.1": {"c": "s"},
     "17.2": {"g": "j"},
 }
 PHONEME_ALIAS = {"shun": "tion", "cher": "ture"}
-NO_ISOLATED_SOUND = {"5.1", "5.2", "7.1", "7.2", "7.3", "8.3", "20.1", "20.2", "20.3"}
+NO_ISOLATED_SOUND = {"5.2", "7.1", "7.2", "7.3", "20.1", "20.2", "20.3"}
 
 
 def sound_plan(scope, lesson):
@@ -52,6 +64,10 @@ def sound_plan(scope, lesson):
         display = ["-".join(x for x in [first["pre"], first["team"], first["post"]] if x)]
     if lesson["id"] in NO_ISOLATED_SOUND:
         return display, []
+    if lesson["id"] == "5.1":
+        return display, ["long_" + f[0] for f in display if "long_" + f[0] in clips]
+    if lesson["id"] == "8.3":
+        return display, [norm(t) for t in display if norm(t) in clips]
 
     if unit == 2:
         # No blend clip exists. Play the component sounds of the blend in the keyword.
@@ -94,7 +110,7 @@ def collect():
                     ph = part[1:-1].lower()
                     key = CONTEXT.get(l["id"], {}).get(ph, PHONEME_ALIAS.get(ph, ph))
                     if key and key in clips:
-                        sequence.append(f"audio/ph_{key}.mp3")
+                        sequence.append(sound_file(key))
                     else:
                         FLAGS.append([l["id"], part])
                     continue
@@ -108,7 +124,7 @@ def collect():
             plans[l["id"]] = {
                 "image": art.get(l["id"]),
                 "display": display,
-                "sounds": [f"audio/ph_{c}.mp3" for c in dict.fromkeys(sounds)],
+                "sounds": list(dict.fromkeys(sound_file(c) for c in sounds)),
                 "caption": sequence,
             }
             ws = [d["keyword"], *d["examples"], *[b["word"] for b in d["build"]]]

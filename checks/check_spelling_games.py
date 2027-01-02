@@ -209,6 +209,7 @@ def run():
                 + sorted(f"audio/w_{w}.mp3" for w in all_words)
                 + sorted(det_files)
                 + sorted(f"audio/ph_{g}.mp3" for g in all_graphemes)
+                + sorted(str(f.relative_to(ROOT)) for f in (ROOT / "audio/sounds").rglob("*.mp3"))
             )
             audio_res = page.evaluate(r"""async files => {
               const ac = new AudioContext();
@@ -315,7 +316,8 @@ def run():
                                     assert states[bi]["state"] == "ok" and states[bi]["text"] == gmap[bi],                                         f"U{un} box {bi} should stay ok & intact: {states}"
                             # Verify isolated phoneme sound replayed
                             played = page.evaluate("n => testAudio.slice(n)", before_audio)
-                            assert any(f"ph_{gmap[1]}.mp3" in s for s in played), f"Expected phoneme replay ph_{gmap[1]}.mp3, got {played}"
+                            expected_sound = page.evaluate("([w, i]) => window.ASR_SOUND(w.map[i], w, i)", [w, 1])
+                            assert any(expected_sound in s for s in played), f"Expected phoneme replay {expected_sound}, got {played}"
                             if un == 1:
                                 layout(page, f"{device} U1 Sound Box Fix error")
                                 shot("03-phone-soundbox-fix-error")

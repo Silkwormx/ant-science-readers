@@ -41,7 +41,7 @@
 
   const normWord = (w) => String(w || '').toLowerCase().replace(/[^a-z]/g, '');
   const wordAudio = (w) => 'audio/w_' + normWord(w) + '.mp3';
-  const phonemeAudio = (g) => 'audio/ph_' + normWord(g) + '.mp3';
+  const phonemeAudio = (g, entry, index) => window.ASR_SOUND(normWord(g), entry, index);
 
   function getUnits() {
     return (window.ASR_SPELLING && window.ASR_SPELLING.units) || [];
@@ -518,7 +518,7 @@
         activeIdx = res.firstFixIdx;
         if (opts.onMiss) opts.onMiss({ errorType: res.errorType, word: wordEntry.word });
         if (res.soundToReplay) {
-          sayManual(phonemeAudio(res.soundToReplay));
+          sayManual(phonemeAudio(res.soundToReplay, wordEntry, res.firstFixIdx));
         }
       }
       draw();
@@ -559,7 +559,7 @@
               }
               activeIdx = i;
               if (st === 'fix' && correctMap[i]) {
-                sayManual(phonemeAudio(correctMap[i]));
+                sayManual(phonemeAudio(correctMap[i], wordEntry, i));
               }
               draw();
             }

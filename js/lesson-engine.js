@@ -348,7 +348,7 @@
 
       function introAudio() {
         const caption = plan.caption || [];
-        const hasSound = caption.some((src) => src.startsWith('audio/ph_'));
+        const hasSound = caption.some((src) => window.ASR_SOUND.isSound(src));
         return hasSound ? caption : caption.concat(plan.sounds || []);
       }
 
