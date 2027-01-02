@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v16) & offline load
+- Service worker precache (asr-20270102-v17) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -17,11 +17,14 @@ import http.server
 import json
 import re
 import shutil
+import sys
 import subprocess
 import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright, expect
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from passage_audio_checks import check_passage_data, check_passage
 
 ROOT = Path(__file__).resolve().parents[1]
 NON_DATA_JS = {
@@ -211,6 +214,11 @@ def run():
     for fn in list(unit_audio) + list(dict_audio):
         assert (ROOT / "audio" / fn).is_file(), fn
         assert "audio/" + fn in assets, f"Not precached: {fn}"
+    check_passage_data(ROOT, assets)
+    heart_words = {}
+    for lesson in all_lessons:
+        for hw in lesson.get("heart_words_new", []):
+            heart_words[re.sub(r"[^a-z]", "", hw["word"].lower())] = hw
 
 
     scope = json.loads((ROOT / "data/scope-and-sequence.json").read_text(encoding="utf-8"))
@@ -537,18 +545,11 @@ def run():
                     shot("12-stop08-passage" if lesson_id == "1.1" else f"lesson-{lesson_id}-passage")
                     scroll_to(page, ".art-frame.is-wow")
                     shot("lesson-" + lesson_id + "-wow")
-                    page.evaluate("window.__audioPlayed = []")
-                    verify_audio(page, [audio_prefix + "_passage.mp3"], ".passage-head button")
+                    check_passage(page, l1, heart_words, audio_prefix, device, shot, layout)
                     if lesson_id != "1.1":
                         for chip in page.locator(".hw-chip").all():
                             chip.click()
                             page.wait_for_timeout(80)
-                        seen = set()
-                        for word in page.locator(".passage-word").all():
-                            key = re.sub(r"[^a-z]", "", word.inner_text().lower())
-                            if key not in seen and (len(seen) < 3 or key in {w["word"] for w in l1["heart_words_new"]}):
-                                seen.add(key)
-                                word.click()
                     layout(page, f"{device} {lesson_id} Stop 8")
                     page.locator('[data-action="finish-passage"]').click()
 
@@ -601,6 +602,42 @@ def run():
                     print(f"PASS {device}: lesson {lesson_id}, all 10 stops", flush=True)
 
 
+                # Teacher Mode can listen immediately; students cannot read ahead by switching modes.
+                page.evaluate("ASR_NAV.setTeacherMode(true)")
+                page.evaluate("delete ASR.S().reads['passage_1.2']; ASR.S().stops['1.2'] = [0,1,2,3,4,5,6]; ASR.save()")
+                page.goto(base + "#/lesson/1.2/7", wait_until="networkidle")
+                page.reload(wait_until="networkidle")
+                expect(page.locator('[data-action="passage-hear"]')).to_be_visible()
+                verify_audio(page, ["audio/u1_2_passage.mp3"], '[data-action="passage-hear"]')
+                expect(page.locator('[data-action="passage-hear"]')).to_have_text("Pause")
+
+                page.evaluate("ASR_NAV.setTeacherMode(false)")
+                expect(page.locator('[data-action="passage-hear"]')).to_be_hidden()
+                expect(page.locator('[data-action="passage-read"]')).to_be_visible()
+                assert page.locator("audio[data-passage-reader]").count() == 0
+
+                # Only a missing runtime clip may use browser speech.
+                page.evaluate("""() => {
+                  window.__speech = [];
+                  speechSynthesis.speak = u => window.__speech.push(u.text);
+                }""")
+                first = page.locator(".passage-word").first
+                first_word = re.sub(r"[^a-z]", "", first.inner_text().lower())
+                verify_audio(page, [f"audio/w_{first_word}.mp3"], ".passage-word")
+                assert page.evaluate("window.__speech.length") == 0
+                fallback_page = ctx.new_page()
+                fallback_page.goto(base + "#/lesson/1.2/7", wait_until="networkidle")
+                fallback_page.route(f"**/audio/w_{first_word}.mp3", lambda route: route.fulfill(status=404, body=""))
+                fallback_page.evaluate("""() => {
+                  window.__speech = [];
+                  speechSynthesis.speak = u => window.__speech.push(u.text);
+                }""")
+                fallback_page.locator(".passage-word").first.click()
+                fallback_page.wait_for_function("window.__speech.length === 1", timeout=10000)
+                fallback_page.close()
+                page.evaluate("ASR_NAV.markStopDone('1.2', 7)")
+                print(f"PASS {device}: passage word help, first-read gate, highlighting, teacher access, and missing-clip fallback.", flush=True)
+
                 # Confirm 1.2 is now unlocked in Student Mode!
                 page.goto(base + "#/unit/1", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="1.2"]')).to_have_attribute("data-unlocked", "true")
@@ -618,10 +655,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v16')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v17')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v16" in keys, keys
-            print("PASS service worker: cache asr-20270102-v16 active.")
+            assert "asr-20270102-v17" in keys, keys
+            print("PASS service worker: cache asr-20270102-v17 active.")
             sw_ctx.close()
             browser.close()
     finally:

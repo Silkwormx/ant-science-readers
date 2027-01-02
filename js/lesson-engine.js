@@ -12,6 +12,19 @@
   const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
   const wordAudio = (w) => 'audio/w_' + norm(w) + '.mp3';
 
+  let currentPassageReader = null;
+  let internalAudioStop = false;
+  let passageSpeech = null;
+  function cancelPassageSpeech() {
+    if (passageSpeech && window.speechSynthesis) window.speechSynthesis.cancel();
+    passageSpeech = null;
+  }
+  Snd.onStop = () => {
+    if (internalAudioStop) return;
+    cancelPassageSpeech();
+    if (currentPassageReader) currentPassageReader.interrupt();
+  };
+
   function say(src, opts) {
     Snd.manual = true;
     let r;
@@ -709,11 +722,215 @@
     }
 
     /* ---------------- STOP 8: PASSAGE (SIGHT WORDS + SUNNY PHOTO + WOW SCIENCE DIVE) ---------------- */
+    /* Decoding comes first: students confirm their own read with "I read it".
+       Scrolling to the end does not prove reading, especially if the passage fits on screen.
+       This choice is saved per lesson; teachers can listen immediately. Nothing auto-plays. */
     function buildStopPassage() {
       const p = lesson.passage || {};
       const passArt = (lesson.art || []).find((a) => a.kind === 'bright' && /passage/i.test(a.use || '')) || (lesson.art || [])[1];
       const wowArt = (lesson.art || []).find((a) => a.kind === 'wow');
-      const helper = h('div', { class: 'word-help-bar', role: 'status' }, plain('Tap a word to hear it.', 'Tap any word in the passage to hear it and see its sound boxes.'));
+      const helpText = 'Tap a word to hear it.';
+      const helper = h('div', { class: 'word-help-bar', role: 'status' }, helpText);
+      const file = 'u' + lesson.unit + '_' + lesson.lesson + '_passage.mp3';
+      const timing = (window.ASR_PASSAGE_TIMINGS || {})[file];
+      const timed = timing && timing.text === (p.paragraphs || []).join(' ') ? timing.words : [];
+      const words = [];
+      const hearts = {};
+      Object.keys(window.ASR_UNITS || {}).sort((a, b) => Number(a) - Number(b)).forEach((k) => {
+        (window.ASR_UNITS[k].lessons || []).forEach((l) => {
+          const available = Number(l.unit) < Number(lesson.unit) ||
+            (Number(l.unit) === Number(lesson.unit) && Number(l.lesson) <= Number(lesson.lesson));
+          if (available) (l.heart_words_new || []).forEach((hw) => { hearts[norm(hw.word)] = hw; });
+        });
+      });
+
+      const readKey = 'passage_' + lesson.id;
+      const state = window.ASR.S();
+      let read = !!(state.reads && state.reads[readKey]) || NAV.getStopProgress(lesson.id).has(stopIdx);
+      let mode = 'idle';
+      let audio = null;
+      let raf = 0;
+      let sequence = 0;
+      let active = -1;
+      let card = null;
+
+      function highlight(i) {
+        if (active === i) return;
+        if (active >= 0 && words[active]) words[active].classList.remove('is-reading');
+        active = i;
+        if (i < 0 || !words[i]) return;
+        const el = words[i];
+        el.classList.add('is-reading');
+        const bar = document.querySelector('.site-bar');
+        const footer = document.querySelector('.lesson-footer');
+        const top = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, helper.getBoundingClientRect().bottom) + 8;
+        let bottom = footer ? Math.min(window.innerHeight, footer.getBoundingClientRect().top) : window.innerHeight;
+        if (controls.classList.contains('is-active')) bottom = Math.min(bottom, controls.getBoundingClientRect().top);
+        const r = el.getBoundingClientRect();
+        if (r.top < top || r.bottom > bottom - 8) {
+          window.scrollBy(0, r.top - Math.max(top, (bar ? bar.getBoundingClientRect().bottom : 0) + helper.offsetHeight + 20));
+        }
+      }
+
+      function updateHighlight() {
+        cancelAnimationFrame(raf);
+        if (mode !== 'playing' || !audio) return;
+        if (card && !card.isConnected) { dispose(); return; }
+        let i = -1;
+        for (const t of timed) {
+          if (t[1] > audio.currentTime) break;
+          i = t[0];
+        }
+        highlight(i);
+        raf = requestAnimationFrame(updateHighlight);
+      }
+
+      function btn(label, action, fn) {
+        return h('button', { class: 'btn-secondary', type: 'button', 'data-action': action, onclick: fn }, label);
+      }
+
+      function stopOtherSound() {
+        internalAudioStop = true;
+        try { Snd.stop(); } finally { internalAudioStop = false; }
+        cancelPassageSpeech();
+      }
+
+      function pause() {
+        if (mode !== 'playing') return;
+        sequence++;
+        mode = 'paused';
+        if (audio) audio.pause();
+        cancelAnimationFrame(raf);
+        renderControls();
+      }
+
+      function stopReading() {
+        sequence++;
+        mode = 'idle';
+        cancelAnimationFrame(raf);
+        if (audio) {
+          audio.pause();
+          try { audio.currentTime = 0; } catch (e) {}
+        }
+        highlight(-1);
+        renderControls();
+      }
+
+      function dispose() {
+        stopReading();
+        if (audio) {
+          audio.removeAttribute('src');
+          audio.load();
+          audio.remove();
+          audio = null;
+        }
+        if (currentPassageReader === reader) currentPassageReader = null;
+      }
+
+      function playReading() {
+        if (!(read || NAV.isTeacherMode())) return;
+        if (mode === 'playing') { pause(); return; }
+        stopOtherSound();
+        currentPassageReader = reader;
+        if (!audio) {
+          audio = document.createElement('audio');
+          audio.preload = 'auto';
+          audio.setAttribute('playsinline', '');
+          audio.dataset.passageReader = file;
+          audio.src = 'audio/' + file;
+          audio.hidden = true;
+          document.body.append(audio);
+          const el = audio;
+          el.addEventListener('ended', () => {
+            if (audio === el && mode === 'playing') stopReading();
+          });
+          el.addEventListener('error', () => {
+            if (audio === el && el.getAttribute('src')) {
+              stopReading();
+              helper.textContent = 'The passage audio could not play. Try again.';
+            }
+          });
+        }
+        if (mode === 'idle') audio.currentTime = 0;
+        mode = 'playing';
+        const run = ++sequence;
+        if (helper.querySelector('.passage-heart') || helper.textContent.startsWith('The passage audio')) {
+          helper.textContent = helpText;
+          helper.classList.remove('has-heart');
+        }
+        renderControls();
+        const promise = audio.play();
+        if (promise && promise.catch) promise.catch((e) => {
+          if (run !== sequence) return;
+          if (e && e.name === 'AbortError') return;
+          pause();
+          helper.textContent = 'The passage audio could not play. Tap Resume to try again.';
+        });
+        updateHighlight();
+      }
+
+      const readBtn = btn('I read it', 'passage-read', () => {
+        read = true;
+        const s = window.ASR.S();
+        if (!s.reads || typeof s.reads !== 'object') s.reads = {};
+        s.reads[readKey] = true;
+        window.ASR.save();
+        renderControls();
+        hearBtn.focus({ preventScroll: true });
+      });
+      const hearBtn = btn('Hear it read', 'passage-hear', playReading);
+      const stopBtn = btn('Stop', 'passage-stop', () => {
+        stopOtherSound();
+        stopReading();
+      });
+      const readHint = h('p', { class: 'passage-read-hint' }, 'Read it on your own first.');
+      const controls = h('div', { class: 'passage-reading-controls' }, readHint, readBtn, hearBtn, stopBtn);
+
+      function renderControls() {
+        const available = read || NAV.isTeacherMode();
+        readHint.hidden = available;
+        readBtn.hidden = available;
+        hearBtn.hidden = !available;
+        stopBtn.hidden = !available || mode === 'idle';
+        hearBtn.textContent = mode === 'playing' ? 'Pause' : mode === 'paused' ? 'Resume' : 'Hear it read';
+        controls.classList.toggle('is-active', mode !== 'idle');
+      }
+
+      const reader = {
+        interrupt() {
+          pause();
+          queueMicrotask(() => {
+            if (!card || !card.isConnected) dispose();
+          });
+        }
+      };
+
+      function showHelp(part, nw) {
+        const hw = hearts[nw];
+        const display = part.replace(/[^A-Za-z0-9']/g, '');
+        helper.textContent = '';
+        helper.classList.toggle('has-heart', !!hw);
+        if (hw) {
+          const w = hw.word;
+          const word = h('span', { class: 'hw-word passage-heart' });
+          if (Array.isArray(hw.tricky)) {
+            const [s, e] = hw.tricky;
+            word.append(document.createTextNode(w.slice(0, s)),
+              h('span', { class: 'hw-tricky' }, w.slice(s, e)),
+              document.createTextNode(w.slice(e)));
+          } else word.textContent = w;
+          helper.append(
+            h('div', { class: 'passage-heart-head' },
+              h('span', null, plain('Word to learn:', 'Heart word:')), word),
+            hw.line ? h('p', { class: 'passage-heart-note' }, hw.line) : ''
+          );
+        } else {
+          const map = wordMap[nw];
+          helper.textContent = map ? display + ' → ' + map.join(' · ') : 'Listening to "' + display + '"';
+        }
+        const bar = document.querySelector('.site-bar');
+        helper.style.top = ((bar ? bar.getBoundingClientRect().height : 0) + 4) + 'px';
+      }
 
       function renderParagraph(text) {
         const parts = text.split(/(\s+)/);
@@ -722,20 +939,43 @@
             if (/^\s+$/.test(part)) return part;
             const nw = norm(part);
             if (!nw) return part;
-            return h('button', {
+            const button = h('button', {
               class: 'passage-word',
               type: 'button',
+              'data-word-index': String(words.length),
               onclick: () => {
-                const map = wordMap[nw];
-                helper.textContent = map
-                  ? part.replace(/[^A-Za-z']/g, '') + ' → ' + map.join(' · ')
-                  : 'Listening to "' + part.replace(/[^A-Za-z']/g, '') + '"';
-                say(wordAudio(nw));
+                pause();
+                showHelp(part, nw);
+                cancelPassageSpeech();
+                const playing = say(wordAudio(nw));
+                const id = Snd.id;
+                playing.then((ok) => {
+                  if (ok || id !== Snd.id || !card.isConnected) return;
+                  if ('speechSynthesis' in window && window.SpeechSynthesisUtterance) {
+                    const utterance = new SpeechSynthesisUtterance(part.replace(/[^A-Za-z0-9']/g, ''));
+                    utterance.lang = 'en-US';
+                    passageSpeech = utterance;
+                    window.speechSynthesis.speak(utterance);
+                  }
+                });
               }
             }, part);
+            words.push(button);
+            return button;
           })
         );
       }
+
+      renderControls();
+      const paragraphs = (p.paragraphs || []).map(renderParagraph);
+      card = h('article', { class: 'passage-card' },
+        h('div', { class: 'passage-head' },
+          h('div', null, h('h2', { class: 'passage-title' }, p.title || lesson.title))
+        ),
+        helper,
+        paragraphs,
+        controls
+      );
 
       const box = h('div', { class: 'stop-body' },
         (lesson.heart_words_new && lesson.heart_words_new.length) ? h('div', { class: 'heart-box' },
@@ -748,16 +988,7 @@
 
         artFrame(artCfg.passage, passArt ? passArt.prompt : '', { label: artLabel }),
 
-        h('article', { class: 'passage-card' },
-          h('div', { class: 'passage-head' },
-            h('div', null,
-              h('h2', { class: 'passage-title' }, p.title || lesson.title),
-            ),
-            speakerBtn(() => say(audioPrefix + '_passage.mp3'), 'Read passage aloud', 'Read along')
-          ),
-          (p.paragraphs || []).map(renderParagraph),
-          helper
-        ),
+        card,
 
         /* One glowing dark science-dive WOW moment per lesson, right after the passage */
         wowArt ? artFrame(artCfg.wow, wowArt.prompt, {
@@ -779,7 +1010,7 @@
             class: 'btn-primary',
             type: 'button',
             'data-action': 'finish-passage',
-            onclick: () => { completeStop(7); goStop(8); }
+            onclick: () => { dispose(); completeStop(7); goStop(8); }
           }, plain('Next: Questions →', 'I read the passage — Continue to Questions →'))
         )
       );

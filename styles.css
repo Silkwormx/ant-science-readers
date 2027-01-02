@@ -692,3 +692,30 @@ html { scroll-padding-bottom: 88px; }
 
 .page-wrap.route-where { padding-bottom: 0; margin-bottom: 0; }
 .page-wrap.route-content { padding-top: 14px; }
+
+.passage-card .word-help-bar {
+  position: sticky; top: 110px; z-index: 4;
+  font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--ink);
+  background: var(--surface-2);
+}
+.passage-card .word-help-bar.has-heart { background: #FFF7E6; border: 1px solid #D6A756; }
+.passage-heart-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.passage-heart-note { margin: 4px 0 0; font-weight: 400; }
+.passage-word.is-reading, .passage-word.is-reading:hover {
+  background: #FDE68A; color: #111827;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  border-radius: 4px;
+}
+.passage-reading-controls { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 0; }
+.passage-reading-controls button { flex: 1 1 0; min-height: 52px; font-size: 1.05rem; }
+.passage-reading-controls [hidden] { display: none !important; }
+.passage-read-hint { flex: 0 0 100%; margin: 0; color: var(--ink); font-size: 1rem; }
+.passage-reading-controls.is-active {
+  position: sticky; bottom: 76px; z-index: 5;
+  background: var(--surface); padding: 8px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .12);
+}
+@media (min-width: 1024px) {
+  .passage-card .word-help-bar { top: 76px; }
+}

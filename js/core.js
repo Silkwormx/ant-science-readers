@@ -162,6 +162,7 @@
       this.playing = false;
       if (this.el) { try { this.el.pause(); } catch (e) {} }
       $$('.playing').forEach((e) => e.classList.remove('playing'));
+      if (this.onStop) this.onStop();
     },
     showFallback() {
       this.blocked = true;

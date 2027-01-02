@@ -1,5 +1,5 @@
 /* Service worker: code is network-first; media is cache-first. */
-const CACHE = 'asr-20270102-v16';
+const CACHE = 'asr-20270102-v17';
 const ASSETS = [
   "./",
   "index.html",
@@ -12,6 +12,7 @@ const ASSETS = [
   "js/topics-data.js",
   "js/nav-mode.js",
   "js/unit01-data.js",
+  "js/passage-timings-data.js",
   "js/lesson-engine.js",
   "js/soundcheck.js",
   "js/spelling-data.js",
