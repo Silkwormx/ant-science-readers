@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v11) & offline load
+- Service worker precache (asr-20270102-v12) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -159,8 +159,12 @@ def run():
     assert not missing_assets, f"Missing cached assets: {missing_assets}"
     unit_audio = json.loads((ROOT / "data/unit-audio-text.json").read_text(encoding="utf-8"))
     dict_audio = json.loads((ROOT / "data/spelling-dictation-audio.json").read_text(encoding="utf-8"))
-    for l in json.loads((ROOT / "data/units/unit01.json").read_text(encoding="utf-8"))["lessons"]:
-        prefix = f"u1_{l['lesson']}"
+    all_lessons = [
+        l for f in sorted((ROOT / "data/units").glob("unit*.json"))
+        for l in json.loads(f.read_text(encoding="utf-8"))["lessons"]
+    ]
+    for l in all_lessons:
+        prefix = f"u{l['unit']}_{l['lesson']}"
         expected = {
             f"{prefix}_hook.mp3": l["hook"],
             f"{prefix}_passage.mp3": " ".join(l["passage"]["paragraphs"]),
@@ -252,7 +256,7 @@ def run():
                 for u in scope["units"]:
                     for sl in u["lessons"]:
                         pill = page.locator(f'#units-map .mini-lesson-pill[data-lesson="{sl["id"]}"]')
-                        expect(pill.locator(".title-draft")).to_have_count(1 if u["n"] > 1 and sl.get("title") else 0)
+                        expect(pill.locator(".title-draft")).to_have_count(1 if sl["id"] in ["13.3", "17.1", "19.1", "19.2", "21.1", "21.2", "22.2", "22.3"] else 0)
                         if sl.get("title"):
                             expect(pill).to_contain_text(sl["title"])
                 layout(page, f"{device} Unit Map")
@@ -261,6 +265,15 @@ def run():
                 scroll_to(page, '.unit-card[data-unit="2"]')
                 shot("02-unit-map-draft-titles")
 
+
+                # Unit 2 exists but remains locked until Unit 1 is finished.
+                expect(page.locator('.unit-card[data-unit="2"]')).to_have_class(re.compile(r"\bis-locked\b"))
+                page.goto(base + "#/unit/2", wait_until="networkidle")
+                for ul in [x for x in all_lessons if x["unit"] == 2]:
+                    expect(page.locator(f'.lesson-card[data-lesson="{ul["id"]}"]')).to_have_attribute("data-unlocked", "false")
+                page.goto(base + "#/lesson/2.1", wait_until="networkidle")
+                expect(page.locator(".lesson-head-card")).to_have_count(0)
+                page.goto(base + "#/units", wait_until="networkidle")
 
                 # Student Mode enforcement: clicking 1.2 shows lock notice and stays on #/units
                 page.locator('#units-map .mini-lesson-pill[data-lesson="1.2"]').click()
@@ -290,7 +303,10 @@ def run():
                     assert "Draft topic" not in page.locator("#app").inner_text()
                     layout(page, f"{device} Lesson {final_id} Passage")
                 page.goto(base + "#/unit/2", wait_until="networkidle")
-                expect(page.locator('.lesson-card[data-lesson="2.1"] .title-draft')).to_be_visible()
+                expect(page.locator('.lesson-card[data-lesson="2.1"] .title-draft')).to_have_count(0)
+                page.goto(base + "#/unit/13", wait_until="networkidle")
+                expect(page.locator('.lesson-card[data-lesson="13.3"] .title-draft')).to_be_visible()
+                expect(page.locator('.lesson-card[data-lesson="13.1"] .title-draft')).to_have_count(0)
 
 
                 # Switch back to Student Mode and play ALL 10 stops of Lesson 1.1 end-to-end!
@@ -302,15 +318,16 @@ def run():
                 page.locator('.stop-pill[data-stop="1"]').click()
                 expect(page.locator(".lock-notice")).to_be_visible()
 
-                for lesson_index, l1 in enumerate(unit1["lessons"]):
+                for lesson_index, l1 in enumerate(all_lessons):
                     lesson_id = l1["id"]
                     audio_prefix = "audio/u" + lesson_id.replace(".", "_")
                     if lesson_index > 0:
-                        page.goto(base + "#/unit/1", wait_until="networkidle")
+                        page.goto(base + f"#/unit/{l1['unit']}", wait_until="networkidle")
                         card = page.locator(f'.lesson-card[data-lesson="{lesson_id}"]')
                         expect(card).to_have_attribute("data-unlocked", "true")
                         card.click()
                         expect(page.locator(".lesson-head-card .page-title")).to_have_text(l1["title"])
+                    expect(page.locator(".lesson-head-card .topic-pill")).to_have_text(l1["topic"])
                     # Stop 1: Mission (Beat 1 -> Beat 2 -> Beat 3)
                     layout(page, f"{device} {lesson_id} Stop 1")
                     page.locator(".keyword-row .word-chip").click()
@@ -416,10 +433,19 @@ def run():
                     page.locator('[data-action="next-stop"]').click()
 
                     # Stop 8: Passage (Heart words + sunny photo + WOW dark science-dive frame)
-                    expect(page.locator(".heart-box")).to_be_visible()
+                    if l1["heart_words_new"]:
+                        expect(page.locator(".heart-box")).to_be_visible()
+                    else:
+                        expect(page.locator(".heart-box")).to_have_count(0)
                     expect(page.locator(".art-frame.is-wow")).to_be_visible()
                     actual_heart = page.locator(".hw-chip .hw-word").all_text_contents()
                     assert actual_heart == [w["word"] for w in l1["heart_words_new"]], (lesson_id, actual_heart)
+                    layout(page, f"{device} {lesson_id} Stop 8")
+                    scroll_to(page, ".passage-card")
+                    shot("12-stop08-passage" if lesson_id == "1.1" else f"lesson-{lesson_id}-passage")
+                    scroll_to(page, ".art-frame.is-wow")
+                    shot("lesson-" + lesson_id + "-wow")
+                    page.evaluate("window.__audioPlayed = []")
                     verify_audio(page, [audio_prefix + "_passage.mp3"], ".passage-head button")
                     if lesson_id != "1.1":
                         for chip in page.locator(".hw-chip").all():
@@ -432,10 +458,6 @@ def run():
                                 seen.add(key)
                                 word.click()
                     layout(page, f"{device} {lesson_id} Stop 8")
-                    scroll_to(page, ".passage-card")
-                    shot("12-stop08-passage" if lesson_id == "1.1" else f"lesson-{lesson_id}-passage")
-                    scroll_to(page, ".art-frame.is-wow")
-                    shot("lesson-" + lesson_id + "-wow")
                     page.locator('[data-action="finish-passage"]').click()
 
                     # Stop 9: Questions
@@ -461,25 +483,35 @@ def run():
                     verify_audio(page, [audio_prefix + "_dict.mp3"], ".dict-sent-box button")
                     layout(page, f"{device} {lesson_id} complete")
                     page.wait_for_timeout(100)
+                    assert page.evaluate("id => ASR_NAV.isLessonDone(id)", lesson_id), lesson_id
+                    done_stops = page.evaluate("id => [...ASR_NAV.getStopProgress(id)]", lesson_id)
+                    assert sorted(done_stops) == list(range(10)), (lesson_id, done_stops)
+                    if lesson_id == "1.4":
+                        assert page.evaluate("ASR_NAV.isUnitUnlocked(2)")
                     print(f"PASS {device}: lesson {lesson_id}, all 10 stops", flush=True)
 
 
                 # Confirm 1.2 is now unlocked in Student Mode!
                 page.goto(base + "#/unit/1", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="1.2"]')).to_have_attribute("data-unlocked", "true")
+                page.goto(base + "#/unit/3", wait_until="networkidle")
+                expect(page.locator('.lesson-card[data-lesson="3.1"]')).to_have_attribute("data-unlocked", "true")
+                page.goto(base + "#/sources", wait_until="networkidle")
+                expected_sources = sum(1 for l in all_lessons for f in l["passage"]["facts"] if f.get("source"))
+                expect(page.locator(".sources-list li")).to_have_count(expected_sources)
 
                 assert not errors, f"{device} errors: " + "\n".join(errors)
-                print(f"PASS {device} {width}x{height}: 22 units, 59 lessons, Student/Teacher Mode, all 10 stops of lessons 1.1-1.4, 0 errors.")
+                print(f"PASS {device} {width}x{height}: 22 units, 59 lessons, Student/Teacher Mode, all 10 stops of lessons {all_lessons[0]["id"]}-{all_lessons[-1]["id"]}, 0 errors.")
                 ctx.close()
 
             # Service worker offline check
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v11')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v12')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v11" in keys, keys
-            print("PASS service worker: cache asr-20270102-v11 active.")
+            assert "asr-20270102-v12" in keys, keys
+            print("PASS service worker: cache asr-20270102-v12 active.")
             sw_ctx.close()
             browser.close()
     finally:
