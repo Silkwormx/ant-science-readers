@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v14) & offline load
+- Service worker precache (asr-20270102-v15) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -227,8 +227,11 @@ def run():
         assert u["n"] == cu["n"]
         for l, cl in zip(u["lessons"], cu["lessons"]):
             assert l["title"] == cl["title"] and not l.get("titleDraft"), l["id"]
-            assert cl["status"] == ("written" if u["n"] <= 5 else "planned"), l["id"]
-            assert l["status"] == ("built" if u["n"] <= 5 else "upcoming"), l["id"]
+            imported = json.loads((ROOT / "data/imported-units.json").read_text(encoding="utf-8"))["units"]
+            assert cl["status"] in ("written", "planned"), l["id"]
+            if u["n"] in imported:
+                assert cl["status"] == "written", l["id"]
+            assert l["status"] == ("built" if u["n"] in imported else "upcoming"), l["id"]
     assert len(scope["units"]) == 22, len(scope["units"])
     assert scope["totalLessons"] == 59, scope["totalLessons"]
 
@@ -615,10 +618,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v14')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v15')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v14" in keys, keys
-            print("PASS service worker: cache asr-20270102-v14 active.")
+            assert "asr-20270102-v15" in keys, keys
+            print("PASS service worker: cache asr-20270102-v15 active.")
             sw_ctx.close()
             browser.close()
     finally:
