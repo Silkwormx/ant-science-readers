@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v21) & offline load
+- Service worker precache (asr-20270102-v22) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -26,7 +26,7 @@ from playwright.sync_api import sync_playwright, expect
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from passage_audio_checks import check_passage_data, check_passage
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build_unit_audio import spoken_passage
+from build_unit_audio import spoken_passage, spoken_teaser
 
 ROOT = Path(__file__).resolve().parents[1]
 NON_DATA_JS = {
@@ -129,7 +129,7 @@ def layout(page, label):
       .map(el => el.className + ': ' + el.textContent.trim().slice(0, 40))""")
     assert not small, label + ": tap targets under 44px: " + "; ".join(small)
     if page.locator(".home-wrap").count():
-        expect(page.locator(".home-intro-line")).to_have_text("Learn to read with real science, one sound at a time.")
+        assert set(page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")) <= {"card next-story", "coming-next"}
     if page.locator(".lesson-head-card").count():
         chip = page.locator(".lesson-head-card .sound-focus-chip")
         expect(chip).to_be_visible()
@@ -197,6 +197,61 @@ HTMLMediaElement.prototype.play = ((original) => function(...args) {
 RETIRED_ART = ['hero-codelab.jpg', 'hero-codelab-multi.jpg', 'hero-colony-b.jpg', 'dive-sensillum.jpg', 'hook-l2-sharks.jpg', 'hook-l3-tornado.jpg', 'hook-l4-heart.jpg', 'hook-l5-octopus.jpg', 'topic-human-body.jpg', 'topic-sharks.jpg', 'topic-survival.jpg', 'topic-weird-animals.jpg', 'topic-weird-facts.jpg']
 
 
+def check_build_tiles(units):
+    """Every Build a Word target must be spellable with the tiles the app presents."""
+    def norm(value):
+        return re.sub(r"[^a-z]", "", str(value or "").lower())
+
+    def tiles_for_word(word, tiles):
+        candidates = sorted(set(t for t in tiles if t), key=len, reverse=True)
+
+        def solve(rest):
+            if not rest:
+                return []
+            for tile in candidates:
+                if rest.startswith(tile):
+                    tail = solve(rest[len(tile):])
+                    if tail is not None:
+                        return [tile] + tail
+            return None
+        return solve(word) or None
+
+    failures = []
+    lessons = 0
+    count = 0
+    for unit in units:
+        unit_lessons = unit.get("lessons") or []
+        for lesson in unit_lessons:
+            lessons += 1
+            word_map = {norm(w["word"]): (w.get("map") if w.get("map") is not None else list(w["word"]))
+                        for w in lesson.get("word_list") or []}
+            for it in (lesson.get("games") or {}).get("build") or []:
+                count += 1
+                word = it.get("word") or ""
+                tiles = it.get("tiles") or []
+                known = None
+                if word_map.get(norm(word)) is None:
+                    known = next((w["map"] for other in unit_lessons for w in other.get("word_list") or []
+                                  if norm(w["word"]) == norm(word) and w.get("map") is not None), None)
+                expected = word_map.get(norm(word))
+                if expected is None:
+                    expected = known
+                if expected is None:
+                    expected = tiles_for_word(norm(word), tiles) or list(word)
+                if "tiles" in it and it["tiles"] is not None and any(g not in tiles for g in expected):
+                    expected = tiles_for_word(norm(word), tiles) or expected
+                supplied = {norm(t) for t in tiles}
+                spelled = "".join(norm(g) for g in expected)
+                if (not word or not expected or spelled != norm(word)
+                        or any(norm(g) not in supplied for g in expected)
+                        or not tiles_for_word(norm(word), [norm(t) for t in tiles])):
+                    failures.append(f'{lesson["id"]}: cannot spell "{word}" from tiles {tiles}')
+    for failure in failures:
+        print(failure)
+    assert not failures, str(len(failures)) + ' Build a Word targets cannot be spelled'
+    print(f"PASS Build a Word: all {count} targets in {lessons} lessons can be spelled from their tiles.")
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", type=Path)
@@ -225,6 +280,17 @@ def run():
         l for f in sorted((ROOT / "data/units").glob("unit*.json"))
         for l in json.loads(f.read_text(encoding="utf-8"))["lessons"]
     ]
+    check_build_tiles([
+        json.loads(f.read_text(encoding="utf-8"))
+        for f in sorted((ROOT / "data/units").glob("unit*.json"))
+    ])
+    missing_teasers = [
+        l["id"] for l in all_lessons
+        if not isinstance(l.get("teaser"), str) or not l["teaser"].strip()
+    ]
+    assert not missing_teasers, "Missing or empty teasers: " + ", ".join(missing_teasers)
+    print(f"PASS teasers: all {len(all_lessons)} lessons have a non-empty teaser.", flush=True)
+
     for l in all_lessons:
         prefix = f"u{l['unit']}_{l['lesson']}"
         expected = {
@@ -232,6 +298,8 @@ def run():
             f"{prefix}_passage.mp3": spoken_passage(l),
             f"{prefix}_dict.mp3": l["dictation"]["sentence"],
         }
+        if spoken_teaser(l):
+            expected[f"{prefix}_teaser.mp3"] = spoken_teaser(l)
         for fn, text in expected.items():
             assert unit_audio.get(fn) == text, f"Stale audio: {fn}"
         for para in l["passage"]["paragraphs"]:
@@ -348,7 +416,7 @@ def run():
                 expect(page.locator('[data-testid="current-lesson"]')).to_be_visible()
                 assert "Foundations" not in page.locator("#app").inner_text()
                 expect(page.locator('[data-testid="topic-picker"]')).to_have_count(0)
-                expect(page.locator(".home-intro-line")).to_have_text("Learn to read with real science, one sound at a time.")
+                assert set(page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")) <= {"card next-story", "coming-next"}
                 nav_text = page.locator(".site-nav").inner_text()
                 assert "Lessons" in nav_text and "Find My Start" in nav_text, nav_text
                 assert "Units" not in nav_text and "Sound Check" not in nav_text, nav_text
@@ -728,10 +796,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v21')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v22')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v21" in keys, keys
-            print("PASS service worker: cache asr-20270102-v21 active.")
+            assert "asr-20270102-v22" in keys, keys
+            print("PASS service worker: cache asr-20270102-v22 active.")
             sw_ctx.close()
             browser.close()
     finally:

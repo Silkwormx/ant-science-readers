@@ -1,10 +1,9 @@
 /* Service worker: code is network-first; media is cache-first. */
-const CACHE = 'asr-20270102-v21';
+const CACHE = 'asr-20270102-v22';
 const ASSETS = [
   "./",
   "index.html",
   "styles.css",
-  "audio/home-intro.mp3",
   "audio/u1_1_teaser.mp3",
   "audio/u1_2_teaser.mp3",
   "audio/u1_3_teaser.mp3",

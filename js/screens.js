@@ -33,6 +33,12 @@
     return (m ? m[0] : text).trim();
   }
 
+  function lessonTeaser(id) {
+    const lesson = lessonData(id);
+    const custom = lesson && typeof lesson.teaser === 'string' ? lesson.teaser.trim() : '';
+    return custom || firstPassageSentence(id);
+  }
+
   function resumeStopIndex(id) {
     const done = NAV.getStopProgress(id);
     for (let i = 0; i < 10; i++) if (!done.has(i)) return i;
@@ -69,7 +75,7 @@
     const stepName = (stops[step] && stops[step].name) || "Today's Mission";
     const world = NAV.getTopicLabel(nextL.id) || '';
     const photo = brightLessonPhoto(nextL.id);
-    const teaser = (lesson && lesson.teaser) || firstPassageSentence(nextL.id);
+    const teaser = lessonTeaser(nextL.id);
     const hook = (lesson && lesson.hook) || nextL.hook || '';
     const graphemes = nextL.focus || [];
     const audioPrefix = lesson ? ('audio/u' + lesson.unit + '_' + lesson.lesson) : '';
@@ -127,19 +133,14 @@
     const nextL = NAV.nextStudentLesson();
     const nextIndex = list.findIndex((l) => l.id === nextL.id);
     const coming = !finished && nextIndex >= 0 && nextIndex + 1 < list.length ? list[nextIndex + 1] : null;
-    const topics = NAV.getTopics();
 
     const comingText = coming
-      ? 'Coming up next: ' + (NAV.getTopicLabel(coming.id) || '') + ' · ' + (firstPassageSentence(coming.id) || coming.title || '')
+      ? 'Coming up next: ' + (NAV.getTopicLabel(coming.id) || '') + ' · ' + (lessonTeaser(coming.id) || coming.title || '')
       : null;
 
     root.append(
       NAV.renderTopBar('home', nav),
       h('section', { class: 'page-wrap home-wrap' },
-        h('div', { class: 'home-intro' },
-          h('p', { class: 'home-intro-line' }, 'Learn to read with real science, one sound at a time.'),
-          speakBtn('audio/home-intro.mp3', 'Hear the intro')
-        ),
         finished
           ? h('section', { class: 'card next-story', 'data-testid': 'current-lesson', 'data-finished': 'true' },
               h('div', { class: 'next-story-body' },
@@ -150,19 +151,6 @@
             )
           : renderNextStory(nextL, teacher),
         comingText ? h('p', { class: 'coming-next', 'data-testid': 'coming-next' }, comingText) : null,
-        teacher ? h('details', { class: 'teacher-worlds' },
-          h('summary', null, 'World descriptions'),
-          h('ul', null, topics.map((t) => h('li', null, h('strong', null, t.name + '. '), t.blurb || '')))
-        ) : null,
-        h('div', { class: 'section-block' },
-          h('div', { class: 'btn-row' },
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/units') }, 'Lessons'),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games') }, 'Word games'),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/review') }, 'Words to review'),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, 'Find My Start'),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/about') }, teacher ? 'How Code Lab Works & Sources' : 'Help and sources')
-          )
-        )
       )
     );
   }
@@ -268,6 +256,13 @@
         activeTopicFilter !== 'all' && NAV.getTopic(activeTopicFilter)
           ? h('p', { class: 'muted filter-description' }, NAV.getTopic(activeTopicFilter).blurb)
           : null,
+        h('div', { class: 'btn-row lessons-help' },
+          h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/about') }, teacher ? 'How Code Lab Works & Sources' : 'Help and sources')
+        ),
+        teacher ? h('details', { class: 'teacher-worlds' },
+          h('summary', null, 'World descriptions'),
+          h('ul', null, topics.map((t) => h('li', null, h('strong', null, t.name + '. '), t.blurb || '')))
+        ) : null,
 
         lockNotice,
 
@@ -384,11 +379,11 @@
      ====================================================================== */
   function renderAbout(root) {
     root.append(
-      NAV.renderTopBar('home', nav),
+      NAV.renderTopBar('units', nav),
       h('section', { class: 'page-wrap' },
         h('div', { class: 'where-bar' },
-          h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/') }, '← Back'),
-          h('span', { class: 'where-crumb' }, 'Home › About Code Lab')
+          h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/units') }, '← Back'),
+          h('span', { class: 'where-crumb' }, 'Lessons › About Code Lab')
         ),
         h('div', { class: 'card' },
           h('span', { class: 'kicker' }, 'About Code Lab'),
@@ -412,11 +407,11 @@
           url: f.source
         }))));
     root.append(
-      NAV.renderTopBar('home', nav),
+      NAV.renderTopBar('units', nav),
       h('section', { class: 'page-wrap' },
         h('div', { class: 'where-bar' },
           h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/about') }, '← Back'),
-          h('span', { class: 'where-crumb' }, 'Home › About Code Lab › Science Sources')
+          h('span', { class: 'where-crumb' }, 'Lessons › About Code Lab › Science Sources')
         ),
         h('div', { class: 'card' },
           h('h1', { class: 'page-title' }, 'Checked Science Sources'),

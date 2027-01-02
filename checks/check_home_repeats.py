@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Home Next Story states, hidden IDs, and repeat controls that do not change progress."""
 import json
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -27,10 +28,45 @@ def run(device, width, height, shots):
         page.evaluate("() => { localStorage.clear(); }")
         page.reload(wait_until="networkidle")
         expect(page.locator(".next-story-start-label")).to_have_text("Start: Today's Mission")
+        initial = page.evaluate("() => ASR_LESSON_ENGINE.findUnitLesson('1.1').lesson")
+        expected_teaser = (initial.get("teaser") or "").strip() or "Can an ant jam?"
+        expect(page.locator(".next-story-teaser")).to_have_text(expected_teaser)
+
+        def assert_clean_home():
+            children = page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")
+            allowed = {"card next-story", "coming-next"}
+            assert set(children) <= allowed, children
+
+        assert_clean_home()
+
+        # Optional teaser overrides only the teaser; blank or missing falls back.
+        next_home = """(value) => {
+          const l = ASR_LESSON_ENGINE.findUnitLesson('1.1').lesson;
+          if (value === null) delete l.teaser; else l.teaser = value;
+          window.dispatchEvent(new Event('codelab:modechange'));
+        }"""
+        page.evaluate(next_home, "Test teaser.")
+        expect(page.locator(".next-story-teaser")).to_have_text("Test teaser.")
+        expect(page.locator(".next-story-hook")).to_have_text(initial["hook"])
+        page.evaluate(next_home, "   ")
         expect(page.locator(".next-story-teaser")).to_have_text("Can an ant jam?")
-        expect(page.locator(".home-intro-line")).to_be_visible()
+        page.evaluate(next_home, None)
+        expect(page.locator(".next-story-teaser")).to_have_text("Can an ant jam?")
+        page.reload(wait_until="networkidle")
+        expect(page.locator(".next-story-teaser")).to_have_text(expected_teaser)
+        page.screenshot(path=str(shots / f"{device}-home-fresh.png"))
+
+        page.goto(BASE + "#/games", wait_until="networkidle")
+        page.locator(".game-card").filter(has=page.get_by_role("heading", name="Review List")).click()
+        page.wait_for_url("**#/games/review")
+        page.goto(BASE + "#/units", wait_until="networkidle")
+        page.locator(".lessons-help").get_by_role("button", name="Help and sources").click()
+        page.wait_for_url("**#/about")
+        page.get_by_role("button", name="Science sources").click()
+        page.wait_for_url("**#/sources")
+        page.goto(BASE + "#/home", wait_until="networkidle")
+        expect(page.locator(".home-intro-line")).to_have_count(0)
         assert "Lesson 1.1" not in page.locator("#app").inner_text()
-        page.screenshot(path=str(shots / f"{device}-home-fresh.png"), full_page=True)
 
         page.evaluate("""() => {
           ASR_NAV.markStopDone('1.1', 0);
@@ -99,7 +135,7 @@ def run(device, width, height, shots):
         browser.close()
 
 if __name__ == "__main__":
-    shots = ROOT / "review-shots-v15"
+    shots = Path(sys.argv[sys.argv.index("--screenshots") + 1]) if "--screenshots" in sys.argv else Path("/tmp/code-lab-home-shots")
     shots.mkdir(exist_ok=True)
     run("phone", 390, 844, shots)
     run("desktop", 1366, 768, shots)
