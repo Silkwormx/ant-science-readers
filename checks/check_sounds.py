@@ -139,6 +139,10 @@ process.stdout.write(JSON.stringify({defaults,words}));
         raise SystemExit(1)
     print("PASS sounds: every sound resolves to an existing, precached file.")
 
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import check_audio_levels
+    check_audio_levels.run()
+
 
 if __name__ == "__main__":
     sys.dont_write_bytecode = True

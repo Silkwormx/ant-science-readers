@@ -10,7 +10,7 @@ import re
 import shutil
 from pathlib import Path
 
-from tts_voice import communicate, copy_record, current, record, save
+from tts_voice import communicate, copy_record, current, process_existing, record, save
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "audio"
 UNITS_DIR = ROOT / "data" / "units"
@@ -284,6 +284,7 @@ def sentence_clips(jobs):
 
 
 async def main():
+    process_existing()
     passages.cache_clear()
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     jobs = collect_jobs()

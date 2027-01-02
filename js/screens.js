@@ -944,7 +944,7 @@
         h('div', { class: 'card' },
           h('span', { class: 'kicker' }, 'About Code Lab'),
           h('h1', { class: 'page-title' }, 'Older-reader phonics, built on real science.'),
-          h('p', { class: 'lead-copy' }, 'Code Lab uses Island Readers’ proven 22-unit phonics scope and sequence (59 lessons, starting at Unit 1) paired with grown-up science passages, 10-stop lessons (~19.5 min), and 4 spelling games across all 22 units.'),
+          h('p', { class: 'lead-copy' }, 'Code Lab uses a 22-unit scope and sequence built on Science of Reading phonics (59 lessons, starting at Unit 1) paired with grown-up science passages, 10-stop lessons (~19.5 min), and 4 spelling games across all 22 units.'),
           h('div', { class: 'btn-row' },
             h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/units') }, 'Browse all 22 units'),
             h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/sources') }, 'Science sources'),

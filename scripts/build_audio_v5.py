@@ -3,7 +3,7 @@ import asyncio, json, os, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tts_voice import communicate, current, record
+from tts_voice import communicate, current, process_existing, record
 
 AUDIO_DIR = str(Path(__file__).resolve().parents[1] / "audio")
 TIMINGS_PATH = str(Path(__file__).resolve().parents[1] / "js/timings.js")
@@ -174,6 +174,7 @@ async def gen_clip(text, out_path, capture_timings=False):
                 await asyncio.sleep(1.2 * (attempt + 1))
 
 async def main():
+    process_existing()
     tasks = []
     # Hooks, chains, spells
     for key, txt in {**HOOKS, **CHAINS, **SPELLS}.items():

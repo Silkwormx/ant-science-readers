@@ -13,6 +13,8 @@ import json
 import re
 from pathlib import Path
 
+import audio_process
+
 # Island Readers' Zip voice.
 TTS_VOICE = {"voice": "en-US-RogerNeural", "rate": "+0%", "pitch": "+0Hz"}
 
@@ -72,13 +74,74 @@ def current(path):
 
 
 def record(path, text):
+    """Process a newly generated clip before recording its voice and hash."""
     global _dirty
-    load()[key(path)] = make_entry(path, text)
+    k = key(path)
+    audio_process.process(Path(path))
+    entry = make_entry(path, text)
+    entry["processing"] = audio_process.PROCESSING
+    load()[k] = entry
     _dirty = True
 
 
 def copy_record(source, dest):
-    record(dest, load()[key(source)]["text"])
+    global _dirty
+    load()[key(dest)] = dict(load()[key(source)])
+    _dirty = True
+
+
+def process_existing():
+    """Process clips generated before the current audio processing was added.
+    Already processed clips are left byte-for-byte unchanged.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    import build_unit_audio as unit
+
+    todo = [(rel, entry) for rel, entry in load().items()
+            if entry.get("processing") != audio_process.PROCESSING
+            and not problem(ROOT / rel, entry)]
+    if not todo:
+        return 0
+    timings = unit.load_timings()
+
+    # Commit manifests together, including when an individual clip fails.
+    failures = []
+    processed = 0
+
+    def one(item):
+        rel, entry = item
+        try:
+            audio_process.process(ROOT / rel)
+            return rel, None
+        except Exception as e:
+            return rel, str(e)
+
+    global _dirty
+    try:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for rel, error in ex.map(one, todo):
+                if error:
+                    failures.append((rel, error))
+                    continue
+                entry = load()[rel]
+                entry["sha256"] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+                entry["processing"] = audio_process.PROCESSING
+                fn = Path(rel).name
+                if fn in timings:
+                    # Passages keep their entire timeline; only gain and limiting change.
+                    timings[fn]["sha256"] = entry["sha256"]
+                processed += 1
+                _dirty = True
+    finally:
+        if any(Path(rel).name in timings for rel, _ in todo):
+            unit.TIMINGS.write_text(
+                unit.TIMINGS_PREFIX + json.dumps(dict(sorted(timings.items())),
+                separators=(",", ":"), ensure_ascii=False) + ";\n", encoding="utf-8")
+        save()
+    if failures:
+        raise RuntimeError(f"Audio processing failed: {failures}")
+    print(f"Processed audio: {processed} TTS clips.")
+    return processed
 
 
 def save():
@@ -144,6 +207,8 @@ async def regenerate_stale():
                     else:
                         await asyncio.sleep(1 + attempt)
 
+    if process_existing():
+        unit_timings = unit.load_timings()
     todo = [(rel, entry) for rel, entry in load().items() if problem(ROOT / rel, entry)]
     await asyncio.gather(*(run(rel, entry) for rel, entry in todo))
     if unit.PENDING_TIMINGS:

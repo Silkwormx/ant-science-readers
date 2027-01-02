@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v28) & offline load
+- Service worker precache (asr-20270102-v29) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -120,6 +120,14 @@ def layout(page, label):
       if (document.documentElement.scrollWidth > width + 1) out.push('horizontal page overflow');
       const root = document.querySelector('#app');
       if (!root) return ['missing #app'];
+      const brand = /island[\s_-]*readers?/i;
+      const content = document.body.textContent || '';
+      if (brand.test(content) || brand.test(document.title)) out.push('old program name in rendered text');
+      for (const el of document.body.querySelectorAll('*')) {
+        for (const name of ['aria-label', 'aria-description', 'title', 'alt', 'placeholder', 'href']) {
+          if (brand.test(el.getAttribute(name) || '')) out.push('old program name in ' + name);
+        }
+      }
       if (/\bundefined\b/i.test(root.innerText || '')) out.push('literal undefined in UI');
       for (const el of root.querySelectorAll('*')) {
         const r = el.getBoundingClientRect();
@@ -858,10 +866,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v28')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v29')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v28" in keys, keys
-            print("PASS service worker: cache asr-20270102-v28 active.")
+            assert "asr-20270102-v29" in keys, keys
+            print("PASS service worker: cache asr-20270102-v29 active.")
             sw_ctx.close()
             browser.close()
     finally:

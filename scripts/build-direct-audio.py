@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tts_voice import communicate, current, record, save
+from tts_voice import communicate, current, process_existing, record, save
 MANIFEST = ROOT / "data/direct-audio.json"
 JS = ROOT / "js/direct-audio-data.js"
 
@@ -160,6 +160,11 @@ async def main():
             raise SystemExit("Direct audio data is out of sync")
         print(f"OK: direct audio for {len(plans)} lessons.")
         return
+    if process_existing():
+        missing = [
+            (fn, text) for fn, text in sorted(pending.items())
+            if not current(ROOT / "audio" / fn) or (fn in jobs and old.get(fn) != text)
+        ]
     sem = asyncio.Semaphore(4)
     failures = []
 

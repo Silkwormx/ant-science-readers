@@ -923,7 +923,9 @@
               h('div', { class: 'det-fact-card' },
                 h('span', { class: 'hud-label' }, 'Checked science fact'),
                 h('p', { class: 'sor-copy' }, det.fact),
-                h('a', { class: 'source-link', href: det.fact_source, target: '_blank', rel: 'noopener noreferrer' }, det.fact_source)
+                /island[\s_-]*readers?/i.test(String(det.fact_source || ''))
+                  ? h('span', { class: 'source-link' }, 'Built on Science of Reading phonics')
+                  : h('a', { class: 'source-link', href: det.fact_source, target: '_blank', rel: 'noopener noreferrer' }, det.fact_source)
               ),
               h('div', { class: 'btn-row sbf-nav-row' },
                 h('button', {

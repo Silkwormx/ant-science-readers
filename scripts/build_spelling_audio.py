@@ -13,7 +13,7 @@ import os
 import re
 from pathlib import Path
 
-from tts_voice import communicate, current, record
+from tts_voice import communicate, current, process_existing, record
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "audio"
 DATA_PATH = ROOT / "data" / "spelling-games.json"
@@ -141,6 +141,7 @@ async def synth(sem: asyncio.Semaphore, text: str, out_path: Path):
 
 
 async def main():
+    process_existing()
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     words = set()

@@ -37,6 +37,14 @@ def layout(page, label):
       if (document.documentElement.scrollWidth > width + 1) out.push('horizontal page overflow');
       const panel = document.querySelector('#app .panel') || document.querySelector('#app');
       if (!panel) return ['missing panel'];
+      const brand = /island[\s_-]*readers?/i;
+      const content = document.body.textContent || '';
+      if (brand.test(content) || brand.test(document.title)) out.push('old program name in rendered text');
+      for (const el of document.body.querySelectorAll('*')) {
+        for (const name of ['aria-label', 'aria-description', 'title', 'alt', 'placeholder', 'href']) {
+          if (brand.test(el.getAttribute(name) || '')) out.push('old program name in ' + name);
+        }
+      }
       if (/\bundefined\b/i.test(panel.innerText || '')) out.push('literal undefined in UI');
       for (const el of panel.querySelectorAll('*')) {
         const r = el.getBoundingClientRect();

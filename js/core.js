@@ -5,11 +5,25 @@
   const KEY = CFG.STORAGE_KEY;
 
   /* ---------- DOM helpers ---------- */
+  // Ant Colony source data retains its provenance; display neutral wording.
+  function displayText(value) {
+    const text = String(value);
+    if (!/island[\s_-]*readers?/i.test(text)) return text;
+    return text
+      .replace(/Island Readers teaches it as a heart word in 1\.4; here it is/gi, 'Here it is')
+      .replace(/\ban Island Readers heart word\b/gi, 'a heart word')
+      .replace(/Island Readers[’'] (?:proven )?22-unit phonics scope and sequence/gi,
+        'a 22-unit scope and sequence built on Science of Reading phonics')
+      .replace(/Island[\s_-]*Readers?(?:[’']s)?/gi, 'built on Science of Reading phonics');
+  }
+
   function h(tag, attrs, ...kids) {
     const el = document.createElement(tag);
     if (attrs) for (const k in attrs) {
-      const v = attrs[k];
+      let v = attrs[k];
       if (v == null || v === false) continue;
+      if (typeof v === 'string' && ['aria-label', 'aria-description', 'title', 'alt', 'placeholder', 'html', 'href'].includes(k))
+        v = displayText(v);
       if (k === 'class') el.className = v;
       else if (k === 'html') el.innerHTML = v;
       else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
@@ -17,7 +31,7 @@
     }
     for (const kid of kids.flat()) {
       if (kid == null || kid === false) continue;
-      el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+      el.append(kid.nodeType ? kid : document.createTextNode(displayText(kid)));
     }
     return el;
   }
