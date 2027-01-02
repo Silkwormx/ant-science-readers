@@ -28,6 +28,13 @@ if (!Array.isArray(parsed.units) || parsed.units.length !== 22) {
 const raw = fs.readFileSync(fs.existsSync(externalPath) ? externalPath : copyPath, 'utf8');
 const colony = JSON.parse(raw);
 const topics = JSON.parse(fs.readFileSync(path.join(root, 'data', 'topics.json'), 'utf8')).topics;
+// Ant Colony's titles are final, but these app lessons combine or split patterns differently.
+const PARTIAL_MAP = new Set(['13.3', '17.1', '19.1', '19.2', '21.1', '21.2', '22.2', '22.3']);
+const unitsDir = path.join(root, 'data', 'units');
+const builtLessons = new Set(
+  fs.readdirSync(unitsDir).filter((f) => /^unit\d+\.json$/.test(f))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(unitsDir, f), 'utf8')).lessons.map((l) => l.id))
+);
 const sourceLessons = new Map(colony.units.flatMap((u) => u.lessons).map((l) => [l.id, l]));
 
 for (const u of parsed.units) {
@@ -40,8 +47,9 @@ for (const u of parsed.units) {
     l.title = source ? source.title : null;
     l.topicId = topic ? topic.id : null;
     delete l.draftTopic;
-    if (u.n > 1 && source) l.titleDraft = true;
+    if (source && PARTIAL_MAP.has(l.id)) l.titleDraft = true;
     else delete l.titleDraft;
+    l.status = builtLessons.has(l.id) ? 'built' : 'upcoming';
   }
 }
 parsed.contentSource = 'Ant Colony scope-and-sequence.json (topics and lesson titles)';

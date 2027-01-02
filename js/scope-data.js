@@ -89,8 +89,7 @@ window.ASR_SCOPE = {
           "title": "The Blob With No Brain That Solves a Maze",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "built"
         },
         {
           "id": "2.2",
@@ -109,8 +108,7 @@ window.ASR_SCOPE = {
           "title": "The Leaf That Outweighs the Ant",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "built"
         },
         {
           "id": "2.3",
@@ -129,8 +127,7 @@ window.ASR_SCOPE = {
           "title": "The Arm That Is Gone but Still Hurts",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "built"
         },
         {
           "id": "2.4",
@@ -149,8 +146,7 @@ window.ASR_SCOPE = {
           "title": "Frozen Solid, Heart Stopped, Still Alive",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "built"
         }
       ]
     },
@@ -172,8 +168,7 @@ window.ASR_SCOPE = {
           "title": "The Male That Fuses to His Mate for Life",
           "topicId": "deep-sea",
           "lessonKey": "ep02",
-          "status": "legacy-built",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "3.2",
@@ -187,8 +182,7 @@ window.ASR_SCOPE = {
           "title": "The Computer Pulled From a Shipwreck",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -211,8 +205,7 @@ window.ASR_SCOPE = {
           "title": "The Fungus That Makes an Ant Bite and Die",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "4.2",
@@ -228,8 +221,7 @@ window.ASR_SCOPE = {
           "title": "The Alarm Signal Ants Can Smell",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -253,8 +245,7 @@ window.ASR_SCOPE = {
           "title": "Eighteen Minutes With No Oxygen",
           "topicId": "extreme-survivors",
           "lessonKey": "ep03",
-          "status": "legacy-built",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "5.2",
@@ -269,8 +260,7 @@ window.ASR_SCOPE = {
           "title": "Life With No Sunlight at All",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -291,8 +281,7 @@ window.ASR_SCOPE = {
           "title": "The Blast That Flattened a Forest and Left No Crater",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "6.2",
@@ -305,8 +294,7 @@ window.ASR_SCOPE = {
           "title": "The Beetle That Fires Boiling Liquid",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "6.3",
@@ -319,8 +307,7 @@ window.ASR_SCOPE = {
           "title": "Farming, Cutting, and Carrying Leaves",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -338,8 +325,7 @@ window.ASR_SCOPE = {
           "title": "The Hole in Your Vision You Never Notice",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "7.2",
@@ -350,8 +336,7 @@ window.ASR_SCOPE = {
           "title": "The Fish That Sleeps in a Cocoon of Mucus",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "7.3",
@@ -362,8 +347,7 @@ window.ASR_SCOPE = {
           "title": "The Shark That Can Live for Centuries",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -383,8 +367,7 @@ window.ASR_SCOPE = {
           "title": "The Lake That Released a Deadly Cloud",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "8.2",
@@ -397,8 +380,7 @@ window.ASR_SCOPE = {
           "title": "The Fungus Network Under the Forest: What Is Proven?",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "8.3",
@@ -415,8 +397,7 @@ window.ASR_SCOPE = {
           "title": "How Ants Find the Way to Food",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -436,8 +417,7 @@ window.ASR_SCOPE = {
           "title": "The Rubber Hand Your Brain Adopts",
           "topicId": "strange-brains",
           "lessonKey": "ep04",
-          "status": "legacy-built",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "9.2",
@@ -451,8 +431,7 @@ window.ASR_SCOPE = {
           "title": "The Bacterium That Survives Extreme Radiation",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "9.3",
@@ -465,8 +444,7 @@ window.ASR_SCOPE = {
           "title": "The Fish With a See-Through Head",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "9.4",
@@ -482,8 +460,7 @@ window.ASR_SCOPE = {
           "title": "The Rocks That Slide and Leave Trails",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -504,8 +481,7 @@ window.ASR_SCOPE = {
           "title": "The Shrimp That Snaps and Makes a Shock Wave",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "10.2",
@@ -518,8 +494,7 @@ window.ASR_SCOPE = {
           "title": "Why Illusions Fool You Every Time",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -540,8 +515,7 @@ window.ASR_SCOPE = {
           "title": "The Ant Whose Jaws Snap Faster Than a Blink",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "11.2",
@@ -556,8 +530,7 @@ window.ASR_SCOPE = {
           "title": "The Jellyfish That Can Grow Young Again",
           "topicId": "extreme-survivors",
           "lessonKey": "ep05",
-          "status": "legacy-built",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -578,8 +551,7 @@ window.ASR_SCOPE = {
           "title": "The Squid That Eats Falling Snow",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "12.2",
@@ -592,8 +564,7 @@ window.ASR_SCOPE = {
           "title": "The Cup That Glows Green, Then Red",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "12.3",
@@ -607,8 +578,7 @@ window.ASR_SCOPE = {
           "title": "The Fungus That Squeezes Worms in a Living Ring",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -628,8 +598,7 @@ window.ASR_SCOPE = {
           "title": "The Sound Your Eyes Change",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "13.2",
@@ -642,8 +611,7 @@ window.ASR_SCOPE = {
           "title": "The Frog That Sleeps in a Water-Filled Skin",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "13.3",
@@ -681,8 +649,7 @@ window.ASR_SCOPE = {
           "title": "The Sword Steel With a Watered Pattern",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "14.2",
@@ -695,8 +662,7 @@ window.ASR_SCOPE = {
           "title": "The Larvae Weaver Ants Use as Glue",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -717,8 +683,7 @@ window.ASR_SCOPE = {
           "title": "The Mind's Eye That Stays Dark",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "15.2",
@@ -731,8 +696,7 @@ window.ASR_SCOPE = {
           "title": "The Dried Egg That Waits for Water",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "15.3",
@@ -745,8 +709,7 @@ window.ASR_SCOPE = {
           "title": "The Worm That Lives on a Boiling Vent",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -767,8 +730,7 @@ window.ASR_SCOPE = {
           "title": "The Ant That Bursts to Defend the Nest",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "16.2",
@@ -781,8 +743,7 @@ window.ASR_SCOPE = {
           "title": "The Secret Fire That Burned on Water",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "16.3",
@@ -795,8 +756,7 @@ window.ASR_SCOPE = {
           "title": "The Plant That Counts to Two",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -855,8 +815,7 @@ window.ASR_SCOPE = {
           "title": "The Desert Pool With Only One Kind of Fish",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "18.2",
@@ -871,8 +830,7 @@ window.ASR_SCOPE = {
           "title": "The Giant That Can Go Years Without Food",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -942,8 +900,7 @@ window.ASR_SCOPE = {
           "title": "The Ant That Blocks the Door With Its Head",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "20.2",
@@ -959,8 +916,7 @@ window.ASR_SCOPE = {
           "title": "The Stone Circles Older Than Stonehenge",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "20.3",
@@ -977,8 +933,7 @@ window.ASR_SCOPE = {
           "title": "The Eel That Leaps to Shock",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -1035,8 +990,7 @@ window.ASR_SCOPE = {
           "title": "The Side of the World a Stroke Can Hide",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "22.2",
