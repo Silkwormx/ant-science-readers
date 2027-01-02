@@ -45,6 +45,14 @@
     return 0;
   }
 
+  function homePlaceholder(cls, id) {
+    const topic = NAV.getTopicForLesson(id);
+    return h('div', { class: cls + ' is-planned home-planned', role: 'img', 'aria-label': 'Planned image' + (topic ? ': ' + topic.name : '') },
+      h('span', { class: 'home-planned-label' }, 'Planned image'),
+      topic ? h('span', { class: 'home-planned-world' }, topic.name) : null
+    );
+  }
+
   function brightLessonPhoto(id) {
     const topic = NAV.getTopicForLesson(id);
     const art = topic && topic.lessonArt && topic.lessonArt[id];
@@ -58,13 +66,15 @@
     return list.length > 0 && list.every((l) => NAV.isLessonDone(l.id));
   }
 
-  function speakBtn(src, label) {
-    return window.ASR.speakerBtn(() => {
+  function speakBtn(src, number, label) {
+    const b = window.ASR.speakerBtn(() => {
       window.ASR.Snd.manual = true;
       let r;
       try { r = window.ASR.Snd.play(src, { manual: true }); } finally { window.ASR.Snd.manual = false; }
       return r;
-    }, label, label);
+    }, number + ' ' + label, label);
+    b.prepend(h('span', { class: 'audio-number', 'aria-hidden': 'true' }, String(number)));
+    return b;
   }
 
   function renderNextStory(nextL, teacher) {
@@ -92,8 +102,9 @@
     },
       photo
         ? h('img', { class: 'next-story-photo', src: photo, alt: world || 'Next story' })
-        : h('div', { class: 'next-story-photo is-planned', 'aria-hidden': 'true' }),
+        : homePlaceholder('next-story-photo', nextL.id),
       h('div', { class: 'next-story-body' },
+        h('p', { class: 'lesson-position', 'data-testid': 'lesson-position' }, NAV.getLessonPosition(nextL.id)),
         h('div', { class: 'next-story-meta' },
           h('span', { class: 'next-story-kicker' }, 'Next story · ' + world),
           h('span', { class: 'sound-focus-chip next-story-sound' },
@@ -102,14 +113,12 @@
           ),
           teacher ? h('span', { class: 'teacher-id' }, 'Lesson ' + nextL.id) : null
         ),
-        h('div', { class: 'next-story-teaser-row' },
-          h('p', { class: 'next-story-teaser' }, teaser),
-          teaser ? speakBtn(audioPrefix + '_teaser.mp3', 'Hear the teaser') : null
-        ),
+        h('p', { class: 'next-story-teaser' }, teaser),
         h('p', { class: 'next-story-time' }, h('span', { 'aria-hidden': 'true' }, '◷'), ' About 15–20 min · 10 short steps'),
-        h('div', { class: 'next-story-hook-row' },
-          h('p', { class: 'next-story-hook' }, hook),
-          hook && audioPrefix ? speakBtn(audioPrefix + '_hook.mp3', 'Hear the question') : null
+        h('p', { class: 'next-story-hook' }, hook),
+        h('div', { class: 'next-story-audio' },
+          teaser ? speakBtn(audioPrefix + '_teaser.mp3', 1, 'Intro') : null,
+          hook && audioPrefix ? speakBtn(audioPrefix + '_hook.mp3', 2, 'Question') : null
         ),
         h('button', {
           class: 'btn-primary next-story-start',
@@ -123,6 +132,29 @@
     );
   }
 
+  function renderUpNext(l) {
+    const photo = brightLessonPhoto(l.id);
+    const locked = !NAV.isLessonUnlocked(l.id);
+    const teaser = lessonTeaser(l.id);
+    return h('button', {
+      class: 'up-next-box' + (locked ? ' is-locked' : ''),
+      type: 'button',
+      'data-testid': 'up-next-box',
+      'data-lesson': l.id,
+      'data-locked': locked ? 'true' : 'false',
+      'aria-label': teaser + (locked ? ', Locked' : ''),
+      onclick: () => nav('#/unit/' + l.unit + '/' + l.id)
+    },
+      h('span', { class: 'up-next-art' },
+        photo ? h('img', { class: 'up-next-photo', src: photo, alt: '' }) : homePlaceholder('up-next-photo', l.id),
+        locked ? h('span', { class: 'up-next-lock', 'aria-hidden': 'true' }, icon('lock')) : null
+      ),
+      h('span', { class: 'up-next-body' },
+        h('span', { class: 'up-next-teaser' }, teaser)
+      )
+    );
+  }
+
   /* ======================================================================
      HOME (#/ or #/home)
      ====================================================================== */
@@ -132,11 +164,7 @@
     const finished = allLessonsDone();
     const nextL = NAV.nextStudentLesson();
     const nextIndex = list.findIndex((l) => l.id === nextL.id);
-    const coming = !finished && nextIndex >= 0 && nextIndex + 1 < list.length ? list[nextIndex + 1] : null;
-
-    const comingText = coming
-      ? 'Coming up next: ' + (NAV.getTopicLabel(coming.id) || '') + ' · ' + (lessonTeaser(coming.id) || coming.title || '')
-      : null;
+    const coming = !finished && nextIndex >= 0 ? list.slice(nextIndex + 1, nextIndex + 3) : [];
 
     root.append(
       NAV.renderTopBar('home', nav),
@@ -150,7 +178,10 @@
               )
             )
           : renderNextStory(nextL, teacher),
-        comingText ? h('p', { class: 'coming-next', 'data-testid': 'coming-next' }, comingText) : null,
+        coming.length ? h('section', { class: 'up-next', 'data-testid': 'up-next', 'aria-labelledby': 'up-next-title' },
+          h('h2', { id: 'up-next-title', class: 'up-next-title' }, 'Up next'),
+          h('div', { class: 'up-next-grid' }, coming.map(renderUpNext))
+        ) : null,
       )
     );
   }
@@ -224,7 +255,8 @@
           h('div', null,
             h('span', { class: 'kicker' }, 'You are here'),
             h('h2', { class: 'section-title' }, NAV.isTeacherMode() ? ('Unit ' + nextL.unit + ' · ' + nextL.unitName) : nextL.unitName),
-            h('p', { class: 'map-current-lesson' }, NAV.isTeacherMode() ? ('Lesson ' + nextL.id + ' · ' + nextL.skill) : nextL.skill)
+            h('p', { class: 'map-current-lesson lesson-position', 'data-testid': 'lesson-position' }, NAV.getLessonPosition(nextL.id)),
+            NAV.isTeacherMode() ? h('span', { class: 'teacher-id' }, 'Lesson ' + nextL.id) : null
           ),
           h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + nextL.id) }, 'Continue →')
         ),
@@ -325,7 +357,7 @@
   /* ======================================================================
      UNIT LANDING (#/unit/:n)
      ====================================================================== */
-  function renderUnitLanding(root, unitNum) {
+  function renderUnitLanding(root, unitNum, focusLesson) {
     const u = NAV.getScopeUnit(unitNum);
     if (!u) { nav('#/units'); return; }
     const spellingUnit = window.ASR_SPELLING && (window.ASR_SPELLING.units || []).find((x) => x.n === u.n);
@@ -372,6 +404,19 @@
         )
       )
     );
+    if (focusLesson) {
+      const target = [...root.querySelectorAll('.lesson-card')].find(el => el.dataset.lesson === focusLesson);
+      if (target) {
+        target.classList.add('is-previewed');
+        if (!NAV.isLessonUnlocked(focusLesson)) {
+          target.querySelector('.lesson-status').prepend(icon('lock', 'lesson-lock-icon'));
+          target.append(h('span', { class: 'lesson-preview-lock' }, 'This lesson is locked. Finish the lesson before it first.'));
+        }
+        const bar = root.querySelector('.site-bar');
+        window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 12);
+        target.focus({ preventScroll: true });
+      }
+    }
   }
 
   /* ======================================================================
@@ -437,8 +482,8 @@
     app.innerHTML = '';
     const hash = location.hash || '#/';
 
-    const unitM = /^#\/unit\/(\d+)$/.exec(hash);
-    if (unitM) { renderUnitLanding(app, Number(unitM[1])); return; }
+    const unitM = /^#\/unit\/(\d+)(?:\/(\d+\.\d+))?$/.exec(hash);
+    if (unitM) { renderUnitLanding(app, Number(unitM[1]), unitM[2]); return; }
 
     const lessonM = /^#\/lesson\/([0-9]+\.[0-9]+|ep\d+)(?:\/(\d+))?$/.exec(hash);
     if (lessonM) {

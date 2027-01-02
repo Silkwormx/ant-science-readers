@@ -72,6 +72,14 @@
     return getUnits().find((u) => u.n === num) || null;
   }
 
+  function getLessonPosition(code) {
+    const l = getScopeLesson(code);
+    if (!l) return '';
+    const u = getScopeUnit(l.unit);
+    const index = u.lessons.findIndex(item => item.id === l.id);
+    return 'Unit ' + u.n + ' · ' + l.skill + ' · Lesson ' + (index + 1) + ' of ' + u.lessons.length;
+  }
+
   function allScopeLessons() {
     return getUnits().flatMap((u) => u.lessons.map((l) => Object.assign({ unit: u.n, unitName: u.name }, l)));
   }
@@ -205,7 +213,7 @@
   window.ASR_NAV = {
     isTeacherMode, setTeacherMode, applyBodyMode,
     getTopics, getTopic, getTopicForLesson, getClusterLabel, getTopicLabel,
-    getUnits, getScopeUnit, allScopeLessons, getScopeLesson,
+    getUnits, getScopeUnit, allScopeLessons, getScopeLesson, getLessonPosition,
     getStopProgress, markStopDone, isStopUnlocked,
     isLessonDone, markLessonDone, isLessonUnlocked, isUnitUnlocked, nextStudentLesson,
     renderTopBar

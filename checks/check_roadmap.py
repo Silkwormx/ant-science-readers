@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v22) & offline load
+- Service worker precache (asr-20270102-v23) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -129,7 +129,7 @@ def layout(page, label):
       .map(el => el.className + ': ' + el.textContent.trim().slice(0, 40))""")
     assert not small, label + ": tap targets under 44px: " + "; ".join(small)
     if page.locator(".home-wrap").count():
-        assert set(page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")) <= {"card next-story", "coming-next"}
+        assert set(page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")) <= {"card next-story", "up-next"}
     if page.locator(".lesson-head-card").count():
         chip = page.locator(".lesson-head-card .sound-focus-chip")
         expect(chip).to_be_visible()
@@ -139,12 +139,16 @@ def layout(page, label):
           const l = ASR_NAV.allScopeLessons().find(x => x.id === id);
           return {
             teacher: ASR_NAV.isTeacherMode(),
+            position: 'Unit ' + l.unit + ' · ' + l.skill + ' · Lesson ' +
+              (ASR_NAV.getScopeUnit(l.unit).lessons.findIndex(x => x.id === l.id) + 1) +
+              ' of ' + ASR_NAV.getScopeUnit(l.unit).lessons.length,
             unit: 'Unit ' + l.unit + ' · ' + l.unitName,
             lesson: 'Lesson ' + id,
             sound: 'Sound focus: ' + l.skill
           };
         }""")
         expect(chip).to_contain_text(expected["sound"])
+        expect(page.locator('.lesson-head-card [data-testid="lesson-position"]')).to_have_text(expected["position"])
         crumb = page.locator(".lesson-wrap .where-crumb")
         if expected["teacher"]:
             expect(crumb).to_contain_text(expected["unit"] + " › " + expected["lesson"] + " › Stop ")
@@ -401,7 +405,9 @@ def run():
                         expect(card.locator(".teacher-id")).to_have_count(0)
                         text = card.inner_text()
                         assert f"Lesson {expected_id}" not in text, text
-                        assert f"Unit {unit['n']}" not in text, text
+                    position = next(i for i, l in enumerate(unit["lessons"]) if l["id"] == expected_id) + 1
+                    expect(card.locator('[data-testid="lesson-position"]')).to_have_text(
+                        f"Unit {unit['n']} · {lesson['skill']} · Lesson {position} of {len(unit['lessons'])}")
                     bounds = card.bounding_box()
                     assert bounds and bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= height, (device, expected_id, bounds)
                     layout(page, f"{device} Home current lesson {expected_id}")
@@ -416,14 +422,15 @@ def run():
                 expect(page.locator('[data-testid="current-lesson"]')).to_be_visible()
                 assert "Foundations" not in page.locator("#app").inner_text()
                 expect(page.locator('[data-testid="topic-picker"]')).to_have_count(0)
-                assert set(page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")) <= {"card next-story", "coming-next"}
+                assert set(page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")) <= {"card next-story", "up-next"}
                 nav_text = page.locator(".site-nav").inner_text()
                 assert "Lessons" in nav_text and "Find My Start" in nav_text, nav_text
                 assert "Units" not in nav_text and "Sound Check" not in nav_text, nav_text
                 check_home("1.1", 0, "home-fresh")
                 expect(page.locator(".next-story-start-label")).to_have_text("Start: Today's Mission")
                 expect(page.locator(".next-story-start-sub")).to_have_text("Step 1 of 10 · Stop any time. We save your spot.")
-                expect(page.locator('[data-testid="coming-next"]')).to_contain_text("Coming up next:")
+                expect(page.locator('[data-testid="up-next"] h2')).to_have_text("Up next")
+                expect(page.locator('[data-testid="up-next-box"]')).to_have_count(2)
                 home_text = page.locator("#app").inner_text()
                 assert "Pick a topic" not in home_text
                 assert "ART PLACEHOLDER" not in home_text.upper()
@@ -796,10 +803,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v22')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v23')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v22" in keys, keys
-            print("PASS service worker: cache asr-20270102-v22 active.")
+            assert "asr-20270102-v23" in keys, keys
+            print("PASS service worker: cache asr-20270102-v23 active.")
             sw_ctx.close()
             browser.close()
     finally:

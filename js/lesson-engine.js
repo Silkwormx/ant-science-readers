@@ -1204,6 +1204,7 @@
               (NAV.isTeacherMode() ? ('Unit ' + lesson.unit + ' · ' + (NAV.getScopeUnit(lesson.unit) || unitData).name + ' › Lesson ' + lesson.id + ' › ') : '') + 'Stop ' + (stopIdx + 1))
           ),
           h('div', { class: 'lesson-head-card' },
+            h('p', { class: 'lesson-position', 'data-testid': 'lesson-position' }, NAV.getLessonPosition(lesson.id)),
             h('div', { class: 'card-meta-row' },
               h('div', { class: 'sound-focus-chip' },
                 'Sound focus: ' + (scopeLesson.skill || lesson.skill),
