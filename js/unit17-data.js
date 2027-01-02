@@ -228,6 +228,10 @@ window.ASR_UNITS["17"] = {
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -284,6 +288,10 @@ window.ASR_UNITS["17"] = {
       "introduced": "7.3"
     },
     {
+      "word": "least",
+      "introduced": "7.3"
+    },
+    {
       "word": "water",
       "introduced": "8.1"
     },
@@ -298,10 +306,6 @@ window.ASR_UNITS["17"] = {
     {
       "word": "night",
       "introduced": "8.1"
-    },
-    {
-      "word": "tree",
-      "introduced": "8.2"
     },
     {
       "word": "root",
@@ -474,6 +478,7 @@ window.ASR_UNITS["17"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -488,11 +493,11 @@ window.ASR_UNITS["17"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -657,7 +662,7 @@ window.ASR_UNITS["17"] = {
         "paragraphs": [
           "The last cluster was about ants that defend a nest. This cluster goes to the deep sea.",
           "A long chain drifts in the deep sea. It looks like one beast. It is not one beast. It is a set of parts.",
-          "Some parts swim. Some parts catch food. Some parts make new life. Since the parts stay joined, the chain can act like one. The place is deep, and the lamps show it in true color."
+          "Some parts swim. Some parts catch food. Some parts make new life. Since the parts stay joined, the chain can act like one. The place is deep."
         ],
         "facts": [
           {
@@ -669,8 +674,8 @@ window.ASR_UNITS["17"] = {
         ],
         "teacher_note": "Siphonophore and colony are not decodable, so the passage says a long chain and a set of parts. Say siphonophore in the spoken hook. The first paragraph points back to the ant cluster, then starts the deep-sea cluster. No new heart words.",
         "check": {
-          "word_count": 76,
-          "fk_grade": -0.32,
+          "word_count": 68,
+          "fk_grade": -0.68,
           "non_decodable": []
         }
       },
@@ -1311,6 +1316,7 @@ window.ASR_UNITS["17"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1325,11 +1331,11 @@ window.ASR_UNITS["17"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",

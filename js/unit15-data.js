@@ -228,6 +228,10 @@ window.ASR_UNITS["15"] = {
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -284,6 +288,10 @@ window.ASR_UNITS["15"] = {
       "introduced": "7.3"
     },
     {
+      "word": "least",
+      "introduced": "7.3"
+    },
+    {
       "word": "water",
       "introduced": "8.1"
     },
@@ -298,10 +306,6 @@ window.ASR_UNITS["15"] = {
     {
       "word": "night",
       "introduced": "8.1"
-    },
-    {
-      "word": "tree",
-      "introduced": "8.2"
     },
     {
       "word": "root",
@@ -473,6 +477,7 @@ window.ASR_UNITS["15"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -487,11 +492,11 @@ window.ASR_UNITS["15"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -1277,6 +1282,7 @@ window.ASR_UNITS["15"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1291,11 +1297,11 @@ window.ASR_UNITS["15"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -2144,6 +2150,7 @@ window.ASR_UNITS["15"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -2158,11 +2165,11 @@ window.ASR_UNITS["15"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -2309,7 +2316,7 @@ window.ASR_UNITS["15"] = {
       },
       "sentences": [
         "The brown cow is down.",
-        "The door comes down.",
+        "2 men pass by with a brown door.",
         "The man asks for the way to town.",
         "About half miss the swap.",
         "The owl is brown."
@@ -2318,7 +2325,7 @@ window.ASR_UNITS["15"] = {
         "title": "The Stranger Who Was Swapped Behind a Door",
         "paragraphs": [
           "The last tale was about a man in a dark suit that half the group missed. This tale is about a swap.",
-          "A man asks for the way to town. Then a door comes down, held by men. The door is brown. When the door is down, the man is swapped.",
+          "A man asks for the way to town. Then 2 men pass by with a brown door. While the door passes by, the man is swapped.",
           "About half miss the swap. They keep on with the way to town. The mind can miss a new look, even when the eyes look down."
         ],
         "facts": [
@@ -2329,10 +2336,10 @@ window.ASR_UNITS["15"] = {
             "checked": true
           }
         ],
-        "teacher_note": "The first paragraph points back to the man in the dark suit from 15.2. No new heart words.",
+        "teacher_note": "The first paragraph points back to the man in the dark suit from 15.2. The source describes two men carrying a door between the people; '2' is written as a number because 'two' is not decodable here. No new heart words.",
         "check": {
-          "word_count": 77,
-          "fk_grade": 0.47,
+          "word_count": 74,
+          "fk_grade": 0.61,
           "non_decodable": []
         }
       },
@@ -2348,9 +2355,9 @@ window.ASR_UNITS["15"] = {
           "evidence": "A man asks for the way to town."
         },
         {
-          "q": "What comes down?",
-          "a": "A door.",
-          "evidence": "Then a door comes down, held by men."
+          "q": "Who passes by with a brown door?",
+          "a": "2 men.",
+          "evidence": "Then 2 men pass by with a brown door."
         },
         {
           "q": "About how much miss the swap?",
@@ -2557,7 +2564,7 @@ window.ASR_UNITS["15"] = {
             ]
           },
           {
-            "text": "The door comes ___.",
+            "text": "The owl sits ___.",
             "answer": "down",
             "choices": [
               "down",

@@ -228,6 +228,10 @@ window.ASR_UNITS["16"] = {
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -284,6 +288,10 @@ window.ASR_UNITS["16"] = {
       "introduced": "7.3"
     },
     {
+      "word": "least",
+      "introduced": "7.3"
+    },
+    {
       "word": "water",
       "introduced": "8.1"
     },
@@ -298,10 +306,6 @@ window.ASR_UNITS["16"] = {
     {
       "word": "night",
       "introduced": "8.1"
-    },
-    {
-      "word": "tree",
-      "introduced": "8.2"
     },
     {
       "word": "root",
@@ -473,6 +477,7 @@ window.ASR_UNITS["16"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -487,11 +492,11 @@ window.ASR_UNITS["16"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -1269,6 +1274,7 @@ window.ASR_UNITS["16"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1283,11 +1289,11 @@ window.ASR_UNITS["16"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -1949,7 +1955,7 @@ window.ASR_UNITS["16"] = {
       ],
       "topic": "Ants",
       "title": "The Ants That Spray Acid to Defend the Nest",
-      "hook": "How can wood ants drive off a threat without a sting?",
+      "hook": "How can wood ants drive off a threat?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: red wood ants spray formic acid produced by a venom gland at the end of the abdomen to ward off a perceived threat.",
       "cluster": {
         "name": "Defending the Nest",
@@ -2074,6 +2080,7 @@ window.ASR_UNITS["16"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -2088,11 +2095,11 @@ window.ASR_UNITS["16"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -2218,19 +2225,19 @@ window.ASR_UNITS["16"] = {
         "The fluid is tough on a foe.",
         "A rough fight can end.",
         "Though the ants are not big, they spray.",
-        "Wood ants have no sting.",
-        "An ant can bend and spray."
+        "The ants bite a foe and spray the fluid into the cut.",
+        "If a foe comes, an ant can spray the fluid."
       ],
       "passage": {
         "title": "The Ants That Spray Acid to Defend the Nest",
         "paragraphs": [
           "The last tale was about a soldier that blocks the door with its head. This tale is about a spray.",
-          "Wood ants have no sting. They make a fluid in a gland at the back. If a foe comes, an ant can bend and spray the fluid.",
-          "The fluid is tough on a foe. It can sting a cut. Though the ants are not big, the spray can drive a foe off. A rough fight at the mound can end when the ants spray."
+          "Wood ants make a fluid in a gland at the back. If a foe comes, an ant can spray the fluid.",
+          "The fluid is tough on a foe. The ants bite a foe and spray the fluid into the cut. Though the ants are not big, the spray can drive a foe off. A rough fight at the mound can end when the ants spray."
         ],
         "facts": [
           {
-            "text": "Red wood ants spray formic acid produced by a venom gland at the end of the abdomen to ward off a perceived threat.",
+            "text": "Red wood ants spray formic acid produced by a venom gland at the end of the abdomen to ward off a perceived threat. Red wood ants use formic acid against other insects, including wood-boring beetles, by biting them and then spraying formic acid into the wounds.",
             "source": "https://www.nationalgeographic.com/animals/article/european-red-wood-ants-impact",
             "source_name": "National Geographic, red wood ants",
             "checked": true
@@ -2238,8 +2245,8 @@ window.ASR_UNITS["16"] = {
         ],
         "teacher_note": "Formic acid is not decodable here, so the passage says a fluid. Say formic acid in the spoken hook. through is an Island Readers heart word for 16.3, but it is not used in this lesson. The first paragraph points back to the soldier door in 16.2. No new heart words.",
         "check": {
-          "word_count": 84,
-          "fk_grade": 0.69,
+          "word_count": 85,
+          "fk_grade": 1.46,
           "non_decodable": []
         }
       },
@@ -2250,14 +2257,14 @@ window.ASR_UNITS["16"] = {
           "evidence": "The last tale was about a soldier that blocks the door with its head."
         },
         {
-          "q": "Do wood ants have a sting?",
-          "a": "No. Wood ants have no sting.",
-          "evidence": "Wood ants have no sting."
+          "q": "What do the ants do to a foe they bite?",
+          "a": "They spray the fluid into the cut.",
+          "evidence": "The ants bite a foe and spray the fluid into the cut."
         },
         {
           "q": "Where do they make the fluid?",
           "a": "In a gland at the back.",
-          "evidence": "They make a fluid in a gland at the back."
+          "evidence": "Wood ants make a fluid in a gland at the back."
         },
         {
           "q": "What can the spray do?",

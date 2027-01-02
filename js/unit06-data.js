@@ -228,6 +228,10 @@ window.ASR_UNITS["6"] = {
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -242,7 +246,7 @@ window.ASR_UNITS["6"] = {
   ],
   "cover_art": {
     "kind": "bright",
-    "prompt": "Bright, sunny photoreal wide scene: a sunlit Siberian pine forest with fallen trees, a bombardier beetle on a green leaf, and reddish-brown leafcutter ants carrying leaf pieces, vivid natural colors, no text, no letters."
+    "prompt": "Bright, sunny photoreal wide scene: a sunlit Siberian forest with fallen trees, a bombardier beetle on a green leaf, and reddish-brown leafcutter ants carrying leaf pieces, vivid natural colors, no text, no letters."
   },
   "lessons": [
     {
@@ -259,18 +263,18 @@ window.ASR_UNITS["6"] = {
       "hook": "What flattened millions of trees in Siberia in 1908 without leaving a crater?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: on June 30, 1908, an asteroid exploded in the sky over Siberia and knocked down millions of trees. NASA Earth Observatory says the Tunguska event 'left no permanent mark', but it also says direct evidence of craters is still debated, because some researchers think nearby Lake Cheko formed from a falling fragment and others dispute that. Say both parts.",
       "teaching": {
-        "rule": "Add -s to show more than one, or to tell what one thing does: rock, rocks. The ending -s can hiss, as in rocks, or buzz, as in pines. After a hissing end (s, ss, x, z, sh, ch), add -es, which adds a beat: branch, branches.",
+        "rule": "Add -s to show more than one, or to tell what one thing does: rock, rocks. The ending -s can hiss, as in rocks, or buzz, as in trees. After a hissing end (s, ss, x, z, sh, ch), add -es, which adds a beat: branch, branches.",
         "why": "The ending tells us there is more than one, or that one thing does it. When the word already ends in a hiss, we need -es so the ending can be heard as its own beat.",
         "rule_pill": "Add -s. After a hiss, add -es.",
         "mouth_cue": "Listen to the end: a hiss /s/, a buzz /z/, or an extra beat /ez/.",
-        "keyword": "rocks, pines, branches",
+        "keyword": "rocks, trees, branches",
         "beats": [
           {
             "beat": 1,
             "label": "I do",
             "lines": [
               "rock becomes rocks. The ending hisses.",
-              "pine becomes pines. The ending buzzes, but it is still spelled s.",
+              "tree becomes trees. The ending buzzes, but it is still spelled s.",
               "branch ends in a hiss, so branch becomes branches. You hear an extra beat."
             ]
           },
@@ -285,9 +289,9 @@ window.ASR_UNITS["6"] = {
                 "word": "rocks"
               },
               {
-                "frame": "pine_",
+                "frame": "tree_",
                 "answer": "s",
-                "word": "pines"
+                "word": "trees"
               },
               {
                 "frame": "branch__",
@@ -362,6 +366,15 @@ window.ASR_UNITS["6"] = {
           ],
           "tricky_part": "or",
           "line": "Memorize: the or in for says /or/, not short o plus r."
+        },
+        {
+          "word": "tree",
+          "tricky": [
+            2,
+            4
+          ],
+          "tricky_part": "ee",
+          "line": "Memorize: the ee in tree says long e. Topic word."
         }
       ],
       "heart_words_cumulative": [
@@ -394,7 +407,8 @@ window.ASR_UNITS["6"] = {
         "give",
         "done",
         "are",
-        "for"
+        "for",
+        "tree"
       ],
       "warmup": {
         "review_sounds": [
@@ -406,7 +420,7 @@ window.ASR_UNITS["6"] = {
         "review_words": [
           "safe",
           "site",
-          "pine",
+          "time",
           "stone",
           "cube",
           "have",
@@ -445,11 +459,11 @@ window.ASR_UNITS["6"] = {
           ]
         },
         {
-          "word": "pines",
+          "word": "trees",
           "map": [
-            "p",
-            "i_e",
-            "n",
+            "t",
+            "r",
+            "ee",
             "s"
           ]
         },
@@ -573,7 +587,7 @@ window.ASR_UNITS["6"] = {
           ]
         }
       ],
-      "word_list_note": "The ending is one sound box: s, or es when it adds a beat. pines, sites, lakes, stones, and strikes keep the silent-e box a_e, i_e, or o_e and add s. 'trees' is in the scope word list but uses ee (Unit 11), so it is not used.",
+      "word_list_note": "The ending is one sound box: s, or es when it adds a beat. sites, lakes, stones, and strikes keep the silent-e box a_e, i_e, or o_e and add s. 'tree' is a heart word from 6.1 until ee is taught in Unit 11; add -s to make 'trees'.",
       "chains": [
         {
           "steps": [
@@ -615,9 +629,9 @@ window.ASR_UNITS["6"] = {
         "note": "Not used in these lessons."
       },
       "sentences": [
-        "The blast hit the pines, and the pines fell in long lines.",
-        "Flashes lit the pines, and thick smoke hung on the hills.",
-        "The branches broke off some pines.",
+        "The blast hit the trees, and the trees fell in long lines.",
+        "Flashes lit the trees, and thick smoke hung on the hills.",
+        "The branches broke off some trees.",
         "Men got to the site a long time past the blast.",
         "Some men think a lake at the site is a hole from the rock.",
         "The rocks and stones are still at the site."
@@ -626,7 +640,7 @@ window.ASR_UNITS["6"] = {
         "title": "The Blast That Flattened a Forest",
         "paragraphs": [
           "In June, a big rock came at the land. It did not strike the land. It sent a blast and shock waves for miles.",
-          "Flashes lit the pines. Flames rose, and thick smoke hung on the hills. The blast hit the pines, and the pines fell in long lines. Some pines did not drop, but the blast broke the branches off them.",
+          "Flashes lit the trees. Flames rose, and thick smoke hung on the hills. The blast hit the trees, and the trees fell in long lines. Some trees did not drop, but the blast broke the branches off them.",
           "Men got to the site a long time past the blast. They did not spot a big hole from the rock. Some men think a lake at the site is a hole from the rock. Some men think it is not. The case is not done."
         ],
         "facts": [
@@ -643,7 +657,7 @@ window.ASR_UNITS["6"] = {
             "checked": true
           }
         ],
-        "teacher_note": "The crater question is debated, so the passage says it plainly: men did not spot a big hole, and some men think a lake is one. 'trees' uses ee, so the passage says 'pines'. The passage is in the present and simple past without -ed, because -ed is taught in 6.2. It repeats 'the blast' and 'the pines', but less than the Unit 5 passages.",
+        "teacher_note": "The crater question is debated, so the passage says it plainly: men did not spot a big hole, and some men think a lake is one. The NASA sources do not name the type of tree knocked down in 1908, so the passage says 'trees'. 'tree' is taught here as a heart word until ee in Unit 11. The passage is in the present and simple past without -ed, because -ed is taught in 6.2. It repeats 'the blast' and 'the trees', but less than the Unit 5 passages.",
         "check": {
           "word_count": 108,
           "fk_grade": -0.06,
@@ -657,9 +671,9 @@ window.ASR_UNITS["6"] = {
           "evidence": "It did not strike the land. It sent a blast and shock waves for miles."
         },
         {
-          "q": "What did the blast do to the pines?",
-          "a": "The pines fell in long lines, and some lost their branches.",
-          "evidence": "The blast hit the pines, and the pines fell in long lines. Some pines did not drop, but the blast broke the branches off them."
+          "q": "What did the blast do to the trees?",
+          "a": "The trees fell in long lines, and some lost their branches.",
+          "evidence": "The blast hit the trees, and the trees fell in long lines. Some trees did not drop, but the blast broke the branches off them."
         },
         {
           "q": "What did men fail to spot at the site?",
@@ -675,11 +689,11 @@ window.ASR_UNITS["6"] = {
       "dictation": {
         "words": [
           "rocks",
-          "pines",
+          "trees",
           "branches",
           "flashes"
         ],
-        "sentence": "The blast hit the pines.",
+        "sentence": "The blast hit the trees.",
         "sentence_note": "Original sentence. The spelling-games.json sentence for 6.1, 'The ants live in nests.', is decodable but does not fit this topic."
       },
       "games": {
@@ -693,10 +707,10 @@ window.ASR_UNITS["6"] = {
             ]
           },
           {
-            "word": "pines",
+            "word": "trees",
             "choices": [
-              "pines",
-              "pine",
+              "trees",
+              "tree",
               "lines"
             ]
           },
@@ -739,8 +753,8 @@ window.ASR_UNITS["6"] = {
             "image": "photo: rocks on sunny ground"
           },
           {
-            "word": "pines",
-            "image": "photo: pine trees in sunlight"
+            "word": "trees",
+            "image": "photo: trees in sunlight"
           },
           {
             "word": "branches",
@@ -780,7 +794,7 @@ window.ASR_UNITS["6"] = {
               "bin": "add -es"
             },
             {
-              "word": "pines",
+              "word": "trees",
               "bin": "add -s"
             },
             {
@@ -816,12 +830,11 @@ window.ASR_UNITS["6"] = {
             ]
           },
           {
-            "word": "pines",
+            "word": "trees",
             "tiles": [
-              "p",
-              "i",
-              "n",
-              "e",
+              "t",
+              "r",
+              "ee",
               "s"
             ]
           },
@@ -868,16 +881,16 @@ window.ASR_UNITS["6"] = {
         ],
         "read_and_choose": [
           {
-            "text": "The blast hit the ___, and the pines fell in long lines.",
-            "answer": "pines",
+            "text": "The blast hit the ___, and the trees fell in long lines.",
+            "answer": "trees",
             "choices": [
-              "pines",
-              "pine",
-              "pins"
+              "trees",
+              "tree",
+              "lines"
             ]
           },
           {
-            "text": "The ___ broke off some pines.",
+            "text": "The ___ broke off some trees.",
             "answer": "branches",
             "choices": [
               "branches",
@@ -886,7 +899,7 @@ window.ASR_UNITS["6"] = {
             ]
           },
           {
-            "text": "___ lit the pines.",
+            "text": "___ lit the trees.",
             "answer": "Flashes",
             "choices": [
               "Flashes",
@@ -916,7 +929,7 @@ window.ASR_UNITS["6"] = {
               "answer": "s"
             },
             {
-              "word": "pines",
+              "word": "trees",
               "answer": "s"
             },
             {
@@ -939,7 +952,7 @@ window.ASR_UNITS["6"] = {
         },
         "spelling_detective": [
           {
-            "sentence_with_errors": "The blast hit the pines and the branchs.",
+            "sentence_with_errors": "The blast hit the trees and the branchs.",
             "errors": [
               {
                 "wrong": "branchs",
@@ -1166,17 +1179,17 @@ window.ASR_UNITS["6"] = {
         {
           "kind": "bright",
           "use": "Hook / Stop 1",
-          "prompt": "Bright, sunny photoreal aerial view of a vast Siberian pine forest with long lines of fallen trees lying in one direction, vivid green and warm daylight, no people, no text, no letters."
+          "prompt": "Bright, sunny photoreal aerial view of a vast Siberian forest with long lines of fallen trees lying in one direction, vivid green and warm daylight, no people, no text, no letters."
         },
         {
           "kind": "bright",
           "use": "Passage",
-          "prompt": "Bright photoreal view of a calm Siberian lake surrounded by pine forest in summer sunlight, clear blue sky, realistic, no text, no letters."
+          "prompt": "Bright photoreal view of a calm Siberian lake surrounded by forest in summer sunlight, clear blue sky, realistic, no text, no letters."
         },
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Bright, sunny nature-documentary aerial view of a Siberian pine forest with long lines of fallen trees lying in one direction, warm daylight. One soft highlight follows the lines of fallen trees. Everything else stays bright and true to life. No text, no letters, no labels."
+          "prompt": "Bright, sunny nature-documentary aerial view of a Siberian forest with long lines of fallen trees lying in one direction, warm daylight. One soft highlight follows the lines of fallen trees. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -1412,6 +1425,7 @@ window.ASR_UNITS["6"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was"
       ],
       "warmup": {
@@ -1421,7 +1435,7 @@ window.ASR_UNITS["6"] = {
         ],
         "review_words": [
           "rocks",
-          "pines",
+          "trees",
           "branches",
           "flashes",
           "sites",
@@ -1429,7 +1443,8 @@ window.ASR_UNITS["6"] = {
         ],
         "heart_review": [
           "are",
-          "for"
+          "for",
+          "tree"
         ],
         "note": "Review -s and -es from 6.1."
       },
@@ -2417,6 +2432,7 @@ window.ASR_UNITS["6"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by"

@@ -853,7 +853,7 @@ window.ASR_SCOPE = {
           "title": "The Lake That Sits on the Seafloor",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Strange Deep-Sea Homes",
             "position": 3,
@@ -873,7 +873,7 @@ window.ASR_SCOPE = {
           "title": "The Dried Egg That Waits for Water",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Waiting Out the Extreme",
             "position": 1,
@@ -899,7 +899,7 @@ window.ASR_SCOPE = {
           "title": "The Lichen That Lived Outside the Space Station",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Waiting Out the Extreme",
             "position": 2,
@@ -918,7 +918,7 @@ window.ASR_SCOPE = {
           "title": "The Desert Drawings Made to Be Seen From Above",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Ancient Places People Built",
             "position": 1,
@@ -956,7 +956,7 @@ window.ASR_SCOPE = {
           "title": "The Stone Circles Older Than Farming Cities",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Ancient Places People Built",
             "position": 2,
@@ -977,7 +977,7 @@ window.ASR_SCOPE = {
           "title": "The Plant That Counts to Two",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Living Off Other Life",
             "position": 1,
@@ -999,7 +999,7 @@ window.ASR_SCOPE = {
           "title": "The Eel That Leaps to Shock",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Living Off Other Life",
             "position": 2,
@@ -1025,7 +1025,7 @@ window.ASR_SCOPE = {
           "title": "The Flower With No Leaves, Roots, or Stem",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Living Off Other Life",
             "position": 3,
@@ -1044,7 +1044,7 @@ window.ASR_SCOPE = {
           "title": "The Secret Fire That Burned on Water",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "A Secret Weapon and a Solar Storm",
             "position": 1,
@@ -1069,7 +1069,7 @@ window.ASR_SCOPE = {
           "title": "The Night the Telegraphs Ran Without Batteries",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "A Secret Weapon and a Solar Storm",
             "position": 2,
@@ -1088,7 +1088,7 @@ window.ASR_SCOPE = {
           "title": "The Plant That Curls Up and Waits for Rain",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Dry Places, Living On",
             "position": 1,
@@ -1108,7 +1108,7 @@ window.ASR_SCOPE = {
           "title": "The Desert Pool With Only One Kind of Fish",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming",
+          "status": "built",
           "cluster": {
             "name": "Dry Places, Living On",
             "position": 2,

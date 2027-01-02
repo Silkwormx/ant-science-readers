@@ -228,6 +228,10 @@ window.ASR_UNITS["11"] = {
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -284,6 +288,10 @@ window.ASR_UNITS["11"] = {
       "introduced": "7.3"
     },
     {
+      "word": "least",
+      "introduced": "7.3"
+    },
+    {
       "word": "water",
       "introduced": "8.1"
     },
@@ -298,10 +306,6 @@ window.ASR_UNITS["11"] = {
     {
       "word": "night",
       "introduced": "8.1"
-    },
-    {
-      "word": "tree",
-      "introduced": "8.2"
     },
     {
       "word": "root",
@@ -487,6 +491,7 @@ window.ASR_UNITS["11"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -501,11 +506,11 @@ window.ASR_UNITS["11"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -1380,6 +1385,7 @@ window.ASR_UNITS["11"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1394,11 +1400,11 @@ window.ASR_UNITS["11"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",

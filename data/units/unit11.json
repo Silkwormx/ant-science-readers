@@ -226,6 +226,10 @@
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -282,6 +286,10 @@
       "introduced": "7.3"
     },
     {
+      "word": "least",
+      "introduced": "7.3"
+    },
+    {
       "word": "water",
       "introduced": "8.1"
     },
@@ -296,10 +304,6 @@
     {
       "word": "night",
       "introduced": "8.1"
-    },
-    {
-      "word": "tree",
-      "introduced": "8.2"
     },
     {
       "word": "root",
@@ -485,6 +489,7 @@
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -499,11 +504,11 @@
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -1378,6 +1383,7 @@
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1392,11 +1398,11 @@
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",

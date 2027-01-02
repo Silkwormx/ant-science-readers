@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v19) & offline load
+- Service worker precache (asr-20270102-v20) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -490,11 +490,11 @@ def run():
                         shot("05-stop01-mission")
                     page.get_by_role("button", name="Next: try with help →").click()
                     for it in l1["teaching"]["beats"][1]["items"]:
-                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
+                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').first.click()
                         page.wait_for_timeout(400)
                     page.get_by_role("button", name="Next: try on your own →").click()
                     for it in l1["teaching"]["beats"][2]["items"]:
-                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
+                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').first.click()
                         page.wait_for_timeout(360)
                     expect(page.locator(".done-banner")).to_be_visible()
                     assert "Draft topic" not in page.locator("#app").inner_text()
@@ -506,7 +506,7 @@ def run():
                     if lesson_id == "1.1":
                         shot("06-stop02-hear")
                     for it in l1["games"]["hear_and_tap"]:
-                        page.locator(f'.choice-btn[data-choice="{it["word"]}"]').click()
+                        page.locator(f'.choice-btn[data-choice="{it["word"]}"]').first.click()
                         page.wait_for_timeout(340)
                     assert "Draft topic" not in page.locator("#app").inner_text()
                     layout(page, f"{device} {lesson_id} before next stop")
@@ -517,7 +517,7 @@ def run():
                     if lesson_id == "1.1":
                         shot("07-stop03-match")
                     for it in l1["games"]["picture_match"]:
-                        page.locator(f'.choice-btn[data-choice="{it["word"]}"]').click()
+                        page.locator(f'.choice-btn[data-choice="{it["word"]}"]').first.click()
                         page.wait_for_timeout(360)
                     assert "Draft topic" not in page.locator("#app").inner_text()
                     layout(page, f"{device} {lesson_id} before next stop")
@@ -580,7 +580,7 @@ def run():
                     if lesson_id == "1.1":
                         shot("11-stop07-read-choose")
                     for it in l1["games"]["read_and_choose"]:
-                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
+                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').first.click()
                         page.wait_for_timeout(380)
                     assert "Draft topic" not in page.locator("#app").inner_text()
                     layout(page, f"{device} {lesson_id} before next stop")
@@ -727,10 +727,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v19')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v20')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v19" in keys, keys
-            print("PASS service worker: cache asr-20270102-v19 active.")
+            assert "asr-20270102-v20" in keys, keys
+            print("PASS service worker: cache asr-20270102-v20 active.")
             sw_ctx.close()
             browser.close()
     finally:

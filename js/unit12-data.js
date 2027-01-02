@@ -228,6 +228,10 @@ window.ASR_UNITS["12"] = {
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -284,6 +288,10 @@ window.ASR_UNITS["12"] = {
       "introduced": "7.3"
     },
     {
+      "word": "least",
+      "introduced": "7.3"
+    },
+    {
       "word": "water",
       "introduced": "8.1"
     },
@@ -298,10 +306,6 @@ window.ASR_UNITS["12"] = {
     {
       "word": "night",
       "introduced": "8.1"
-    },
-    {
-      "word": "tree",
-      "introduced": "8.2"
     },
     {
       "word": "root",
@@ -468,6 +472,7 @@ window.ASR_UNITS["12"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -482,11 +487,11 @@ window.ASR_UNITS["12"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -1319,6 +1324,7 @@ window.ASR_UNITS["12"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1333,11 +1339,11 @@ window.ASR_UNITS["12"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -2213,6 +2219,7 @@ window.ASR_UNITS["12"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -2227,11 +2234,11 @@ window.ASR_UNITS["12"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -2420,7 +2427,7 @@ window.ASR_UNITS["12"] = {
         "The fungus makes a ring.",
         "The ring is made of three cells.",
         "The ring snaps shut and holds the worm.",
-        "At night, the ring can still catch a worm."
+        "The ring can catch a worm that slides into it."
       ],
       "passage": {
         "title": "The Fungus That Squeezes Worms in a Living Ring",
@@ -2428,7 +2435,7 @@ window.ASR_UNITS["12"] = {
           "A fungus lives in the soil. It can catch a worm.",
           "The fungus makes a ring. The ring is made of three cells.",
           "When a worm slides into the ring, the cells swell. The ring snaps shut and holds the worm.",
-          "Then the fungus grows into the worm and eats it. At night, the ring can still catch a worm."
+          "Then the fungus grows into the worm and eats it. The ring can catch a worm that slides into it."
         ],
         "facts": [
           {
@@ -2440,8 +2447,8 @@ window.ASR_UNITS["12"] = {
         ],
         "teacher_note": "'Nematode' is not decodable, so the passage says 'worm'. The source says the ring is formed by three cells that triple in volume and close. No new heart words.",
         "check": {
-          "word_count": 60,
-          "fk_grade": 0.12,
+          "word_count": 61,
+          "fk_grade": 0.34,
           "non_decodable": []
         }
       },
@@ -2687,7 +2694,7 @@ window.ASR_UNITS["12"] = {
             ]
           },
           {
-            "text": "At ___, the ring can still catch a worm.",
+            "text": "The stars are up at ___.",
             "answer": "night",
             "choices": [
               "night",

@@ -228,6 +228,10 @@ window.ASR_UNITS["10"] = {
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -284,6 +288,10 @@ window.ASR_UNITS["10"] = {
       "introduced": "7.3"
     },
     {
+      "word": "least",
+      "introduced": "7.3"
+    },
+    {
       "word": "water",
       "introduced": "8.1"
     },
@@ -298,10 +306,6 @@ window.ASR_UNITS["10"] = {
     {
       "word": "night",
       "introduced": "8.1"
-    },
-    {
-      "word": "tree",
-      "introduced": "8.2"
     },
     {
       "word": "root",
@@ -460,6 +464,7 @@ window.ASR_UNITS["10"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -474,11 +479,11 @@ window.ASR_UNITS["10"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -1332,6 +1337,7 @@ window.ASR_UNITS["10"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1346,11 +1352,11 @@ window.ASR_UNITS["10"] = {
         "shark",
         "sea",
         "years",
+        "least",
         "water",
         "air",
         "deep",
         "night",
-        "tree",
         "root",
         "soil",
         "sugar",
@@ -1507,7 +1513,7 @@ window.ASR_UNITS["10"] = {
         "The brain plans the next thing in front of the eyes.",
         "Spots flash, one and then the next.",
         "The brain updates its plan when the eyes shift.",
-        "You can think one spot jumps."
+        "The spots flash, one and then the next, and it is as if one spot jumps."
       ],
       "passage": {
         "title": "Why Illusions Fool You Every Time",
@@ -1515,7 +1521,7 @@ window.ASR_UNITS["10"] = {
           "The eyes send signals to the brain, but the brain sends signals back.",
           "The brain plans the next thing in front of the eyes. Then it checks the plan.",
           "Men ran a test with a trick. Spots flash, one and then the next. It is as if one spot jumps, but the spots did not jump.",
-          "The brain updates its plan when the eyes shift. You can think one spot jumps, and the brain still fills in the gap."
+          "The brain updates its plan when the eyes shift. The spots flash, one and then the next, and it is as if one spot jumps."
         ],
         "facts": [
           {
@@ -1527,8 +1533,8 @@ window.ASR_UNITS["10"] = {
         ],
         "teacher_note": "'Illusion', 'motion', and 'square' are not decodable here. The passage says 'trick' and 'spots'. The title says illusions fool you every time; the passage shows one trick of apparent motion and the brain's prediction. No new heart words.",
         "check": {
-          "word_count": 79,
-          "fk_grade": 0.51,
+          "word_count": 81,
+          "fk_grade": 0.6,
           "non_decodable": []
         }
       },

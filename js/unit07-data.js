@@ -228,6 +228,10 @@ window.ASR_UNITS["7"] = {
       "introduced": "6.1"
     },
     {
+      "word": "tree",
+      "introduced": "6.1"
+    },
+    {
       "word": "was",
       "introduced": "6.2"
     },
@@ -281,6 +285,10 @@ window.ASR_UNITS["7"] = {
     },
     {
       "word": "years",
+      "introduced": "7.3"
+    },
+    {
+      "word": "least",
       "introduced": "7.3"
     }
   ],
@@ -456,6 +464,7 @@ window.ASR_UNITS["7"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1325,7 +1334,7 @@ window.ASR_UNITS["7"] = {
       "topic": "Extreme Survivors",
       "title": "The Fish That Sleeps in a Cocoon of Mucus",
       "hook": "How can a fish survive years buried in dry mud?",
-      "hook_note": "Spoken hook with the photo. Say the fuller fact: during dry seasons, African lungfish dig into mud, curl up, and secrete large amounts of mucus that hardens into a cocoon. This lets them survive on land for years until water returns. A study found the cocoon contains immune cells called granulocytes that trap bacteria.",
+      "hook_note": "Spoken hook with the photo. Say the fuller fact: during dry seasons, African lungfish dig into mud, curl up, and secrete large amounts of mucus that hardens into a cocoon. This lets them survive on land for years until water returns. A study found the cocoon contains immune cells called granulocytes that trap bacteria and protect the animals from infection.",
       "teaching": {
         "rule": "A closed syllable ends in a consonant, so its vowel is short. In a two-syllable word with two consonants in the middle, split between them: hel-met, nap-kin, rab-bit. Read part 1, read part 2, then say it fast.",
         "why": "Each part ends with a consonant, which closes the vowel in and keeps it short. Splitting a long word into syllables makes it easier to read.",
@@ -1481,6 +1490,7 @@ window.ASR_UNITS["7"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -1746,21 +1756,21 @@ window.ASR_UNITS["7"] = {
         "paragraphs": [
           "A lungfish lives in a pond. If the pond gets dry, the lungfish digs into the mud.",
           "It is bent up in the mud and gives off lots of mucus. The mucus gets stiff and makes a shell, like a cocoon. In that shell, the lungfish can rest for a long time, until the pond is wet.",
-          "The shell is not just a shell. It is alive. It has white cells that trap bugs, and the lungfish is safe from illness while it rests in the mud.",
+          "The shell is not just a shell. It is alive. It has white cells that trap bugs. These cells help stop illness while the lungfish rests in the mud.",
           "When the wet time comes back, the lungfish wakes up and swims off."
         ],
         "facts": [
           {
-            "text": "During yearly dry seasons, African lungfish (Protopterus spp.) dig into mud, curl up, and secrete staggering amounts of mucus that then hardens to form a cocoon of protection. This process, known as estivation, allows the animals to survive on land for years until water returns. A study found the mucus cocoon is filled with white blood cells called granulocytes, which create extracellular traps to nab bacteria.",
+            "text": "During yearly dry seasons, African lungfish (Protopterus spp.) dig into mud, curl up, and secrete staggering amounts of mucus that then hardens to form a cocoon of protection. This process, known as estivation, allows the animals to survive on land for years until water returns. A study found the mucus cocoon is filled with white blood cells called granulocytes, which create extracellular traps to nab bacteria and protect the animals from sepsis, skin infections, and blood loss.",
             "source": "https://www.the-scientist.com/lungfish-cocoons-are-alive-sort-of-69437",
             "source_name": "The Scientist, Lungfish Cocoon: A Living Barrier Against Infection During Estivation",
             "checked": true
           }
         ],
-        "teacher_note": "The passage says 'It is bent up in the mud' because 'curls' is not decodable yet. 'bugs' stands in for bacteria. 'cells' is a heart word because c says /s/. The passage is accurate.",
+        "teacher_note": "The passage says 'It is bent up in the mud' because 'curls' is not decodable yet. 'bugs' stands in for bacteria. 'cells' is a heart word because c says /s/. The passage says the cells help stop illness, which matches The Scientist: the cells trap bacteria and protect the animals from infection.",
         "check": {
-          "word_count": 100,
-          "fk_grade": 1.96,
+          "word_count": 99,
+          "fk_grade": 1.5,
           "non_decodable": []
         }
       },
@@ -1778,7 +1788,7 @@ window.ASR_UNITS["7"] = {
         {
           "q": "What does the shell have that traps bugs?",
           "a": "White cells.",
-          "evidence": "It has white cells that trap bugs, and the lungfish is safe from illness while it rests in the mud."
+          "evidence": "It has white cells that trap bugs. These cells help stop illness while the lungfish rests in the mud."
         },
         {
           "q": "What happens when the wet time comes back?",
@@ -2397,7 +2407,7 @@ window.ASR_UNITS["7"] = {
       "topic": "Deep Sea",
       "title": "The Shark That Can Live for Centuries",
       "hook": "How can a deep-sea shark live longer than any other vertebrate?",
-      "hook_note": "Spoken hook with the photo. Say the fuller fact: radiocarbon dating of eye lens nuclei from 28 female Greenland sharks showed a life span of at least 272 years, and the largest animal was estimated at 392 ± 120 years. The study concluded that the Greenland shark is the longest-lived vertebrate known, and that it reaches maturity at about 150 years.",
+      "hook_note": "Spoken hook with the photo. Say the fuller fact: radiocarbon dating of eye lens nuclei from 28 female Greenland sharks showed a life span of at least 272 years, and the largest animal was estimated at 392 ± 120 years. The study concluded that the Greenland shark is the longest-lived vertebrate known, and that its estimated age at sexual maturity is at least 156 ± 22 years.",
       "teaching": {
         "rule": "An open syllable ends in a vowel, and the vowel says its name: go, me, hi. In a two-syllable word, if the first syllable is open, its vowel says its name: ro-bot, o-pen, e-ven.",
         "why": "No consonant closes the vowel in, so the vowel is free to say its long sound.",
@@ -2511,6 +2521,15 @@ window.ASR_UNITS["7"] = {
           ],
           "tricky_part": "ea",
           "line": "Memorize: the ea in years says /ee/."
+        },
+        {
+          "word": "least",
+          "tricky": [
+            1,
+            3
+          ],
+          "tricky_part": "ea",
+          "line": "Memorize: the ea in least says long e."
         }
       ],
       "heart_words_cumulative": [
@@ -2544,6 +2563,7 @@ window.ASR_UNITS["7"] = {
         "done",
         "are",
         "for",
+        "tree",
         "was",
         "said",
         "by",
@@ -2557,7 +2577,8 @@ window.ASR_UNITS["7"] = {
         "cells",
         "shark",
         "sea",
-        "years"
+        "years",
+        "least"
       ],
       "warmup": {
         "review_sounds": [
@@ -2771,17 +2792,17 @@ window.ASR_UNITS["7"] = {
         "A big shark lives in the sea.",
         "It is not a fast fish, and it can live for a long time.",
         "Men tested the lens in the eye of 28 female sharks.",
-        "This shark can live for 272 years.",
+        "This shark can live for at least 272 years.",
         "No fish that men have tested has lived as long.",
-        "It is an adult at close to 150 years, with a gap of 22 years."
+        "Men think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
       ],
       "passage": {
         "title": "The Shark That Can Live for Centuries",
         "paragraphs": [
           "A big shark lives in the sea. It is not a fast fish, and it can live for a long time.",
           "Men tested the lens in the eye of 28 female sharks. The lens can tell them if the shark has lived a long time.",
-          "The tests showed that this shark can live for 272 years. One shark was 392 years, with a gap of 120 years. The gap is wide. No fish that men have tested has lived as long.",
-          "This shark is not fast to get big. It is an adult at close to 150 years, with a gap of 22 years."
+          "The tests showed that this shark can live for at least 272 years. One shark was big, and none of the rest was as big. Men think that this shark was 392 years, with a gap of 120 years. No fish that men have tested has lived as long.",
+          "Men think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
         ],
         "facts": [
           {
@@ -2791,10 +2812,10 @@ window.ASR_UNITS["7"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Greenland' uses ee, so the passage says 'a big shark'. The passage says 'No fish that men have tested has lived as long' rather than 'the longest-lived vertebrate', because vertebrate is not decodable. New heart words are kept to 3: shark, sea, years. 'cold', 'slow', and 'old' were dropped; the passage says 'not a fast fish' and 'has lived a long time'. The passage gives the estimate framing: 'One shark was 392 years, with a gap of 120 years. The gap is wide.' and 'an adult at close to 150 years, with a gap of 22 years' (source: 392 ± 120 and at least 156 ± 22).",
+        "teacher_note": "'Greenland' uses ee, so the passage says 'a big shark'. The passage says 'No fish that men have tested has lived as long' rather than 'the longest-lived vertebrate', because vertebrate is not decodable. New heart words are kept to 4: shark, sea, years, least. 'cold', 'slow', and 'old' were dropped; the passage says 'not a fast fish' and 'has lived a long time'. The passage matches the Science paper: a life span of at least 272 years; the largest shark, estimated at 392 ± 120 years; and sexual maturity at least 156 ± 22 years. 'Men think' marks the estimates.",
         "check": {
-          "word_count": 104,
-          "fk_grade": 0.72,
+          "word_count": 116,
+          "fk_grade": 1.64,
           "non_decodable": []
         }
       },
@@ -2811,13 +2832,13 @@ window.ASR_UNITS["7"] = {
         },
         {
           "q": "How long can this shark live, from the tests?",
-          "a": "272 years. One shark was 392 years, with a gap of 120 years, and the gap is wide.",
-          "evidence": "The tests showed that this shark can live for 272 years. One shark was 392 years, with a gap of 120 years. The gap is wide."
+          "a": "At least 272 years. Men think the big shark was 392 years, with a gap of 120 years.",
+          "evidence": "The tests showed that this shark can live for at least 272 years. One shark was big, and none of the rest was as big. Men think that this shark was 392 years, with a gap of 120 years."
         },
         {
-          "q": "When is this shark an adult?",
-          "a": "At close to 150 years, with a gap of 22 years.",
-          "evidence": "It is an adult at close to 150 years, with a gap of 22 years."
+          "q": "When do men think this shark is an adult?",
+          "a": "Men think it is an adult when it has lived for at least 156 years, with a gap of 22 years.",
+          "evidence": "Men think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
         }
       ],
       "dictation": {
@@ -3043,7 +3064,7 @@ window.ASR_UNITS["7"] = {
             ]
           },
           {
-            "text": "It is an ___ at 150 years.",
+            "text": "Men think that this shark is an ___ when it has lived for at least 156 years, with a gap of 22 years.",
             "answer": "adult",
             "choices": [
               "adult",
