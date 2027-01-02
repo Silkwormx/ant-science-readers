@@ -25,6 +25,21 @@
     sun: 'img/ep01-road.jpg'
   };
 
+  function tilesForWord(word, tiles) {
+    const candidates = [...new Set((tiles || []).filter(Boolean))].sort((a, b) => b.length - a.length);
+    function solve(rest) {
+      if (!rest) return [];
+      for (const tile of candidates) {
+        if (rest.startsWith(tile)) {
+          const tail = solve(rest.slice(tile.length));
+          if (tail) return [tile].concat(tail);
+        }
+      }
+      return null;
+    }
+    return solve(word);
+  }
+
   function findUnitLesson(code) {
     const units = window.ASR_UNITS || {};
     for (const k of Object.keys(units)) {
@@ -512,7 +527,10 @@
           return;
         }
         const it = items[idx];
-        const expected = wordMap[norm(it.word)] || it.word.split('');
+        const knownElsewhere = !wordMap[norm(it.word)] && (unitData.lessons || [])
+          .flatMap((other) => other.word_list || []).find((w) => norm(w.word) === norm(it.word) && w.map);
+        const expected = wordMap[norm(it.word)] || (knownElsewhere && knownElsewhere.map)
+          || tilesForWord(norm(it.word), it.tiles) || it.word.split('');
         const slots = new Array(expected.length).fill('');
         let active = 0;
         const isDictationCheck = idx >= items.length - 2;
