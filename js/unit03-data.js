@@ -532,7 +532,7 @@ window.ASR_UNITS["3"] = {
           "A fish can swim, and a fish can hunt. But this fish is odd. It is an anglerfish.",
           "The small fish must find a big fish. If it can, it will grip on. Then its skin can grip the big fish.",
           "It will not swim off. It is with the big fish. The big fish can hunt, and the small fish can get fed from it.",
-          "This is an odd fish. The small fish and the big fish can grip, and then both fish can act as if it is just a fish. It is a fact, but it is odd."
+          "This is an odd fish. The small fish grips the big fish. It is a fact, but it is odd."
         ],
         "facts": [
           {
@@ -544,8 +544,8 @@ window.ASR_UNITS["3"] = {
         ],
         "teacher_note": "'Anglerfish' is a topic heart word because ng is taught in Unit 4. 'Male', 'female', and 'fuse' use silent e, taught in Unit 5, so the passage says 'the small fish' and 'the big fish' and 'grip'. Give the immune-system fact in the spoken hook and the last question.",
         "check": {
-          "word_count": 101,
-          "fk_grade": -0.27,
+          "word_count": 90,
+          "fk_grade": -0.6,
           "non_decodable": []
         }
       },
@@ -883,7 +883,7 @@ window.ASR_UNITS["3"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing science-dive scene in dark deep water: a large anglerfish with a small male fused to its body, soft cyan glow along the joined skin and amber light at the lure, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary close-up of a large deep-sea anglerfish with a much smaller male fused to its body, lit by a submersible's bright lamps with clear natural color and a deep-blue surround. One soft highlight marks the joined skin where the two fish meet. Everything else stays natural and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -972,7 +972,10 @@ window.ASR_UNITS["3"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "anglerfish": "ANG-gler-fish"
+      }
     },
     {
       "id": "3.2",
@@ -1688,7 +1691,7 @@ window.ASR_UNITS["3"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing science-dive scene: ancient bronze gears turning in darkness, teeth meshing, soft cyan glow on the metal and amber light tracing the gear teeth, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary close-up of ancient bronze gear fragments on a museum table in daylight, shown as a cutaway of the meshing wheels. One soft highlight marks the interlocking gear teeth. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -1777,7 +1780,11 @@ window.ASR_UNITS["3"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "Antikythera": "an-tih-kih-THEER-uh",
+        "mechanism": "MEK-uh-niz-um"
+      }
     }
   ]
 };

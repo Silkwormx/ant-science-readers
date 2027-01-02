@@ -8,7 +8,8 @@ from playwright.sync_api import expect
 
 
 def norm(word):
-    return re.sub(r"[^a-z]", "", word.lower())
+    word = word.lower()
+    return re.sub(r"[^a-z]", "", word) or re.sub(r"[^0-9]", "", word)
 
 
 def check_passage_data(root, assets):
@@ -22,12 +23,14 @@ def check_passage_data(root, assets):
         assert entry, f"Missing passage timings: {fn}"
         audio = root / "audio" / fn
         assert entry["text"] == " ".join(lesson["passage"]["paragraphs"]), f"Stale timings: {fn}"
+        assert entry.get("spoken", entry["text"]) == build.spoken_passage(lesson), f"Stale spoken timings: {fn}"
         assert entry["sha256"] == hashlib.sha256(audio.read_bytes()).hexdigest(), f"Timings do not match audio: {fn}"
         tokens = [w for p in lesson["passage"]["paragraphs"] for w in p.split() if norm(w)]
         words = entry["words"]
-        assert [w[0] for w in words] == [i for i, t in enumerate(tokens) if build.letters(t)], fn
+        covered = [i for w in words for i in range(w[0], (w[3] if len(w) > 3 else w[0]) + 1)]
+        assert covered == [i for i, t in enumerate(tokens) if build.letters(t)], fn
         last = -1
-        for i, start, end in words:
+        for i, start, end, *group in words:
             assert 0 <= start <= end and start >= last, (fn, i, start, end)
             last = start
         for token in tokens:
@@ -52,6 +55,8 @@ def check_passage(page, lesson, heart_words, audio_prefix, device, shot, layout)
     texts = [norm(t) for t in words.all_text_contents()]
     regular = next(i for i, w in enumerate(texts) if w not in heart_words)
     heart = next(i for i, w in enumerate(texts) if w in heart_words and isinstance(heart_words[w].get("tricky"), list))
+
+    assert page.locator(".passage-para").all_text_contents() == lesson["passage"]["paragraphs"], lesson["id"]
 
     def tap(i):
         page.evaluate("window.__audioPlayed = []")
@@ -135,10 +140,37 @@ def check_passage(page, lesson, heart_words, audio_prefix, device, shot, layout)
         page.evaluate("document.querySelector('audio[data-passage-reader]').playbackRate = 3")
         expect(hear).to_have_text("Hear it read", timeout=30000)
         highlights = page.evaluate("window.__highlights")
-        assert highlights == list(range(len(texts))), (device, highlights, len(texts))
+        # Accelerated playback can pass a very short word between animation frames.
+        assert highlights == sorted(set(highlights)), (device, highlights)
+        assert highlights[0] == 0 and highlights[-1] == len(texts) - 1, (device, highlights)
+        assert len(highlights) >= len(texts) * .9, (device, highlights)
         expect(page.locator(".passage-word.is-reading")).to_have_count(0)
         hear.click()
         page.wait_for_function("document.querySelector('.passage-word.is-reading') !== null", timeout=10000)
+
+        # Check every recorded boundary, including very short words, at its actual audio time.
+        mismatches = page.evaluate("""async () => {
+          const a = document.querySelector('audio[data-passage-reader]');
+          const file = a.dataset.passageReader;
+          const timings = ASR_PASSAGE_TIMINGS[file].words;
+          a.playbackRate = 0.1;
+          const bad = [];
+          for (const [first, start, end, last = first] of timings) {
+            a.currentTime = (start + end) / 2;
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const shown = [...document.querySelectorAll('.passage-word.is-reading')].map(w => Number(w.dataset.wordIndex));
+            const expected = Array.from({length: last-first+1}, (_, i) => first+i);
+            if (JSON.stringify(shown) !== JSON.stringify(expected)) {
+              // A frame may occur after the boundary; compare to the time actually reached.
+              let active = null;
+              for (const t of timings) if (t[1] <= a.currentTime) active = t;
+              const now = active ? Array.from({length:(active[3] ?? active[0])-active[0]+1}, (_,i)=>active[0]+i) : [];
+              if (JSON.stringify(shown) !== JSON.stringify(now)) bad.push({first,shown,expected,time:a.currentTime});
+            }
+          }
+          return bad;
+        }""")
+        assert not mismatches, (device, mismatches)
     else:
         highlights = page.evaluate("window.__highlights")
         assert highlights == list(range(len(highlights))), (device, lesson["id"], highlights)

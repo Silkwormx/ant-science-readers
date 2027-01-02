@@ -552,7 +552,7 @@ window.ASR_UNITS["5"] = {
         "paragraphs": [
           "A mole rat can hide in a hole. The gas in the hole can get thin. Most rats will not last long if that gas is thin. But this mole rat can.",
           "It is safe when oxygen is low. It can last for a time with no oxygen at all.",
-          "When oxygen is gone, it can switch. It can use sap from a plant and still last.",
+          "When oxygen is gone, it can switch. It can switch the stuff it burns and still last.",
           "This mole rat is safe in a place that can kill most rats."
         ],
         "facts": [
@@ -563,7 +563,7 @@ window.ASR_UNITS["5"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Oxygen' is a topic heart word. The passage cannot say 18 minutes, fructose, or naked, because those use later patterns or number words. 'Sap from a plant' stands in for the plant sugar fructose. Give the 18 minutes and fructose in the spoken hook. 'live' is a tricky silent-e word taught in 5.2, so this passage uses 'last' instead.",
+        "teacher_note": "'Oxygen' is a topic heart word. The passage cannot say 18 minutes, fructose, or naked, because those use later patterns or number words. The passage says 'It can switch the stuff it burns', which matches the fact that the body switches to burning fructose, a sugar, as fuel. It does not say the mole-rat eats sap. Give the 18 minutes and fructose in the spoken hook. 'live' is a tricky silent-e word taught in 5.2, so this passage uses 'last' instead.",
         "check": {
           "word_count": 80,
           "fk_grade": 0.56,
@@ -582,9 +582,9 @@ window.ASR_UNITS["5"] = {
           "evidence": "It is safe when oxygen is low."
         },
         {
-          "q": "What can it use when oxygen is gone?",
-          "a": "Sap from a plant.",
-          "evidence": "It can use sap from a plant and still last."
+          "q": "What can it switch when oxygen is gone?",
+          "a": "The stuff it burns.",
+          "evidence": "It can switch the stuff it burns and still last."
         },
         {
           "q": "Can this mole rat last with no oxygen at all?",
@@ -945,7 +945,7 @@ window.ASR_UNITS["5"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing science-dive scene inside a dark burrow: a naked mole-rat resting, soft cyan glow in the thin air and amber light along its body, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary close-up of a naked mole-rat resting at a sunlit burrow entrance, realistic wrinkled skin. One gentle highlight surrounds the mole-rat as it rests in the thin air. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -1034,7 +1034,11 @@ window.ASR_UNITS["5"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "oxygen": "OK-sih-jen",
+        "fructose": "FRUK-tohss"
+      }
     },
     {
       "id": "5.2",
@@ -1756,7 +1760,7 @@ window.ASR_UNITS["5"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing science-dive scene in total darkness: a hydrothermal vent chimney releasing hot fluid, tube worms, crabs, and clams around it, soft cyan glow in the water and amber light at the vent opening, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary close-up of a hydrothermal vent chimney on the deep-sea floor, lit by a submersible's bright lamps with clear natural color and a deep-blue surround, tube worms, crabs, and clams around it. One soft highlight marks the animals living around the vent. Everything else stays natural and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -1845,7 +1849,11 @@ window.ASR_UNITS["5"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "hydrothermal": "hy-droh-THUR-mul",
+        "microbes": "MY-krohbz"
+      }
     }
   ]
 };

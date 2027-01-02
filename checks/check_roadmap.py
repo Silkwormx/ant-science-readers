@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v17) & offline load
+- Service worker precache (asr-20270102-v18) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -25,6 +25,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from passage_audio_checks import check_passage_data, check_passage
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from build_unit_audio import spoken_passage
 
 ROOT = Path(__file__).resolve().parents[1]
 NON_DATA_JS = {
@@ -179,6 +181,9 @@ HTMLMediaElement.prototype.play = ((original) => function(...args) {
 """
 
 
+RETIRED_ART = ['hero-codelab.jpg', 'hero-codelab-multi.jpg', 'hero-colony-b.jpg', 'dive-sensillum.jpg', 'hook-l2-sharks.jpg', 'hook-l3-tornado.jpg', 'hook-l4-heart.jpg', 'hook-l5-octopus.jpg', 'topic-human-body.jpg', 'topic-sharks.jpg', 'topic-survival.jpg', 'topic-weird-animals.jpg', 'topic-weird-facts.jpg']
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", type=Path)
@@ -189,6 +194,14 @@ def run():
     subprocess.run(["node", str(ROOT / "scripts/build-units.js"), "--check"], check=True)
     subprocess.run(["node", str(ROOT / "scripts/build-spelling.js"), "--check"], check=True)
     check_no_hardcoded_topics()
+    retired_art = RETIRED_ART
+    for rel in ["index.html", "styles.css", "sw.js", "manifest.webmanifest"] + [
+        str(p.relative_to(ROOT)) for p in (ROOT / "js").glob("*.js")
+    ] + ["data/topics.json"]:
+        content = (ROOT / rel).read_text(encoding="utf-8")
+        for image in retired_art:
+            assert "img/" + image not in content, f"Retired dark image still used in {rel}: {image}"
+
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     assets = set(json.JSONDecoder().raw_decode(sw.split("const ASSETS = ", 1)[1])[0])
     missing_assets = [a for a in sorted(assets) if a != "./" and not (ROOT / a).is_file()]
@@ -203,7 +216,7 @@ def run():
         prefix = f"u{l['unit']}_{l['lesson']}"
         expected = {
             f"{prefix}_hook.mp3": l["hook"],
-            f"{prefix}_passage.mp3": " ".join(l["passage"]["paragraphs"]),
+            f"{prefix}_passage.mp3": spoken_passage(l),
             f"{prefix}_dict.mp3": l["dictation"]["sentence"],
         }
         for fn, text in expected.items():
@@ -215,6 +228,11 @@ def run():
         assert (ROOT / "audio" / fn).is_file(), fn
         assert "audio/" + fn in assets, f"Not precached: {fn}"
     check_passage_data(ROOT, assets)
+    for lesson in all_lessons:
+        for word, hint in (lesson.get("say_as") or {}).items():
+            fn = "w_" + (re.sub(r"[^a-z]", "", word.lower()) or re.sub(r"[^0-9]", "", word)) + ".mp3"
+            assert unit_audio.get(fn) == hint, f"Stale pronunciation audio: {lesson['id']} {word}"
+
     heart_words = {}
     for lesson in all_lessons:
         for hw in lesson.get("heart_words_new", []):
@@ -532,12 +550,15 @@ def run():
                     layout(page, f"{device} {lesson_id} before next stop")
                     page.locator('[data-action="next-stop"]').click()
 
-                    # Stop 8: Passage (Heart words + sunny photo + WOW dark science-dive frame)
+                    # Stop 8: Passage (Heart words + sunny photo + bright documentary close-up)
                     if l1["heart_words_new"]:
                         expect(page.locator(".heart-box")).to_be_visible()
                     else:
                         expect(page.locator(".heart-box")).to_have_count(0)
                     expect(page.locator(".art-frame.is-wow")).to_be_visible()
+                    wow = page.locator(".art-frame.is-wow")
+                    expect(wow).to_contain_text("Close-up")
+                    assert wow.evaluate("el => { const s=getComputedStyle(el); return s.backgroundColor }") in ("rgb(255, 252, 244)",), lesson_id
                     actual_heart = page.locator(".hw-chip .hw-word").all_text_contents()
                     assert actual_heart == [w["word"] for w in l1["heart_words_new"]], (lesson_id, actual_heart)
                     layout(page, f"{device} {lesson_id} Stop 8")
@@ -638,6 +659,21 @@ def run():
                 page.evaluate("ASR_NAV.markStopDone('1.2', 7)")
                 print(f"PASS {device}: passage word help, first-read gate, highlighting, teacher access, and missing-clip fallback.", flush=True)
 
+                # Moving a lesson to another world in data is enough to change its displayed world.
+                mapping = page.evaluate("""() => {
+                  const lessons = ASR_SCOPE.units.flatMap(u => u.lessons);
+                  const l = lessons.find(x => x.id === '1.1');
+                  const old = l.topicId;
+                  const target = ASR_TOPICS.topics.find(t => t.id !== old);
+                  try {
+                    l.topicId = target.id;
+                    return ASR_NAV.getTopicForLesson(l.id).id === target.id;
+                  } finally {
+                    l.topicId = old;
+                  }
+                }""")
+                assert mapping, "World mapping must follow scope data"
+
                 # Confirm 1.2 is now unlocked in Student Mode!
                 page.goto(base + "#/unit/1", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="1.2"]')).to_have_attribute("data-unlocked", "true")
@@ -655,10 +691,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v17')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v18')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v17" in keys, keys
-            print("PASS service worker: cache asr-20270102-v17 active.")
+            assert "asr-20270102-v18" in keys, keys
+            print("PASS service worker: cache asr-20270102-v18 active.")
             sw_ctx.close()
             browser.close()
     finally:

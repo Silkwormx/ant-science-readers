@@ -67,7 +67,7 @@
     const o = opts || {};
     const cls = 'art-frame' + (o.wow ? ' is-wow' : ' is-bright');
     const badges = [];
-    if (o.wow) badges.push(h('span', { class: 'art-badge is-wow' }, 'Science Dive'));
+    if (o.wow) badges.push(h('span', { class: 'art-badge is-wow' }, 'Close-up'));
     if (!imgSrc) {
       return h('figure', { class: cls + ' is-placeholder' },
         badges.length ? h('div', { class: 'art-badges' }, badges) : null,
@@ -756,11 +756,13 @@
 
       function highlight(i) {
         if (active === i) return;
-        if (active >= 0 && words[active]) words[active].classList.remove('is-reading');
+        words.forEach((word) => { if (word.classList.contains('is-reading')) word.classList.remove('is-reading'); });
         active = i;
         if (i < 0 || !words[i]) return;
         const el = words[i];
-        el.classList.add('is-reading');
+        const group = timed.find((t) => t[0] === i);
+        const last = group && group.length > 3 ? group[3] : i;
+        for (let j = i; j <= last; j++) words[j].classList.add('is-reading');
         const bar = document.querySelector('.site-bar');
         const footer = document.querySelector('.lesson-footer');
         const top = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, helper.getBoundingClientRect().bottom) + 8;
@@ -937,7 +939,7 @@
         return h('p', { class: 'passage-para' },
           parts.map((part) => {
             if (/^\s+$/.test(part)) return part;
-            const nw = norm(part);
+            const nw = norm(part) || part.replace(/[^0-9]/g, '');
             if (!nw) return part;
             const button = h('button', {
               class: 'passage-word',
@@ -990,7 +992,7 @@
 
         card,
 
-        /* One glowing dark science-dive WOW moment per lesson, right after the passage */
+        /* One bright documentary close-up per lesson, right after the passage */
         wowArt ? artFrame(artCfg.wow, wowArt.prompt, {
           wow: true,
           label: artLabel,

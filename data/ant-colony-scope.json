@@ -1,1815 +1,1915 @@
 {
- "program": "Code Lab",
- "alignment": "Science of Reading aligned; scope and sequence mirrors the Island Readers 22-unit plan (71 lessons).",
- "audience": "Older kids, teens, and adults (ages 9+) reading at a 1st–2nd grade level.",
- "placementNote": "Start at the first unit whose skill the Sound Check shows is not solid. The current Sound Check has 6 bands, so it cannot yet place into every unit; extend it with one short probe per unit group so each result maps to a start unit.",
- "placement": [
-  {
-   "result": "Letter sounds or short vowels not solid",
-   "start": "Unit 1, Lesson 1.1"
-  },
-  {
-   "result": "Short vowels solid, blends not solid",
-   "start": "Unit 2, Lesson 2.1"
-  },
-  {
-   "result": "Blends solid, digraphs not solid",
-   "start": "Unit 3, Lesson 3.1"
-  },
-  {
-   "result": "Digraphs solid, silent e or vowel teams not solid",
-   "start": "Unit 4, Lesson 4.1 (glued sounds), then continue in order"
-  },
-  {
-   "result": "Vowel teams solid, two-syllable words not solid",
-   "start": "Unit 7, Lesson 7.1"
-  },
-  {
-   "result": "Two-syllable words solid, prefixes/suffixes not solid",
-   "start": "Unit 19, Lesson 19.1"
-  },
-  {
-   "result": "All checked skills solid",
-   "start": "Unit 19 for morphology review, or any unit the learner picks"
-  }
- ],
- "units": [
-  {
-   "n": 1,
-   "name": "Short Vowels & Floss",
-   "patterns": "a e i o u, ff ll ss",
-   "outcome": "Reads short-vowel closed syllables and words ending in ff, ll, or ss.",
-   "splitNote": "Real split from Island Readers data_u123: 1.1 Short a · 1.2 Short i and o · 1.3 Short u and e · 1.4 Floss.",
-   "lessons": [
+  "program": "Code Lab",
+  "alignment": "Science of Reading aligned; scope and sequence mirrors the Island Readers 22-unit plan (71 lessons).",
+  "audience": "Older kids, teens, and adults (ages 9+) reading at a 1st–2nd grade level.",
+  "placementNote": "Start at the first unit whose skill the Sound Check shows is not solid. The current Sound Check has 6 bands, so it cannot yet place into every unit; extend it with one short probe per unit group so each result maps to a start unit.",
+  "placement": [
     {
-     "id": "1.1",
-     "patterns": "Short a",
-     "topic": "Ants",
-     "title": "The Road That Never Jams",
-     "hook": "How can thousands of ants crowd one thin trail and never jam?",
-     "words": [
-      "ant",
-      "jam",
-      "fast",
-      "stop",
-      "pack",
-      "track"
-     ],
-     "tricky": [
-      "they",
-      "speed"
-     ],
-     "facts": [
-      {
-       "text": "Ants avoid forming traffic jams even when their trail is crowded.",
-       "source": "https://elifesciences.org/articles/48945"
-      }
-     ],
-     "status": "written",
-     "headline": "ant traffic"
+      "result": "Letter sounds or short vowels not solid",
+      "start": "Unit 1, Lesson 1.1"
     },
     {
-     "id": "1.2",
-     "patterns": "Short i and o",
-     "topic": "Extreme Survivors",
-     "title": "The Tiny Animal That Survived Open Space",
-     "hook": "How can a tiny animal dry out, stop, and survive the vacuum of space?",
-     "words": [
-      "stop",
-      "sit",
-      "drop",
-      "lid",
-      "top",
-      "hot",
-      "cold"
-     ],
-     "tricky": [
-      "tardigrade"
-     ],
-     "facts": [
-      {
-       "text": "In 2007 about 3,000 tardigrades spent 12 days in orbit on ESA's Foton-M3 mission; the space vacuum, with its extreme dehydration, and cosmic radiation were not a problem for them.",
-       "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
-      }
-     ],
-     "status": "written",
-     "headline": "tardigrades in space"
+      "result": "Short vowels solid, blends not solid",
+      "start": "Unit 2, Lesson 2.1"
     },
     {
-     "id": "1.3",
-     "patterns": "Short u and e",
-     "topic": "Deep Sea",
-     "title": "The Feast That Falls From Above",
-     "hook": "What happens on the deep ocean floor when a dead whale sinks to the mud?",
-     "words": [
-      "mud",
-      "hunt",
-      "gulp",
-      "lump",
-      "dusk",
-      "crab"
-     ],
-     "tricky": [
-      "whale",
-      "meal"
-     ],
-     "facts": [
-      {
-       "text": "One whale fall can deliver as much organic material as several thousand years' worth of marine snow.",
-       "source": "https://www.mbari.org/news/whale-falls-islands-of-abundance-and-diversity-in-the-deep-sea/"
-      }
-     ],
-     "status": "written",
-     "headline": "whale fall"
+      "result": "Blends solid, digraphs not solid",
+      "start": "Unit 3, Lesson 3.1"
     },
     {
-     "id": "1.4",
-     "patterns": "Floss: ff, ll, ss",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Wall That Fills Its Own Splits",
-     "hook": "How can a 2,000-year-old Roman wall fill its own splits?",
-     "words": [
-      "still",
-      "fill",
-      "wall",
-      "off",
-      "mess",
-      "loss",
-      "slab"
-     ],
-     "tricky": [
-      "concrete"
-     ],
-     "facts": [
-      {
-       "text": "In Roman concrete, calcium-rich lime clasts give the material self-healing properties, and hot mixing with quicklime was key to its durability.",
-       "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
-      }
-     ],
-     "status": "written",
-     "headline": "Roman concrete"
+      "result": "Digraphs solid, silent e or vowel teams not solid",
+      "start": "Unit 4, Lesson 4.1 (glued sounds), then continue in order"
+    },
+    {
+      "result": "Vowel teams solid, two-syllable words not solid",
+      "start": "Unit 7, Lesson 7.1"
+    },
+    {
+      "result": "Two-syllable words solid, prefixes/suffixes not solid",
+      "start": "Unit 19, Lesson 19.1"
+    },
+    {
+      "result": "All checked skills solid",
+      "start": "Unit 19 for morphology review, or any unit the learner picks"
     }
-   ]
-  },
-  {
-   "n": 2,
-   "name": "Blends",
-   "patterns": "bl st tr -nd -mp -sk",
-   "outcome": "Reads words with l-, r-, and s-blends and ending blends without dropping a sound.",
-   "splitNote": "Real split from Island Readers data_u123: 2.1 l-blends · 2.2 r-blends · 2.3 s-blends · 2.4 Ending blends.",
-   "lessons": [
+  ],
+  "units": [
     {
-     "id": "2.1",
-     "patterns": "l-blends (bl, cl, fl, gl, pl, sl)",
-     "topic": "Weird Life",
-     "title": "The Blob With No Brain That Solves a Maze",
-     "hook": "How can a blob with no brain find the shortest path through a maze?",
-     "words": [
-      "blob",
-      "flat",
-      "slip",
-      "clam",
-      "slab",
-      "plug"
-     ],
-     "tricky": [
-      "maze"
-     ],
-     "facts": [
-      {
-       "text": "The plasmodium of the slime mold Physarum polycephalum can find the shortest path through a maze.",
-       "source": "https://www.nature.com/articles/35035159"
-      }
-     ],
-     "status": "written",
-     "headline": "slime mold"
+      "n": 1,
+      "name": "Short Vowels & Floss",
+      "patterns": "a e i o u, ff ll ss",
+      "outcome": "Reads short-vowel closed syllables and words ending in ff, ll, or ss.",
+      "splitNote": "Real split from Island Readers data_u123: 1.1 Short a · 1.2 Short i and o · 1.3 Short u and e · 1.4 Floss.",
+      "lessons": [
+        {
+          "id": "1.1",
+          "patterns": "Short a",
+          "topic": "Ants",
+          "title": "The Road That Never Jams",
+          "hook": "How can thousands of ants crowd one thin trail and never jam?",
+          "words": [
+            "ant",
+            "jam",
+            "fast",
+            "stop",
+            "pack",
+            "track"
+          ],
+          "tricky": [
+            "they",
+            "speed"
+          ],
+          "facts": [
+            {
+              "text": "Ants avoid forming traffic jams even when their trail is crowded.",
+              "source": "https://elifesciences.org/articles/48945"
+            }
+          ],
+          "status": "written",
+          "headline": "ant traffic"
+        },
+        {
+          "id": "1.2",
+          "patterns": "Short i and o",
+          "topic": "Extreme Survivors",
+          "title": "The Tiny Animal That Survived Open Space",
+          "hook": "How can a tiny animal dry out, stop, and survive the vacuum of space?",
+          "words": [
+            "stop",
+            "sit",
+            "drop",
+            "lid",
+            "top",
+            "hot",
+            "cold"
+          ],
+          "tricky": [
+            "tardigrade"
+          ],
+          "facts": [
+            {
+              "text": "In 2007 about 3,000 tardigrades spent 12 days in orbit on ESA's Foton-M3 mission; the space vacuum, with its extreme dehydration, and cosmic radiation were not a problem for them.",
+              "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
+            }
+          ],
+          "status": "written",
+          "headline": "tardigrades in space"
+        },
+        {
+          "id": "1.3",
+          "patterns": "Short u and e",
+          "topic": "Deep Sea",
+          "title": "The Feast That Falls From Above",
+          "hook": "What happens on the deep ocean floor when a dead whale sinks to the mud?",
+          "words": [
+            "mud",
+            "hunt",
+            "gulp",
+            "lump",
+            "dusk",
+            "crab"
+          ],
+          "tricky": [
+            "whale",
+            "meal"
+          ],
+          "facts": [
+            {
+              "text": "One whale fall can deliver as much organic material as several thousand years' worth of marine snow.",
+              "source": "https://www.mbari.org/news/whale-falls-islands-of-abundance-and-diversity-in-the-deep-sea/"
+            }
+          ],
+          "status": "written",
+          "headline": "whale fall"
+        },
+        {
+          "id": "1.4",
+          "patterns": "Floss: ff, ll, ss",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Wall That Fills Its Own Splits",
+          "hook": "How can a 2,000-year-old Roman wall fill its own splits?",
+          "words": [
+            "still",
+            "fill",
+            "wall",
+            "off",
+            "mess",
+            "loss",
+            "slab"
+          ],
+          "tricky": [
+            "concrete"
+          ],
+          "facts": [
+            {
+              "text": "In Roman concrete, calcium-rich lime clasts give the material self-healing properties, and hot mixing with quicklime was key to its durability.",
+              "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+            }
+          ],
+          "status": "written",
+          "headline": "Roman concrete"
+        }
+      ]
     },
     {
-     "id": "2.2",
-     "patterns": "r-blends (br, cr, dr, fr, gr, pr, tr)",
-     "topic": "Ants",
-     "title": "The Leaf That Outweighs the Ant",
-     "hook": "How can a tiny ant carry a leaf that weighs many times more than its own body?",
-     "words": [
-      "drag",
-      "grip",
-      "crop",
-      "drop",
-      "grab",
-      "trap"
-     ],
-     "tricky": [
-      "leaf",
-      "they"
-     ],
-     "facts": [
-      {
-       "text": "Some leafcutter ants can carry leaves that are eight times their body weight, but an oversized load makes them walk more slowly and delay the ants behind them.",
-       "source": "https://www.stri.si.edu/story/blind-spots"
-      }
-     ],
-     "status": "written",
-     "headline": "leafcutter load"
+      "n": 2,
+      "name": "Blends",
+      "patterns": "bl st tr -nd -mp -sk",
+      "outcome": "Reads words with l-, r-, and s-blends and ending blends without dropping a sound.",
+      "splitNote": "Real split from Island Readers data_u123: 2.1 l-blends · 2.2 r-blends · 2.3 s-blends · 2.4 Ending blends.",
+      "lessons": [
+        {
+          "id": "2.1",
+          "patterns": "l-blends (bl, cl, fl, gl, pl, sl)",
+          "topic": "Weird Life",
+          "title": "The Blob With No Brain That Solves a Maze",
+          "hook": "How can a blob with no brain find the shortest path through a maze?",
+          "words": [
+            "blob",
+            "flat",
+            "slip",
+            "clam",
+            "slab",
+            "plug"
+          ],
+          "tricky": [
+            "maze"
+          ],
+          "facts": [
+            {
+              "text": "The plasmodium of the slime mold Physarum polycephalum can find the shortest path through a maze.",
+              "source": "https://www.nature.com/articles/35035159"
+            }
+          ],
+          "status": "written",
+          "headline": "slime mold"
+        },
+        {
+          "id": "2.2",
+          "patterns": "r-blends (br, cr, dr, fr, gr, pr, tr)",
+          "topic": "Ants",
+          "title": "The Leaf That Outweighs the Ant",
+          "hook": "How can a tiny ant carry a leaf that weighs many times more than its own body?",
+          "words": [
+            "drag",
+            "grip",
+            "crop",
+            "drop",
+            "grab",
+            "trap"
+          ],
+          "tricky": [
+            "leaf",
+            "they"
+          ],
+          "facts": [
+            {
+              "text": "Some leafcutter ants can carry leaves that are eight times their body weight, but an oversized load makes them walk more slowly and delay the ants behind them.",
+              "source": "https://www.stri.si.edu/story/blind-spots"
+            }
+          ],
+          "status": "written",
+          "headline": "leafcutter load"
+        },
+        {
+          "id": "2.3",
+          "patterns": "s-blends (sc, sk, sm, sn, sp, st, sw)",
+          "topic": "Strange Brains",
+          "title": "The Arm That Is Gone but Still Hurts",
+          "hook": "Why can a person still feel an arm that is no longer there?",
+          "words": [
+            "skin",
+            "snap",
+            "spot",
+            "stub",
+            "still",
+            "spin"
+          ],
+          "tricky": [
+            "phantom"
+          ],
+          "facts": [
+            {
+              "text": "When an arm is amputated, a patient can continue to feel its presence vividly, a syndrome called phantom limb, and many patients feel they can move the phantom.",
+              "source": "https://www.scientificamerican.com/article/its-all-done-with-mirrors/"
+            }
+          ],
+          "status": "written",
+          "headline": "phantom limb"
+        },
+        {
+          "id": "2.4",
+          "patterns": "Ending blends (-nd, -mp, -nt, -ft, -lt, -st, -sk)",
+          "topic": "Extreme Survivors",
+          "title": "Frozen Solid, Heart Stopped, Still Alive",
+          "hook": "How can a frog freeze solid, stop its heart, and live?",
+          "words": [
+            "jump",
+            "lift",
+            "bend",
+            "frost",
+            "left",
+            "melt"
+          ],
+          "tricky": [
+            "frozen"
+          ],
+          "facts": [
+            {
+              "text": "As temperatures drop below freezing, the wood frog freezes solid, with up to 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives.",
+              "source": "https://www.discoverwildlife.com/animal-facts/amphibians/wood-frog-facts"
+            },
+            {
+              "text": "The wood frog's liver makes large amounts of glucose, and as glucose enters the cells it keeps ice crystals from forming inside them.",
+              "source": "https://www.earth.com/animals/how-wood-frogs-survive-winter-freezes/"
+            }
+          ],
+          "status": "written",
+          "headline": "wood frog"
+        }
+      ]
     },
     {
-     "id": "2.3",
-     "patterns": "s-blends (sc, sk, sm, sn, sp, st, sw)",
-     "topic": "Strange Brains",
-     "title": "The Arm That Is Gone but Still Hurts",
-     "hook": "Why can a person still feel an arm that is no longer there?",
-     "words": [
-      "skin",
-      "snap",
-      "spot",
-      "stub",
-      "still",
-      "spin"
-     ],
-     "tricky": [
-      "phantom"
-     ],
-     "facts": [
-      {
-       "text": "When an arm is amputated, a patient can continue to feel its presence vividly, a syndrome called phantom limb, and many patients feel they can move the phantom.",
-       "source": "https://www.scientificamerican.com/article/its-all-done-with-mirrors/"
-      }
-     ],
-     "status": "written",
-     "headline": "phantom limb"
+      "n": 3,
+      "name": "Digraphs",
+      "patterns": "sh ch th wh ck",
+      "outcome": "Reads sh, ch, th, wh, and ck as single sounds.",
+      "splitNote": "Real split from Island Readers data_u123: 3.1 sh, ch, th · 3.2 ck and wh.",
+      "lessons": [
+        {
+          "id": "3.1",
+          "patterns": "sh, ch, th",
+          "topic": "Deep Sea",
+          "title": "The Male That Fuses to His Mate for Life",
+          "hook": "Why would a deep-sea male attach to a female and never let go?",
+          "words": [
+            "fish",
+            "thick",
+            "shock",
+            "chin",
+            "shed",
+            "flash"
+          ],
+          "tricky": [
+            "anglerfish"
+          ],
+          "facts": [
+            {
+              "text": "In some deep-sea anglerfish, males fuse their tissue with the female for life, and the two then share a single respiratory and digestive system; researchers found these anglerfish lost a key part of their immune system, which allows the bodies to join without tissue rejection.",
+              "source": "https://www.wired.com/story/the-anglerfish-deleted-its-immune-system-to-fuse-with-its-mate/"
+            }
+          ],
+          "status": "written",
+          "headline": "anglerfish fusion"
+        },
+        {
+          "id": "3.2",
+          "patterns": "ck and wh",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Computer Pulled From a Shipwreck",
+          "hook": "How could a 2,000-year-old lump of bronze gears predict an eclipse?",
+          "words": [
+            "when",
+            "which",
+            "back",
+            "black",
+            "rock",
+            "check"
+          ],
+          "tricky": [
+            "mechanism"
+          ],
+          "facts": [
+            {
+              "text": "The Antikythera Mechanism is a Greek geared device, built around the end of the second century BC, that calculated and displayed celestial information such as the phases of the Moon and a luni-solar calendar, and predicted eclipses.",
+              "source": "https://www.nature.com/articles/nature05357"
+            },
+            {
+              "text": "Radiographic images revealed 30 gear wheels in the Antikythera fragments, a complexity not seen again until medieval cathedral clocks.",
+              "source": "https://www.britannica.com/topic/Antikythera-mechanism"
+            }
+          ],
+          "status": "written",
+          "headline": "Antikythera mechanism"
+        }
+      ]
     },
     {
-     "id": "2.4",
-     "patterns": "Ending blends (-nd, -mp, -nt, -ft, -lt, -st, -sk)",
-     "topic": "Extreme Survivors",
-     "title": "Frozen Solid, Heart Stopped, Still Alive",
-     "hook": "How can a frog freeze solid, stop its heart, and live?",
-     "words": [
-      "jump",
-      "lift",
-      "bend",
-      "frost",
-      "left",
-      "melt"
-     ],
-     "tricky": [
-      "frozen"
-     ],
-     "facts": [
-      {
-       "text": "As temperatures drop below freezing, the wood frog freezes solid, with up to 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives.",
-       "source": "https://www.discoverwildlife.com/animal-facts/amphibians/wood-frog-facts"
-      },
-      {
-       "text": "The wood frog's liver makes large amounts of glucose, and as glucose enters the cells it keeps ice crystals from forming inside them.",
-       "source": "https://www.earth.com/animals/how-wood-frogs-survive-winter-freezes/"
-      }
-     ],
-     "status": "written",
-     "headline": "wood frog"
+      "n": 4,
+      "name": "Glued Sounds",
+      "patterns": "ng nk",
+      "outcome": "Reads the glued sounds ang, ing, ong, ung and ank, ink, onk, unk.",
+      "splitNote": "Matches Island Readers origin/main data_u4.js: 4.1 ng (ang, ing, ong, ung) and 4.2 nk (ank, ink, onk, unk). The old 4.3 ng/nk review is removed. Its topic, synesthesia, moves to 17.2.",
+      "lessons": [
+        {
+          "id": "4.1",
+          "patterns": "ng (ang, ing, ong, ung)",
+          "topic": "Weird Life",
+          "title": "The Fungus That Makes an Ant Bite and Die",
+          "hook": "How can a fungus make an ant climb up, bite down, and die in place?",
+          "words": [
+            "cling",
+            "hang",
+            "long",
+            "strong",
+            "swing",
+            "fang"
+          ],
+          "tricky": [
+            "fungus"
+          ],
+          "facts": [
+            {
+              "text": "The fungus Ophiocordyceps unilateralis forces an infected ant to leave its nest and bite down on a leaf or branch; the fungus then kills the ant, grows out of its body, and releases spores that infect more ants.",
+              "source": "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants"
+            }
+          ],
+          "status": "written",
+          "headline": "zombie-ant fungus"
+        },
+        {
+          "id": "4.2",
+          "patterns": "nk (ank, ink, onk, unk)",
+          "topic": "Ants",
+          "title": "The Alarm Signal Ants Can Smell",
+          "hook": "How does one ant warn a whole colony of danger without making a sound?",
+          "words": [
+            "stink",
+            "sink",
+            "bank",
+            "rank",
+            "link",
+            "trunk"
+          ],
+          "tricky": [
+            "alarm",
+            "they"
+          ],
+          "facts": [
+            {
+              "text": "Ants communicate mainly with pheromones; alarm pheromones are highly volatile and quickly dissipate to warn other ants of danger.",
+              "source": "https://www.britannica.com/animal/ant"
+            }
+          ],
+          "status": "written",
+          "headline": "ant alarm pheromone"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Silent e",
+      "patterns": "a_e i_e o_e u_e",
+      "outcome": "Reads silent-e words where the vowel says its name, and common tricky silent-e words.",
+      "splitNote": "Real split from Island Readers data_u5: 5.1 Silent e (a_e, e_e, i_e, o_e, u_e) · 5.2 tricky silent e.",
+      "lessons": [
+        {
+          "id": "5.1",
+          "patterns": "Silent e: a_e, i_e, o_e, u_e",
+          "topic": "Extreme Survivors",
+          "title": "Eighteen Minutes With No Oxygen",
+          "hook": "How can a mammal survive 18 minutes with no oxygen at all?",
+          "words": [
+            "safe",
+            "hide",
+            "home",
+            "wide",
+            "close",
+            "strike"
+          ],
+          "tricky": [
+            "oxygen"
+          ],
+          "facts": [
+            {
+              "text": "Naked mole-rats can survive up to 18 minutes with no oxygen, and they can switch to using fructose, a plant sugar, as fuel.",
+              "source": "https://www.livescience.com/58765-naked-mole-rats-survive-without-oxygen.html"
+            }
+          ],
+          "status": "written",
+          "headline": "naked mole-rat oxygen"
+        },
+        {
+          "id": "5.2",
+          "patterns": "Tricky silent e (have, live, some, come, give, done)",
+          "topic": "Deep Sea",
+          "title": "Life With No Sunlight at All",
+          "hook": "How can animals live in total darkness around vents of hot, toxic water?",
+          "words": [
+            "have",
+            "live",
+            "some",
+            "come",
+            "give",
+            "done"
+          ],
+          "tricky": [
+            "vent"
+          ],
+          "facts": [
+            {
+              "text": "At hydrothermal vents, microbes use chemicals from the vent as a source of energy rather than sunlight, a process called chemosynthesis; they support vent animals such as tubeworms, shrimp, clams, and crabs.",
+              "source": "https://www.noaa.gov/hydrothermal-vents-fact-sheet"
+            }
+          ],
+          "status": "written",
+          "headline": "hydrothermal vents"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Endings",
+      "patterns": "-s -es -ed -ing",
+      "outcome": "Reads words with -s, -es, -ed (all three sounds), and -ing.",
+      "splitNote": "Real split from Island Readers data_u6: 6.1 -s and -es · 6.2 -ed · 6.3 -ing.",
+      "lessons": [
+        {
+          "id": "6.1",
+          "patterns": "-s and -es",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Blast That Flattened a Forest",
+          "hook": "What flattened millions of trees in Siberia in 1908 without leaving a crater?",
+          "words": [
+            "blasts",
+            "forests",
+            "trees",
+            "rocks",
+            "flashes",
+            "sites"
+          ],
+          "tricky": [
+            "Tunguska"
+          ],
+          "facts": [
+            {
+              "text": "On June 30, 1908, an asteroid exploded in the skies over Siberia; witnesses reported a fireball, a large explosion, forest fires, and trees blown over for miles, and the first scientific expedition reached the site only in 1927.",
+              "source": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+            }
+          ],
+          "status": "written",
+          "headline": "Tunguska"
+        },
+        {
+          "id": "6.2",
+          "patterns": "-ed (/ed/, /d/, /t/)",
+          "topic": "Weird Life",
+          "title": "The Beetle That Fires Boiling Liquid",
+          "hook": "How can a beetle fire boiling liquid from its body without burning itself?",
+          "words": [
+            "sprayed",
+            "pulsed",
+            "blasted",
+            "hunted",
+            "aimed",
+            "mixed"
+          ],
+          "tricky": [
+            "bombardier"
+          ],
+          "facts": [
+            {
+              "text": "Bombardier beetles spray a burning liquid that can reach about 100 degrees C, fired in 368 to 735 pulses every second.",
+              "source": "https://www.nationalgeographic.com/science/article/how-this-beetle-creates-500-explosions-per-second-in-its-bum"
+            }
+          ],
+          "status": "written",
+          "headline": "bombardier beetle"
+        },
+        {
+          "id": "6.3",
+          "patterns": "-ing",
+          "topic": "Ants",
+          "title": "Farming, Cutting, and Carrying Leaves",
+          "hook": "Why would an ant cut leaves it does not eat?",
+          "words": [
+            "farming",
+            "cutting",
+            "carrying",
+            "digging",
+            "feeding",
+            "hunting"
+          ],
+          "tricky": [
+            "fungus"
+          ],
+          "facts": [
+            {
+              "text": "Leafcutter ants clip pieces of leaves, carry them to underground nests, and cultivate fungus gardens there.",
+              "source": "https://www.britannica.com/animal/leafcutter-ant"
+            }
+          ],
+          "status": "written",
+          "headline": "leafcutter farming"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Syllables",
+      "patterns": "closed, open",
+      "outcome": "Splits compound words and two-syllable words into closed and open syllables.",
+      "splitNote": "Real split from Island Readers data_u789: 7.1 Compound words · 7.2 Two closed syllables · 7.3 Open and closed.",
+      "lessons": [
+        {
+          "id": "7.1",
+          "patterns": "Compound words",
+          "topic": "Strange Brains",
+          "title": "The Hole in Your Vision You Never Notice",
+          "hook": "Why does each eye have a blind spot that you never notice?",
+          "words": [
+            "blindspot",
+            "inside",
+            "outside",
+            "eyeball",
+            "sunlight",
+            "cannot"
+          ],
+          "tricky": [
+            "retina"
+          ],
+          "facts": [
+            {
+              "text": "The blind spot corresponds to the optic disk, where the optic nerve leaves the retina; there are no rods or cones there, so no image is detected in that area.",
+              "source": "https://www.britannica.com/science/blind-spot"
+            }
+          ],
+          "status": "written",
+          "headline": "blind spot"
+        },
+        {
+          "id": "7.2",
+          "patterns": "Two closed syllables",
+          "topic": "Extreme Survivors",
+          "title": "The Fish That Sleeps in a Cocoon of Mucus",
+          "hook": "How can a fish survive years buried in dry mud?",
+          "words": [
+            "hel·met",
+            "sun·burn",
+            "nap·kin",
+            "con·tact",
+            "bas·ket",
+            "sig·nal"
+          ],
+          "tricky": [
+            "mucus"
+          ],
+          "facts": [
+            {
+              "text": "During dry seasons, African lungfish dig into mud, curl up, and secrete large amounts of mucus that hardens into a cocoon; this estivation lets them survive on land for years until water returns.",
+              "source": "https://www.the-scientist.com/lungfish-cocoons-are-alive-sort-of-69437"
+            }
+          ],
+          "status": "written",
+          "headline": "lungfish cocoon"
+        },
+        {
+          "id": "7.3",
+          "patterns": "Open and closed syllables",
+          "topic": "Deep Sea",
+          "title": "The Shark That Can Live for Centuries",
+          "hook": "How can a deep-sea shark live longer than any other vertebrate?",
+          "words": [
+            "o·pen",
+            "o·cean",
+            "hu·man",
+            "ra·di·o",
+            "bo·nus",
+            "u·nit"
+          ],
+          "tricky": [
+            "century"
+          ],
+          "facts": [
+            {
+              "text": "Radiocarbon dating of eye lens nuclei from 28 female Greenland sharks revealed a life span of at least 272 years, and the largest animal was estimated at 392 ± 120 years.",
+              "source": "https://www.science.org/doi/10.1126/science.aaf1703"
+            }
+          ],
+          "status": "written",
+          "headline": "Greenland shark lifespan"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Tricky Sounds",
+      "patterns": "tch dge -ild -old",
+      "outcome": "Reads tch and dge, and the long-vowel endings -ild, -old, -ind, -olt, -ost.",
+      "splitNote": "Real split from Island Readers data_u789: 8.1 tch · 8.2 dge · 8.3 -ild, -old, -ind, -olt, -ost.",
+      "lessons": [
+        {
+          "id": "8.1",
+          "patterns": "tch",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Lake That Released a Deadly Cloud",
+          "hook": "How could a lake release a cloud of gas that killed over 1,700 people?",
+          "words": [
+            "catch",
+            "stretch",
+            "switch",
+            "hatch",
+            "patch",
+            "snatch"
+          ],
+          "tricky": [
+            "carbon"
+          ],
+          "facts": [
+            {
+              "text": "On August 21, 1986, a cloud of carbon dioxide and water droplets rose from Lake Nyos in Cameroon and swept down nearby valleys, killing over 1,700 people.",
+              "source": "https://volcanoes.sdsu.edu/Nyos.html"
+            }
+          ],
+          "status": "written",
+          "headline": "Lake Nyos"
+        },
+        {
+          "id": "8.2",
+          "patterns": "dge",
+          "topic": "Weird Life",
+          "title": "The Fungus Network Under the Forest: What Is Proven?",
+          "hook": "Do trees really share food through underground fungi, or is that a popular story?",
+          "words": [
+            "ledge",
+            "edge",
+            "ridge",
+            "bridge",
+            "dodge",
+            "hedge"
+          ],
+          "tricky": [
+            "mycorrhizal"
+          ],
+          "facts": [
+            {
+              "text": "Relationships between trees and mycorrhizal fungi exist, but a 2023 analysis argued that the evidence that these networks let trees cooperate and share resources is not as strong as the popular 'wood-wide web' story suggests.",
+              "source": "https://www.scientificamerican.com/article/do-trees-support-each-other-through-a-network-of-fungi/"
+            }
+          ],
+          "status": "written",
+          "headline": "mycorrhizal networks"
+        },
+        {
+          "id": "8.3",
+          "patterns": "-ild, -old, -ind, -olt, -ost",
+          "topic": "Ants",
+          "title": "How Ants Find the Way to Food",
+          "hook": "How do ants find their way to food and back without a map?",
+          "words": [
+            "find",
+            "kind",
+            "mind",
+            "cold",
+            "hold",
+            "most"
+          ],
+          "tricky": [
+            "trail",
+            "they"
+          ],
+          "facts": [
+            {
+              "text": "Trail pheromones are more persistent than alarm pheromones and guide ants to food sources.",
+              "source": "https://www.britannica.com/animal/ant"
+            }
+          ],
+          "status": "written",
+          "headline": "ant trail pheromone"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "Bossy R",
+      "patterns": "ar or er ir ur",
+      "outcome": "Reads r-controlled vowels ar, or, er, ir, and ur.",
+      "splitNote": "Real split from Island Readers data_u789: 9.1 ar · 9.2 or, ore · 9.3 er · 9.4 ir, ur, and er.",
+      "lessons": [
+        {
+          "id": "9.1",
+          "patterns": "ar",
+          "topic": "Strange Brains",
+          "title": "The Rubber Hand Your Brain Adopts",
+          "hook": "How can your brain start to feel a rubber hand as your own?",
+          "words": [
+            "hard",
+            "part",
+            "spark",
+            "sharp",
+            "arm",
+            "start"
+          ],
+          "tricky": [
+            "rubber"
+          ],
+          "facts": [
+            {
+              "text": "In the rubber-hand illusion, a person can become convinced that they feel a rubber hand being touched as if it were their own.",
+              "source": "https://www.scientificamerican.com/article/the-phantom-hand-2008-05/"
+            }
+          ],
+          "status": "written",
+          "headline": "rubber hand illusion"
+        },
+        {
+          "id": "9.2",
+          "patterns": "or, ore",
+          "topic": "Extreme Survivors",
+          "title": "The Bacterium That Survives Extreme Radiation",
+          "hook": "How can a bacterium survive radiation that would kill most life?",
+          "words": [
+            "storm",
+            "north",
+            "torn",
+            "short",
+            "form",
+            "cord"
+          ],
+          "tricky": [
+            "radiation"
+          ],
+          "facts": [
+            {
+              "text": "Deinococcus radiodurans is distinguished by its extraordinary capacity to survive high levels of ionizing radiation and the DNA double-strand breaks that such radiation causes.",
+              "source": "https://www.nature.com/articles/nrmicro1264"
+            }
+          ],
+          "status": "written",
+          "headline": "Deinococcus"
+        },
+        {
+          "id": "9.3",
+          "patterns": "er",
+          "topic": "Deep Sea",
+          "title": "The Fish With a See-Through Head",
+          "hook": "Why would a fish have a transparent head with green eyes inside?",
+          "words": [
+            "under",
+            "after",
+            "never",
+            "river",
+            "fern",
+            "herd"
+          ],
+          "tricky": [
+            "barreleye"
+          ],
+          "facts": [
+            {
+              "text": "The barreleye has two bright green upward-pointing eyes visible through the transparent dome on its forehead; the eyes can spot prey above and can rotate forward when needed.",
+              "source": "https://www.montereybayaquarium.org/animals/animals-a-to-z/barreleye"
+            }
+          ],
+          "status": "written",
+          "headline": "barreleye"
+        },
+        {
+          "id": "9.4",
+          "patterns": "ir, ur, and er",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Rocks That Slide and Leave Trails",
+          "hook": "How can heavy rocks slide across a flat desert and leave trails?",
+          "words": [
+            "turn",
+            "first",
+            "stir",
+            "surf",
+            "burn",
+            "dirt"
+          ],
+          "tricky": [
+            "playa"
+          ],
+          "facts": [
+            {
+              "text": "At Racetrack Playa in Death Valley, researchers found that thin sheets of ice pushed by light wind move the stones, which leave trails behind them.",
+              "source": "https://physicsworld.com/a/the-restless-rocks-of-racetrack-playa/"
+            }
+          ],
+          "status": "written",
+          "headline": "sailing stones"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "name": "More Bossy R",
+      "patterns": "air are ear",
+      "outcome": "Reads air, are, and ear, including ear's different sounds.",
+      "splitNote": "Real split from Island Readers data_u1012: 10.1 air, are · 10.2 ear.",
+      "lessons": [
+        {
+          "id": "10.1",
+          "patterns": "air, are",
+          "topic": "Weird Life",
+          "title": "The Shrimp That Snaps and Makes a Shock Wave",
+          "hook": "How can a shrimp's claw snap create a shock wave?",
+          "words": [
+            "pair",
+            "air",
+            "hair",
+            "scare",
+            "flair",
+            "stair"
+          ],
+          "tricky": [
+            "cavitation"
+          ],
+          "facts": [
+            {
+              "text": "Pistol shrimp produce a cavitation bubble with a rapid snap of their claw.",
+              "source": "https://www.nature.com/articles/s41598-017-14312-0"
+            }
+          ],
+          "status": "written",
+          "headline": "pistol shrimp"
+        },
+        {
+          "id": "10.2",
+          "patterns": "ear",
+          "topic": "Strange Brains",
+          "title": "Why Illusions Fool You Every Time",
+          "hook": "Why can your brain see motion or color that is not really there?",
+          "words": [
+            "ear",
+            "hear",
+            "near",
+            "clear",
+            "year",
+            "fear"
+          ],
+          "tricky": [
+            "illusion"
+          ],
+          "facts": [
+            {
+              "text": "When people see, the brain also sends feedback signals back toward the visual system, and researchers used optical illusions and brain imaging to study this feedback.",
+              "source": "https://www.newsweek.com/neuroscience-optical-illusions-brain-science-735274"
+            }
+          ],
+          "status": "written",
+          "headline": "visual feedback and illusions"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "name": "Long A & E Teams",
+      "patterns": "ai ay ee ea ey",
+      "outcome": "Reads the long a teams ai and ay and the long e teams ee, ea, and ey.",
+      "splitNote": "Real split from Island Readers data_u1012: 11.1 ai, ay · 11.2 ee, ea, ey.",
+      "lessons": [
+        {
+          "id": "11.1",
+          "patterns": "ai, ay",
+          "topic": "Ants",
+          "title": "The Ant Whose Jaws Snap Faster Than a Blink",
+          "hook": "How can an ant snap its jaws shut in half a millisecond?",
+          "words": [
+            "trail",
+            "rain",
+            "wait",
+            "stay",
+            "day",
+            "way"
+          ],
+          "tricky": [
+            "they",
+            "scent"
+          ],
+          "facts": [
+            {
+              "text": "Two species of Myrmoteras trap-jaw ant can snap their jaws shut in half a millisecond, about 700 times faster than the blink of an eye, using joints and muscles that spring-load the mandibles.",
+              "source": "https://www.nationalgeographic.com/animals/article/ants-trap-jaws-speed-insects-malaysia"
+            }
+          ],
+          "status": "written",
+          "headline": "trap-jaw ants"
+        },
+        {
+          "id": "11.2",
+          "patterns": "ee, ea, ey",
+          "topic": "Extreme Survivors",
+          "title": "The Jellyfish That Can Grow Young Again",
+          "hook": "How can an adult jellyfish go back to an earlier stage of life?",
+          "words": [
+            "deep",
+            "sea",
+            "meal",
+            "creep",
+            "feel",
+            "reef"
+          ],
+          "tricky": [
+            "jellyfish"
+          ],
+          "facts": [
+            {
+              "text": "Turritopsis dohrnii, the so-called immortal jellyfish, can revert to an earlier developmental stage if it is injured or otherwise threatened.",
+              "source": "https://www.amnh.org/explore/news-blogs/immortal-jellyfish"
+            }
+          ],
+          "status": "written",
+          "headline": "immortal jellyfish"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "name": "Long O & I Teams",
+      "patterns": "oa ow oe ie igh",
+      "outcome": "Reads the long o teams oa, ow, and oe and the long i teams ie and igh.",
+      "splitNote": "Real split from Island Readers data_u1012: 12.1 oa, oe · 12.2 ow · 12.3 ie, igh.",
+      "lessons": [
+        {
+          "id": "12.1",
+          "patterns": "oa, oe",
+          "topic": "Deep Sea",
+          "title": "The Squid That Eats Falling Snow",
+          "hook": "Why would a squid eat drifting bits of dead plankton instead of hunting?",
+          "words": [
+            "float",
+            "coat",
+            "load",
+            "boat",
+            "toe",
+            "road"
+          ],
+          "tricky": [
+            "vampire"
+          ],
+          "facts": [
+            {
+              "text": "The vampire squid is neither a vampire nor a squid; it feeds on marine snow, and two long, thin, sticky filaments collect bits of it.",
+              "source": "https://www.mbari.org/animal/vampire-squid/"
+            }
+          ],
+          "status": "written",
+          "headline": "vampire squid"
+        },
+        {
+          "id": "12.2",
+          "patterns": "ow (long o)",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Cup That Glows Green, Then Red",
+          "hook": "How can one Roman glass cup look green from the outside and red when light shines through it?",
+          "words": [
+            "slow",
+            "grow",
+            "low",
+            "show",
+            "flow",
+            "glow"
+          ],
+          "tricky": [
+            "bronze"
+          ],
+          "facts": [
+            {
+              "text": "The Lycurgus Cup, a glass goblet from the last century of the Roman Empire, appears green when light falls upon it but glows red when a light is shone directly through it.",
+              "source": "https://www.bbc.co.uk/news/articles/c6wy43dvdg1ro"
+            }
+          ],
+          "status": "written",
+          "headline": "Lycurgus cup"
+        },
+        {
+          "id": "12.3",
+          "patterns": "ie, igh",
+          "topic": "Weird Life",
+          "title": "The Fungus That Squeezes Worms in a Living Ring",
+          "hook": "How can a fungus catch a worm with a ring that tightens?",
+          "words": [
+            "night",
+            "light",
+            "high",
+            "bright",
+            "sight",
+            "flight"
+          ],
+          "tricky": [
+            "spore"
+          ],
+          "facts": [
+            {
+              "text": "Some carnivorous fungi trap nematodes with a constricting ring formed by three cells; when a nematode enters, the cells rapidly triple their volume, close the ring, and hold the nematode while hyphae consume it.",
+              "source": "https://link.springer.com/article/10.1007/s13238-012-2031-8"
+            }
+          ],
+          "status": "written",
+          "headline": "carnivorous fungi"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "name": "The oo Sounds",
+      "patterns": "oo ew ui ue",
+      "outcome": "Reads both oo sounds (book and moon) and ew, ue, and ui.",
+      "splitNote": "Matches Island Readers origin/main data_u13.js: 13.1 oo, u (book) · 13.2 oo (moon) · 13.3 ew, ui, ue.",
+      "lessons": [
+        {
+          "id": "13.1",
+          "patterns": "oo and u as in book",
+          "topic": "Strange Brains",
+          "title": "The Sound Your Eyes Change",
+          "hook": "Why can watching someone's lips make you hear a different sound?",
+          "words": [
+            "look",
+            "good",
+            "took",
+            "stood",
+            "hook",
+            "brook"
+          ],
+          "tricky": [
+            "optic"
+          ],
+          "facts": [
+            {
+              "text": "The McGurk effect is an audiovisual speech illusion: when a video of a person saying 'gah' was dubbed with the sound 'bah', viewers perceived 'dah', a third sound blending the visual and auditory cues.",
+              "source": "https://www.britannica.com/science/McGurk-effect"
+            }
+          ],
+          "status": "written",
+          "headline": "McGurk effect"
+        },
+        {
+          "id": "13.2",
+          "patterns": "oo as in moon",
+          "topic": "Extreme Survivors",
+          "title": "The Frog That Sleeps in a Water-Filled Skin",
+          "hook": "How can a frog wait out a drought inside a cocoon made from its own skin?",
+          "words": [
+            "cool",
+            "pool",
+            "food",
+            "moon",
+            "soon",
+            "scoop"
+          ],
+          "tricky": [
+            "glucose"
+          ],
+          "facts": [
+            {
+              "text": "After rainy spells, the Australian water-holding frog Cyclorana burrows deep in the soil and lies in a cocoonlike sac filled with water, formed from a special outer layer of its skin.",
+              "source": "https://www.britannica.com/animal/Cyclorana"
+            }
+          ],
+          "status": "written",
+          "headline": "water-holding frog"
+        },
+        {
+          "id": "13.3",
+          "patterns": "ew, ui, ue",
+          "topic": "Ants",
+          "title": "The Ants That Store Food in Their Bodies",
+          "hook": "Why would some ants swell up like grapes and hang in the nest?",
+          "words": [
+            "few",
+            "new",
+            "chew",
+            "clue",
+            "suit",
+            "fruit"
+          ],
+          "tricky": [
+            "they",
+            "food"
+          ],
+          "facts": [
+            {
+              "text": "Some honeypot ant workers, called repletes, develop hugely swollen abdomens that store sugary liquid, which they share with hungry nestmates when food is scarce.",
+              "source": "https://sdzwildlifeexplorers.org/animals/honeypot-ant"
+            }
+          ],
+          "status": "written",
+          "headline": "honeypot ants"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "name": "The au Sounds",
+      "patterns": "au aw augh ea",
+      "outcome": "Reads au, aw, and augh, and ea as in bread.",
+      "splitNote": "Real split from Island Readers data_u14: 14.1 aw, au, augh · 14.2 ea (bread).",
+      "lessons": [
+        {
+          "id": "14.1",
+          "patterns": "aw, au, augh",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Sword Steel With a Watered Pattern",
+          "hook": "Why do old Damascus blades show a wavy, watered pattern?",
+          "words": [
+            "jaw",
+            "dawn",
+            "lawn",
+            "saw",
+            "claw",
+            "haul"
+          ],
+          "tricky": [
+            "concrete"
+          ],
+          "facts": [
+            {
+              "text": "Damascus steel is known for exceptional hardness and a watered, streaked appearance caused by varying carbon levels; it could contain as much as 1.8 percent carbon.",
+              "source": "https://www.britannica.com/technology/Damascus-steel"
+            }
+          ],
+          "status": "written",
+          "headline": "Damascus steel"
+        },
+        {
+          "id": "14.2",
+          "patterns": "ea as in bread",
+          "topic": "Weird Life",
+          "title": "The Larvae Weaver Ants Use as Glue",
+          "hook": "How do ants glue leaves together without any glue?",
+          "words": [
+            "sweat",
+            "breath",
+            "head",
+            "spread",
+            "thread",
+            "death"
+          ],
+          "tricky": [
+            "larvae"
+          ],
+          "facts": [
+            {
+              "text": "Weaver ants build nests in trees by curling living leaves and gluing them together with silk produced by their larvae.",
+              "source": "https://www.britannica.com/animal/weaver-ant"
+            }
+          ],
+          "status": "written",
+          "headline": "weaver ants"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "name": "Sliding Vowels",
+      "patterns": "oi oy ou ow",
+      "outcome": "Reads the diphthongs oi, oy, ou, and ow (cow).",
+      "splitNote": "Real split from Island Readers data_u15: 15.1 oi, oy · 15.2 ou (out) · 15.3 ow (cow).",
+      "lessons": [
+        {
+          "id": "15.1",
+          "patterns": "oi, oy",
+          "topic": "Strange Brains",
+          "title": "The Mind's Eye That Stays Dark",
+          "hook": "What is it like to imagine an apple and see nothing at all?",
+          "words": [
+            "oil",
+            "join",
+            "coin",
+            "point",
+            "boil",
+            "soil"
+          ],
+          "tricky": [
+            "synesthesia"
+          ],
+          "facts": [
+            {
+              "text": "People with aphantasia do not experience mental imagery; they can think about an object such as an apple without seeing it in the mind.",
+              "source": "https://www.quantamagazine.org/what-happens-in-a-mind-that-cant-see-mental-images-20240801/"
+            }
+          ],
+          "status": "planned",
+          "headline": "aphantasia",
+          "cluster": {
+            "name": "What the Mind Misses",
+            "position": 1,
+            "of": 3
+          }
+        },
+        {
+          "id": "15.2",
+          "patterns": "ou as in out",
+          "topic": "Strange Brains",
+          "title": "The Gorilla Half the Viewers Missed",
+          "hook": "How can half the people watching a video miss a gorilla walking through the scene?",
+          "words": [
+            "out",
+            "loud",
+            "cloud",
+            "shout",
+            "found",
+            "round"
+          ],
+          "tricky": [
+            "tardigrade"
+          ],
+          "facts": [
+            {
+              "text": "In the Simons and Chabris study, viewers counted basketball passes while a person in a gorilla suit walked through the players, and 50 percent of people failed to notice the gorilla.",
+              "source": "https://www.scientificamerican.com/article/how-blind-are-we-2008-05/"
+            }
+          ],
+          "status": "planned",
+          "headline": "inattentional blindness",
+          "cluster": {
+            "name": "What the Mind Misses",
+            "position": 2,
+            "of": 3
+          }
+        },
+        {
+          "id": "15.3",
+          "patterns": "ow as in cow",
+          "topic": "Strange Brains",
+          "title": "The Stranger Who Was Swapped Behind a Door",
+          "hook": "How can someone fail to notice that the person they are talking to has changed?",
+          "words": [
+            "how",
+            "down",
+            "brown",
+            "growl",
+            "now",
+            "cow"
+          ],
+          "tricky": [
+            "Pompeii"
+          ],
+          "facts": [
+            {
+              "text": "In the door study by Simons and Levin, a stranger asking for directions was replaced by a different person while a door passed between them, and 50 percent of participants failed to notice the substitution.",
+              "source": "https://www.newscientist.com/article/mg16822653-600-blind-to-change/"
+            }
+          ],
+          "status": "planned",
+          "headline": "change blindness",
+          "cluster": {
+            "name": "What the Mind Misses",
+            "position": 3,
+            "of": 3
+          }
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "name": "Tricky Teams",
+      "patterns": "ei eigh ew ough",
+      "outcome": "Reads ei and eigh, ew as in few, and the many sounds of ough.",
+      "splitNote": "Real split from Island Readers data_u16: 16.1 ei, eigh · 16.2 ew · 16.3 ough.",
+      "lessons": [
+        {
+          "id": "16.1",
+          "patterns": "ei, eigh",
+          "topic": "Ants",
+          "title": "The Ant That Bursts to Defend the Nest",
+          "hook": "Why would an ant tear open its own body?",
+          "words": [
+            "weight",
+            "eight",
+            "weigh",
+            "freight",
+            "sleigh",
+            "vein"
+          ],
+          "tricky": [
+            "carry",
+            "they"
+          ],
+          "facts": [
+            {
+              "text": "Minor workers of the Bornean ant Colobopsis explodens can contract their muscles until the body wall bursts, releasing a toxic secretion and killing themselves to defend the nest.",
+              "source": "https://www.smithsonianmag.com/smart-news/exploding-ant-ruptures-its-own-body-defend-its-nest-180968857/"
+            }
+          ],
+          "status": "planned",
+          "headline": "exploding ants",
+          "cluster": {
+            "name": "Defending the Nest",
+            "position": 1,
+            "of": 3
+          }
+        },
+        {
+          "id": "16.2",
+          "patterns": "ew as in few",
+          "topic": "Ants",
+          "title": "The Ant That Blocks the Door With Its Head",
+          "hook": "How can an ant use its own head as a door?",
+          "words": [
+            "few",
+            "new",
+            "dew",
+            "nephew",
+            "pew",
+            "stew"
+          ],
+          "tricky": [
+            "gear"
+          ],
+          "facts": [
+            {
+              "text": "In the turtle ant Cephalotes texanus, the soldier caste has a head shaped like a fitted stopper that seals the nest entrance shut; a returning forager must pass this living door.",
+              "source": "https://antark.net/species/cephalotes-texanus"
+            }
+          ],
+          "status": "planned",
+          "headline": "turtle ant",
+          "cluster": {
+            "name": "Defending the Nest",
+            "position": 2,
+            "of": 3
+          }
+        },
+        {
+          "id": "16.3",
+          "patterns": "ough",
+          "topic": "Ants",
+          "title": "The Ants That Spray Acid to Defend the Nest",
+          "hook": "How can wood ants drive off a threat without a sting?",
+          "words": [
+            "cough",
+            "tough",
+            "rough",
+            "through",
+            "though",
+            "enough"
+          ],
+          "tricky": [
+            "fungus"
+          ],
+          "facts": [
+            {
+              "text": "Red wood ants spray formic acid produced by a venom gland at the end of the abdomen to ward off a perceived threat.",
+              "source": "https://www.nationalgeographic.com/animals/article/european-red-wood-ants-impact"
+            }
+          ],
+          "status": "planned",
+          "headline": "red wood ants",
+          "cluster": {
+            "name": "Defending the Nest",
+            "position": 3,
+            "of": 3
+          }
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "name": "Soft c and g",
+      "patterns": "soft c, soft g",
+      "outcome": "Reads c as /s/ and g as /j/ before e, i, or y.",
+      "splitNote": "Matches Island Readers origin/main data_u17.js: 17.1 soft c (ce, ci, cy) · 17.2 soft g (ge, gi, gy). 17.2 takes synesthesia, moved from the removed 4.3.",
+      "lessons": [
+        {
+          "id": "17.1",
+          "patterns": "soft c (ce, ci, cy)",
+          "topic": "Deep Sea",
+          "title": "The Colony That Looks Like One Animal",
+          "hook": "How can many separate animals live as one body?",
+          "words": [
+            "cell",
+            "face",
+            "city",
+            "since",
+            "cent",
+            "space"
+          ],
+          "tricky": [
+            "illusion"
+          ],
+          "facts": [
+            {
+              "text": "A siphonophore looks like a single organism but is a colony of individual hydrozoans, each specialized for a different function such as swimming, feeding, or reproduction.",
+              "source": "https://oceanexplorer.noaa.gov/multimedia/siphonophore-6/"
+            }
+          ],
+          "status": "planned",
+          "headline": "siphonophore",
+          "cluster": {
+            "name": "Deeper on the Seafloor",
+            "position": 1,
+            "of": 3
+          }
+        },
+        {
+          "id": "17.2",
+          "patterns": "soft g (ge, gi, gy)",
+          "topic": "Deep Sea",
+          "title": "The Worm That Lives on a Boiling Vent",
+          "hook": "How can a worm live on a vent chimney where the water can pass boiling point?",
+          "words": [
+            "gem",
+            "giant",
+            "page",
+            "cage",
+            "huge",
+            "gentle"
+          ],
+          "tricky": [
+            "synesthesia"
+          ],
+          "facts": [
+            {
+              "text": "Probes inside the tubes of Pompeii worms on vent chimneys have registered 60-80 degrees C (140-176 degrees F) at the tail end, and temperature spikes over 100 degrees C do not seem to bother them.",
+              "source": "https://www.sciencefocus.com/nature/pompeii-worm"
+            }
+          ],
+          "status": "planned",
+          "headline": "Pompeii worm",
+          "cluster": {
+            "name": "Deeper on the Seafloor",
+            "position": 2,
+            "of": 3
+          }
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "name": "Silent Letters",
+      "patterns": "kn wr mb gn gh",
+      "outcome": "Reads words with silent letters: kn, wr, mb, gn, and gh.",
+      "splitNote": "Real split from Island Readers data_u18: 18.1 kn, wr · 18.2 mb, gn, gh.",
+      "lessons": [
+        {
+          "id": "18.1",
+          "patterns": "kn, wr",
+          "topic": "Deep Sea",
+          "title": "The Lake That Sits on the Seafloor",
+          "hook": "How can a lake exist under the ocean?",
+          "words": [
+            "know",
+            "knee",
+            "knock",
+            "wrap",
+            "wrist",
+            "wrong"
+          ],
+          "tricky": [
+            "pupfish"
+          ],
+          "facts": [
+            {
+              "text": "A brine pool is essentially an underwater lake; brine is denser than surrounding seawater because it contains more salt, so it flows along the seafloor and collects in pools.",
+              "source": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200720/"
+            }
+          ],
+          "status": "planned",
+          "headline": "brine pool",
+          "cluster": {
+            "name": "Deeper on the Seafloor",
+            "position": 3,
+            "of": 3
+          }
+        },
+        {
+          "id": "18.2",
+          "patterns": "mb, gn, gh",
+          "topic": "Extreme Survivors",
+          "title": "The Dried Egg That Waits for Water",
+          "hook": "How can a brine shrimp embryo survive being dried out?",
+          "words": [
+            "climb",
+            "limb",
+            "thumb",
+            "sign",
+            "gnaw",
+            "high"
+          ],
+          "tricky": [
+            "skeleton"
+          ],
+          "facts": [
+            {
+              "text": "Brine shrimp survive periods of drying, extreme temperatures, and high salinity by producing dormant embryos, called cysts, which can later take up water and hatch.",
+              "source": "https://www.fao.org/4/W3732E/w3732e0n.htm"
+            }
+          ],
+          "status": "planned",
+          "headline": "brine shrimp cysts",
+          "cluster": {
+            "name": "Waiting Out the Extreme",
+            "position": 1,
+            "of": 2
+          }
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "name": "Suffixes",
+      "patterns": "-er -est -ly -ful",
+      "outcome": "Reads and understands words with the suffixes -er, -est, -ly, and -ful.",
+      "splitNote": "Matches Island Readers origin/main data_u19.js: 19.1 -er, -est · 19.2 -ly, -ful.",
+      "lessons": [
+        {
+          "id": "19.1",
+          "patterns": "-er, -est",
+          "topic": "Extreme Survivors",
+          "title": "The Lichen That Lived Outside the Space Station",
+          "hook": "Can a lichen survive months in open space?",
+          "words": [
+            "larger",
+            "smaller",
+            "faster",
+            "largest",
+            "biggest",
+            "longest"
+          ],
+          "tricky": [
+            "concrete"
+          ],
+          "facts": [
+            {
+              "text": "ESA reports that both lichens and tardigrades have spent months attached outside the International Space Station and returned to Earth alive.",
+              "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Exobiology"
+            }
+          ],
+          "status": "planned",
+          "headline": "lichens in space",
+          "cluster": {
+            "name": "Waiting Out the Extreme",
+            "position": 2,
+            "of": 2
+          }
+        },
+        {
+          "id": "19.2",
+          "patterns": "-ly, -ful",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Desert Drawings Made to Be Seen From Above",
+          "hook": "Who drew huge animals across a desert plain more than 2,000 years ago?",
+          "words": [
+            "slowly",
+            "quickly",
+            "safely",
+            "careful",
+            "helpful",
+            "useful"
+          ],
+          "tricky": [
+            "phantom"
+          ],
+          "facts": [
+            {
+              "text": "The Nazca Lines are geoglyphs on the Pampa Colorada in southern Peru, extending over nearly 190 square miles; most were made more than 2,000 years ago by the Nazca culture and often show plants and animals.",
+              "source": "https://www.britannica.com/topic/Nazca-Lines"
+            }
+          ],
+          "status": "planned",
+          "headline": "Nazca Lines",
+          "cluster": {
+            "name": "Ancient Places People Built",
+            "position": 1,
+            "of": 2
+          }
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "name": "Suffix Spelling Rules",
+      "patterns": "double, drop e, y to i",
+      "outcome": "Spells and reads words where a suffix means doubling the last letter, dropping the e, or changing y to i.",
+      "splitNote": "Matches Island Readers origin/main data_u20.js: 20.1 Double the last letter · 20.2 Drop the e · 20.3 Change y to i.",
+      "lessons": [
+        {
+          "id": "20.1",
+          "patterns": "Double the last letter",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Stone Circles Older Than Farming Cities",
+          "hook": "Who raised huge carved stone pillars long before cities?",
+          "words": [
+            "digging",
+            "running",
+            "sitting",
+            "hopped",
+            "bigger",
+            "planned"
+          ],
+          "tricky": [
+            "soldier"
+          ],
+          "facts": [
+            {
+              "text": "Göbekli Tepe is a Neolithic site in southeastern Turkey, marked by T-shaped limestone megaliths arranged in circular formations, estimated to date to the 9th–10th millennium BCE.",
+              "source": "https://www.britannica.com/place/Gobekli-Tepe"
+            }
+          ],
+          "status": "planned",
+          "headline": "Göbekli Tepe",
+          "cluster": {
+            "name": "Ancient Places People Built",
+            "position": 2,
+            "of": 2
+          }
+        },
+        {
+          "id": "20.2",
+          "patterns": "Drop the e",
+          "topic": "Weird Life",
+          "title": "The Plant That Counts to Two",
+          "hook": "How does a Venus flytrap know a touch is prey and not rain?",
+          "words": [
+            "babies",
+            "carried",
+            "tried",
+            "happier",
+            "easier",
+            "studied"
+          ],
+          "tricky": [
+            "mycorrhizal"
+          ],
+          "facts": [
+            {
+              "text": "If an insect taps a Venus flytrap's sensitive hairs only once, the trap stays open; if it taps again within about 30 seconds, the trap snaps shut. The plant's short-term memory uses calcium signals.",
+              "source": "https://www.sciencenews.org/article/how-venus-flytraps-store-short-term-memories-prey"
+            }
+          ],
+          "status": "planned",
+          "headline": "Venus flytrap",
+          "cluster": {
+            "name": "Living Off Other Life",
+            "position": 1,
+            "of": 3
+          }
+        },
+        {
+          "id": "20.3",
+          "patterns": "Change y to i",
+          "topic": "Weird Life",
+          "title": "The Eel That Leaps to Shock",
+          "hook": "Why would an electric eel jump out of the water to shock a threat?",
+          "words": [
+            "babies",
+            "carried",
+            "tried",
+            "happier",
+            "easier",
+            "studied"
+          ],
+          "tricky": [
+            "orbit"
+          ],
+          "facts": [
+            {
+              "text": "Electric eels can leap out of the water to shock a threat; when submerged, some of the eel's electric current is lost to the water, so leaving the water delivers a stronger shock.",
+              "source": "https://www.scientificamerican.com/podcast/episode/electric-eels-increase-shock-by-leaving-water/"
+            }
+          ],
+          "status": "planned",
+          "headline": "electric eel",
+          "cluster": {
+            "name": "Living Off Other Life",
+            "position": 2,
+            "of": 3
+          }
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "name": "Prefixes",
+      "patterns": "un- pre- re- dis-",
+      "outcome": "Reads words with the prefixes un-, dis-, re-, and pre- and uses them to work out meaning.",
+      "splitNote": "Matches Island Readers origin/main data_u21.js: 21.1 un- and dis- · 21.2 re- and pre-.",
+      "lessons": [
+        {
+          "id": "21.1",
+          "patterns": "un- and dis-",
+          "topic": "Weird Life",
+          "title": "The Flower With No Leaves, Roots, or Stem",
+          "hook": "How can the world's largest flower live hidden inside another plant?",
+          "words": [
+            "unlock",
+            "unpack",
+            "unable",
+            "discover",
+            "disagree",
+            "disappear"
+          ],
+          "tricky": [
+            "skeleton"
+          ],
+          "facts": [
+            {
+              "text": "Rafflesia plants are endoparasites living as threadlike strands inside a host vine, and they lack green tissue, leaves, roots, and stems; Rafflesia arnoldii has the largest known flower.",
+              "source": "https://www.britannica.com/plant/Rafflesia"
+            }
+          ],
+          "status": "planned",
+          "headline": "Rafflesia",
+          "cluster": {
+            "name": "Living Off Other Life",
+            "position": 3,
+            "of": 3
+          }
+        },
+        {
+          "id": "21.2",
+          "patterns": "re- and pre-",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Secret Fire That Burned on Water",
+          "hook": "How did a secret weapon help defend Constantinople for centuries?",
+          "words": [
+            "return",
+            "rebuild",
+            "reuse",
+            "predict",
+            "preview",
+            "preset"
+          ],
+          "tricky": [
+            "expedition"
+          ],
+          "facts": [
+            {
+              "text": "Greek fire was an incendiary weapon first used in Byzantine warfare in 678 CE, made of secret ingredients and sprayed under pressure or thrown in incendiary bombs; its exact formula was never revealed.",
+              "source": "https://www.worldhistory.org/Greek_Fire/"
+            }
+          ],
+          "status": "planned",
+          "headline": "Greek fire",
+          "cluster": {
+            "name": "Secrets and Signals",
+            "position": 1,
+            "of": 2
+          }
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "name": "Big Endings",
+      "patterns": "-tion -ture -ment",
+      "outcome": "Reads long words ending in -tion, -ture, and -ment by chunking them.",
+      "splitNote": "Matches Island Readers origin/main data_u22.js: 22.1 -tion · 22.2 -ture · 22.3 -ment.",
+      "lessons": [
+        {
+          "id": "22.1",
+          "patterns": "-tion",
+          "topic": "Lost Tech & Earth Mysteries",
+          "title": "The Night the Telegraphs Ran Without Batteries",
+          "hook": "How could telegraph lines carry messages after operators disconnected their batteries?",
+          "words": [
+            "sensation",
+            "perception",
+            "action",
+            "attention",
+            "location",
+            "condition"
+          ],
+          "tricky": [
+            "phantom"
+          ],
+          "facts": [
+            {
+              "text": "During the great magnetic storm of September 1859, telegraph operators in Boston found their lines overflowing with current, unplugged their batteries, and kept working using the current in the lines; brilliant auroras were seen as far south as the tropics.",
+              "source": "https://www.wired.com/2011/09/0902magnetic-storm-disrupts-telegraphy-carrington-event/"
+            }
+          ],
+          "status": "planned",
+          "headline": "Carrington event",
+          "cluster": {
+            "name": "Secrets and Signals",
+            "position": 2,
+            "of": 2
+          }
+        },
+        {
+          "id": "22.2",
+          "patterns": "-ture",
+          "topic": "Extreme Survivors",
+          "title": "The Plant That Curls Up and Waits for Rain",
+          "hook": "How can a plant that looks dead open again when water returns?",
+          "words": [
+            "structure",
+            "nature",
+            "creature",
+            "picture",
+            "mixture",
+            "future"
+          ],
+          "tricky": [
+            "vampire"
+          ],
+          "facts": [
+            {
+              "text": "Selaginella lepidophylla, the resurrection plant, curls into a ball during dry periods and enters dormancy; it can survive for years in this state and rehydrates when moistened.",
+              "source": "https://www.britannica.com/plant/resurrection-plant"
+            }
+          ],
+          "status": "planned",
+          "headline": "resurrection plant",
+          "cluster": {
+            "name": "Dry Places, Living On",
+            "position": 1,
+            "of": 2
+          }
+        },
+        {
+          "id": "22.3",
+          "patterns": "-ment",
+          "topic": "Extreme Survivors",
+          "title": "The Desert Pool With Only One Kind of Fish",
+          "hook": "How can one tiny desert pool hold the only wild population of a fish?",
+          "words": [
+            "movement",
+            "treatment",
+            "statement",
+            "amazement",
+            "measurement",
+            "judgment"
+          ],
+          "tricky": [
+            "fungus"
+          ],
+          "facts": [
+            {
+              "text": "Devils Hole is habitat for the only naturally occurring population of the endangered Devils Hole pupfish (Cyprinodon diabolis).",
+              "source": "https://www.nps.gov/deva/learn/nature/devils-hole.htm"
+            }
+          ],
+          "status": "planned",
+          "headline": "Devils Hole pupfish",
+          "cluster": {
+            "name": "Dry Places, Living On",
+            "position": 2,
+            "of": 2
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "n": 3,
-   "name": "Digraphs",
-   "patterns": "sh ch th wh ck",
-   "outcome": "Reads sh, ch, th, wh, and ck as single sounds.",
-   "splitNote": "Real split from Island Readers data_u123: 3.1 sh, ch, th · 3.2 ck and wh.",
-   "lessons": [
+  ],
+  "topicWorlds": [
     {
-     "id": "3.1",
-     "patterns": "sh, ch, th",
-     "topic": "Deep Sea",
-     "title": "The Male That Fuses to His Mate for Life",
-     "hook": "Why would a deep-sea male attach to a female and never let go?",
-     "words": [
-      "fish",
-      "thick",
-      "shock",
-      "chin",
-      "shed",
-      "flash"
-     ],
-     "tricky": [
-      "anglerfish"
-     ],
-     "facts": [
-      {
-       "text": "In some deep-sea anglerfish, males fuse their tissue with the female for life, and the two then share a single respiratory and digestive system; researchers found these anglerfish lost a key part of their immune system, which allows the bodies to join without tissue rejection.",
-       "source": "https://www.wired.com/story/the-anglerfish-deleted-its-immune-system-to-fuse-with-its-mate/"
-      }
-     ],
-     "status": "written",
-     "headline": "anglerfish fusion"
+      "name": "Ants",
+      "about": "Real ant science: traffic, foraging, farming, rescue, nests, and colony life."
     },
     {
-     "id": "3.2",
-     "patterns": "ck and wh",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Computer Pulled From a Shipwreck",
-     "hook": "How could a 2,000-year-old lump of bronze gears predict an eclipse?",
-     "words": [
-      "when",
-      "which",
-      "back",
-      "black",
-      "rock",
-      "check"
-     ],
-     "tricky": [
-      "mechanism"
-     ],
-     "facts": [
-      {
-       "text": "The Antikythera Mechanism is a Greek geared device, built around the end of the second century BC, that calculated and displayed celestial information such as the phases of the Moon and a luni-solar calendar, and predicted eclipses.",
-       "source": "https://www.nature.com/articles/nature05357"
-      },
-      {
-       "text": "Radiographic images revealed 30 gear wheels in the Antikythera fragments, a complexity not seen again until medieval cathedral clocks.",
-       "source": "https://www.britannica.com/topic/Antikythera-mechanism"
-      }
-     ],
-     "status": "written",
-     "headline": "Antikythera mechanism"
+      "name": "Extreme Survivors",
+      "about": "Organisms that survive extremes: tardigrades, wood frogs, the immortal jellyfish, naked mole-rats, lungfish, radiation-resistant bacteria."
+    },
+    {
+      "name": "Deep Sea",
+      "about": "Life in the deep ocean: whale falls, hydrothermal vents, Greenland sharks, anglerfish, barreleyes, vampire squid, yeti crabs."
+    },
+    {
+      "name": "Weird Life",
+      "about": "Strange organisms and relationships: slime molds, zombie-ant fungus, bombardier beetles, mycorrhizal networks, pistol shrimp, weaver ants."
+    },
+    {
+      "name": "Strange Brains",
+      "about": "How the brain builds experience: phantom limbs, synesthesia, the blind spot, optical illusions, the rubber-hand illusion."
+    },
+    {
+      "name": "Lost Tech & Earth Mysteries",
+      "about": "Lost technology and Earth mysteries: the Antikythera mechanism, self-healing Roman concrete, the Tunguska event, Lake Nyos, the sailing stones."
     }
-   ]
-  },
-  {
-   "n": 4,
-   "name": "Glued Sounds",
-   "patterns": "ng nk",
-   "outcome": "Reads the glued sounds ang, ing, ong, ung and ank, ink, onk, unk.",
-   "splitNote": "Matches Island Readers origin/main data_u4.js: 4.1 ng (ang, ing, ong, ung) and 4.2 nk (ank, ink, onk, unk). The old 4.3 ng/nk review is removed. Its topic, synesthesia, moves to 17.2.",
-   "lessons": [
-    {
-     "id": "4.1",
-     "patterns": "ng (ang, ing, ong, ung)",
-     "topic": "Weird Life",
-     "title": "The Fungus That Makes an Ant Bite and Die",
-     "hook": "How can a fungus make an ant climb up, bite down, and die in place?",
-     "words": [
-      "cling",
-      "hang",
-      "long",
-      "strong",
-      "swing",
-      "fang"
-     ],
-     "tricky": [
-      "fungus"
-     ],
-     "facts": [
-      {
-       "text": "The fungus Ophiocordyceps unilateralis forces an infected ant to leave its nest and bite down on a leaf or branch; the fungus then kills the ant, grows out of its body, and releases spores that infect more ants.",
-       "source": "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants"
-      }
-     ],
-     "status": "written",
-     "headline": "zombie-ant fungus"
-    },
-    {
-     "id": "4.2",
-     "patterns": "nk (ank, ink, onk, unk)",
-     "topic": "Ants",
-     "title": "The Alarm Signal Ants Can Smell",
-     "hook": "How does one ant warn a whole colony of danger without making a sound?",
-     "words": [
-      "stink",
-      "sink",
-      "bank",
-      "rank",
-      "link",
-      "trunk"
-     ],
-     "tricky": [
-      "alarm",
-      "they"
-     ],
-     "facts": [
-      {
-       "text": "Ants communicate mainly with pheromones; alarm pheromones are highly volatile and quickly dissipate to warn other ants of danger.",
-       "source": "https://www.britannica.com/animal/ant"
-      }
-     ],
-     "status": "written",
-     "headline": "ant alarm pheromone"
-    }
-   ]
-  },
-  {
-   "n": 5,
-   "name": "Silent e",
-   "patterns": "a_e i_e o_e u_e",
-   "outcome": "Reads silent-e words where the vowel says its name, and common tricky silent-e words.",
-   "splitNote": "Real split from Island Readers data_u5: 5.1 Silent e (a_e, e_e, i_e, o_e, u_e) · 5.2 tricky silent e.",
-   "lessons": [
-    {
-     "id": "5.1",
-     "patterns": "Silent e: a_e, i_e, o_e, u_e",
-     "topic": "Extreme Survivors",
-     "title": "Eighteen Minutes With No Oxygen",
-     "hook": "How can a mammal survive 18 minutes with no oxygen at all?",
-     "words": [
-      "safe",
-      "hide",
-      "home",
-      "wide",
-      "close",
-      "strike"
-     ],
-     "tricky": [
-      "oxygen"
-     ],
-     "facts": [
-      {
-       "text": "Naked mole-rats can survive up to 18 minutes with no oxygen, and they can switch to using fructose, a plant sugar, as fuel.",
-       "source": "https://www.livescience.com/58765-naked-mole-rats-survive-without-oxygen.html"
-      }
-     ],
-     "status": "written",
-     "headline": "naked mole-rat oxygen"
-    },
-    {
-     "id": "5.2",
-     "patterns": "Tricky silent e (have, live, some, come, give, done)",
-     "topic": "Deep Sea",
-     "title": "Life With No Sunlight at All",
-     "hook": "How can animals live in total darkness around vents of hot, toxic water?",
-     "words": [
-      "have",
-      "live",
-      "some",
-      "come",
-      "give",
-      "done"
-     ],
-     "tricky": [
-      "vent"
-     ],
-     "facts": [
-      {
-       "text": "At hydrothermal vents, microbes use chemicals from the vent as a source of energy rather than sunlight, a process called chemosynthesis; they support vent animals such as tubeworms, shrimp, clams, and crabs.",
-       "source": "https://www.noaa.gov/hydrothermal-vents-fact-sheet"
-      }
-     ],
-     "status": "written",
-     "headline": "hydrothermal vents"
-    }
-   ]
-  },
-  {
-   "n": 6,
-   "name": "Endings",
-   "patterns": "-s -es -ed -ing",
-   "outcome": "Reads words with -s, -es, -ed (all three sounds), and -ing.",
-   "splitNote": "Real split from Island Readers data_u6: 6.1 -s and -es · 6.2 -ed · 6.3 -ing.",
-   "lessons": [
-    {
-     "id": "6.1",
-     "patterns": "-s and -es",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Blast That Flattened a Forest",
-     "hook": "What flattened millions of trees in Siberia in 1908 without leaving a crater?",
-     "words": [
-      "blasts",
-      "forests",
-      "trees",
-      "rocks",
-      "flashes",
-      "sites"
-     ],
-     "tricky": [
-      "Tunguska"
-     ],
-     "facts": [
-      {
-       "text": "On June 30, 1908, an asteroid exploded in the skies over Siberia; witnesses reported a fireball, a large explosion, forest fires, and trees blown over for miles, and the first scientific expedition reached the site only in 1927.",
-       "source": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
-      }
-     ],
-     "status": "written",
-     "headline": "Tunguska"
-    },
-    {
-     "id": "6.2",
-     "patterns": "-ed (/ed/, /d/, /t/)",
-     "topic": "Weird Life",
-     "title": "The Beetle That Fires Boiling Liquid",
-     "hook": "How can a beetle fire boiling liquid from its body without burning itself?",
-     "words": [
-      "sprayed",
-      "pulsed",
-      "blasted",
-      "hunted",
-      "aimed",
-      "mixed"
-     ],
-     "tricky": [
-      "bombardier"
-     ],
-     "facts": [
-      {
-       "text": "Bombardier beetles spray a burning liquid that can reach about 100 degrees C, fired in 368 to 735 pulses every second.",
-       "source": "https://www.nationalgeographic.com/science/article/how-this-beetle-creates-500-explosions-per-second-in-its-bum"
-      }
-     ],
-     "status": "written",
-     "headline": "bombardier beetle"
-    },
-    {
-     "id": "6.3",
-     "patterns": "-ing",
-     "topic": "Ants",
-     "title": "Farming, Cutting, and Carrying Leaves",
-     "hook": "Why would an ant cut leaves it does not eat?",
-     "words": [
-      "farming",
-      "cutting",
-      "carrying",
-      "digging",
-      "feeding",
-      "hunting"
-     ],
-     "tricky": [
-      "fungus"
-     ],
-     "facts": [
-      {
-       "text": "Leafcutter ants clip pieces of leaves, carry them to underground nests, and cultivate fungus gardens there.",
-       "source": "https://www.britannica.com/animal/leafcutter-ant"
-      }
-     ],
-     "status": "written",
-     "headline": "leafcutter farming"
-    }
-   ]
-  },
-  {
-   "n": 7,
-   "name": "Syllables",
-   "patterns": "closed, open",
-   "outcome": "Splits compound words and two-syllable words into closed and open syllables.",
-   "splitNote": "Real split from Island Readers data_u789: 7.1 Compound words · 7.2 Two closed syllables · 7.3 Open and closed.",
-   "lessons": [
-    {
-     "id": "7.1",
-     "patterns": "Compound words",
-     "topic": "Strange Brains",
-     "title": "The Hole in Your Vision You Never Notice",
-     "hook": "Why does each eye have a blind spot that you never notice?",
-     "words": [
-      "blindspot",
-      "inside",
-      "outside",
-      "eyeball",
-      "sunlight",
-      "cannot"
-     ],
-     "tricky": [
-      "retina"
-     ],
-     "facts": [
-      {
-       "text": "The blind spot corresponds to the optic disk, where the optic nerve leaves the retina; there are no rods or cones there, so no image is detected in that area.",
-       "source": "https://www.britannica.com/science/blind-spot"
-      }
-     ],
-     "status": "written",
-     "headline": "blind spot"
-    },
-    {
-     "id": "7.2",
-     "patterns": "Two closed syllables",
-     "topic": "Extreme Survivors",
-     "title": "The Fish That Sleeps in a Cocoon of Mucus",
-     "hook": "How can a fish survive years buried in dry mud?",
-     "words": [
-      "hel·met",
-      "sun·burn",
-      "nap·kin",
-      "con·tact",
-      "bas·ket",
-      "sig·nal"
-     ],
-     "tricky": [
-      "mucus"
-     ],
-     "facts": [
-      {
-       "text": "During dry seasons, African lungfish dig into mud, curl up, and secrete large amounts of mucus that hardens into a cocoon; this estivation lets them survive on land for years until water returns.",
-       "source": "https://www.the-scientist.com/lungfish-cocoons-are-alive-sort-of-69437"
-      }
-     ],
-     "status": "written",
-     "headline": "lungfish cocoon"
-    },
-    {
-     "id": "7.3",
-     "patterns": "Open and closed syllables",
-     "topic": "Deep Sea",
-     "title": "The Shark That Can Live for Centuries",
-     "hook": "How can a deep-sea shark live longer than any other vertebrate?",
-     "words": [
-      "o·pen",
-      "o·cean",
-      "hu·man",
-      "ra·di·o",
-      "bo·nus",
-      "u·nit"
-     ],
-     "tricky": [
-      "century"
-     ],
-     "facts": [
-      {
-       "text": "Radiocarbon dating of eye lens nuclei from 28 female Greenland sharks revealed a life span of at least 272 years, and the largest animal was estimated at 392 ± 120 years.",
-       "source": "https://www.science.org/doi/10.1126/science.aaf1703"
-      }
-     ],
-     "status": "written",
-     "headline": "Greenland shark lifespan"
-    }
-   ]
-  },
-  {
-   "n": 8,
-   "name": "Tricky Sounds",
-   "patterns": "tch dge -ild -old",
-   "outcome": "Reads tch and dge, and the long-vowel endings -ild, -old, -ind, -olt, -ost.",
-   "splitNote": "Real split from Island Readers data_u789: 8.1 tch · 8.2 dge · 8.3 -ild, -old, -ind, -olt, -ost.",
-   "lessons": [
-    {
-     "id": "8.1",
-     "patterns": "tch",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Lake That Released a Deadly Cloud",
-     "hook": "How could a lake release a cloud of gas that killed over 1,700 people?",
-     "words": [
-      "catch",
-      "stretch",
-      "switch",
-      "hatch",
-      "patch",
-      "snatch"
-     ],
-     "tricky": [
-      "carbon"
-     ],
-     "facts": [
-      {
-       "text": "On August 21, 1986, a cloud of carbon dioxide and water droplets rose from Lake Nyos in Cameroon and swept down nearby valleys, killing over 1,700 people.",
-       "source": "https://volcanoes.sdsu.edu/Nyos.html"
-      }
-     ],
-     "status": "written",
-     "headline": "Lake Nyos"
-    },
-    {
-     "id": "8.2",
-     "patterns": "dge",
-     "topic": "Weird Life",
-     "title": "The Fungus Network Under the Forest: What Is Proven?",
-     "hook": "Do trees really share food through underground fungi, or is that a popular story?",
-     "words": [
-      "ledge",
-      "edge",
-      "ridge",
-      "bridge",
-      "dodge",
-      "hedge"
-     ],
-     "tricky": [
-      "mycorrhizal"
-     ],
-     "facts": [
-      {
-       "text": "Relationships between trees and mycorrhizal fungi exist, but a 2023 analysis argued that the evidence that these networks let trees cooperate and share resources is not as strong as the popular 'wood-wide web' story suggests.",
-       "source": "https://www.scientificamerican.com/article/do-trees-support-each-other-through-a-network-of-fungi/"
-      }
-     ],
-     "status": "written",
-     "headline": "mycorrhizal networks"
-    },
-    {
-     "id": "8.3",
-     "patterns": "-ild, -old, -ind, -olt, -ost",
-     "topic": "Ants",
-     "title": "How Ants Find the Way to Food",
-     "hook": "How do ants find their way to food and back without a map?",
-     "words": [
-      "find",
-      "kind",
-      "mind",
-      "cold",
-      "hold",
-      "most"
-     ],
-     "tricky": [
-      "trail",
-      "they"
-     ],
-     "facts": [
-      {
-       "text": "Trail pheromones are more persistent than alarm pheromones and guide ants to food sources.",
-       "source": "https://www.britannica.com/animal/ant"
-      }
-     ],
-     "status": "written",
-     "headline": "ant trail pheromone"
-    }
-   ]
-  },
-  {
-   "n": 9,
-   "name": "Bossy R",
-   "patterns": "ar or er ir ur",
-   "outcome": "Reads r-controlled vowels ar, or, er, ir, and ur.",
-   "splitNote": "Real split from Island Readers data_u789: 9.1 ar · 9.2 or, ore · 9.3 er · 9.4 ir, ur, and er.",
-   "lessons": [
-    {
-     "id": "9.1",
-     "patterns": "ar",
-     "topic": "Strange Brains",
-     "title": "The Rubber Hand Your Brain Adopts",
-     "hook": "How can your brain start to feel a rubber hand as your own?",
-     "words": [
-      "hard",
-      "part",
-      "spark",
-      "sharp",
-      "arm",
-      "start"
-     ],
-     "tricky": [
-      "rubber"
-     ],
-     "facts": [
-      {
-       "text": "In the rubber-hand illusion, a person can become convinced that they feel a rubber hand being touched as if it were their own.",
-       "source": "https://www.scientificamerican.com/article/the-phantom-hand-2008-05/"
-      }
-     ],
-     "status": "planned",
-     "headline": "rubber hand illusion"
-    },
-    {
-     "id": "9.2",
-     "patterns": "or, ore",
-     "topic": "Extreme Survivors",
-     "title": "The Bacterium That Survives Extreme Radiation",
-     "hook": "How can a bacterium survive radiation that would kill most life?",
-     "words": [
-      "storm",
-      "north",
-      "torn",
-      "short",
-      "form",
-      "cord"
-     ],
-     "tricky": [
-      "radiation"
-     ],
-     "facts": [
-      {
-       "text": "Deinococcus radiodurans is distinguished by its extraordinary capacity to survive high levels of ionizing radiation and the DNA double-strand breaks that such radiation causes.",
-       "source": "https://www.nature.com/articles/nrmicro1264"
-      }
-     ],
-     "status": "planned",
-     "headline": "Deinococcus"
-    },
-    {
-     "id": "9.3",
-     "patterns": "er",
-     "topic": "Deep Sea",
-     "title": "The Fish With a See-Through Head",
-     "hook": "Why would a fish have a transparent head with green eyes inside?",
-     "words": [
-      "under",
-      "after",
-      "never",
-      "river",
-      "fern",
-      "herd"
-     ],
-     "tricky": [
-      "barreleye"
-     ],
-     "facts": [
-      {
-       "text": "The barreleye has two bright green upward-pointing eyes visible through the transparent dome on its forehead; the eyes can spot prey above and can rotate forward when needed.",
-       "source": "https://www.montereybayaquarium.org/animals/animals-a-to-z/barreleye"
-      }
-     ],
-     "status": "planned",
-     "headline": "barreleye"
-    },
-    {
-     "id": "9.4",
-     "patterns": "ir, ur, and er",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Rocks That Slide and Leave Trails",
-     "hook": "How can heavy rocks slide across a flat desert and leave trails?",
-     "words": [
-      "turn",
-      "first",
-      "stir",
-      "surf",
-      "burn",
-      "dirt"
-     ],
-     "tricky": [
-      "playa"
-     ],
-     "facts": [
-      {
-       "text": "At Racetrack Playa in Death Valley, researchers found that thin sheets of ice pushed by light wind move the stones, which leave trails behind them.",
-       "source": "https://physicsworld.com/a/the-restless-rocks-of-racetrack-playa/"
-      }
-     ],
-     "status": "planned",
-     "headline": "sailing stones"
-    }
-   ]
-  },
-  {
-   "n": 10,
-   "name": "More Bossy R",
-   "patterns": "air are ear",
-   "outcome": "Reads air, are, and ear, including ear's different sounds.",
-   "splitNote": "Real split from Island Readers data_u1012: 10.1 air, are · 10.2 ear.",
-   "lessons": [
-    {
-     "id": "10.1",
-     "patterns": "air, are",
-     "topic": "Weird Life",
-     "title": "The Shrimp That Snaps and Makes a Shock Wave",
-     "hook": "How can a shrimp's claw snap create a shock wave?",
-     "words": [
-      "pair",
-      "air",
-      "hair",
-      "scare",
-      "flair",
-      "stair"
-     ],
-     "tricky": [
-      "cavitation"
-     ],
-     "facts": [
-      {
-       "text": "Pistol shrimp produce a cavitation bubble with a rapid snap of their claw.",
-       "source": "https://www.nature.com/articles/s41598-017-14312-0"
-      }
-     ],
-     "status": "planned",
-     "headline": "pistol shrimp"
-    },
-    {
-     "id": "10.2",
-     "patterns": "ear",
-     "topic": "Strange Brains",
-     "title": "Why Illusions Fool You Every Time",
-     "hook": "Why can your brain see motion or color that is not really there?",
-     "words": [
-      "ear",
-      "hear",
-      "near",
-      "clear",
-      "year",
-      "fear"
-     ],
-     "tricky": [
-      "illusion"
-     ],
-     "facts": [
-      {
-       "text": "When people see, the brain also sends feedback signals back toward the visual system, and researchers used optical illusions and brain imaging to study this feedback.",
-       "source": "https://www.newsweek.com/neuroscience-optical-illusions-brain-science-735274"
-      }
-     ],
-     "status": "planned",
-     "headline": "visual feedback and illusions"
-    }
-   ]
-  },
-  {
-   "n": 11,
-   "name": "Long A & E Teams",
-   "patterns": "ai ay ee ea ey",
-   "outcome": "Reads the long a teams ai and ay and the long e teams ee, ea, and ey.",
-   "splitNote": "Real split from Island Readers data_u1012: 11.1 ai, ay · 11.2 ee, ea, ey.",
-   "lessons": [
-    {
-     "id": "11.1",
-     "patterns": "ai, ay",
-     "topic": "Ants",
-     "title": "The Ant Whose Jaws Snap Faster Than a Blink",
-     "hook": "How can an ant snap its jaws shut in half a millisecond?",
-     "words": [
-      "trail",
-      "rain",
-      "wait",
-      "stay",
-      "day",
-      "way"
-     ],
-     "tricky": [
-      "they",
-      "scent"
-     ],
-     "facts": [
-      {
-       "text": "Two species of Myrmoteras trap-jaw ant can snap their jaws shut in half a millisecond, about 700 times faster than the blink of an eye, using joints and muscles that spring-load the mandibles.",
-       "source": "https://www.nationalgeographic.com/animals/article/ants-trap-jaws-speed-insects-malaysia"
-      }
-     ],
-     "status": "planned",
-     "headline": "trap-jaw ants"
-    },
-    {
-     "id": "11.2",
-     "patterns": "ee, ea, ey",
-     "topic": "Extreme Survivors",
-     "title": "The Jellyfish That Can Grow Young Again",
-     "hook": "How can an adult jellyfish go back to an earlier stage of life?",
-     "words": [
-      "deep",
-      "sea",
-      "meal",
-      "creep",
-      "feel",
-      "reef"
-     ],
-     "tricky": [
-      "jellyfish"
-     ],
-     "facts": [
-      {
-       "text": "Turritopsis dohrnii, the so-called immortal jellyfish, can revert to an earlier developmental stage if it is injured or otherwise threatened.",
-       "source": "https://www.amnh.org/explore/news-blogs/immortal-jellyfish"
-      }
-     ],
-     "status": "planned",
-     "headline": "immortal jellyfish"
-    }
-   ]
-  },
-  {
-   "n": 12,
-   "name": "Long O & I Teams",
-   "patterns": "oa ow oe ie igh",
-   "outcome": "Reads the long o teams oa, ow, and oe and the long i teams ie and igh.",
-   "splitNote": "Real split from Island Readers data_u1012: 12.1 oa, oe · 12.2 ow · 12.3 ie, igh.",
-   "lessons": [
-    {
-     "id": "12.1",
-     "patterns": "oa, oe",
-     "topic": "Deep Sea",
-     "title": "The Squid That Eats Falling Snow",
-     "hook": "Why would a squid eat drifting bits of dead plankton instead of hunting?",
-     "words": [
-      "float",
-      "coat",
-      "load",
-      "boat",
-      "toe",
-      "road"
-     ],
-     "tricky": [
-      "vampire"
-     ],
-     "facts": [
-      {
-       "text": "The vampire squid is neither a vampire nor a squid; it feeds on marine snow, and two long, thin, sticky filaments collect bits of it.",
-       "source": "https://www.mbari.org/animal/vampire-squid/"
-      }
-     ],
-     "status": "planned",
-     "headline": "vampire squid"
-    },
-    {
-     "id": "12.2",
-     "patterns": "ow (long o)",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Cup That Glows Green, Then Red",
-     "hook": "How can one Roman glass cup look green from the outside and red when light shines through it?",
-     "words": [
-      "slow",
-      "grow",
-      "low",
-      "show",
-      "flow",
-      "glow"
-     ],
-     "tricky": [
-      "bronze"
-     ],
-     "facts": [
-      {
-       "text": "The Lycurgus Cup, a glass goblet from the last century of the Roman Empire, appears green when light falls upon it but glows red when a light is shone directly through it.",
-       "source": "https://www.bbc.co.uk/news/articles/c6wy43dvdg1ro"
-      }
-     ],
-     "status": "planned",
-     "headline": "Lycurgus cup"
-    },
-    {
-     "id": "12.3",
-     "patterns": "ie, igh",
-     "topic": "Weird Life",
-     "title": "The Fungus That Squeezes Worms in a Living Ring",
-     "hook": "How can a fungus catch a worm with a ring that tightens?",
-     "words": [
-      "night",
-      "light",
-      "high",
-      "bright",
-      "sight",
-      "flight"
-     ],
-     "tricky": [
-      "spore"
-     ],
-     "facts": [
-      {
-       "text": "Some carnivorous fungi trap nematodes with a constricting ring formed by three cells; when a nematode enters, the cells rapidly triple their volume, close the ring, and hold the nematode while hyphae consume it.",
-       "source": "https://link.springer.com/article/10.1007/s13238-012-2031-8"
-      }
-     ],
-     "status": "planned",
-     "headline": "carnivorous fungi"
-    }
-   ]
-  },
-  {
-   "n": 13,
-   "name": "The oo Sounds",
-   "patterns": "oo ew ui ue",
-   "outcome": "Reads both oo sounds (book and moon) and ew, ue, and ui.",
-   "splitNote": "Matches Island Readers origin/main data_u13.js: 13.1 oo, u (book) · 13.2 oo (moon) · 13.3 ew, ui, ue.",
-   "lessons": [
-    {
-     "id": "13.1",
-     "patterns": "oo and u as in book",
-     "topic": "Strange Brains",
-     "title": "The Sound Your Eyes Change",
-     "hook": "Why can watching someone's lips make you hear a different sound?",
-     "words": [
-      "look",
-      "good",
-      "took",
-      "stood",
-      "hook",
-      "brook"
-     ],
-     "tricky": [
-      "optic"
-     ],
-     "facts": [
-      {
-       "text": "The McGurk effect is an audiovisual speech illusion: when a video of a person saying 'gah' was dubbed with the sound 'bah', viewers perceived 'dah', a third sound blending the visual and auditory cues.",
-       "source": "https://www.britannica.com/science/McGurk-effect"
-      }
-     ],
-     "status": "planned",
-     "headline": "McGurk effect"
-    },
-    {
-     "id": "13.2",
-     "patterns": "oo as in moon",
-     "topic": "Extreme Survivors",
-     "title": "The Frog That Sleeps in a Water-Filled Skin",
-     "hook": "How can a frog wait out a drought inside a cocoon made from its own skin?",
-     "words": [
-      "cool",
-      "pool",
-      "food",
-      "moon",
-      "soon",
-      "scoop"
-     ],
-     "tricky": [
-      "glucose"
-     ],
-     "facts": [
-      {
-       "text": "After rainy spells, the Australian water-holding frog Cyclorana burrows deep in the soil and lies in a cocoonlike sac filled with water, formed from a special outer layer of its skin.",
-       "source": "https://www.britannica.com/animal/Cyclorana"
-      }
-     ],
-     "status": "planned",
-     "headline": "water-holding frog"
-    },
-    {
-     "id": "13.3",
-     "patterns": "ew, ui, ue",
-     "topic": "Ants",
-     "title": "The Ants That Store Food in Their Bodies",
-     "hook": "Why would some ants swell up like grapes and hang in the nest?",
-     "words": [
-      "few",
-      "new",
-      "chew",
-      "clue",
-      "suit",
-      "fruit"
-     ],
-     "tricky": [
-      "they",
-      "food"
-     ],
-     "facts": [
-      {
-       "text": "Some honeypot ant workers, called repletes, develop hugely swollen abdomens that store sugary liquid, which they share with hungry nestmates when food is scarce.",
-       "source": "https://sdzwildlifeexplorers.org/animals/honeypot-ant"
-      }
-     ],
-     "status": "planned",
-     "headline": "honeypot ants"
-    }
-   ]
-  },
-  {
-   "n": 14,
-   "name": "The au Sounds",
-   "patterns": "au aw augh ea",
-   "outcome": "Reads au, aw, and augh, and ea as in bread.",
-   "splitNote": "Real split from Island Readers data_u14: 14.1 aw, au, augh · 14.2 ea (bread).",
-   "lessons": [
-    {
-     "id": "14.1",
-     "patterns": "aw, au, augh",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Sword Steel With a Watered Pattern",
-     "hook": "Why do old Damascus blades show a wavy, watered pattern?",
-     "words": [
-      "jaw",
-      "dawn",
-      "lawn",
-      "saw",
-      "claw",
-      "haul"
-     ],
-     "tricky": [
-      "concrete"
-     ],
-     "facts": [
-      {
-       "text": "Damascus steel is known for exceptional hardness and a watered, streaked appearance caused by varying carbon levels; it could contain as much as 1.8 percent carbon.",
-       "source": "https://www.britannica.com/technology/Damascus-steel"
-      }
-     ],
-     "status": "planned",
-     "headline": "Damascus steel"
-    },
-    {
-     "id": "14.2",
-     "patterns": "ea as in bread",
-     "topic": "Weird Life",
-     "title": "The Larvae Weaver Ants Use as Glue",
-     "hook": "How do ants glue leaves together without any glue?",
-     "words": [
-      "sweat",
-      "breath",
-      "head",
-      "spread",
-      "thread",
-      "death"
-     ],
-     "tricky": [
-      "larvae"
-     ],
-     "facts": [
-      {
-       "text": "Weaver ants build nests in trees by curling living leaves and gluing them together with silk produced by their larvae.",
-       "source": "https://www.britannica.com/animal/weaver-ant"
-      }
-     ],
-     "status": "planned",
-     "headline": "weaver ants"
-    }
-   ]
-  },
-  {
-   "n": 15,
-   "name": "Sliding Vowels",
-   "patterns": "oi oy ou ow",
-   "outcome": "Reads the diphthongs oi, oy, ou, and ow (cow).",
-   "splitNote": "Real split from Island Readers data_u15: 15.1 oi, oy · 15.2 ou (out) · 15.3 ow (cow).",
-   "lessons": [
-    {
-     "id": "15.1",
-     "patterns": "oi, oy",
-     "topic": "Strange Brains",
-     "title": "The Mind's Eye That Stays Dark",
-     "hook": "What is it like to imagine an apple and see nothing at all?",
-     "words": [
-      "oil",
-      "join",
-      "coin",
-      "point",
-      "boil",
-      "soil"
-     ],
-     "tricky": [
-      "synesthesia"
-     ],
-     "facts": [
-      {
-       "text": "People with aphantasia do not experience mental imagery; they can think about an object such as an apple without seeing it in the mind.",
-       "source": "https://www.quantamagazine.org/what-happens-in-a-mind-that-cant-see-mental-images-20240801/"
-      }
-     ],
-     "status": "planned",
-     "headline": "aphantasia"
-    },
-    {
-     "id": "15.2",
-     "patterns": "ou as in out",
-     "topic": "Extreme Survivors",
-     "title": "The Dried Egg That Waits for Water",
-     "hook": "How can a brine shrimp embryo survive being dried out?",
-     "words": [
-      "out",
-      "loud",
-      "cloud",
-      "shout",
-      "found",
-      "round"
-     ],
-     "tricky": [
-      "tardigrade"
-     ],
-     "facts": [
-      {
-       "text": "Brine shrimp survive periods of drying, extreme temperatures, and high salinity by producing dormant embryos, called cysts, which can later take up water and hatch.",
-       "source": "https://www.fao.org/4/W3732E/w3732e0n.htm"
-      }
-     ],
-     "status": "planned",
-     "headline": "brine shrimp cysts"
-    },
-    {
-     "id": "15.3",
-     "patterns": "ow as in cow",
-     "topic": "Deep Sea",
-     "title": "The Worm That Lives on a Boiling Vent",
-     "hook": "How can a worm live on a vent chimney where the water can pass boiling point?",
-     "words": [
-      "how",
-      "down",
-      "brown",
-      "growl",
-      "now",
-      "cow"
-     ],
-     "tricky": [
-      "Pompeii"
-     ],
-     "facts": [
-      {
-       "text": "Probes inside the tubes of Pompeii worms on vent chimneys have registered 60-80 degrees C (140-176 degrees F) at the tail end, and temperature spikes over 100 degrees C do not seem to bother them.",
-       "source": "https://www.sciencefocus.com/nature/pompeii-worm"
-      }
-     ],
-     "status": "planned",
-     "headline": "Pompeii worm"
-    }
-   ]
-  },
-  {
-   "n": 16,
-   "name": "Tricky Teams",
-   "patterns": "ei eigh ew ough",
-   "outcome": "Reads ei and eigh, ew as in few, and the many sounds of ough.",
-   "splitNote": "Real split from Island Readers data_u16: 16.1 ei, eigh · 16.2 ew · 16.3 ough.",
-   "lessons": [
-    {
-     "id": "16.1",
-     "patterns": "ei, eigh",
-     "topic": "Ants",
-     "title": "The Ant That Bursts to Defend the Nest",
-     "hook": "Why would an ant tear open its own body?",
-     "words": [
-      "weight",
-      "eight",
-      "weigh",
-      "freight",
-      "sleigh",
-      "vein"
-     ],
-     "tricky": [
-      "carry",
-      "they"
-     ],
-     "facts": [
-      {
-       "text": "Minor workers of the Bornean ant Colobopsis explodens can contract their muscles until the body wall bursts, releasing a toxic secretion and killing themselves to defend the nest.",
-       "source": "https://www.smithsonianmag.com/smart-news/exploding-ant-ruptures-its-own-body-defend-its-nest-180968857/"
-      }
-     ],
-     "status": "planned",
-     "headline": "exploding ants"
-    },
-    {
-     "id": "16.2",
-     "patterns": "ew as in few",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Secret Fire That Burned on Water",
-     "hook": "How did a secret weapon help defend Constantinople for centuries?",
-     "words": [
-      "few",
-      "new",
-      "dew",
-      "nephew",
-      "pew",
-      "stew"
-     ],
-     "tricky": [
-      "gear"
-     ],
-     "facts": [
-      {
-       "text": "Greek fire was an incendiary weapon first used in Byzantine warfare in 678 CE, made of secret ingredients and sprayed under pressure or thrown in incendiary bombs; its exact formula was never revealed.",
-       "source": "https://www.worldhistory.org/Greek_Fire/"
-      }
-     ],
-     "status": "planned",
-     "headline": "Greek fire"
-    },
-    {
-     "id": "16.3",
-     "patterns": "ough",
-     "topic": "Weird Life",
-     "title": "The Plant That Counts to Two",
-     "hook": "How does a Venus flytrap know a touch is prey and not rain?",
-     "words": [
-      "cough",
-      "tough",
-      "rough",
-      "through",
-      "though",
-      "enough"
-     ],
-     "tricky": [
-      "fungus"
-     ],
-     "facts": [
-      {
-       "text": "If an insect taps a Venus flytrap's sensitive hairs only once, the trap stays open; if it taps again within about 30 seconds, the trap snaps shut. The plant's short-term memory uses calcium signals.",
-       "source": "https://www.sciencenews.org/article/how-venus-flytraps-store-short-term-memories-prey"
-      }
-     ],
-     "status": "planned",
-     "headline": "Venus flytrap counting"
-    }
-   ]
-  },
-  {
-   "n": 17,
-   "name": "Soft c and g",
-   "patterns": "soft c, soft g",
-   "outcome": "Reads c as /s/ and g as /j/ before e, i, or y.",
-   "splitNote": "Matches Island Readers origin/main data_u17.js: 17.1 soft c (ce, ci, cy) · 17.2 soft g (ge, gi, gy). 17.2 takes synesthesia, moved from the removed 4.3.",
-   "lessons": [
-    {
-     "id": "17.1",
-     "patterns": "soft c (ce, ci, cy)",
-     "topic": "Strange Brains",
-     "title": "The Gorilla Half the Viewers Missed",
-     "hook": "How can half the people watching a video miss a gorilla walking through the scene?",
-     "words": [
-      "cell",
-      "face",
-      "city",
-      "since",
-      "cent",
-      "space"
-     ],
-     "tricky": [
-      "illusion"
-     ],
-     "facts": [
-      {
-       "text": "In the Simons and Chabris study, viewers counted basketball passes while a person in a gorilla suit walked through the players, and 50 percent of people failed to notice the gorilla.",
-       "source": "https://www.scientificamerican.com/article/how-blind-are-we-2008-05/"
-      }
-     ],
-     "status": "planned",
-     "headline": "inattentional blindness"
-    },
-    {
-     "id": "17.2",
-     "patterns": "soft g (ge, gi, gy)",
-     "topic": "Strange Brains",
-     "title": "The Person Who Sees Colors in Letters",
-     "hook": "Why would the letter A look red to one person and blue to another?",
-     "words": [
-      "gem",
-      "giant",
-      "page",
-      "cage",
-      "huge",
-      "gentle"
-     ],
-     "tricky": [
-      "synesthesia"
-     ],
-     "facts": [
-      {
-       "text": "Synesthesia is when the brain routes sensory information through multiple unrelated senses, so a person experiences more than one sense at once, for example linking colors to numbers and letters.",
-       "source": "https://my.clevelandclinic.org/health/symptoms/24995-synesthesia"
-      }
-     ],
-     "status": "planned",
-     "headline": "synesthesia"
-    }
-   ]
-  },
-  {
-   "n": 18,
-   "name": "Silent Letters",
-   "patterns": "kn wr mb gn gh",
-   "outcome": "Reads words with silent letters: kn, wr, mb, gn, and gh.",
-   "splitNote": "Real split from Island Readers data_u18: 18.1 kn, wr · 18.2 mb, gn, gh.",
-   "lessons": [
-    {
-     "id": "18.1",
-     "patterns": "kn, wr",
-     "topic": "Extreme Survivors",
-     "title": "The Desert Pool With Only One Kind of Fish",
-     "hook": "How can one tiny desert pool hold the only wild population of a fish?",
-     "words": [
-      "know",
-      "knee",
-      "knock",
-      "wrap",
-      "wrist",
-      "wrong"
-     ],
-     "tricky": [
-      "pupfish"
-     ],
-     "facts": [
-      {
-       "text": "Devils Hole is habitat for the only naturally occurring population of the endangered Devils Hole pupfish (Cyprinodon diabolis).",
-       "source": "https://www.nps.gov/deva/learn/nature/devils-hole.htm"
-      }
-     ],
-     "status": "planned",
-     "headline": "Devils Hole pupfish"
-    },
-    {
-     "id": "18.2",
-     "patterns": "mb, gn, gh",
-     "topic": "Deep Sea",
-     "title": "The Giant That Can Go Years Without Food",
-     "hook": "How can a deep-sea giant survive more than five years without eating?",
-     "words": [
-      "climb",
-      "limb",
-      "thumb",
-      "sign",
-      "gnaw",
-      "high"
-     ],
-     "tricky": [
-      "skeleton"
-     ],
-     "facts": [
-      {
-       "text": "Supergiant deep-sea isopods are famous for surviving more than five years without food; they cope with scarce food using an enlarged stomach that stores food and an extremely low basal metabolic rate.",
-       "source": "https://www.eurekalert.org/news-releases/1130871"
-      }
-     ],
-     "status": "planned",
-     "headline": "giant isopod"
-    }
-   ]
-  },
-  {
-   "n": 19,
-   "name": "Suffixes",
-   "patterns": "-er -est -ly -ful",
-   "outcome": "Reads and understands words with the suffixes -er, -est, -ly, and -ful.",
-   "splitNote": "Matches Island Readers origin/main data_u19.js: 19.1 -er, -est · 19.2 -ly, -ful.",
-   "lessons": [
-    {
-     "id": "19.1",
-     "patterns": "-er, -est",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Desert Drawings Made to Be Seen From Above",
-     "hook": "Who drew huge animals across a desert plain more than 2,000 years ago?",
-     "words": [
-      "larger",
-      "smaller",
-      "faster",
-      "largest",
-      "biggest",
-      "longest"
-     ],
-     "tricky": [
-      "concrete"
-     ],
-     "facts": [
-      {
-       "text": "The Nazca Lines are geoglyphs on the Pampa Colorada in southern Peru, extending over nearly 190 square miles; most were made more than 2,000 years ago by the Nazca culture and often show plants and animals.",
-       "source": "https://www.britannica.com/topic/Nazca-Lines"
-      }
-     ],
-     "status": "planned",
-     "headline": "Nazca Lines"
-    },
-    {
-     "id": "19.2",
-     "patterns": "-ly, -ful",
-     "topic": "Strange Brains",
-     "title": "The Stranger Who Was Swapped Behind a Door",
-     "hook": "How can someone fail to notice that the person they are talking to has changed?",
-     "words": [
-      "slowly",
-      "quickly",
-      "safely",
-      "careful",
-      "helpful",
-      "useful"
-     ],
-     "tricky": [
-      "phantom"
-     ],
-     "facts": [
-      {
-       "text": "In the door study by Simons and Levin, a stranger asking for directions was replaced by a different person while a door passed between them, and 50 percent of participants failed to notice the substitution.",
-       "source": "https://www.newscientist.com/article/mg16822653-600-blind-to-change/"
-      }
-     ],
-     "status": "planned",
-     "headline": "change blindness"
-    }
-   ]
-  },
-  {
-   "n": 20,
-   "name": "Suffix Spelling Rules",
-   "patterns": "double, drop e, y to i",
-   "outcome": "Spells and reads words where a suffix means doubling the last letter, dropping the e, or changing y to i.",
-   "splitNote": "Matches Island Readers origin/main data_u20.js: 20.1 Double the last letter · 20.2 Drop the e · 20.3 Change y to i.",
-   "lessons": [
-    {
-     "id": "20.1",
-     "patterns": "Double the last letter",
-     "topic": "Ants",
-     "title": "The Ant That Blocks the Door With Its Head",
-     "hook": "How can an ant use its own head as a door?",
-     "words": [
-      "digging",
-      "running",
-      "sitting",
-      "hopped",
-      "bigger",
-      "planned"
-     ],
-     "tricky": [
-      "soldier"
-     ],
-     "facts": [
-      {
-       "text": "In the turtle ant Cephalotes texanus, the soldier caste has a head shaped like a fitted stopper that seals the nest entrance shut; a returning forager must pass this living door.",
-       "source": "https://antark.net/species/cephalotes-texanus"
-      }
-     ],
-     "status": "planned",
-     "headline": "turtle ant door heads"
-    },
-    {
-     "id": "20.2",
-     "patterns": "Drop the e",
-     "topic": "Weird Life",
-     "title": "The Eel That Leaps to Shock",
-     "hook": "Why would an electric eel jump out of the water to shock a threat?",
-     "words": [
-      "babies",
-      "carried",
-      "tried",
-      "happier",
-      "easier",
-      "studied"
-     ],
-     "tricky": [
-      "mycorrhizal"
-     ],
-     "facts": [
-      {
-       "text": "Electric eels can leap out of the water to shock a threat; when submerged, some of the eel's electric current is lost to the water, so leaving the water delivers a stronger shock.",
-       "source": "https://www.scientificamerican.com/podcast/episode/electric-eels-increase-shock-by-leaving-water/"
-      }
-     ],
-     "status": "planned",
-     "headline": "electric eel leap"
-    },
-    {
-     "id": "20.3",
-     "patterns": "Change y to i",
-     "topic": "Extreme Survivors",
-     "title": "The Lichen That Lived Outside the Space Station",
-     "hook": "Can a lichen survive months in open space?",
-     "words": [
-      "babies",
-      "carried",
-      "tried",
-      "happier",
-      "easier",
-      "studied"
-     ],
-     "tricky": [
-      "orbit"
-     ],
-     "facts": [
-      {
-       "text": "ESA reports that both lichens and tardigrades have spent months attached outside the International Space Station and returned to Earth alive.",
-       "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Exobiology"
-      }
-     ],
-     "status": "planned",
-     "headline": "lichens in space"
-    }
-   ]
-  },
-  {
-   "n": 21,
-   "name": "Prefixes",
-   "patterns": "un- pre- re- dis-",
-   "outcome": "Reads words with the prefixes un-, dis-, re-, and pre- and uses them to work out meaning.",
-   "splitNote": "Matches Island Readers origin/main data_u21.js: 21.1 un- and dis- · 21.2 re- and pre-.",
-   "lessons": [
-    {
-     "id": "21.1",
-     "patterns": "un- and dis-",
-     "topic": "Deep Sea",
-     "title": "The Colony That Looks Like One Animal",
-     "hook": "How can many separate animals live as one body?",
-     "words": [
-      "unlock",
-      "unpack",
-      "unable",
-      "discover",
-      "disagree",
-      "disappear"
-     ],
-     "tricky": [
-      "skeleton"
-     ],
-     "facts": [
-      {
-       "text": "A siphonophore looks like a single organism but is a colony of individual hydrozoans, each specialized for a different function such as swimming, feeding, or reproduction.",
-       "source": "https://oceanexplorer.noaa.gov/multimedia/siphonophore-6/"
-      }
-     ],
-     "status": "planned",
-     "headline": "siphonophore"
-    },
-    {
-     "id": "21.2",
-     "patterns": "re- and pre-",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Night the Telegraphs Ran Without Batteries",
-     "hook": "How could telegraph lines carry messages after operators disconnected their batteries?",
-     "words": [
-      "return",
-      "rebuild",
-      "reuse",
-      "predict",
-      "preview",
-      "preset"
-     ],
-     "tricky": [
-      "expedition"
-     ],
-     "facts": [
-      {
-       "text": "During the great magnetic storm of September 1859, telegraph operators in Boston found their lines overflowing with current, unplugged their batteries, and kept working using the current in the lines; brilliant auroras were seen as far south as Havana.",
-       "source": "https://www.wired.com/2011/09/0902magnetic-storm-disrupts-telegraphy-carrington-event/"
-      }
-     ],
-     "status": "planned",
-     "headline": "Carrington event"
-    }
-   ]
-  },
-  {
-   "n": 22,
-   "name": "Big Endings",
-   "patterns": "-tion -ture -ment",
-   "outcome": "Reads long words ending in -tion, -ture, and -ment by chunking them.",
-   "splitNote": "Matches Island Readers origin/main data_u22.js: 22.1 -tion · 22.2 -ture · 22.3 -ment.",
-   "lessons": [
-    {
-     "id": "22.1",
-     "patterns": "-tion",
-     "topic": "Strange Brains",
-     "title": "The Side of the World a Stroke Can Hide",
-     "hook": "Why might a person ignore everything on one side after a stroke?",
-     "words": [
-      "sensation",
-      "perception",
-      "action",
-      "attention",
-      "location",
-      "condition"
-     ],
-     "tricky": [
-      "phantom"
-     ],
-     "facts": [
-      {
-       "text": "Unilateral left neglect is reduced attention to and awareness of stimuli on the left side of a person's visual field, body, or environment, and it can follow right-hemisphere brain injury.",
-       "source": "https://www.asha.org/practice-portal/clinical-topics/right-hemisphere-damage/"
-      }
-     ],
-     "status": "planned",
-     "headline": "hemispatial neglect"
-    },
-    {
-     "id": "22.2",
-     "patterns": "-ture",
-     "topic": "Deep Sea",
-     "title": "The Lake That Sits on the Seafloor",
-     "hook": "How can a lake exist under the ocean?",
-     "words": [
-      "structure",
-      "nature",
-      "creature",
-      "picture",
-      "mixture",
-      "future"
-     ],
-     "tricky": [
-      "vampire"
-     ],
-     "facts": [
-      {
-       "text": "A brine pool is essentially an underwater lake; brine is denser than surrounding seawater because it contains more salt, so it flows along the seafloor and collects in pools.",
-       "source": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200720/"
-      }
-     ],
-     "status": "planned",
-     "headline": "brine pool"
-    },
-    {
-     "id": "22.3",
-     "patterns": "-ment",
-     "topic": "Weird Life",
-     "title": "The Flower With No Leaves, Roots, or Stem",
-     "hook": "How can the world's largest flower live hidden inside another plant?",
-     "words": [
-      "movement",
-      "treatment",
-      "statement",
-      "amazement",
-      "measurement",
-      "judgment"
-     ],
-     "tricky": [
-      "fungus"
-     ],
-     "facts": [
-      {
-       "text": "Rafflesia plants are endoparasites living as threadlike strands inside a host vine, and they lack green tissue, leaves, roots, and stems; Rafflesia arnoldii has the largest known flower.",
-       "source": "https://www.britannica.com/plant/Rafflesia"
-      }
-     ],
-     "status": "planned",
-     "headline": "Rafflesia"
-    }
-   ]
-  }
- ],
- "topicWorlds": [
-  {
-   "name": "Ants",
-   "about": "Real ant science: traffic, foraging, farming, rescue, nests, and colony life."
-  },
-  {
-   "name": "Extreme Survivors",
-   "about": "Organisms that survive extremes: tardigrades, wood frogs, the immortal jellyfish, naked mole-rats, lungfish, radiation-resistant bacteria."
-  },
-  {
-   "name": "Deep Sea",
-   "about": "Life in the deep ocean: whale falls, hydrothermal vents, Greenland sharks, anglerfish, barreleyes, vampire squid, yeti crabs."
-  },
-  {
-   "name": "Weird Life",
-   "about": "Strange organisms and relationships: slime molds, zombie-ant fungus, bombardier beetles, mycorrhizal networks, pistol shrimp, weaver ants."
-  },
-  {
-   "name": "Strange Brains",
-   "about": "How the brain builds experience: phantom limbs, synesthesia, the blind spot, optical illusions, the rubber-hand illusion."
-  },
-  {
-   "name": "Lost Tech & Earth Mysteries",
-   "about": "Lost technology and Earth mysteries: the Antikythera mechanism, self-healing Roman concrete, the Tunguska event, Lake Nyos, the sailing stones."
-  }
- ],
- "topicNote": "Six topic worlds chosen by Justine (Jan 2, 2027): Ants, Extreme Survivors, Deep Sea, Weird Life, Strange Brains, and Lost Tech & Earth Mysteries. The lesson split matches Island Readers origin/main: 22 units, 59 lessons, no Foundations."
+  ],
+  "topicNote": "Six topic worlds chosen by Justine (Jan 2, 2027): Ants, Extreme Survivors, Deep Sea, Weird Life, Strange Brains, and Lost Tech & Earth Mysteries. The lesson split matches Island Readers origin/main: 22 units, 59 lessons, no Foundations. From Unit 15, lessons are grouped into topic clusters of 2-3 lessons in the same world, so each story can build on the last. Clusters may cross unit boundaries. Units 1-14 stay as written."
 }

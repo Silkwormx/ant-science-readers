@@ -7,14 +7,14 @@ window.ASR_TOPICS = {
       "name": "Ants",
       "blurb": "Real ant science: traffic, foraging, farming, rescue, nests, and colony life.",
       "image": "img/hero-scent.jpg",
-      "wowImage": "img/hero-codelab.jpg",
+      "wowImage": "img/hero-scent.jpg",
       "alt": "Black ant on a sunlit green leaf following a glowing scent line",
-      "wowAlt": "Macro view of black ants moving in steady lines along a glowing cyan trail",
+      "wowAlt": "Black ant on a sunlit green leaf following a glowing scent line",
       "lessonArt": {
         "1.1": {
           "hook": "img/hero-scent.jpg",
           "passage": "img/ep01-road.jpg",
-          "wow": "img/hero-codelab.jpg"
+          "wow": "img/hero-scent.jpg"
         }
       },
       "lessons": [
@@ -26,7 +26,8 @@ window.ASR_TOPICS = {
         "11.1",
         "13.3",
         "16.1",
-        "20.1"
+        "16.2",
+        "16.3"
       ]
     },
     {
@@ -43,19 +44,18 @@ window.ASR_TOPICS = {
         "9.2",
         "11.2",
         "13.2",
-        "15.2",
-        "18.1",
-        "20.3"
+        "18.2",
+        "19.1",
+        "22.2",
+        "22.3"
       ]
     },
     {
       "id": "deep-sea",
       "name": "Deep Sea",
       "blurb": "Life in the deep ocean: whale falls, hydrothermal vents, Greenland sharks, anglerfish, barreleyes, vampire squid, yeti crabs.",
-      "image": "img/topic-weird-animals.jpg",
-      "wowImage": "img/hook-l5-octopus.jpg",
-      "alt": "Octopus on dark rocky ocean floor",
-      "wowAlt": "Octopus in the dark deep sea",
+      "image": null,
+      "wowImage": null,
       "lessons": [
         "1.3",
         "3.1",
@@ -63,20 +63,17 @@ window.ASR_TOPICS = {
         "7.3",
         "9.3",
         "12.1",
-        "15.3",
-        "18.2",
-        "21.1",
-        "22.2"
+        "17.1",
+        "17.2",
+        "18.1"
       ]
     },
     {
       "id": "weird-life",
       "name": "Weird Life",
       "blurb": "Strange organisms and relationships: slime molds, zombie-ant fungus, bombardier beetles, mycorrhizal networks, pistol shrimp, weaver ants.",
-      "image": "img/topic-weird-facts.jpg",
-      "wowImage": "img/topic-weird-facts.jpg",
-      "alt": "Translucent comb jelly with rows of glowing cells",
-      "wowAlt": "Translucent comb jelly with rows of glowing cells against a dark background",
+      "image": null,
+      "wowImage": null,
       "lessons": [
         "2.1",
         "4.1",
@@ -85,9 +82,9 @@ window.ASR_TOPICS = {
         "10.1",
         "12.3",
         "14.2",
-        "16.3",
         "20.2",
-        "22.3"
+        "20.3",
+        "21.1"
       ]
     },
     {
@@ -103,10 +100,8 @@ window.ASR_TOPICS = {
         "10.2",
         "13.1",
         "15.1",
-        "17.1",
-        "17.2",
-        "19.2",
-        "22.1"
+        "15.2",
+        "15.3"
       ]
     },
     {
@@ -123,9 +118,10 @@ window.ASR_TOPICS = {
         "9.4",
         "12.2",
         "14.1",
-        "16.2",
-        "19.1",
-        "21.2"
+        "19.2",
+        "20.1",
+        "21.2",
+        "22.1"
       ]
     }
   ]

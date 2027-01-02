@@ -541,9 +541,9 @@ window.ASR_UNITS["1"] = {
           "evidence": "The ants ran fast."
         },
         {
-          "q": "Why can ants crowd a trail and not jam?",
-          "a": "Ants adjust their speed as the trail gets crowded, so traffic keeps flowing.",
-          "evidence": "Spoken hook and fact from Poissonnier et al. 2019; the passage shows the result: No jam."
+          "q": "Did the ants run past the gap?",
+          "a": "Yes. The ants ran past the gap.",
+          "evidence": "The ants ran past the gap."
         }
       ],
       "dictation": {
@@ -849,7 +849,7 @@ window.ASR_UNITS["1"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene: camera diving low alongside a stream of realistic black ants, all the same size, on a dark trail, faint cyan light tracing the path each ant follows and soft amber highlights on their antennae, cinematic depth, photoreal ants, no text, no letters, no labels."
+          "prompt": "Bright, sunlit nature-documentary macro of realistic black ants, all the same size, walking in a line along a narrow dirt trail between green grass, warm daylight, crisp natural color. One soft glowing line traces the scent trail each ant follows. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -938,7 +938,14 @@ window.ASR_UNITS["1"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "Dussutour": "doo-suh-TOOR",
+        "Buhl": "bool",
+        "Gautrais": "goh-TRAY",
+        "Poissonnier": "pwah-son-YAY",
+        "Motsch": "motch"
+      }
     },
     {
       "id": "1.2",
@@ -1322,9 +1329,9 @@ window.ASR_UNITS["1"] = {
           "evidence": "Is it a nap? No."
         },
         {
-          "q": "What happened to tardigrades that spent 12 days in space?",
-          "a": "The vacuum of space, extreme drying, and cosmic radiation did not kill them.",
-          "evidence": "Spoken hook; European Space Agency."
+          "q": "Can a tardigrade stop?",
+          "a": "Yes. A tardigrade can stop.",
+          "evidence": "A tardigrade can stop."
         }
       ],
       "dictation": {
@@ -1608,7 +1615,7 @@ window.ASR_UNITS["1"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene: a tardigrade floating in darkness as if in open space, its body drawn in and still, a soft cyan glow along its eight legs and an amber rim of light around it, tiny stars far behind, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary macro of a tardigrade on sunlit moss, curling into its dried tun state, warm daylight, crisp natural color. One gentle highlight surrounds the curled body. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -1697,7 +1704,13 @@ window.ASR_UNITS["1"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "tardigrade": "TAR-dih-grayd",
+        "tardigrades": "TAR-dih-graydz",
+        "Foton": "FOH-ton",
+        "ESA": "EE-ess-AY"
+      }
     },
     {
       "id": "1.3",
@@ -2057,7 +2070,7 @@ window.ASR_UNITS["1"] = {
       "passage": {
         "title": "The Feast That Falls From Above",
         "paragraphs": [
-          "A whale is big, and a whale can swim. But a whale can not swim up. If a whale is at its end, it can drop.",
+          "A whale is big, and a whale can swim. But a whale at its end can drop, not swim up. If a whale is at its end, it can drop.",
           "A whale can drop to the mud. It is a big lump in the mud. It is not a log, and it is not a bag.",
           "A bug can hunt it. A crab can hunt it. A crab can gulp it, and a bug can gulp it.",
           "The mud is dim, but a whale in the mud is a big, big lump. A bug can hunt, and a crab can gulp."
@@ -2070,10 +2083,10 @@ window.ASR_UNITS["1"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Whale' is a topic heart word. 'Dead', 'sink', and 'ocean' are not decodable here, so the passage says a whale 'can not swim up' and 'can drop to the mud'. 'Bug' stands for the small animals that feed on a whale fall. Give the MBARI comparison in the spoken hook and the last question.",
+        "teacher_note": "'Whale' is a topic heart word. 'Dead', 'sink', and 'ocean' are not decodable here, so the passage says a whale at its end 'can drop, not swim up' and 'can drop to the mud'. 'Bug' stands for the small animals that feed on a whale fall. Give the MBARI comparison in the spoken hook and the last question.",
         "check": {
-          "word_count": 97,
-          "fk_grade": -0.35,
+          "word_count": 101,
+          "fk_grade": -0.21,
           "non_decodable": []
         }
       },
@@ -2081,7 +2094,7 @@ window.ASR_UNITS["1"] = {
         {
           "q": "Can a whale swim up if it is at its end?",
           "a": "No. It can drop.",
-          "evidence": "But a whale can not swim up. If a whale is at its end, it can drop."
+          "evidence": "But a whale at its end can drop, not swim up. If a whale is at its end, it can drop."
         },
         {
           "q": "Where can a whale drop?",
@@ -2094,9 +2107,9 @@ window.ASR_UNITS["1"] = {
           "evidence": "A bug can hunt it. A crab can hunt it."
         },
         {
-          "q": "How much food can one whale fall bring to the deep-sea floor?",
-          "a": "As much organic material as several thousand years' worth of marine snow.",
-          "evidence": "Spoken hook; MBARI."
+          "q": "Is the whale in the mud a big lump?",
+          "a": "Yes. It is a big lump in the mud.",
+          "evidence": "It is a big lump in the mud."
         }
       ],
       "dictation": {
@@ -2436,7 +2449,7 @@ window.ASR_UNITS["1"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing science-dive scene on the dark deep-sea floor: a whale skeleton resting in the mud, small crabs and deep-sea animals gathered on the bones, soft cyan glow in the water and amber light tracing the ribs, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary close-up of a whale skeleton resting on the deep-sea floor, lit by a submersible's bright lamps with clear natural color and a deep-blue surround. Small crabs and deep-sea animals feed on the bones, and those feeding animals are softly highlighted. Everything else stays natural and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -2525,7 +2538,11 @@ window.ASR_UNITS["1"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "whale": "wayl",
+        "MBARI": "em-BAR-ee"
+      }
     },
     {
       "id": "1.4",
@@ -2891,9 +2908,9 @@ window.ASR_UNITS["1"] = {
           "evidence": "Is it a mess? No. The wall is still, and the slab is still."
         },
         {
-          "q": "What helps Roman concrete heal its own cracks?",
-          "a": "Calcium-rich lime clasts. Hot mixing with quicklime was also key to its durability.",
-          "evidence": "Spoken hook; MIT News."
+          "q": "Can a gap in the wall fill?",
+          "a": "Yes. A gap can fill.",
+          "evidence": "If a gap is in the wall, it can fill."
         }
       ],
       "dictation": {
@@ -3311,7 +3328,7 @@ window.ASR_UNITS["1"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene inside ancient concrete: small white lime chunks glowing amber, thin mineral crystals growing across a narrow gap and sealing it, soft cyan light in the surrounding stone, dark background, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary close-up cutaway of ancient Roman concrete in warm daylight, a narrow gap in the stone. One soft highlight marks the pale mineral crystals growing across the gap and sealing it. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -3400,7 +3417,13 @@ window.ASR_UNITS["1"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "calcium": "KAL-see-um",
+        "clasts": "klasts",
+        "quicklime": "KWIK-lyme",
+        "Roman": "ROH-mun"
+      }
     }
   ]
 };

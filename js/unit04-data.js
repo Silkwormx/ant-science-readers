@@ -874,7 +874,7 @@ window.ASR_UNITS["4"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing science-dive macro in a dark forest: a realistic black ant locked onto a leaf, a long fungal stalk rising from its body, soft cyan glow on the stalk and amber spores drifting, photoreal, same-size black ants, no text, no labels."
+          "prompt": "Bright, sunlit nature-documentary macro of a realistic black ant locked onto a green leaf, a long fungal stalk rising from its body. One soft highlight marks the fungal stalk. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -963,7 +963,11 @@ window.ASR_UNITS["4"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "fungus": "FUNG-gus",
+        "Ophiocordyceps": "oh-fee-oh-KOR-dih-seps"
+      }
     },
     {
       "id": "4.2",
@@ -1653,7 +1657,7 @@ window.ASR_UNITS["4"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing science-dive macro in darkness: realistic same-size black ants, a faint cyan scent cloud spreading from one ant and amber light on the ants that turn toward it, photoreal, no text, no labels."
+          "prompt": "Bright, sunlit nature-documentary macro of realistic black ants, all the same size, on a sunny path, one ant facing the others as they turn. One soft highlight marks the alarm scent spreading from that ant. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -1742,7 +1746,11 @@ window.ASR_UNITS["4"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "pheromone": "FAIR-uh-mohn",
+        "pheromones": "FAIR-uh-mohnz"
+      }
     }
   ]
 };

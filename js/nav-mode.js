@@ -37,6 +37,8 @@
 
   function getTopicForLesson(code) {
     const list = getTopics();
+    const scoped = getScopeLesson(code);
+    if (scoped && Object.prototype.hasOwnProperty.call(scoped, 'topicId')) return getTopic(scoped.topicId);
     const byLesson = list.find((t) => Array.isArray(t.lessons) && t.lessons.includes(code));
     if (byLesson) return byLesson;
     const sc = getScopeLesson(code);

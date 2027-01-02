@@ -281,7 +281,7 @@ window.ASR_SCOPE = {
           "title": "The Blast That Flattened a Forest",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "6.2",
@@ -294,7 +294,7 @@ window.ASR_SCOPE = {
           "title": "The Beetle That Fires Boiling Liquid",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "6.3",
@@ -307,7 +307,7 @@ window.ASR_SCOPE = {
           "title": "Farming, Cutting, and Carrying Leaves",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -325,7 +325,7 @@ window.ASR_SCOPE = {
           "title": "The Hole in Your Vision You Never Notice",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "7.2",
@@ -336,7 +336,7 @@ window.ASR_SCOPE = {
           "title": "The Fish That Sleeps in a Cocoon of Mucus",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "7.3",
@@ -347,7 +347,7 @@ window.ASR_SCOPE = {
           "title": "The Shark That Can Live for Centuries",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -367,7 +367,7 @@ window.ASR_SCOPE = {
           "title": "The Lake That Released a Deadly Cloud",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "8.2",
@@ -380,7 +380,7 @@ window.ASR_SCOPE = {
           "title": "The Fungus Network Under the Forest: What Is Proven?",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "8.3",
@@ -397,7 +397,7 @@ window.ASR_SCOPE = {
           "title": "How Ants Find the Way to Food",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -417,7 +417,7 @@ window.ASR_SCOPE = {
           "title": "The Rubber Hand Your Brain Adopts",
           "topicId": "strange-brains",
           "lessonKey": "ep04",
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "9.2",
@@ -431,7 +431,7 @@ window.ASR_SCOPE = {
           "title": "The Bacterium That Survives Extreme Radiation",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "9.3",
@@ -444,7 +444,7 @@ window.ASR_SCOPE = {
           "title": "The Fish With a See-Through Head",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "9.4",
@@ -460,7 +460,7 @@ window.ASR_SCOPE = {
           "title": "The Rocks That Slide and Leave Trails",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -481,7 +481,7 @@ window.ASR_SCOPE = {
           "title": "The Shrimp That Snaps and Makes a Shock Wave",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "10.2",
@@ -494,7 +494,7 @@ window.ASR_SCOPE = {
           "title": "Why Illusions Fool You Every Time",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -515,7 +515,7 @@ window.ASR_SCOPE = {
           "title": "The Ant Whose Jaws Snap Faster Than a Blink",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "11.2",
@@ -530,7 +530,7 @@ window.ASR_SCOPE = {
           "title": "The Jellyfish That Can Grow Young Again",
           "topicId": "extreme-survivors",
           "lessonKey": "ep05",
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -551,7 +551,7 @@ window.ASR_SCOPE = {
           "title": "The Squid That Eats Falling Snow",
           "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "12.2",
@@ -564,7 +564,7 @@ window.ASR_SCOPE = {
           "title": "The Cup That Glows Green, Then Red",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "12.3",
@@ -578,7 +578,7 @@ window.ASR_SCOPE = {
           "title": "The Fungus That Squeezes Worms in a Living Ring",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -598,7 +598,7 @@ window.ASR_SCOPE = {
           "title": "The Sound Your Eyes Change",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "13.2",
@@ -611,7 +611,7 @@ window.ASR_SCOPE = {
           "title": "The Frog That Sleeps in a Water-Filled Skin",
           "topicId": "extreme-survivors",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "13.3",
@@ -626,7 +626,7 @@ window.ASR_SCOPE = {
           "title": "The Ants That Store Food in Their Bodies",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -648,7 +648,7 @@ window.ASR_SCOPE = {
           "title": "The Sword Steel With a Watered Pattern",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "14.2",
@@ -661,7 +661,7 @@ window.ASR_SCOPE = {
           "title": "The Larvae Weaver Ants Use as Glue",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
@@ -692,8 +692,8 @@ window.ASR_SCOPE = {
             "ou"
           ],
           "blurb": "UFLI ou as in out and cloud. (Not the ow team yet.)",
-          "title": "The Dried Egg That Waits for Water",
-          "topicId": "extreme-survivors",
+          "title": "The Gorilla Half the Viewers Missed",
+          "topicId": "strange-brains",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -705,8 +705,8 @@ window.ASR_SCOPE = {
             "ow"
           ],
           "blurb": "UFLI ow as in cow: cow, how, down, town, owl, clown.",
-          "title": "The Worm That Lives on a Boiling Vent",
-          "topicId": "deep-sea",
+          "title": "The Stranger Who Was Swapped Behind a Door",
+          "topicId": "strange-brains",
           "lessonKey": null,
           "status": "upcoming"
         }
@@ -739,8 +739,8 @@ window.ASR_SCOPE = {
             "ew"
           ],
           "blurb": "UFLI ew: a tricky team that can say the sound in new and the sound in few.",
-          "title": "The Secret Fire That Burned on Water",
-          "topicId": "lost-tech-earth-mysteries",
+          "title": "The Ant That Blocks the Door With Its Head",
+          "topicId": "ants",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -752,8 +752,8 @@ window.ASR_SCOPE = {
             "ough"
           ],
           "blurb": "UFLI ough: a very tricky team that can say many sounds you already know.",
-          "title": "The Plant That Counts to Two",
-          "topicId": "weird-life",
+          "title": "The Ants That Spray Acid to Defend the Nest",
+          "topicId": "ants",
           "lessonKey": null,
           "status": "upcoming"
         }
@@ -774,8 +774,8 @@ window.ASR_SCOPE = {
             "cy"
           ],
           "blurb": "When c is followed by e, i, or y, it is soft. It says /s/, as in ice and cents.",
-          "title": "The Gorilla Half the Viewers Missed",
-          "topicId": "strange-brains",
+          "title": "The Colony That Looks Like One Animal",
+          "topicId": "deep-sea",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -789,8 +789,8 @@ window.ASR_SCOPE = {
             "gy"
           ],
           "blurb": "When g is followed by e, i, or y, it is soft. It says /j/, as in gem and giant.",
-          "title": "The Person Who Sees Colors in Letters",
-          "topicId": "strange-brains",
+          "title": "The Worm That Lives on a Boiling Vent",
+          "topicId": "deep-sea",
           "lessonKey": null,
           "status": "upcoming"
         }
@@ -810,8 +810,8 @@ window.ASR_SCOPE = {
             "wr"
           ],
           "blurb": "Some letters stay quiet at the start of a word. kn says /n/, as in knot and knee. wr says /r/, as in wrap and write.",
-          "title": "The Desert Pool With Only One Kind of Fish",
-          "topicId": "extreme-survivors",
+          "title": "The Lake That Sits on the Seafloor",
+          "topicId": "deep-sea",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -825,8 +825,8 @@ window.ASR_SCOPE = {
             "gh"
           ],
           "blurb": "Some letters stay quiet at the end of a word, or in a team. mb says /m/, as in lamb. gn says /n/, as in sign. gh can say /g/, as in ghost.",
-          "title": "The Giant That Can Go Years Without Food",
-          "topicId": "deep-sea",
+          "title": "The Dried Egg That Waits for Water",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
           "status": "upcoming"
         }
@@ -846,8 +846,8 @@ window.ASR_SCOPE = {
             "er"
           ],
           "blurb": "A suffix is a word part at the end of a word. -er compares two things, as in taller. -est compares three or more, as in tallest.",
-          "title": "The Desert Drawings Made to Be Seen From Above",
-          "topicId": "lost-tech-earth-mysteries",
+          "title": "The Lichen That Lived Outside the Space Station",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -860,8 +860,8 @@ window.ASR_SCOPE = {
             "ly"
           ],
           "blurb": "-ly tells how something is done, as in slowly and softly. -ful means full of, as in helpful and careful.",
-          "title": "The Stranger Who Was Swapped Behind a Door",
-          "topicId": "strange-brains",
+          "title": "The Desert Drawings Made to Be Seen From Above",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming"
         }
@@ -893,8 +893,8 @@ window.ASR_SCOPE = {
             "tter"
           ],
           "blurb": "When a short word ends in one vowel and one consonant, double the last letter before -ing, -ed, -er, or -est: hop, hopping. Big, bigger.",
-          "title": "The Ant That Blocks the Door With Its Head",
-          "topicId": "ants",
+          "title": "The Stone Circles Older Than Farming Cities",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -909,7 +909,7 @@ window.ASR_SCOPE = {
             "er"
           ],
           "blurb": "When a word ends in a silent e, drop the e before an ending that starts with a vowel: hope, hoping. Cute, cutest.",
-          "title": "The Eel That Leaps to Shock",
+          "title": "The Plant That Counts to Two",
           "topicId": "weird-life",
           "lessonKey": null,
           "status": "upcoming"
@@ -926,8 +926,8 @@ window.ASR_SCOPE = {
             "ily"
           ],
           "blurb": "When a word ends in a consonant and y, change the y to i before -es, -ed, -er, -est, or -ly: happy, happiest. Cry, cried. Keep the y before -ing: crying.",
-          "title": "The Lichen That Lived Outside the Space Station",
-          "topicId": "extreme-survivors",
+          "title": "The Eel That Leaps to Shock",
+          "topicId": "weird-life",
           "lessonKey": null,
           "status": "upcoming"
         }
@@ -947,8 +947,8 @@ window.ASR_SCOPE = {
             "un"
           ],
           "blurb": "The prefixes un- and dis- mean not, or the opposite: lock, unlock. Agree, disagree. Cover the prefix and a real word is left.",
-          "title": "The Colony That Looks Like One Animal",
-          "topicId": "deep-sea",
+          "title": "The Flower With No Leaves, Roots, or Stem",
+          "topicId": "weird-life",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -961,7 +961,7 @@ window.ASR_SCOPE = {
             "re"
           ],
           "blurb": "The prefix re- means again: build, rebuild. The prefix pre- means before: heat, preheat. Cover the prefix and a real word is left.",
-          "title": "The Night the Telegraphs Ran Without Batteries",
+          "title": "The Secret Fire That Burned on Water",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming"
@@ -981,8 +981,8 @@ window.ASR_SCOPE = {
             "tion"
           ],
           "blurb": "The ending -tion says /shun/. Read the first part, then /shun/: act, action. Mo, motion. Sta, station.",
-          "title": "The Side of the World a Stroke Can Hide",
-          "topicId": "strange-brains",
+          "title": "The Night the Telegraphs Ran Without Batteries",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -995,8 +995,8 @@ window.ASR_SCOPE = {
             "ture"
           ],
           "blurb": "The ending -ture says /cher/. Read the first part, then /cher/: pic, picture. Na, nature. Ad, ven, adventure.",
-          "title": "The Lake That Sits on the Seafloor",
-          "topicId": "deep-sea",
+          "title": "The Plant That Curls Up and Waits for Rain",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -1010,8 +1010,8 @@ window.ASR_SCOPE = {
             "ture"
           ],
           "blurb": "The ending -ment goes on a base word: pay, payment. Move, movement. Cover -ment and a real word is left.",
-          "title": "The Flower With No Leaves, Roots, or Stem",
-          "topicId": "weird-life",
+          "title": "The Desert Pool With Only One Kind of Fish",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
           "status": "upcoming"
         }

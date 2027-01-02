@@ -18,7 +18,11 @@ if (!Array.isArray(parsed.units) || parsed.units.length !== 22) {
 }
 const raw = fs.readFileSync(fs.existsSync(externalPath) ? externalPath : copyPath, 'utf8');
 const colony = JSON.parse(raw);
-const topics = JSON.parse(fs.readFileSync(path.join(root, 'data', 'topics.json'), 'utf8')).topics;
+const topicsPath = path.join(root, 'data', 'topics.json');
+const topicsRaw = fs.readFileSync(topicsPath, 'utf8');
+const topicsData = JSON.parse(topicsRaw);
+const topics = topicsData.topics;
+
 const unitsDir = path.join(root, 'data', 'units');
 const imported = JSON.parse(fs.readFileSync(path.join(root, 'data', 'imported-units.json'), 'utf8')).units;
 const builtLessons = new Set(
@@ -26,6 +30,27 @@ const builtLessons = new Set(
     .flatMap((f) => JSON.parse(fs.readFileSync(path.join(unitsDir, f), 'utf8')).lessons.map((l) => l.id))
 );
 const sourceLessons = new Map(colony.units.flatMap((u) => u.lessons).map((l) => [l.id, l]));
+
+// The current scope determines world membership, including future regrouping.
+for (const l of sourceLessons.values()) {
+  if (l.topic && !topics.some((t) => t.name === l.topic)) {
+    const world = (colony.topicWorlds || []).find((w) => w.name === l.topic) || {};
+    const base = l.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'world';
+    let id = base, n = 2;
+    while (topics.some((t) => t.id === id)) id = base + '-' + n++;
+    topics.push({ id, name: l.topic, blurb: world.about || '', image: null, wowImage: null, lessons: [] });
+  }
+}
+let mappingChanged = false;
+topics.forEach((t) => {
+  const lessons = [...sourceLessons.values()].filter((l) => l.topic === t.name).map((l) => l.id);
+  if (JSON.stringify(t.lessons) === JSON.stringify(lessons)) return;
+  t.lessons = lessons;
+  mappingChanged = true;
+});
+const topicsOut = mappingChanged ? JSON.stringify(topicsData, null, 2) + '\n' : topicsRaw;
+const topicJsOut = '/* Generated from data/topics.json — do not edit by hand. Run: node scripts/build-topics.js */' + '\n' +
+  'window.ASR_TOPICS = ' + JSON.stringify(topicsData, null, 2) + ';' + '\n';
 
 for (const u of parsed.units) {
   for (const l of u.lessons) {
@@ -46,7 +71,8 @@ parsed.contentSource = 'Ant Colony scope-and-sequence.json (topics and lesson ti
 const scopeOut = JSON.stringify(parsed, null, 2) + '\n';
 const out = '/* Generated from data/scope-and-sequence.json — do not edit by hand. Run: node scripts/build-scope.js */\n' +
   'window.ASR_SCOPE = ' + JSON.stringify(parsed, null, 2) + ';\n';
-const outputs = [[copyPath, raw], [srcPath, scopeOut], [outPath, out]];
+const outputs = [[copyPath, raw], [srcPath, scopeOut], [outPath, out],
+  [topicsPath, topicsOut], [path.join(root, 'js', 'topics-data.js'), topicJsOut]];
 
 if (process.argv.includes('--check')) {
   for (const [file, value] of outputs) {

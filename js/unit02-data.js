@@ -860,7 +860,7 @@ window.ASR_UNITS["2"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene: a slime mold spreading through a dark maze of damp wood, one glowing amber path left behind as the shortest route, soft cyan light along the branching veins, photoreal, no text, no labels."
+          "prompt": "Bright, sunlit nature-documentary macro of a yellow slime mold spreading in branching veins across damp wood and moss. One soft glowing line follows the shortest path through the veins. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -949,7 +949,13 @@ window.ASR_UNITS["2"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "maze": "mayz",
+        "Physarum": "fy-SAR-um",
+        "polycephalum": "pol-ee-SEF-uh-lum",
+        "plasmodium": "plaz-MOH-dee-um"
+      }
     },
     {
       "id": "2.2",
@@ -1644,7 +1650,7 @@ window.ASR_UNITS["2"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene: a realistic black ant carrying a huge leaf piece, the ant and leaf lit with soft cyan edges and amber highlights along the legs, dark background, photoreal, ants if more appear are realistic black ants of the same size, no text, no labels."
+          "prompt": "Bright, sunlit nature-documentary macro of one realistic black ant carrying a green leaf piece larger than its own body along a forest trail. One soft highlight rests on the oversized leaf piece. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -1733,7 +1739,10 @@ window.ASR_UNITS["2"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "leafcutter": "LEEF-kut-er"
+      }
     },
     {
       "id": "2.3",
@@ -2031,19 +2040,19 @@ window.ASR_UNITS["2"] = {
       },
       "sentences": [
         "A hand can get lost.",
-        "The hand is lost.",
-        "It is still felt.",
-        "It is lost.",
-        "It can still hurt.",
-        "Is it still felt?"
+        "A man can miss his hand.",
+        "The lost hand can still hurt.",
+        "The mind still acts as if the hand is on.",
+        "A man can lift a fist.",
+        "It is odd, but it is a fact."
       ],
       "passage": {
         "title": "The Arm That Is Gone but Still Hurts",
         "paragraphs": [
           "A hand can get lost. If a hand is lost, is it still felt? It is.",
-          "The hand is lost. But it is still felt.",
-          "Is the hand lost? It is. But it is still felt. It can still hurt.",
-          "Is it still felt? It is. The hand is lost, but it is still felt. It is lost, and it is still felt."
+          "A man can miss his hand. His hand is not on, but it is still felt. The lost hand can still hurt.",
+          "The mind still acts as if the hand is on. A man can lift a fist, and the lost hand is still felt.",
+          "It is odd, but it is a fact. The hand is lost, and it can still hurt."
         ],
         "facts": [
           {
@@ -2055,8 +2064,8 @@ window.ASR_UNITS["2"] = {
         ],
         "teacher_note": "'Phantom' and 'arm' are not decodable here. The passage uses 'hand' and 'lost'. The word phantom limb, and the fact that many patients feel they can move it, belong in the spoken hook and the last question. 'get felt' is the decodable way to say the missing hand can still be felt.",
         "check": {
-          "word_count": 63,
-          "fk_grade": -1.33,
+          "word_count": 78,
+          "fk_grade": -0.41,
           "non_decodable": []
         }
       },
@@ -2067,19 +2076,19 @@ window.ASR_UNITS["2"] = {
           "evidence": "A hand can get lost."
         },
         {
-          "q": "Is the hand lost?",
-          "a": "Yes. It is lost.",
-          "evidence": "Is the hand lost? It is."
-        },
-        {
-          "q": "Is it still felt?",
-          "a": "Yes. It is still felt.",
-          "evidence": "Is it still felt? It is."
-        },
-        {
           "q": "Is the lost hand still felt?",
-          "a": "Yes. The hand is lost, but it is still felt.",
-          "evidence": "The hand is lost, but it is still felt."
+          "a": "Yes. His hand is not on, but it is still felt.",
+          "evidence": "His hand is not on, but it is still felt."
+        },
+        {
+          "q": "Can the lost hand still hurt?",
+          "a": "Yes. The lost hand can still hurt.",
+          "evidence": "The lost hand can still hurt."
+        },
+        {
+          "q": "What does the mind still do?",
+          "a": "It still acts as if the hand is on.",
+          "evidence": "The mind still acts as if the hand is on."
         }
       ],
       "dictation": {
@@ -2310,12 +2319,12 @@ window.ASR_UNITS["2"] = {
             ]
           },
           {
-            "text": "It is not a ___.",
-            "answer": "plan",
+            "text": "It is ___, but it is a fact.",
+            "answer": "odd",
             "choices": [
-              "plan",
-              "plug",
-              "plum"
+              "odd",
+              "add",
+              "off"
             ]
           }
         ],
@@ -2387,7 +2396,7 @@ window.ASR_UNITS["2"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing science-dive scene: a dark space where a translucent glowing cyan hand shape remains beside a person's arm, amber light tracing the outline of the missing hand, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary photograph of an adult sitting outdoors in warm morning light, one arm resting on a knee. One soft outline shows the missing hand beside the arm. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -2476,7 +2485,11 @@ window.ASR_UNITS["2"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "phantom": "FAN-tum",
+        "amputated": "AM-pyuh-tay-tid"
+      }
     },
     {
       "id": "2.4",
@@ -3150,7 +3163,7 @@ window.ASR_UNITS["2"] = {
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene: a wood frog frozen still, ice crystals glowing cyan around its body while warm amber light gathers inside, suggesting protected cells, dark background, photoreal, no text, no labels."
+          "prompt": "Bright nature-documentary close-up of a wood frog frozen still among frosty leaves in morning sunlight, realistic skin. One gentle highlight surrounds the frozen frog. Everything else stays bright and true to life. No text, no letters, no labels."
         }
       ],
       "decodability_other": {
@@ -3239,7 +3252,10 @@ window.ASR_UNITS["2"] = {
           "learner_does": "Reads or picks 10 items (hear the word, tap it), then writes the dictation words and sentence. Private result, no streak or score shown to others.",
           "checkpoint": "Mastery guide for the teacher: 9-10 move on; 7-8 one review; 6 or fewer re-teach the pattern."
         }
-      ]
+      ],
+      "say_as": {
+        "glucose": "GLOO-kohss"
+      }
     }
   ]
 };

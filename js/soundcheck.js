@@ -17,9 +17,6 @@
         h('div', { class: 'top-row' },
           h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/') }, icon('back'), 'Home')
         ),
-        h('div', { class: 'sc-hero-img' },
-          h('img', { src: 'img/dive-sensillum.jpg', alt: 'Microscopic view of glowing nerve signals inside an ant antenna sensory hair' })
-        ),
         h('h1', { class: 'page-title' }, sc.title),
         h('p', { class: 'lead' }, sc.subtitle),
         h('div', { class: 'band-chips' },
