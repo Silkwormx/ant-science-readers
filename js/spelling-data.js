@@ -427,19 +427,23 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "1.1",
-          "sentence": "The ant is in a jam."
+          "sentence": "The ant is in a jam.",
+          "source": "original sentence"
         },
         {
           "lesson": "1.2",
-          "sentence": "The lid is on the pot."
+          "sentence": "The lid is on the pot.",
+          "source": "original sentence"
         },
         {
           "lesson": "1.3",
-          "sentence": "The mud is on the leg."
+          "sentence": "The mud is on the leg.",
+          "source": "original sentence"
         },
         {
           "lesson": "1.4",
-          "sentence": "The ants still pass the hill."
+          "sentence": "The ants still pass the hill.",
+          "source": "original sentence"
         }
       ]
     },
@@ -743,19 +747,23 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "2.1",
-          "sentence": "The flat blob can slip."
+          "sentence": "The flat blob can slip.",
+          "source": "original sentence"
         },
         {
           "lesson": "2.2",
-          "sentence": "Ants drag and grab the leaf."
+          "sentence": "Ants drag and grab the leaf.",
+          "source": "original sentence"
         },
         {
           "lesson": "2.3",
-          "sentence": "The stem can snap."
+          "sentence": "The stem can snap.",
+          "source": "original sentence"
         },
         {
           "lesson": "2.4",
-          "sentence": "The ant can jump and bend."
+          "sentence": "The ant can jump and bend.",
+          "source": "original sentence"
         }
       ]
     },
@@ -1110,11 +1118,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "3.1",
-          "sentence": "The shell is thick."
+          "sentence": "The shell is thick.",
+          "source": "original sentence"
         },
         {
           "lesson": "3.2",
-          "sentence": "When the rock is black, check the back."
+          "sentence": "When the rock is black, check the back.",
+          "source": "original sentence"
         }
       ]
     },
@@ -1123,8 +1133,7 @@ window.ASR_SPELLING = {
       "name": "Glued Sounds",
       "lessons": [
         "4.1",
-        "4.2",
-        "4.3"
+        "4.2"
       ],
       "words": [
         {
@@ -1419,15 +1428,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "4.1",
-          "sentence": "The ants cling and hang."
+          "sentence": "The ants cling and hang.",
+          "source": "original sentence"
         },
         {
           "lesson": "4.2",
-          "sentence": "The ants sink by the bank."
-        },
-        {
-          "lesson": "4.3",
-          "sentence": "The ants sing a long song."
+          "sentence": "The ants sink by the bank.",
+          "source": "original sentence"
         }
       ]
     },
@@ -1794,11 +1801,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "5.1",
-          "sentence": "The ants hide in a safe home."
+          "sentence": "The ants hide in a safe home.",
+          "source": "original sentence"
         },
         {
           "lesson": "5.2",
-          "sentence": "Some ants live in a cave."
+          "sentence": "Some ants live in a cave.",
+          "source": "original sentence"
         }
       ]
     },
@@ -2139,15 +2148,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "6.1",
-          "sentence": "The ants live in nests."
+          "sentence": "The ants live in nests.",
+          "source": "original sentence"
         },
         {
           "lesson": "6.2",
-          "sentence": "The ant jumped and hunted."
+          "sentence": "The ant jumped and hunted.",
+          "source": "original sentence"
         },
         {
           "lesson": "6.3",
-          "sentence": "The ants are nesting and hunting."
+          "sentence": "The ants are nesting and hunting.",
+          "source": "original sentence"
         }
       ]
     },
@@ -2457,15 +2469,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "7.1",
-          "sentence": "The anthill is inside."
+          "sentence": "The anthill is inside.",
+          "source": "original sentence"
         },
         {
           "lesson": "7.2",
-          "sentence": "The signal is in the basket."
+          "sentence": "The signal is in the basket.",
+          "source": "original sentence"
         },
         {
           "lesson": "7.3",
-          "sentence": "The insect is in the tunnel."
+          "sentence": "The insect is in the tunnel.",
+          "source": "original sentence"
         }
       ]
     },
@@ -2865,15 +2880,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "8.1",
-          "sentence": "The ant can catch it."
+          "sentence": "The ant can catch it.",
+          "source": "original sentence"
         },
         {
           "lesson": "8.2",
-          "sentence": "The ledge is on the edge."
+          "sentence": "The ledge is on the edge.",
+          "source": "original sentence"
         },
         {
           "lesson": "8.3",
-          "sentence": "The ants find the cold nest."
+          "sentence": "The ants find the cold nest.",
+          "source": "original sentence"
         }
       ]
     },
@@ -3219,19 +3237,23 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "9.1",
-          "sentence": "The hard part is sharp."
+          "sentence": "The hard part is sharp.",
+          "source": "original sentence"
         },
         {
           "lesson": "9.2",
-          "sentence": "The north wind is strong."
+          "sentence": "The north wind is strong.",
+          "source": "original sentence"
         },
         {
           "lesson": "9.3",
-          "sentence": "The river is under the hill."
+          "sentence": "The river is under the hill.",
+          "source": "original sentence"
         },
         {
           "lesson": "9.4",
-          "sentence": "The first ant can turn."
+          "sentence": "The first ant can turn.",
+          "source": "original sentence"
         }
       ]
     },
@@ -3548,11 +3570,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "10.1",
-          "sentence": "The pair is in the air."
+          "sentence": "The pair is in the air.",
+          "source": "original sentence"
         },
         {
           "lesson": "10.2",
-          "sentence": "I hear a sound near."
+          "sentence": "I hear a sound near.",
+          "source": "original sentence"
         }
       ]
     },
@@ -3916,11 +3940,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "11.1",
-          "sentence": "The ants stay on the trail."
+          "sentence": "The ants stay on the trail.",
+          "source": "original sentence"
         },
         {
           "lesson": "11.2",
-          "sentence": "The queen can see the deep nest."
+          "sentence": "The queen can see the deep nest.",
+          "source": "original sentence"
         }
       ]
     },
@@ -4270,15 +4296,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "12.1",
-          "sentence": "The boat is on the road."
+          "sentence": "The boat is on the road.",
+          "source": "original sentence"
         },
         {
           "lesson": "12.2",
-          "sentence": "The ants grow slow."
+          "sentence": "The ants grow slow.",
+          "source": "original sentence"
         },
         {
           "lesson": "12.3",
-          "sentence": "The light is high at night."
+          "sentence": "The light is high at night.",
+          "source": "original sentence"
         }
       ]
     },
@@ -4288,8 +4317,7 @@ window.ASR_SPELLING = {
       "lessons": [
         "13.1",
         "13.2",
-        "13.3",
-        "13.4"
+        "13.3"
       ],
       "words": [
         {
@@ -4599,19 +4627,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "13.1",
-          "sentence": "The book is good."
+          "sentence": "The book is good.",
+          "source": "original sentence"
         },
         {
           "lesson": "13.2",
-          "sentence": "The moon is cool."
+          "sentence": "The moon is cool.",
+          "source": "original sentence"
         },
         {
           "lesson": "13.3",
-          "sentence": "A few ants chew."
-        },
-        {
-          "lesson": "13.4",
-          "sentence": "The suit is new."
+          "sentence": "A few ants chew the fruit.",
+          "source": "original sentence"
         }
       ]
     },
@@ -4945,11 +4972,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "14.1",
-          "sentence": "The jaw is strong."
+          "sentence": "The jaw is strong.",
+          "source": "original sentence"
         },
         {
           "lesson": "14.2",
-          "sentence": "The thread is red."
+          "sentence": "The bread is on my head.",
+          "source": "original sentence"
         }
       ]
     },
@@ -5316,15 +5345,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "15.1",
-          "sentence": "The oil is in the soil."
+          "sentence": "The oil is in the soil.",
+          "source": "original sentence"
         },
         {
           "lesson": "15.2",
-          "sentence": "The cloud is loud."
+          "sentence": "The cloud is loud.",
+          "source": "original sentence"
         },
         {
           "lesson": "15.3",
-          "sentence": "The brown cow is down."
+          "sentence": "The brown cow is down.",
+          "source": "original sentence"
         }
       ]
     },
@@ -5633,15 +5665,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "16.1",
-          "sentence": "The weight is eight."
+          "sentence": "The weight is eight.",
+          "source": "original sentence"
         },
         {
           "lesson": "16.2",
-          "sentence": "A few ants are new."
+          "sentence": "A few ants are new.",
+          "source": "original sentence"
         },
         {
           "lesson": "16.3",
-          "sentence": "The rough path is tough."
+          "sentence": "The rough path is tough.",
+          "source": "original sentence"
         }
       ]
     },
@@ -5649,7 +5684,8 @@ window.ASR_SPELLING = {
       "n": 17,
       "name": "Soft c and g",
       "lessons": [
-        "17.1"
+        "17.1",
+        "17.2"
       ],
       "words": [
         {
@@ -6012,7 +6048,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "17.1",
-          "sentence": "The ice is on the page."
+          "sentence": "The ice is on my face.",
+          "source": "original sentence"
+        },
+        {
+          "lesson": "17.2",
+          "sentence": "The giant has a gem.",
+          "source": "original sentence"
         }
       ]
     },
@@ -6289,11 +6331,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "18.1",
-          "sentence": "I know the wrong wrist."
+          "sentence": "I know the wrong wrist.",
+          "source": "original sentence"
         },
         {
           "lesson": "18.2",
-          "sentence": "The limb can climb high."
+          "sentence": "The limb can climb high.",
+          "source": "original sentence"
         }
       ]
     },
@@ -6302,11 +6346,7 @@ window.ASR_SPELLING = {
       "name": "Suffixes",
       "lessons": [
         "19.1",
-        "19.2",
-        "19.3",
-        "19.4",
-        "19.5",
-        "19.6"
+        "19.2"
       ],
       "words": [
         {
@@ -6589,27 +6629,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "19.1",
-          "sentence": "The worker is a builder."
+          "sentence": "The largest wall is longer.",
+          "source": "original sentence"
         },
         {
           "lesson": "19.2",
-          "sentence": "The largest wall is long."
-        },
-        {
-          "lesson": "19.3",
-          "sentence": "The ants move slowly."
-        },
-        {
-          "lesson": "19.4",
-          "sentence": "The careful ant is helpful."
-        },
-        {
-          "lesson": "19.5",
-          "sentence": "The safest path is deeper."
-        },
-        {
-          "lesson": "19.6",
-          "sentence": "The longest bone is deep."
+          "sentence": "The careful ant is helpful.",
+          "source": "original sentence"
         }
       ]
     },
@@ -6619,8 +6645,7 @@ window.ASR_SPELLING = {
       "lessons": [
         "20.1",
         "20.2",
-        "20.3",
-        "20.4"
+        "20.3"
       ],
       "words": [
         {
@@ -7032,19 +7057,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "20.1",
-          "sentence": "The ants are digging."
+          "sentence": "The ants are digging.",
+          "source": "original sentence"
         },
         {
           "lesson": "20.2",
-          "sentence": "The ant is making a nest."
+          "sentence": "The ant is making a nest.",
+          "source": "original sentence"
         },
         {
           "lesson": "20.3",
-          "sentence": "The babies are carried."
-        },
-        {
-          "lesson": "20.4",
-          "sentence": "The ants are planning."
+          "sentence": "The babies are carried.",
+          "source": "original sentence"
         }
       ]
     },
@@ -7053,10 +7077,7 @@ window.ASR_SPELLING = {
       "name": "Prefixes",
       "lessons": [
         "21.1",
-        "21.2",
-        "21.3",
-        "21.4",
-        "21.5"
+        "21.2"
       ],
       "words": [
         {
@@ -7330,23 +7351,13 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "21.1",
-          "sentence": "The ants unpack the leaf."
+          "sentence": "The ants unpack the leaf.",
+          "source": "original sentence"
         },
         {
           "lesson": "21.2",
-          "sentence": "The signal can disappear."
-        },
-        {
-          "lesson": "21.3",
-          "sentence": "The ants return and rebuild."
-        },
-        {
-          "lesson": "21.4",
-          "sentence": "The ants can predict the path."
-        },
-        {
-          "lesson": "21.5",
-          "sentence": "The unseen sense helps the hunt."
+          "sentence": "The ants return and rebuild.",
+          "source": "original sentence"
         }
       ]
     },
@@ -7356,10 +7367,7 @@ window.ASR_SPELLING = {
       "lessons": [
         "22.1",
         "22.2",
-        "22.3",
-        "22.4",
-        "22.5",
-        "22.6"
+        "22.3"
       ],
       "words": [
         {
@@ -7678,27 +7686,18 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "22.1",
-          "sentence": "The action needs caution."
+          "sentence": "The action needs caution.",
+          "source": "original sentence"
         },
         {
           "lesson": "22.2",
-          "sentence": "The migration has a direction."
+          "sentence": "The structure is a picture.",
+          "source": "original sentence"
         },
         {
           "lesson": "22.3",
-          "sentence": "The structure is a picture."
-        },
-        {
-          "lesson": "22.4",
-          "sentence": "The movement is slow."
-        },
-        {
-          "lesson": "22.5",
-          "sentence": "The movement pushes food."
-        },
-        {
-          "lesson": "22.6",
-          "sentence": "The protection is the structure."
+          "sentence": "The movement is slow.",
+          "source": "original sentence"
         }
       ]
     }
