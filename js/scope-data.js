@@ -537,7 +537,7 @@ window.ASR_SCOPE = {
             "ay"
           ],
           "blurb": "UFLI vowel teams ai and ay: they say the name of the letter a.",
-          "title": "The Trail an Ant Leaves for the Next Ant",
+          "title": "The Ant Whose Jaws Snap Faster Than a Blink",
           "topicId": "ants",
           "lessonKey": null,
           "status": "upcoming",
@@ -589,7 +589,7 @@ window.ASR_SCOPE = {
             "ow"
           ],
           "blurb": "UFLI long o spelled ow, as in snow.",
-          "title": "The Gears That Tracked the Moon",
+          "title": "The Cup That Glows Green, Then Red",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming",
@@ -604,7 +604,7 @@ window.ASR_SCOPE = {
             "ie"
           ],
           "blurb": "UFLI long i spelled ie and igh: they say the name of the letter i.",
-          "title": "The Ant That Becomes a Launchpad for Spores",
+          "title": "The Fungus That Squeezes Worms in a Living Ring",
           "topicId": "weird-life",
           "lessonKey": null,
           "status": "upcoming",
@@ -625,7 +625,7 @@ window.ASR_SCOPE = {
             "oo"
           ],
           "blurb": "UFLI oo and u as in book: the short oo sound.",
-          "title": "The Spot Where Your Eye Sees Nothing",
+          "title": "The Sound Your Eyes Change",
           "topicId": "strange-brains",
           "lessonKey": null,
           "status": "upcoming",
@@ -639,7 +639,7 @@ window.ASR_SCOPE = {
             "oo"
           ],
           "blurb": "UFLI oo as in moon: the long oo sound.",
-          "title": "The Frog Whose Eyes Turn White in Winter",
+          "title": "The Frog That Sleeps in a Water-Filled Skin",
           "topicId": "extreme-survivors",
           "lessonKey": null,
           "status": "upcoming",
@@ -678,7 +678,7 @@ window.ASR_SCOPE = {
             "au"
           ],
           "blurb": "UFLI aw, au, and augh: the sound in saw.",
-          "title": "The Lime Chunks That Heal Roman Concrete",
+          "title": "The Sword Steel With a Watered Pattern",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming",
@@ -714,7 +714,7 @@ window.ASR_SCOPE = {
             "oy"
           ],
           "blurb": "UFLI oi and oy: the sound in coin and boy.",
-          "title": "When One Sense Sets Off Another",
+          "title": "The Mind's Eye That Stays Dark",
           "topicId": "strange-brains",
           "lessonKey": null,
           "status": "upcoming",
@@ -728,7 +728,7 @@ window.ASR_SCOPE = {
             "ou"
           ],
           "blurb": "UFLI ou as in out and cloud. (Not the ow team yet.)",
-          "title": "The Water Bear That Survived Open Space",
+          "title": "The Dried Egg That Waits for Water",
           "topicId": "extreme-survivors",
           "lessonKey": null,
           "status": "upcoming",
@@ -764,7 +764,7 @@ window.ASR_SCOPE = {
             "ei"
           ],
           "blurb": "UFLI ei and eigh: the long A sound in vein and eight.",
-          "title": "Eight Times Its Own Weight",
+          "title": "The Ant That Bursts to Defend the Nest",
           "topicId": "ants",
           "lessonKey": null,
           "status": "upcoming",
@@ -778,7 +778,7 @@ window.ASR_SCOPE = {
             "ew"
           ],
           "blurb": "UFLI ew: a tricky team that can say the sound in new and the sound in few.",
-          "title": "The Gearwork Older Than Any Clock",
+          "title": "The Secret Fire That Burned on Water",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming",
@@ -792,7 +792,7 @@ window.ASR_SCOPE = {
             "ough"
           ],
           "blurb": "UFLI ough: a very tricky team that can say many sounds you already know.",
-          "title": "The Fungus That Grows Out of an Ant's Head",
+          "title": "The Plant That Counts to Two",
           "topicId": "weird-life",
           "lessonKey": null,
           "status": "upcoming",
@@ -815,7 +815,7 @@ window.ASR_SCOPE = {
             "cy"
           ],
           "blurb": "When c is followed by e, i, or y, it is soft. It says /s/, as in ice and cents.",
-          "title": "The Illusion That Makes a Fake Hand Feel Real",
+          "title": "The Gorilla Half the Viewers Missed",
           "topicId": "strange-brains",
           "lessonKey": null,
           "status": "upcoming",
@@ -868,7 +868,7 @@ window.ASR_SCOPE = {
             "gh"
           ],
           "blurb": "Some letters stay quiet at the end of a word, or in a team. mb says /m/, as in lamb. gn says /n/, as in sign. gh can say /g/, as in ghost.",
-          "title": "The Bones That Feed the Deep for Decades",
+          "title": "The Giant That Can Go Years Without Food",
           "topicId": "deep-sea",
           "lessonKey": null,
           "status": "upcoming",
@@ -905,7 +905,7 @@ window.ASR_SCOPE = {
             "ly"
           ],
           "blurb": "-ly tells how something is done, as in slowly and softly. -ful means full of, as in helpful and careful.",
-          "title": "The Slime Mold That Maps the Shortest Route",
+          "title": "The Slime Mold That Drew a Rail Map, Part 2",
           "topicId": "weird-life",
           "lessonKey": null,
           "status": "upcoming",
@@ -956,7 +956,7 @@ window.ASR_SCOPE = {
             "er"
           ],
           "blurb": "When a word ends in a silent e, drop the e before an ending that starts with a vowel: hope, hoping. Cute, cutest.",
-          "title": "The Harbor Walls That Grew Stronger in Seawater",
+          "title": "The Stone Circles Older Than Stonehenge",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming",
@@ -974,7 +974,7 @@ window.ASR_SCOPE = {
             "ily"
           ],
           "blurb": "When a word ends in a consonant and y, change the y to i before -es, -ed, -er, -est, or -ly: happy, happiest. Cry, cried. Keep the y before -ing: crying.",
-          "title": "The Fungus Network: Separating Proof From Story",
+          "title": "The Eel That Leaps to Shock",
           "topicId": "weird-life",
           "lessonKey": null,
           "status": "upcoming",
@@ -996,7 +996,7 @@ window.ASR_SCOPE = {
             "un"
           ],
           "blurb": "The prefixes un- and dis- mean not, or the opposite: lock, unlock. Agree, disagree. Cover the prefix and a real word is left.",
-          "title": "The Animal That Can Dry Out and Wait",
+          "title": "The Plant That Curls Up and Waits",
           "topicId": "extreme-survivors",
           "lessonKey": null,
           "status": "upcoming",
@@ -1011,7 +1011,7 @@ window.ASR_SCOPE = {
             "re"
           ],
           "blurb": "The prefix re- means again: build, rebuild. The prefix pre- means before: heat, preheat. Cover the prefix and a real word is left.",
-          "title": "The Anglerfish Pair That Becomes One Body",
+          "title": "The Octopus With Ears That Cannot See Images",
           "topicId": "deep-sea",
           "lessonKey": null,
           "status": "upcoming",
@@ -1032,7 +1032,7 @@ window.ASR_SCOPE = {
             "tion"
           ],
           "blurb": "The ending -tion says /shun/. Read the first part, then /shun/: act, action. Mo, motion. Sta, station.",
-          "title": "The Sensation of a Limb That Is Gone",
+          "title": "The Side of the World a Stroke Can Hide",
           "topicId": "strange-brains",
           "lessonKey": null,
           "status": "upcoming",
@@ -1063,7 +1063,7 @@ window.ASR_SCOPE = {
             "ture"
           ],
           "blurb": "The ending -ment goes on a base word: pay, payment. Move, movement. Cover -ment and a real word is left.",
-          "title": "The Creature That Is Neither Squid nor Hunter",
+          "title": "The Lake That Sits on the Seafloor",
           "topicId": "deep-sea",
           "lessonKey": null,
           "status": "upcoming",

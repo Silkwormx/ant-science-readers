@@ -65,7 +65,8 @@
        "source": "https://elifesciences.org/articles/48945"
       }
      ],
-     "status": "built (draft)"
+     "status": "built (draft)",
+     "headline": "ant traffic"
     },
     {
      "id": "1.2",
@@ -91,7 +92,8 @@
        "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "tardigrades in space"
     },
     {
      "id": "1.3",
@@ -117,7 +119,8 @@
        "source": "https://www.mbari.org/news/whale-falls-islands-of-abundance-and-diversity-in-the-deep-sea/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "whale fall"
     },
     {
      "id": "1.4",
@@ -143,7 +146,8 @@
        "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Roman concrete"
     }
    ]
   },
@@ -177,7 +181,8 @@
        "source": "https://www.nature.com/articles/35035159"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "slime mold"
     },
     {
      "id": "2.2",
@@ -203,7 +208,8 @@
        "source": "https://www.stri.si.edu/story/blind-spots"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "leafcutter load"
     },
     {
      "id": "2.3",
@@ -228,7 +234,8 @@
        "source": "https://www.scientificamerican.com/article/its-all-done-with-mirrors/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "phantom limb"
     },
     {
      "id": "2.4",
@@ -257,7 +264,8 @@
        "source": "https://www.earth.com/animals/how-wood-frogs-survive-winter-freezes/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "wood frog"
     }
    ]
   },
@@ -291,7 +299,8 @@
        "source": "https://www.wired.com/story/the-anglerfish-deleted-its-immune-system-to-fuse-with-its-mate/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "anglerfish fusion"
     },
     {
      "id": "3.2",
@@ -320,7 +329,8 @@
        "source": "https://www.britannica.com/topic/Antikythera-mechanism"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Antikythera mechanism"
     }
    ]
   },
@@ -354,7 +364,8 @@
        "source": "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "zombie-ant fungus"
     },
     {
      "id": "4.2",
@@ -380,7 +391,8 @@
        "source": "https://www.britannica.com/animal/ant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "ant alarm pheromone"
     },
     {
      "id": "4.3",
@@ -405,7 +417,8 @@
        "source": "https://my.clevelandclinic.org/health/symptoms/24995-synesthesia"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "synesthesia"
     }
    ]
   },
@@ -439,7 +452,8 @@
        "source": "https://www.livescience.com/58765-naked-mole-rats-survive-without-oxygen.html"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "naked mole-rat oxygen"
     },
     {
      "id": "5.2",
@@ -464,7 +478,8 @@
        "source": "https://www.noaa.gov/hydrothermal-vents-fact-sheet"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "hydrothermal vents"
     }
    ]
   },
@@ -498,7 +513,8 @@
        "source": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Tunguska"
     },
     {
      "id": "6.2",
@@ -523,7 +539,8 @@
        "source": "https://www.nationalgeographic.com/science/article/how-this-beetle-creates-500-explosions-per-second-in-its-bum"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "bombardier beetle"
     },
     {
      "id": "6.3",
@@ -548,7 +565,8 @@
        "source": "https://www.britannica.com/animal/leafcutter-ant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "leafcutter farming"
     }
    ]
   },
@@ -582,7 +600,8 @@
        "source": "https://www.britannica.com/science/blind-spot"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "blind spot"
     },
     {
      "id": "7.2",
@@ -607,7 +626,8 @@
        "source": "https://www.the-scientist.com/lungfish-cocoons-are-alive-sort-of-69437"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "lungfish cocoon"
     },
     {
      "id": "7.3",
@@ -632,7 +652,8 @@
        "source": "https://www.science.org/doi/10.1126/science.aaf1703"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Greenland shark lifespan"
     }
    ]
   },
@@ -666,7 +687,8 @@
        "source": "https://volcanoes.sdsu.edu/Nyos.html"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Lake Nyos"
     },
     {
      "id": "8.2",
@@ -691,7 +713,8 @@
        "source": "https://www.scientificamerican.com/article/do-trees-support-each-other-through-a-network-of-fungi/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "mycorrhizal networks"
     },
     {
      "id": "8.3",
@@ -717,7 +740,8 @@
        "source": "https://www.britannica.com/animal/ant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "ant trail pheromone"
     }
    ]
   },
@@ -751,7 +775,8 @@
        "source": "https://www.scientificamerican.com/article/the-phantom-hand-2008-05/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "rubber hand illusion"
     },
     {
      "id": "9.2",
@@ -776,7 +801,8 @@
        "source": "https://www.nature.com/articles/nrmicro1264"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Deinococcus"
     },
     {
      "id": "9.3",
@@ -801,7 +827,8 @@
        "source": "https://www.montereybayaquarium.org/animals/animals-a-to-z/barreleye"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "barreleye"
     },
     {
      "id": "9.4",
@@ -826,7 +853,8 @@
        "source": "https://physicsworld.com/a/the-restless-rocks-of-racetrack-playa/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "sailing stones"
     }
    ]
   },
@@ -860,7 +888,8 @@
        "source": "https://www.nature.com/articles/s41598-017-14312-0"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "pistol shrimp"
     },
     {
      "id": "10.2",
@@ -885,7 +914,8 @@
        "source": "https://www.newsweek.com/neuroscience-optical-illusions-brain-science-735274"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "visual feedback and illusions"
     }
    ]
   },
@@ -900,8 +930,8 @@
      "id": "11.1",
      "patterns": "ai, ay",
      "topic": "Ants",
-     "title": "The Trail an Ant Leaves for the Next Ant",
-     "hook": "How does one ant show hundreds of others the way to food?",
+     "title": "The Ant Whose Jaws Snap Faster Than a Blink",
+     "hook": "How can an ant snap its jaws shut in half a millisecond?",
      "words": [
       "trail",
       "rain",
@@ -916,11 +946,12 @@
      ],
      "facts": [
       {
-       "text": "Trail pheromones are more persistent than alarm pheromones and guide ants to food sources.",
-       "source": "https://www.britannica.com/animal/ant"
+       "text": "Two species of Myrmoteras trap-jaw ant can snap their jaws shut in half a millisecond, about 700 times faster than the blink of an eye, using joints and muscles that spring-load the mandibles.",
+       "source": "https://www.nationalgeographic.com/animals/article/ants-trap-jaws-speed-insects-malaysia"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "trap-jaw ants"
     },
     {
      "id": "11.2",
@@ -945,7 +976,8 @@
        "source": "https://www.amnh.org/explore/news-blogs/immortal-jellyfish"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "immortal jellyfish"
     }
    ]
   },
@@ -979,14 +1011,15 @@
        "source": "https://www.mbari.org/animal/vampire-squid/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "vampire squid"
     },
     {
      "id": "12.2",
      "patterns": "ow (long o)",
      "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Gears That Tracked the Moon",
-     "hook": "How did bronze gears track the Moon's phases 2,000 years ago?",
+     "title": "The Cup That Glows Green, Then Red",
+     "hook": "How can one Roman glass cup look green from the outside and red when light shines through it?",
      "words": [
       "slow",
       "grow",
@@ -1000,22 +1033,19 @@
      ],
      "facts": [
       {
-       "text": "Radiographic images revealed 30 gear wheels in the Antikythera fragments, a complexity not seen again until medieval cathedral clocks.",
-       "source": "https://www.britannica.com/topic/Antikythera-mechanism"
-      },
-      {
-       "text": "The Antikythera Mechanism is a Greek geared device, built around the end of the second century BC, that calculated and displayed celestial information such as the phases of the Moon and a luni-solar calendar, and predicted eclipses.",
-       "source": "https://www.nature.com/articles/nature05357"
+       "text": "The Lycurgus Cup, a glass goblet from the last century of the Roman Empire, appears green when light falls upon it but glows red when a light is shone directly through it.",
+       "source": "https://www.bbc.co.uk/news/articles/c6wy43dvdg1ro"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Lycurgus cup"
     },
     {
      "id": "12.3",
      "patterns": "ie, igh",
      "topic": "Weird Life",
-     "title": "The Ant That Becomes a Launchpad for Spores",
-     "hook": "Why does an infected ant bite a leaf vein and stay there after it dies?",
+     "title": "The Fungus That Squeezes Worms in a Living Ring",
+     "hook": "How can a fungus catch a worm with a ring that tightens?",
      "words": [
       "night",
       "light",
@@ -1029,11 +1059,12 @@
      ],
      "facts": [
       {
-       "text": "The fungus Ophiocordyceps unilateralis forces an infected ant to leave its nest and bite down on a leaf or branch; the fungus then kills the ant, grows out of its body, and releases spores that infect more ants.",
-       "source": "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants"
+       "text": "Some carnivorous fungi trap nematodes with a constricting ring formed by three cells; when a nematode enters, the cells rapidly triple their volume, close the ring, and hold the nematode while hyphae consume it.",
+       "source": "https://link.springer.com/article/10.1007/s13238-012-2031-8"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "carnivorous fungi"
     }
    ]
   },
@@ -1048,8 +1079,8 @@
      "id": "13.1",
      "patterns": "oo and u as in book",
      "topic": "Strange Brains",
-     "title": "The Spot Where Your Eye Sees Nothing",
-     "hook": "What happens to light that lands where the optic nerve leaves the eye?",
+     "title": "The Sound Your Eyes Change",
+     "hook": "Why can watching someone's lips make you hear a different sound?",
      "words": [
       "look",
       "good",
@@ -1063,18 +1094,19 @@
      ],
      "facts": [
       {
-       "text": "The blind spot corresponds to the optic disk, where the optic nerve leaves the retina; there are no rods or cones there, so no image is detected in that area.",
-       "source": "https://www.britannica.com/science/blind-spot"
+       "text": "The McGurk effect is an audiovisual speech illusion: when a video of a person saying 'gah' was dubbed with the sound 'bah', viewers perceived 'dah', a third sound blending the visual and auditory cues.",
+       "source": "https://www.britannica.com/science/McGurk-effect"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "McGurk effect"
     },
     {
      "id": "13.2",
      "patterns": "oo as in moon",
      "topic": "Extreme Survivors",
-     "title": "The Frog Whose Eyes Turn White in Winter",
-     "hook": "What keeps a frozen frog's cells alive while ice fills its body?",
+     "title": "The Frog That Sleeps in a Water-Filled Skin",
+     "hook": "How can a frog wait out a drought inside a cocoon made from its own skin?",
      "words": [
       "cool",
       "pool",
@@ -1088,15 +1120,12 @@
      ],
      "facts": [
       {
-       "text": "The wood frog's liver makes large amounts of glucose, and as glucose enters the cells it keeps ice crystals from forming inside them.",
-       "source": "https://www.earth.com/animals/how-wood-frogs-survive-winter-freezes/"
-      },
-      {
-       "text": "As temperatures drop below freezing, the wood frog freezes solid, with about 70% of the water in its body turning to ice; it stops breathing, its heart stops beating, and its kidneys stop functioning, yet it survives.",
-       "source": "https://www.discoverwildlife.com/animal-facts/amphibians/wood-frog-facts"
+       "text": "After rainy spells, the Australian water-holding frog Cyclorana burrows deep in the soil and lies in a cocoonlike sac filled with water, formed from a special outer layer of its skin.",
+       "source": "https://www.britannica.com/animal/Cyclorana"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "water-holding frog"
     },
     {
      "id": "13.3",
@@ -1122,7 +1151,8 @@
        "source": "https://sdzwildlifeexplorers.org/animals/honeypot-ant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "honeypot ants"
     },
     {
      "id": "13.4",
@@ -1147,7 +1177,8 @@
        "source": "https://www.nationalgeographic.com/science/article/111202-yeti-crab-bacteria-farming-oceans-science-animals"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "yeti crab"
     }
    ]
   },
@@ -1162,8 +1193,8 @@
      "id": "14.1",
      "patterns": "aw, au, augh",
      "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Lime Chunks That Heal Roman Concrete",
-     "hook": "Why do small white chunks in Roman concrete help it heal its own cracks?",
+     "title": "The Sword Steel With a Watered Pattern",
+     "hook": "Why do old Damascus blades show a wavy, watered pattern?",
      "words": [
       "jaw",
       "dawn",
@@ -1177,11 +1208,12 @@
      ],
      "facts": [
       {
-       "text": "In Roman concrete, calcium-rich lime clasts give the material self-healing properties, and hot mixing with quicklime was key to its durability.",
-       "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+       "text": "Damascus steel is known for exceptional hardness and a watered, streaked appearance caused by varying carbon levels; it could contain as much as 1.8 percent carbon.",
+       "source": "https://www.britannica.com/technology/Damascus-steel"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Damascus steel"
     },
     {
      "id": "14.2",
@@ -1206,7 +1238,8 @@
        "source": "https://www.britannica.com/animal/weaver-ant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "weaver ants"
     }
    ]
   },
@@ -1221,8 +1254,8 @@
      "id": "15.1",
      "patterns": "oi, oy",
      "topic": "Strange Brains",
-     "title": "When One Sense Sets Off Another",
-     "hook": "Why would hearing a word make someone see a color?",
+     "title": "The Mind's Eye That Stays Dark",
+     "hook": "What is it like to imagine an apple and see nothing at all?",
      "words": [
       "oil",
       "join",
@@ -1236,18 +1269,19 @@
      ],
      "facts": [
       {
-       "text": "Synesthesia is when the brain routes sensory information through multiple unrelated senses, so a person experiences more than one sense at once, for example linking colors to numbers and letters.",
-       "source": "https://my.clevelandclinic.org/health/symptoms/24995-synesthesia"
+       "text": "People with aphantasia do not experience mental imagery; they can think about an object such as an apple without seeing it in the mind.",
+       "source": "https://www.quantamagazine.org/what-happens-in-a-mind-that-cant-see-mental-images-20240801/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "aphantasia"
     },
     {
      "id": "15.2",
      "patterns": "ou as in out",
      "topic": "Extreme Survivors",
-     "title": "The Water Bear That Survived Open Space",
-     "hook": "How did tiny animals survive 12 days exposed to open space?",
+     "title": "The Dried Egg That Waits for Water",
+     "hook": "How can a brine shrimp embryo survive being dried out?",
      "words": [
       "out",
       "loud",
@@ -1261,11 +1295,12 @@
      ],
      "facts": [
       {
-       "text": "In 2007 about 3,000 tardigrades spent 12 days in orbit on ESA's Foton-M3 mission; the space vacuum, with its extreme dehydration, and cosmic radiation were not a problem for them.",
-       "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
+       "text": "Brine shrimp survive periods of drying, extreme temperatures, and high salinity by producing dormant embryos, called cysts, which can later take up water and hatch.",
+       "source": "https://www.fao.org/4/W3732E/w3732e0n.htm"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "brine shrimp cysts"
     },
     {
      "id": "15.3",
@@ -1290,7 +1325,8 @@
        "source": "https://www.sciencefocus.com/nature/pompeii-worm"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Pompeii worm"
     }
    ]
   },
@@ -1305,8 +1341,8 @@
      "id": "16.1",
      "patterns": "ei, eigh",
      "topic": "Ants",
-     "title": "Eight Times Its Own Weight",
-     "hook": "How much weight can a leafcutter ant carry?",
+     "title": "The Ant That Bursts to Defend the Nest",
+     "hook": "Why would an ant tear open its own body?",
      "words": [
       "weight",
       "eight",
@@ -1321,18 +1357,19 @@
      ],
      "facts": [
       {
-       "text": "Some leafcutter ants can carry leaves that are eight times their body weight, but an oversized load makes them walk more slowly and delay the ants behind them.",
-       "source": "https://www.stri.si.edu/story/blind-spots"
+       "text": "Minor workers of the Bornean ant Colobopsis explodens can contract their muscles until the body wall bursts, releasing a toxic secretion and killing themselves to defend the nest.",
+       "source": "https://www.smithsonianmag.com/smart-news/exploding-ant-ruptures-its-own-body-defend-its-nest-180968857/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "exploding ants"
     },
     {
      "id": "16.2",
      "patterns": "ew as in few",
      "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Gearwork Older Than Any Clock",
-     "hook": "How could ancient Greeks build a geared machine with 30 gear wheels?",
+     "title": "The Secret Fire That Burned on Water",
+     "hook": "How did a secret weapon help defend Constantinople for centuries?",
      "words": [
       "few",
       "new",
@@ -1346,18 +1383,19 @@
      ],
      "facts": [
       {
-       "text": "Radiographic images revealed 30 gear wheels in the Antikythera fragments, a complexity not seen again until medieval cathedral clocks.",
-       "source": "https://www.britannica.com/topic/Antikythera-mechanism"
+       "text": "Greek fire was an incendiary weapon first used in Byzantine warfare in 678 CE, made of secret ingredients and sprayed under pressure or thrown in incendiary bombs; its exact formula was never revealed.",
+       "source": "https://www.worldhistory.org/Greek_Fire/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Greek fire"
     },
     {
      "id": "16.3",
      "patterns": "ough",
      "topic": "Weird Life",
-     "title": "The Fungus That Grows Out of an Ant's Head",
-     "hook": "What grows out of a dead ant's head days after it dies?",
+     "title": "The Plant That Counts to Two",
+     "hook": "How does a Venus flytrap know a touch is prey and not rain?",
      "words": [
       "cough",
       "tough",
@@ -1371,11 +1409,12 @@
      ],
      "facts": [
       {
-       "text": "The fungus Ophiocordyceps unilateralis forces an infected ant to leave its nest and bite down on a leaf or branch; the fungus then kills the ant, grows out of its body, and releases spores that infect more ants.",
-       "source": "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants"
+       "text": "If an insect taps a Venus flytrap's sensitive hairs only once, the trap stays open; if it taps again within about 30 seconds, the trap snaps shut. The plant's short-term memory uses calcium signals.",
+       "source": "https://www.sciencenews.org/article/how-venus-flytraps-store-short-term-memories-prey"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Venus flytrap counting"
     }
    ]
   },
@@ -1390,8 +1429,8 @@
      "id": "17.1",
      "patterns": "Soft c and soft g",
      "topic": "Strange Brains",
-     "title": "The Illusion That Makes a Fake Hand Feel Real",
-     "hook": "Why does stroking a rubber hand feel like your own skin is being touched?",
+     "title": "The Gorilla Half the Viewers Missed",
+     "hook": "How can half the people watching a video miss a gorilla walking through the scene?",
      "words": [
       "cell",
       "face",
@@ -1405,11 +1444,12 @@
      ],
      "facts": [
       {
-       "text": "In the rubber-hand illusion, a person can become convinced that they feel a rubber hand being touched as if it were their own.",
-       "source": "https://www.scientificamerican.com/article/the-phantom-hand-2008-05/"
+       "text": "In the Simons and Chabris study, viewers counted basketball passes while a person in a gorilla suit walked through the players, and 50 percent of people failed to notice the gorilla.",
+       "source": "https://www.scientificamerican.com/article/how-blind-are-we-2008-05/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "inattentional blindness"
     }
    ]
   },
@@ -1443,14 +1483,15 @@
        "source": "https://www.nps.gov/deva/learn/nature/devils-hole.htm"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Devils Hole pupfish"
     },
     {
      "id": "18.2",
      "patterns": "mb, gn, gh",
      "topic": "Deep Sea",
-     "title": "The Bones That Feed the Deep for Decades",
-     "hook": "How can one whale skeleton feed deep-sea life for decades?",
+     "title": "The Giant That Can Go Years Without Food",
+     "hook": "How can a deep-sea giant survive more than five years without eating?",
      "words": [
       "climb",
       "limb",
@@ -1464,15 +1505,12 @@
      ],
      "facts": [
       {
-       "text": "Sulfur-reducing bacteria feed on fats and oils deep within whale bones and release hydrogen sulfide, which supports a third-stage, sulphophilic whale-fall community whose food web is based almost entirely on chemical energy.",
-       "source": "https://www.mbari.org/news/whale-falls-islands-of-abundance-and-diversity-in-the-deep-sea/"
-      },
-      {
-       "text": "One whale fall can deliver as much organic material as several thousand years' worth of marine snow.",
-       "source": "https://www.mbari.org/news/whale-falls-islands-of-abundance-and-diversity-in-the-deep-sea/"
+       "text": "Supergiant deep-sea isopods are famous for surviving more than five years without food; they cope with scarce food using an enlarged stomach that stores food and an extremely low basal metabolic rate.",
+       "source": "https://www.eurekalert.org/news-releases/1130871"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "giant isopod"
     }
    ]
   },
@@ -1506,14 +1544,15 @@
        "source": "https://www.britannica.com/animal/ant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "ant workers"
     },
     {
      "id": "19.2",
      "patterns": "-est",
      "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Builders Whose Concrete Outlasted Empires",
-     "hook": "Why has Roman concrete lasted longer than much modern concrete?",
+     "title": "The Desert Drawings Made to Be Seen From Above",
+     "hook": "Who drew huge animals across a desert plain more than 2,000 years ago?",
      "words": [
       "largest",
       "biggest",
@@ -1527,18 +1566,19 @@
      ],
      "facts": [
       {
-       "text": "In Roman concrete, calcium-rich lime clasts give the material self-healing properties, and hot mixing with quicklime was key to its durability.",
-       "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+       "text": "The Nazca Lines are geoglyphs on the Pampa Colorada in southern Peru, extending over nearly 190 square miles; most were made more than 2,000 years ago by the Nazca culture and often show plants and animals.",
+       "source": "https://www.britannica.com/topic/Nazca-Lines"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Nazca Lines"
     },
     {
      "id": "19.3",
      "patterns": "-ly",
      "topic": "Weird Life",
-     "title": "The Slime Mold That Maps the Shortest Route",
-     "hook": "How does a slime mold pick the shortest route through a maze?",
+     "title": "The Slime Mold That Drew a Rail Map, Part 2",
+     "hook": "Can a slime mold lay out a network that looks like a real rail system?",
      "words": [
       "slowly",
       "quickly",
@@ -1552,18 +1592,20 @@
      ],
      "facts": [
       {
-       "text": "The plasmodium of the slime mold Physarum polycephalum can find the shortest path through a maze.",
-       "source": "https://www.nature.com/articles/35035159"
+       "text": "When oat flakes were placed like 36 cities around Tokyo, the slime mold Physarum polycephalum grew a network connecting the food that looked much like the real rail system, balancing cost and efficiency.",
+       "source": "https://www.scientificamerican.com/blog/observations/slime-mold-validates-efficiency-of-tokyo-rail-network/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "slime mold",
+     "part2": true
     },
     {
      "id": "19.4",
      "patterns": "-ful",
      "topic": "Strange Brains",
-     "title": "The Limb That Feels Pain but Is Not There",
-     "hook": "Why can pain be felt in a limb that has been amputated?",
+     "title": "The Stranger Who Was Swapped Behind a Door",
+     "hook": "How can someone fail to notice that the person they are talking to has changed?",
      "words": [
       "powerful",
       "careful",
@@ -1577,18 +1619,19 @@
      ],
      "facts": [
       {
-       "text": "When an arm is amputated, a patient can continue to feel its presence vividly, a syndrome called phantom limb, and many patients feel they can move the phantom.",
-       "source": "https://www.scientificamerican.com/article/its-all-done-with-mirrors/"
+       "text": "In the door study by Simons and Levin, a stranger asking for directions was replaced by a different person while a door passed between them, and 50 percent of participants failed to notice the substitution.",
+       "source": "https://www.newscientist.com/article/mg16822653-600-blind-to-change/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "change blindness"
     },
     {
      "id": "19.5",
      "patterns": "Mixed suffixes review",
      "topic": "Extreme Survivors",
-     "title": "The Survivors That Came Back From Orbit",
-     "hook": "What happened to the tardigrades that spent 12 days in orbit?",
+     "title": "The Lichen That Lived Outside the Space Station",
+     "hook": "Can a lichen survive months in open space?",
      "words": [
       "safest",
       "deeper",
@@ -1602,18 +1645,19 @@
      ],
      "facts": [
       {
-       "text": "In 2007 about 3,000 tardigrades spent 12 days in orbit on ESA's Foton-M3 mission; the space vacuum, with its extreme dehydration, and cosmic radiation were not a problem for them.",
-       "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
+       "text": "ESA reports that both lichens and tardigrades have spent months attached outside the International Space Station and returned to Earth alive.",
+       "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Exobiology"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "lichens in space"
     },
     {
      "id": "19.6",
      "patterns": "Mixed suffixes review",
      "topic": "Deep Sea",
-     "title": "The Whale Bones That Feed the Deep",
-     "hook": "What lives on a whale skeleton years after the whale dies?",
+     "title": "The Colony That Looks Like One Animal",
+     "hook": "How can many separate animals live as one body?",
      "words": [
       "longest",
       "larger",
@@ -1627,11 +1671,12 @@
      ],
      "facts": [
       {
-       "text": "Sulfur-reducing bacteria feed on fats and oils deep within whale bones and release hydrogen sulfide, which supports a third-stage, sulphophilic whale-fall community whose food web is based almost entirely on chemical energy.",
-       "source": "https://www.mbari.org/news/whale-falls-islands-of-abundance-and-diversity-in-the-deep-sea/"
+       "text": "A siphonophore looks like a single organism but is a colony of individual hydrozoans, each specialized for a different function such as swimming, feeding, or reproduction.",
+       "source": "https://oceanexplorer.noaa.gov/multimedia/siphonophore-6/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "siphonophore"
     }
    ]
   },
@@ -1665,14 +1710,15 @@
        "source": "https://antark.net/species/cephalotes-texanus"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "turtle ant door heads"
     },
     {
      "id": "20.2",
      "patterns": "Drop the e",
      "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Harbor Walls That Grew Stronger in Seawater",
-     "hook": "Why did Roman harbor concrete last for centuries in seawater?",
+     "title": "The Stone Circles Older Than Stonehenge",
+     "hook": "Who raised carved stone pillars thousands of years before Stonehenge?",
      "words": [
       "making",
       "using",
@@ -1686,18 +1732,19 @@
      ],
      "facts": [
       {
-       "text": "In Roman concrete, calcium-rich lime clasts give the material self-healing properties, and hot mixing with quicklime was key to its durability.",
-       "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+       "text": "Gobekli Tepe in southeastern Turkey has T-shaped limestone megaliths, some over 16 feet high and weighing up to 50 tons, arranged in circles and dated to the 9th-10th millennium BCE, about 6,000 years before Stonehenge.",
+       "source": "https://www.britannica.com/topic/Gobekli-Tepe"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Gobekli Tepe"
     },
     {
      "id": "20.3",
      "patterns": "Change y to i",
      "topic": "Weird Life",
-     "title": "The Fungus Network: Separating Proof From Story",
-     "hook": "Which claims about underground fungal networks are proven, and which are not?",
+     "title": "The Eel That Leaps to Shock",
+     "hook": "Why would an electric eel jump out of the water to shock a threat?",
      "words": [
       "babies",
       "carried",
@@ -1711,18 +1758,19 @@
      ],
      "facts": [
       {
-       "text": "Relationships between trees and mycorrhizal fungi exist, but a 2023 analysis argued that the evidence that these networks let trees cooperate and share resources is not as strong as the popular 'wood-wide web' story suggests.",
-       "source": "https://www.scientificamerican.com/article/do-trees-support-each-other-through-a-network-of-fungi/"
+       "text": "Electric eels can leap out of the water to shock a threat; when submerged, some of the eel's electric current is lost to the water, so leaving the water delivers a stronger shock.",
+       "source": "https://www.scientificamerican.com/podcast/episode/electric-eels-increase-shock-by-leaving-water/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "electric eel leap"
     },
     {
      "id": "20.4",
      "patterns": "Mixed spelling rules review",
      "topic": "Strange Brains",
-     "title": "Seeing What Is Not There",
-     "hook": "Why does your brain fill in gaps and see things that are not there?",
+     "title": "The Circle That Looks Bigger Than Its Twin",
+     "hook": "Why can two circles of exactly the same size look different?",
      "words": [
       "planning",
       "shopping",
@@ -1736,15 +1784,12 @@
      ],
      "facts": [
       {
-       "text": "When people see, the brain also sends feedback signals back toward the visual system, and researchers used optical illusions and brain imaging to study this feedback.",
-       "source": "https://www.newsweek.com/neuroscience-optical-illusions-brain-science-735274"
-      },
-      {
-       "text": "The blind spot corresponds to the optic disk, where the optic nerve leaves the retina; there are no rods or cones there, so no image is detected in that area.",
-       "source": "https://www.britannica.com/science/blind-spot"
+       "text": "In the Ebbinghaus illusion, two circles of identical size are shown together; the one surrounded by large circles appears smaller than the one surrounded by small circles.",
+       "source": "https://en.wikipedia.org/wiki/Ebbinghaus_illusion"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Ebbinghaus illusion"
     }
    ]
   },
@@ -1759,8 +1804,8 @@
      "id": "21.1",
      "patterns": "un-",
      "topic": "Extreme Survivors",
-     "title": "The Animal That Can Dry Out and Wait",
-     "hook": "How can an animal lose almost all its water and still come back?",
+     "title": "The Plant That Curls Up and Waits",
+     "hook": "How can a desert plant dry into a ball, wait for years, and open again?",
      "words": [
       "unlock",
       "uncover",
@@ -1770,15 +1815,16 @@
       "undo"
      ],
      "tricky": [
-      "tardigrade"
+      "resurrection"
      ],
      "facts": [
       {
-       "text": "In 2007 about 3,000 tardigrades spent 12 days in orbit on ESA's Foton-M3 mission; the space vacuum, with its extreme dehydration, and cosmic radiation were not a problem for them.",
-       "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
+       "text": "During dry periods, the resurrection plant Selaginella lepidophylla curls its stems into a ball and enters dormancy; it can survive for years in this state and can revive even if its roots are detached.",
+       "source": "https://www.britannica.com/plant/resurrection-plant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "resurrection plant"
     },
     {
      "id": "21.2",
@@ -1803,14 +1849,15 @@
        "source": "https://www.livescience.com/40916-new-slavemaker-ant-species.html"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "slavemaker ants"
     },
     {
      "id": "21.3",
      "patterns": "re-",
      "topic": "Deep Sea",
-     "title": "The Anglerfish Pair That Becomes One Body",
-     "hook": "How can two deep-sea fish join into one body?",
+     "title": "The Octopus With Ears That Cannot See Images",
+     "hook": "Why does a deep-sea octopus have ear-like fins and eyes that cannot form images?",
      "words": [
       "return",
       "rebuild",
@@ -1824,18 +1871,19 @@
      ],
      "facts": [
       {
-       "text": "In some deep-sea anglerfish, males fuse their tissue with the female for life, and the two then share a single respiratory and digestive system; researchers found these anglerfish lost a key part of their immune system, which allows the bodies to join without tissue rejection.",
-       "source": "https://www.wired.com/story/the-anglerfish-deleted-its-immune-system-to-fuse-with-its-mate/"
+       "text": "The dumbo octopus Cirrothauma murrayi is often called the blind octopod because its eyes lack a lens and have a reduced retina, so they can detect light but cannot form images; finned deep-sea octopods swim mainly with their ear-like fins.",
+       "source": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20201106/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Dumbo octopus"
     },
     {
      "id": "21.4",
      "patterns": "pre-",
      "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Blast Before Anyone Knew What Hit",
-     "hook": "Why did it take 19 years for scientists to reach the Tunguska site?",
+     "title": "The Night the Telegraphs Ran Without Batteries",
+     "hook": "How could telegraph lines carry messages after operators disconnected their batteries?",
      "words": [
       "predict",
       "preheat",
@@ -1849,18 +1897,19 @@
      ],
      "facts": [
       {
-       "text": "On June 30, 1908, an asteroid exploded in the skies over Siberia; witnesses reported a fireball, a large explosion, forest fires, and trees blown over for miles, and the first scientific expedition reached the site only in 1927.",
-       "source": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+       "text": "During the great magnetic storm of September 1859, telegraph operators in Boston found their lines overflowing with current, unplugged their batteries, and kept working using the current in the lines; brilliant auroras were seen as far south as Havana.",
+       "source": "https://www.wired.com/2011/09/0902magnetic-storm-disrupts-telegraphy-carrington-event/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Carrington event"
     },
     {
      "id": "21.5",
      "patterns": "Mixed prefixes review",
      "topic": "Weird Life",
-     "title": "The Beetle With a Built-In Spray Chamber",
-     "hook": "How does a beetle mix and fire a boiling spray from two chambers?",
+     "title": "The Wasp That Steers a Cockroach",
+     "hook": "How can a wasp turn a cockroach into a willing meal for its young?",
      "words": [
       "unseen",
       "discover",
@@ -1874,11 +1923,12 @@
      ],
      "facts": [
       {
-       "text": "Bombardier beetles spray a burning liquid that can reach about 100 degrees C, fired in 368 to 735 pulses every second.",
-       "source": "https://www.nationalgeographic.com/science/article/how-this-beetle-creates-500-explosions-per-second-in-its-bum"
+       "text": "The jewel wasp stings a cockroach and injects mind-altering venom into two areas of the ganglia, the insect equivalent of a brain, taking away the cockroach's fear or will to escape.",
+       "source": "https://www.scientificamerican.com/article/how-a-wasp-turns-cockroaches-into-zombies/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "jewel wasp"
     }
    ]
   },
@@ -1893,8 +1943,8 @@
      "id": "22.1",
      "patterns": "-tion",
      "topic": "Strange Brains",
-     "title": "The Sensation of a Limb That Is Gone",
-     "hook": "How can a missing limb still itch, ache, or move?",
+     "title": "The Side of the World a Stroke Can Hide",
+     "hook": "Why might a person ignore everything on one side after a stroke?",
      "words": [
       "sensation",
       "perception",
@@ -1908,11 +1958,12 @@
      ],
      "facts": [
       {
-       "text": "When an arm is amputated, a patient can continue to feel its presence vividly, a syndrome called phantom limb, and many patients feel they can move the phantom.",
-       "source": "https://www.scientificamerican.com/article/its-all-done-with-mirrors/"
+       "text": "Unilateral left neglect is reduced attention to and awareness of stimuli on the left side of a person's visual field, body, or environment, and it can follow right-hemisphere brain injury.",
+       "source": "https://www.asha.org/practice-portal/clinical-topics/right-hemisphere-damage/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "hemispatial neglect"
     },
     {
      "id": "22.2",
@@ -1937,7 +1988,8 @@
        "source": "https://www.bbcearth.com/news/ant-overboard-the-extraordinary-flooded-fire-ant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "fire ant raft"
     },
     {
      "id": "22.3",
@@ -1966,14 +2018,15 @@
        "source": "https://www.britannica.com/animal/ant"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "leafcutter nest"
     },
     {
      "id": "22.4",
      "patterns": "-ment",
      "topic": "Deep Sea",
-     "title": "The Creature That Is Neither Squid nor Hunter",
-     "hook": "Why is the vampire squid not really a squid, and what does it eat?",
+     "title": "The Lake That Sits on the Seafloor",
+     "hook": "How can a lake exist under the ocean?",
      "words": [
       "movement",
       "pavement",
@@ -1987,18 +2040,19 @@
      ],
      "facts": [
       {
-       "text": "The vampire squid is neither a vampire nor a squid; it feeds on marine snow, and two long, thin, sticky filaments collect bits of it.",
-       "source": "https://www.mbari.org/animal/vampire-squid/"
+       "text": "A brine pool is essentially an underwater lake; brine is denser than surrounding seawater because it contains more salt, so it flows along the seafloor and collects in pools.",
+       "source": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200720/"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "brine pool"
     },
     {
      "id": "22.5",
      "patterns": "-ment",
      "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Lake's Deadly Eruption of Gas",
-     "hook": "How can a lake erupt without any lava?",
+     "title": "The Jar Some Call a Battery",
+     "hook": "Was the so-called Baghdad battery really a battery?",
      "words": [
       "movement",
       "treatment",
@@ -2012,18 +2066,19 @@
      ],
      "facts": [
       {
-       "text": "On August 21, 1986, a cloud of carbon dioxide and water droplets rose from Lake Nyos in Cameroon and swept down nearby valleys, killing over 1,700 people.",
-       "source": "https://volcanoes.sdsu.edu/Nyos.html"
+       "text": "The Baghdad battery claim is disputed: the jar was sealed with asphalt, which would make refilling impractical, it lacks accessible terminals, and no wires have been found; similar copper cylinders held scroll fragments, suggesting a storage use.",
+       "source": "https://skeptoid.com/episodes/4640"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Baghdad battery claims"
     },
     {
      "id": "22.6",
      "patterns": "Mixed big endings review",
      "topic": "Weird Life",
-     "title": "The Fungus That Spreads From a Dead Ant",
-     "hook": "How does a fungus use a dead ant to spread to more ants?",
+     "title": "The Flower With No Leaves, Roots, or Stem",
+     "hook": "How can the world's largest flower live hidden inside another plant?",
      "words": [
       "protection",
       "motion",
@@ -2037,11 +2092,12 @@
      ],
      "facts": [
       {
-       "text": "The fungus Ophiocordyceps unilateralis forces an infected ant to leave its nest and bite down on a leaf or branch; the fungus then kills the ant, grows out of its body, and releases spores that infect more ants.",
-       "source": "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants"
+       "text": "Rafflesia plants are endoparasites living as threadlike strands inside a host vine, and they lack green tissue, leaves, roots, and stems; Rafflesia arnoldii has the largest known flower.",
+       "source": "https://www.britannica.com/plant/Rafflesia"
       }
      ],
-     "status": "planned"
+     "status": "planned",
+     "headline": "Rafflesia"
     }
    ]
   }
