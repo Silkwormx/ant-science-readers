@@ -97,6 +97,15 @@
     return idx;
   }
 
+  function plain(student, teacher) {
+    return NAV.isTeacherMode() ? teacher : student;
+  }
+
+  function stopName(st) {
+    if (NAV.isTeacherMode()) return st.name;
+    return { mission: 'Learn', questions: 'Questions', check: 'Last check' }[st.id] || st.name;
+  }
+
   function renderLesson(root, lessonCode, initialStop, nav) {
     const scopeLesson = NAV.getScopeLesson(lessonCode);
     if (!scopeLesson) { nav('#/units'); return; }
@@ -107,13 +116,15 @@
       root.append(
         NAV.renderTopBar('units', nav),
         h('section', { class: 'page-wrap' },
+          h('div', { class: 'where-bar' },
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + scopeLesson.unit) }, '← Back'),
+            h('span', { class: 'where-crumb' }, 'Unit ' + scopeLesson.unit + ' › Lesson ' + scopeLesson.id)
+          ),
           h('div', { class: 'card lock-card' },
-            h('span', { class: 'kicker' }, 'Unit ' + scopeLesson.unit + ' · Lesson ' + scopeLesson.id),
-            h('h1', { class: 'page-title' }, 'Complete the previous lesson first'),
-            h('p', { class: 'muted' }, 'In Student Mode, lessons unlock in order so each phonics skill builds on the last. Switch on Teacher Mode in the top bar to open any lesson directly.'),
+            h('h1', { class: 'page-title' }, 'This lesson is locked'),
+            h('p', { class: 'muted' }, 'Finish the lesson before this one first.'),
             h('div', { class: 'btn-row' },
-              h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/unit/' + scopeLesson.unit) }, 'Back to Unit ' + scopeLesson.unit),
-              h('button', { class: 'btn-secondary', type: 'button', onclick: () => { NAV.setTeacherMode(true); nav('#/lesson/' + scopeLesson.id); } }, 'Turn on Teacher Mode')
+              h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + NAV.nextStudentLesson().id) }, 'Continue →')
             )
           )
         )
@@ -131,23 +142,21 @@
         NAV.renderTopBar('units', nav),
         h('section', { class: 'page-wrap' },
           h('div', { class: 'where-bar' },
-            h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/unit/' + scopeLesson.unit) }, icon('back'), 'Unit ' + scopeLesson.unit),
-            h('span', { class: 'where-crumb' }, 'Unit ' + scopeLesson.unit + ' · Lesson ' + scopeLesson.id)
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + scopeLesson.unit) }, '← Back'),
+            h('span', { class: 'where-crumb' }, 'Unit ' + scopeLesson.unit + ' › Lesson ' + scopeLesson.id)
           ),
           h('div', { class: 'card placeholder-lesson-card' },
             h('div', { class: 'card-meta-row' },
-              h('span', { class: 'kicker' }, 'Unit ' + scopeLesson.unit + ': ' + (u ? u.name : '')),
-              topic ? h('span', { class: 'topic-pill' }, topic.name) : null,
-              scopeLesson.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null,
-              h('span', { class: 'art-badge is-draft' }, 'Content coming from Ant Colony')
+              h('strong', { class: 'lesson-unit' }, 'Unit ' + scopeLesson.unit + ': ' + (u ? u.name : '')),
+              topic ? h('span', { class: 'topic-pill' }, topic.name) : null
             ),
+            h('div', null, h('div', { class: 'sound-focus-chip' }, 'Sound focus: ' + scopeLesson.skill)),
             h('h1', { class: 'page-title' }, 'Lesson ' + scopeLesson.id + ': ' + (scopeLesson.title || scopeLesson.skill)),
             scopeLesson.blurb ? h('p', { class: 'lead-copy' }, scopeLesson.blurb) : null,
-            h('p', { class: 'muted' }, 'Full 10-stop lesson content for Unit ' + scopeLesson.unit + ' is coming from Ant Colony. You can practice this unit’s spelling patterns right now in the 4 Spelling Games.'),
+            h('p', { class: 'muted' }, plain('This lesson is not ready yet. You can play a word game now.', 'Full 10-stop lesson content for Unit ' + scopeLesson.unit + ' is coming from Ant Colony. You can practice this unit’s spelling patterns right now in the 4 Spelling Games.')),
             h('div', { class: 'btn-row' },
-              h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/games/soundbox/' + scopeLesson.unit) }, 'Sound Box Fix (Unit ' + scopeLesson.unit + ')'),
+              h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/games/soundbox/' + scopeLesson.unit) }, plain('Play a word game →', 'Sound Box Fix (Unit ' + scopeLesson.unit + ')')),
               h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/detective/' + scopeLesson.unit) }, 'Spelling Detective (Unit ' + scopeLesson.unit + ')'),
-              h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + scopeLesson.unit) }, 'Back to Unit ' + scopeLesson.unit)
             )
           )
         )
@@ -182,7 +191,7 @@
       if (idx < 0 || idx >= stops.length) return;
       if (!NAV.isStopUnlocked(lesson.id, idx)) {
         if (lockNoticeEl) {
-          lockNoticeEl.textContent = 'Finish Stop ' + (stopIdx + 1) + ' first, or switch on Teacher Mode to jump to any stop.';
+          lockNoticeEl.textContent = plain('Finish Stop ' + (stopIdx + 1) + ' first.', 'Finish Stop ' + (stopIdx + 1) + ' first, or switch on Teacher Mode to jump to any stop.');
           lockNoticeEl.hidden = false;
         }
         return;
@@ -205,23 +214,30 @@
       if (!railEl) return;
       railEl.innerHTML = '';
       const doneSet = NAV.getStopProgress(lesson.id);
-      stops.forEach((st, i) => {
+      const st = stops[stopIdx] || { id: 'mission', name: 'Stop' };
+      const label = 'Stop ' + (stopIdx + 1) + ' of ' + stops.length + ': ' + stopName(st);
+      railEl.append(
+        h('h2', { class: 'stop-progress-label' }, label),
+        h('progress', { class: 'stop-progress', max: String(stops.length || 1), value: String(stopIdx + 1), 'aria-label': label })
+      );
+      if (!NAV.isTeacherMode()) return;
+      const list = h('nav', { class: 'stop-list', 'aria-label': 'Lesson stops' });
+      stops.forEach((item, i) => {
         const isDone = doneSet.has(i);
         const isCur = i === stopIdx;
-        const unlocked = NAV.isStopUnlocked(lesson.id, i);
-        const btn = h('button', {
-          class: 'stop-pill' + (isCur ? ' is-current' : '') + (isDone ? ' is-done' : '') + (!unlocked ? ' is-locked' : ''),
+        list.append(h('button', {
+          class: 'stop-pill' + (isCur ? ' is-current' : '') + (isDone ? ' is-done' : ''),
           type: 'button',
           'data-stop': String(i),
           'aria-current': isCur ? 'step' : null,
-          'aria-label': 'Stop ' + (i + 1) + ': ' + st.name + (isDone ? ' (done)' : (!unlocked ? ' (locked)' : '')),
+          'aria-label': 'Stop ' + (i + 1) + ': ' + item.name + (isDone ? ' (done)' : ''),
           onclick: () => goStop(i)
         },
           h('span', { class: 'stop-num' }, isDone ? '✓' : String(i + 1)),
-          h('span', { class: 'stop-name' }, st.name)
-        );
-        railEl.append(btn);
+          h('span', { class: 'stop-name' }, item.name)
+        ));
       });
+      railEl.append(list);
     }
 
     /* ---------------- STOP 1: TODAY'S MISSION (3 BEATS) ---------------- */
@@ -241,13 +257,15 @@
 
       function drawBeat() {
         box.innerHTML = '';
-        const beatBar = h('div', { class: 'beat-tabs', role: 'tablist' },
-          [1, 2, 3].map((n) => h('button', {
-            class: 'beat-tab' + (beat === n ? ' is-active' : ''),
-            type: 'button',
-            onclick: () => { beat = n; drawBeat(); }
-          }, 'Beat ' + n + ': ' + (n === 1 ? 'I do' : n === 2 ? 'We do' : 'You do')))
-        );
+        const beatBar = NAV.isTeacherMode()
+          ? h('div', { class: 'beat-tabs', role: 'tablist' },
+            [1, 2, 3].map((n) => h('button', {
+              class: 'beat-tab' + (beat === n ? ' is-active' : ''),
+              type: 'button',
+              onclick: () => { beat = n; drawBeat(); }
+            }, 'Beat ' + n + ': ' + (n === 1 ? 'I do' : n === 2 ? 'We do' : 'You do')))
+          )
+          : h('p', { class: 'learn-step' }, ['Listen and read', 'Try it with help', 'Try it on your own'][beat - 1]);
         box.append(beatBar);
 
         if (beat === 1) {
@@ -255,15 +273,15 @@
             artFrame(artCfg.hook, hookArt ? hookArt.prompt : '', { label: artLabel }),
             h('div', { class: 'hook-block' },
               h('p', { class: 'hook-question' }, lesson.hook || ''),
-              speakerBtn(() => say(audioPrefix + '_hook.mp3'), 'Hear the hook', 'Hear the hook')
+              speakerBtn(() => say(audioPrefix + '_hook.mp3'), plain('Hear the question', 'Hear the hook'), plain('Hear the question', 'Hear the hook'))
             ),
             h('div', { class: 'rule-card' },
               h('div', { class: 'rule-pill' }, t.rule_pill || lesson.skill),
               h('p', { class: 'rule-text' }, t.rule || ''),
               h('p', { class: 'rule-why' }, h('strong', null, 'Why: '), t.why || ''),
-              t.mouth_cue ? h('p', { class: 'rule-cue' }, h('strong', null, 'Mouth cue: '), t.mouth_cue) : null,
+              t.mouth_cue ? h('p', { class: 'rule-cue' }, h('strong', null, plain('Your mouth: ', 'Mouth cue: ')), t.mouth_cue) : null,
               t.keyword ? h('div', { class: 'keyword-row' },
-                h('span', { class: 'muted small' }, 'Keyword:'),
+                h('span', { class: 'muted small' }, plain('Word to hear:', 'Keyword:')),
                 h('button', { class: 'word-chip', type: 'button', onclick: () => say(wordAudio(t.keyword)) }, t.keyword)
               ) : null
             ),
@@ -271,7 +289,7 @@
               (b1.lines || []).map((line) => h('p', { class: 'ido-line' }, line))
             ),
             h('div', { class: 'btn-row' },
-              h('button', { class: 'btn-primary', type: 'button', onclick: () => { beat = 2; drawBeat(); } }, 'Continue to Beat 2: We do →')
+              h('button', { class: 'btn-primary', type: 'button', onclick: () => { beat = 2; drawBeat(); } }, plain('Next: try with help →', 'Continue to Beat 2: We do →'))
             )
           );
           return;
@@ -282,9 +300,9 @@
           const doneB2 = b2Idx >= items.length;
           if (doneB2) {
             box.append(
-              h('div', { class: 'done-banner' }, 'Beat 2 complete — ready for the 3-word You do check.'),
+              h('div', { class: 'done-banner' }, plain('Good work. Now try on your own.', 'Beat 2 complete — ready for the 3-word You do check.')),
               h('div', { class: 'btn-row' },
-                h('button', { class: 'btn-primary', type: 'button', onclick: () => { beat = 3; drawBeat(); } }, 'Continue to Beat 3: You do →')
+                h('button', { class: 'btn-primary', type: 'button', onclick: () => { beat = 3; drawBeat(); } }, plain('Next: try on your own →', 'Continue to Beat 3: You do →'))
               )
             );
             return;
@@ -295,7 +313,7 @@
           const choices = shuffle([it.answer, distractors[0] || 'm', distractors[1] || 's']);
           const status = h('p', { class: 'status-line', role: 'status' }, b2.prompt || 'Tap the missing letter to finish the word.');
           box.append(
-            h('p', { class: 'muted small' }, 'Item ' + (b2Idx + 1) + ' of ' + items.length),
+            h('p', { class: 'muted small' }, plain('Word ', 'Item ') + (b2Idx + 1) + ' of ' + items.length),
             h('div', { class: 'big-frame' }, it.frame),
             speakerBtn(() => say(wordAudio(it.word)), 'Hear word', 'Hear word'),
             h('div', { class: 'choice-row' },
@@ -328,11 +346,11 @@
           box.append(
             h('div', { class: 'done-banner' },
               b3Misses >= 2
-                ? 'Checkpoint complete (' + (items.length - b3Misses) + '/' + items.length + '). Replay Beat 1 once before moving on.'
-                : 'Today’s Mission complete (' + (items.length - b3Misses) + '/' + items.length + '). Ready for Stop 2.'
+                ? plain('Done. Read this part again if you need help, then go on.', 'Checkpoint complete (' + (items.length - b3Misses) + '/' + items.length + '). Replay Beat 1 once before moving on.')
+                : plain('Done. Go to the next stop.', 'Today’s Mission complete (' + (items.length - b3Misses) + '/' + items.length + '). Ready for Stop 2.')
             ),
             b3Misses >= 2 ? h('div', { class: 'btn-row' },
-              h('button', { class: 'btn-secondary', type: 'button', onclick: () => { beat = 1; b3Idx = 0; b3Misses = 0; drawBeat(); } }, 'Replay Beat 1')
+              h('button', { class: 'btn-secondary', type: 'button', onclick: () => { beat = 1; b3Idx = 0; b3Misses = 0; drawBeat(); } }, plain('Read again', 'Replay Beat 1'))
             ) : null
           );
           return;
@@ -340,7 +358,7 @@
         const it = items[b3Idx];
         const status = h('p', { class: 'status-line', role: 'status' }, b3.prompt || 'Tap the word you hear.');
         box.append(
-          h('p', { class: 'muted small' }, 'Check ' + (b3Idx + 1) + ' of ' + items.length),
+          h('p', { class: 'muted small' }, plain('Word ', 'Check ') + (b3Idx + 1) + ' of ' + items.length),
           speakerBtn(() => say(wordAudio(it.answer)), 'Hear word', 'Hear the word'),
           h('div', { class: 'choice-row' },
             (it.choices || []).map((ch) => h('button', {
@@ -355,7 +373,7 @@
                 } else {
                   b3Misses++;
                   e.currentTarget.classList.add('is-err');
-                  status.textContent = 'My turn: listen again for ' + it.answer + '. Your turn.';
+                  status.textContent = plain('Listen again for ', 'My turn: listen again for ') + it.answer + plain('.', '. Your turn.');
                   say(wordAudio(it.answer));
                 }
               }
@@ -379,11 +397,11 @@
         box.innerHTML = '';
         if (idx >= queue.length) {
           completeStop(1);
-          box.append(h('div', { class: 'done-banner' }, 'Hear and Tap complete. Ready for Stop 3: Picture Match.'));
+          box.append(h('div', { class: 'done-banner' }, plain('Done. Go to the next stop.', 'Hear and Tap complete. Ready for Stop 3: Picture Match.')));
           return;
         }
         const it = queue[idx];
-        const status = h('p', { class: 'status-line', role: 'status' }, 'Hear the word, then tap the matching written word.');
+        const status = h('p', { class: 'status-line', role: 'status' }, plain('Hear the word. Tap the same word below.', 'Hear the word, then tap the matching written word.'));
         let missed = false;
         box.append(
           h('p', { class: 'muted small' }, 'Word ' + (idx + 1) + ' of ' + queue.length),
@@ -400,7 +418,7 @@
                   setTimeout(() => { idx++; drawItem(); }, 280);
                 } else {
                   e.currentTarget.classList.add('is-err');
-                  status.textContent = 'My turn. Your turn. Again later — listen for "' + it.word + '".';
+                  status.textContent = plain('Listen again for "', 'My turn. Your turn. Again later — listen for "') + it.word + '".';
                   say(wordAudio(it.word));
                   if (!missed && queue.length < 18) {
                     missed = true;
@@ -427,7 +445,7 @@
         box.innerHTML = '';
         if (idx >= items.length) {
           completeStop(2);
-          box.append(h('div', { class: 'done-banner' }, 'Picture Match complete. Ready for Stop 4: Sort.'));
+          box.append(h('div', { class: 'done-banner' }, plain('Done. Go to the next stop.', 'Picture Match complete. Ready for Stop 4: Sort.')));
           return;
         }
         const it = items[idx];
@@ -476,15 +494,15 @@
         box.innerHTML = '';
         if (idx >= items.length) {
           completeStop(3);
-          box.append(h('div', { class: 'done-banner' }, 'Sort complete. Ready for Stop 5: Build a Word.'));
+          box.append(h('div', { class: 'done-banner' }, plain('Done. Go to the next stop.', 'Sort complete. Ready for Stop 5: Build a Word.')));
           return;
         }
         const it = items[idx];
         const remaining = items.length - idx;
-        const status = h('p', { class: 'status-line', role: 'status' }, 'Tap the bin that matches this word.');
+        const status = h('p', { class: 'status-line', role: 'status' }, plain('Tap the group this word goes in.', 'Tap the bin that matches this word.'));
         box.append(
           h('p', { class: 'muted small' }, 'Word ' + (idx + 1) + ' of ' + items.length),
-          remaining === 3 ? h('div', { class: 'checkpoint-note' }, 'Checkpoint: say the rule aloud before sorting the last 3 words — "' + ((lesson.teaching && lesson.teaching.rule_pill) || lesson.skill) + '"') : null,
+          remaining === 3 ? h('div', { class: 'checkpoint-note' }, plain('Say the rule out loud, then sort the last 3 words: "', 'Checkpoint: say the rule aloud before sorting the last 3 words — "') + ((lesson.teaching && lesson.teaching.rule_pill) || lesson.skill) + '"') : null,
           h('div', { class: 'sort-word-card' },
             h('span', { class: 'sort-word-text' }, it.word),
             speakerBtn(() => say(wordAudio(it.word)), 'Hear word', 'Hear')
@@ -501,7 +519,7 @@
                   setTimeout(() => { idx++; drawItem(); }, 250);
                 } else {
                   e.currentTarget.classList.add('is-err');
-                  status.textContent = 'Check the spelling pattern in "' + it.word + '" and try again.';
+                  status.textContent = plain('Look at the letters in "', 'Check the spelling pattern in "') + it.word + '" and try again.';
                 }
               }
             }, b.label))
@@ -523,7 +541,7 @@
         box.innerHTML = '';
         if (idx >= items.length) {
           completeStop(4);
-          box.append(h('div', { class: 'done-banner' }, 'Build a Word complete. Ready for Stop 6: Change One Sound.'));
+          box.append(h('div', { class: 'done-banner' }, plain('Done. Go to the next stop.', 'Build a Word complete. Ready for Stop 6: Change One Sound.')));
           return;
         }
         const it = items[idx];
@@ -539,7 +557,7 @@
         let active = 0;
         const isDictationCheck = idx >= items.length - 2;
         const status = h('p', { class: 'status-line', role: 'status' },
-          isDictationCheck ? 'Dictation check: hear the word and spell it with no model.' : 'Hear the word and tap tiles to build it sound by sound.'
+          isDictationCheck ? plain('Listen to the word and spell it.', 'Dictation check: hear the word and spell it with no model.') : 'Hear the word and tap tiles to build it sound by sound.'
         );
         const boxesEl = h('div', { class: 'sbf-boxes' });
 
@@ -570,7 +588,7 @@
 
         renderBoxes(null);
         box.append(
-          h('p', { class: 'muted small' }, 'Word ' + (idx + 1) + ' of ' + items.length + (isDictationCheck ? ' · Dictation check' : '')),
+          h('p', { class: 'muted small' }, 'Word ' + (idx + 1) + ' of ' + items.length + (isDictationCheck ? plain('', ' · Dictation check') : '')),
           speakerBtn(() => say(wordAudio(it.word)), 'Hear word', 'Hear the word'),
           boxesEl,
           h('div', { class: 'sbf-tiles' },
@@ -609,7 +627,7 @@
         box.innerHTML = '';
         if (cIdx >= chains.length) {
           completeStop(5);
-          box.append(h('div', { class: 'done-banner' }, 'Change One Sound complete. Ready for Stop 7: Read and Choose.'));
+          box.append(h('div', { class: 'done-banner' }, plain('Done. Go to the next stop.', 'Change One Sound complete. Ready for Stop 7: Read and Choose.')));
           return;
         }
         const ch = chains[cIdx];
@@ -640,7 +658,7 @@
                 if (sIdx + 1 < steps.length) { sIdx++; drawStep(); }
                 else { cIdx++; sIdx = 0; drawStep(); }
               }
-            }, sIdx + 1 < steps.length ? 'Next sound change →' : (cIdx + 1 < chains.length ? 'Next word chain →' : 'Finish Word Chains'))
+            }, sIdx + 1 < steps.length ? plain('Next word →', 'Next sound change →') : (cIdx + 1 < chains.length ? plain('Next set of words →', 'Next word chain →') : plain('Done →', 'Finish Word Chains')))
           )
         );
       }
@@ -658,7 +676,7 @@
         box.innerHTML = '';
         if (idx >= items.length) {
           completeStop(6);
-          box.append(h('div', { class: 'done-banner' }, 'Read and Choose complete. Ready for Stop 8: Passage.'));
+          box.append(h('div', { class: 'done-banner' }, plain('Done. Go to the next stop.', 'Read and Choose complete. Ready for Stop 8: Passage.')));
           return;
         }
         const it = items[idx];
@@ -695,7 +713,7 @@
       const p = lesson.passage || {};
       const passArt = (lesson.art || []).find((a) => a.kind === 'bright' && /passage/i.test(a.use || '')) || (lesson.art || [])[1];
       const wowArt = (lesson.art || []).find((a) => a.kind === 'wow');
-      const helper = h('div', { class: 'word-help-bar', role: 'status' }, 'Tap any word in the passage to hear it and see its sound boxes.');
+      const helper = h('div', { class: 'word-help-bar', role: 'status' }, plain('Tap a word to hear it.', 'Tap any word in the passage to hear it and see its sound boxes.'));
 
       function renderParagraph(text) {
         const parts = text.split(/(\s+)/);
@@ -722,8 +740,8 @@
       const box = h('div', { class: 'stop-body' },
         (lesson.heart_words_new && lesson.heart_words_new.length) ? h('div', { class: 'heart-box' },
           h('div', { class: 'heart-box-head' },
-            h('span', { class: 'kicker' }, 'Words to know by sight'),
-            h('span', { class: 'muted small' }, 'Tricky part underlined — tap to hear')
+            h('span', { class: 'kicker' }, plain('Words to learn', 'Words to know by sight')),
+            h('span', { class: 'muted small' }, plain('Tap a word to hear it', 'Tricky part underlined — tap to hear'))
           ),
           h('div', { class: 'hw-grid' }, lesson.heart_words_new.map(renderHeartWord))
         ) : null,
@@ -749,7 +767,7 @@
         }) : null,
 
         (p.facts && p.facts.length) ? h('div', { class: 'facts-box' },
-          h('span', { class: 'kicker' }, 'Verified science sources'),
+          h('span', { class: 'kicker' }, plain('Where these facts come from', 'Verified science sources')),
           p.facts.map((f) => h('div', { class: 'fact-row' },
             h('p', { class: 'fact-text' }, f.text),
             f.source ? h('a', { class: 'source-link', href: f.source, target: '_blank', rel: 'noopener noreferrer' }, f.source_name || f.source) : null
@@ -762,7 +780,7 @@
             type: 'button',
             'data-action': 'finish-passage',
             onclick: () => { completeStop(7); goStop(8); }
-          }, 'I read the passage — Continue to Questions →')
+          }, plain('Next: Questions →', 'I read the passage — Continue to Questions →'))
         )
       );
       return box;
@@ -783,7 +801,7 @@
             isOpen
               ? h('div', { class: 'q-answer' },
                   h('p', null, h('strong', null, 'Answer: '), q.a),
-                  q.evidence ? h('p', { class: 'muted small' }, h('strong', null, 'Evidence: '), q.evidence) : null
+                  q.evidence ? h('p', { class: 'muted small' }, h('strong', null, plain('Found in: ', 'Evidence: ')), q.evidence) : null
                 )
               : h('button', {
                   class: 'btn-secondary q-reveal',
@@ -793,7 +811,7 @@
                     if (revealed.size >= qs.length) completeStop(8);
                     drawQs();
                   }
-                }, 'Check answer & evidence')
+                }, plain('Show answer', 'Check answer & evidence'))
           ));
         });
         if (revealed.size >= qs.length) {
@@ -824,15 +842,14 @@
               h('span', { class: 'kicker' }, 'Lesson ' + lesson.id + ' complete'),
               h('h2', { class: 'sor-h2' }, lesson.title),
               dict.sentence ? h('div', { class: 'dict-sent-box' },
-                h('span', { class: 'muted small' }, 'Dictation sentence:'),
+                h('span', { class: 'muted small' }, plain('Sentence to hear:', 'Dictation sentence:')),
                 h('p', { class: 'sentence-card' }, dict.sentence),
                 speakerBtn(() => say(audioPrefix + '_dict.mp3'), 'Hear dictation sentence', 'Hear sentence')
               ) : null,
               h('p', { class: 'muted' }, nextL ? 'Lesson ' + nextL.id + ' is now unlocked.' : 'Unit complete.'),
               h('div', { class: 'btn-row' },
                 nextL ? h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + nextL.id) }, 'Next: Lesson ' + nextL.id + ' →') : null,
-                h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + lesson.unit) }, 'Back to Unit ' + lesson.unit),
-                h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/soundbox/' + lesson.unit) }, 'Unit ' + lesson.unit + ' Spelling Games')
+                h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/soundbox/' + lesson.unit) }, 'Word games')
               )
             )
           );
@@ -848,7 +865,7 @@
           placeholder: 'Type the word you hear',
           'aria-label': 'Type the dictation word'
         });
-        const status = h('p', { class: 'status-line', role: 'status' }, 'Dictation check: hear the word and spell it.');
+        const status = h('p', { class: 'status-line', role: 'status' }, plain('Listen to the word and type it.', 'Dictation check: hear the word and spell it.'));
         const submit = () => {
           const val = norm(input.value);
           if (!val) return;
@@ -862,7 +879,7 @@
         };
         input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
         box.append(
-          h('p', { class: 'muted small' }, 'Dictation word ' + (wIdx + 1) + ' of ' + words.length),
+          h('p', { class: 'muted small' }, plain('Word ', 'Dictation word ') + (wIdx + 1) + ' of ' + words.length),
           speakerBtn(() => say(wordAudio(target)), 'Hear dictation word', 'Hear word'),
           h('div', { class: 'check-row' },
             input,
@@ -891,16 +908,18 @@
     function draw() {
       root.innerHTML = '';
       const curStop = stops[stopIdx] || { id: 'mission', name: 'Stop', minutes: 2 };
-      railEl = h('nav', { class: 'stop-rail', 'aria-label': 'Lesson stops' });
+      railEl = h('div', { class: 'stop-rail', role: 'group', 'aria-label': 'Lesson progress' });
       renderRail();
       lockNoticeEl = h('p', { class: 'lock-notice', role: 'status', hidden: true });
 
       const prevBtn = h('button', {
         class: 'btn-secondary',
         type: 'button',
-        disabled: stopIdx === 0,
-        onclick: () => goStop(stopIdx - 1)
-      }, '← Previous Stop');
+        onclick: () => {
+          if (stopIdx === 0) nav('#/unit/' + lesson.unit);
+          else goStop(stopIdx - 1);
+        }
+      }, '← Back');
 
       footerNextBtn = h('button', {
         class: 'btn-primary',
@@ -916,7 +935,7 @@
             nav('#/unit/' + lesson.unit);
           }
         }
-      }, stopIdx + 1 < stops.length ? 'Next Stop →' : 'Finish & Return to Unit ' + lesson.unit);
+      }, stopIdx + 1 < stops.length ? 'Next →' : 'Finish lesson →');
 
       updateNavButtons();
 
@@ -924,12 +943,16 @@
         NAV.renderTopBar('units', nav),
         h('section', { class: 'page-wrap lesson-wrap' },
           h('div', { class: 'where-bar' },
-            h('button', { class: 'btn-ghost', type: 'button', onclick: () => nav('#/unit/' + lesson.unit) }, icon('back'), 'Unit ' + lesson.unit + ': ' + unitData.name),
-            h('span', { class: 'where-crumb' }, 'Lesson ' + lesson.id + ' · Stop ' + (stopIdx + 1) + ' of ' + stops.length + ' · ~' + totalMin + ' min')
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + lesson.unit) }, '← Back to unit'),
+            h('nav', { class: 'where-crumb', 'aria-label': 'Current location' },
+              'Unit ' + lesson.unit + ' · ' + (NAV.getScopeUnit(lesson.unit) || unitData).name + ' › Lesson ' + lesson.id + ' › Stop ' + (stopIdx + 1))
           ),
           h('div', { class: 'lesson-head-card' },
             h('div', { class: 'card-meta-row' },
-              h('span', { class: 'kicker' }, 'Unit ' + lesson.unit + ' · ' + lesson.skill),
+              h('div', { class: 'sound-focus-chip' },
+                'Sound focus: ' + (scopeLesson.skill || lesson.skill),
+                (scopeLesson.focus || []).length ? h('span', { class: 'sound-focus-graphemes' }, (scopeLesson.focus || []).join('  ')) : null
+              ),
               topicLabel ? h('span', { class: 'topic-pill' }, topicLabel) : null,
             ),
             h('h1', { class: 'page-title' }, lesson.title),
@@ -937,13 +960,12 @@
             lockNoticeEl
           ),
           h('div', { class: 'card stop-card' },
-            h('div', { class: 'stop-card-head' },
-              h('span', { class: 'kicker' }, 'Stop ' + (stopIdx + 1) + ' of ' + stops.length + ' · ~' + curStop.minutes + ' min'),
-              h('h2', { class: 'stop-title' }, curStop.name)
-            ),
+            NAV.isTeacherMode() ? h('div', { class: 'stop-card-head' },
+              h('span', { class: 'kicker' }, 'About ' + curStop.minutes + ' min · lesson about ' + totalMin + ' min')
+            ) : null,
             buildStopBody(curStop.id)
           ),
-          h('div', { class: 'stop-footer' }, prevBtn, footerNextBtn)
+          h('div', { class: 'stop-footer lesson-footer' }, prevBtn, footerNextBtn)
         )
       );
     }
