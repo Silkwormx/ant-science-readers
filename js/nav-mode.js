@@ -152,9 +152,9 @@
     const teacher = isTeacherMode();
     const links = [
       { id: 'home', label: 'Home', hash: '#/' },
-      { id: 'units', label: 'Units', hash: '#/units' },
-      { id: 'games', label: 'Games', hash: '#/games' },
-      { id: 'soundcheck', label: 'Sound Check', hash: '#/soundcheck' }
+      { id: 'units', label: 'Lessons', sub: 'all 22 units', hash: '#/units' },
+      { id: 'games', label: 'Games', sub: 'spelling practice', hash: '#/games' },
+      { id: 'soundcheck', label: 'Find My Start', sub: '2-min sound check', hash: '#/soundcheck' }
     ];
 
     const modeBtn = h('button', {
@@ -188,7 +188,10 @@
             href: lk.hash,
             'aria-current': active === lk.id ? 'page' : null,
             onclick: (e) => { e.preventDefault(); nav(lk.hash); }
-          }, lk.label))
+          },
+            h('span', { class: 'site-nav-label' }, lk.label),
+            lk.sub ? h('span', { class: 'site-nav-sub' }, lk.sub) : null
+          ))
         ),
         modeBtn
       ),

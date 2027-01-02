@@ -347,7 +347,7 @@ def run():
                                     expect(page.locator(".step-counter")).to_have_text("Item 1 of 12")
                                 sc = page.evaluate("ASR_DATA.soundCheck.items")
                                 if mode == "mixed":
-                                    tap(page.get_by_role("button", name="Start Sound Check"))
+                                    tap(page.get_by_role("button", name="Start Find My Start"))
                                 for i, item in enumerate(sc):
                                     expect(page.locator(".step-counter")).to_have_text(f"Item {i+1} of {len(sc)}")
                                     expect(page.locator(".sc-prompt")).to_have_text(item["prompt"])
@@ -363,19 +363,19 @@ def run():
                                         page.locator(".sc-reco").wait_for()
                                     else:
                                         expect(page.locator(".step-counter")).to_have_text(f"Item {i+2} of {len(sc)}")
-                                expect(page.locator("h1")).to_have_text("Your Sound Check profile")
+                                expect(page.locator("h1")).to_have_text("Your Find My Start profile")
                                 pl = page.evaluate("ASR.S().placement")
                                 assert pl["done"]
                                 if mode == "mixed":
                                     assert pl["bands"]["basics"]["passed"] == 1
-                                    assert "Lesson 1.1:" in page.locator(".sc-reco-title").inner_text()
+                                    assert "Lesson 1.1:" not in page.locator(".sc-reco-title").inner_text()
                                     shot("12-soundcheck-results")
                                 else:
                                     assert all(b["passed"] == b["total"] for b in pl["bands"].values())
                                     assert "solid" in page.locator(".sc-reco").inner_text()
                                 check("results")
                             page.reload()
-                            expect(page.locator("h1")).to_have_text("Your Sound Check profile")
+                            expect(page.locator("h1")).to_have_text("Your Find My Start profile")
                             tap(page.get_by_role("button", name="Back to reading path"))
                             page.locator('[data-testid="current-lesson"]').wait_for()
 

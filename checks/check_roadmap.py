@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v20) & offline load
+- Service worker precache (asr-20270102-v21) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -129,7 +129,7 @@ def layout(page, label):
       .map(el => el.className + ': ' + el.textContent.trim().slice(0, 40))""")
     assert not small, label + ": tap targets under 44px: " + "; ".join(small)
     if page.locator(".home-wrap").count():
-        expect(page.locator(".home-wrap .where-crumb")).to_contain_text("Home › Unit")
+        expect(page.locator(".home-intro-line")).to_have_text("Learn to read with real science, one sound at a time.")
     if page.locator(".lesson-head-card").count():
         chip = page.locator(".lesson-head-card .sound-focus-chip")
         expect(chip).to_be_visible()
@@ -146,7 +146,11 @@ def layout(page, label):
         }""")
         expect(chip).to_contain_text(expected["sound"])
         crumb = page.locator(".lesson-wrap .where-crumb")
-        expect(crumb).to_contain_text(expected["unit"] + " › " + expected["lesson"] + " › Stop ")
+        if expected["teacher"]:
+            expect(crumb).to_contain_text(expected["unit"] + " › " + expected["lesson"] + " › Stop ")
+        else:
+            expect(crumb).to_contain_text("Stop ")
+            assert expected["lesson"] not in crumb.inner_text()
         expect(page.locator(".lesson-head-card .stop-progress")).to_be_visible()
         expect(page.locator(".lesson-head-card .stop-progress-label")).to_contain_text(re.compile(r"Stop \d+ of 10: "))
         expect(page.locator(".lesson-head-card .stop-pill")).to_have_count(10 if expected["teacher"] else 0)
@@ -319,20 +323,19 @@ def run():
                     card = page.locator('[data-testid="current-lesson"]')
                     expect(card).to_be_visible()
                     expect(card).to_have_attribute("data-lesson", expected_id)
-                    expect(card).to_contain_text("You are here")
-                    expect(card.locator(".current-unit")).to_have_text(f'Unit {unit["n"]} · {unit["name"]}')
-                    expect(card.locator(".current-skill")).to_have_text(lesson["skill"])
-                    assert card.locator(".current-grapheme").all_text_contents() == lesson["focus"]
-                    expect(card.locator(".current-title")).to_have_text(f'Lesson {expected_id}: {lesson["title"]}')
-                    topic = next(t for t in topics if t["id"] == lesson["topicId"])
-                    expect(card.locator(".topic-pill")).to_have_text(topic["name"])
-                    expect(card.locator(".current-progress")).to_have_text(f'{done} of {len(unit["lessons"])} lessons')
+                    expect(card).to_contain_text("Next story")
+                    expect(card.locator(".next-story-sound")).to_contain_text(lesson["skill"])
+                    expect(card).to_contain_text("About 15–20 min · 10 short steps")
+                    expect(card).not_to_contain_text(lesson["title"])
+                    if teacher_mode():
+                        expect(card.locator(".teacher-id")).to_have_text(f"Lesson {expected_id}")
+                    else:
+                        expect(card.locator(".teacher-id")).to_have_count(0)
+                        text = card.inner_text()
+                        assert f"Lesson {expected_id}" not in text, text
+                        assert f"Unit {unit['n']}" not in text, text
                     bounds = card.bounding_box()
                     assert bounds and bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= height, (device, expected_id, bounds)
-                    if "is-compact" in (card.get_attribute("class") or ""):
-                        assert teacher_mode(), "Student card should not be compact"
-                    else:
-                        assert not teacher_mode(), "Teacher card should be compact"
                     layout(page, f"{device} Home current lesson {expected_id}")
                     if screenshot:
                         shot(screenshot)
@@ -344,25 +347,23 @@ def run():
                 page.goto(base, wait_until="networkidle")
                 expect(page.locator('[data-testid="current-lesson"]')).to_be_visible()
                 assert "Foundations" not in page.locator("#app").inner_text()
-                rendered_topics = page.locator('[data-testid="topic-picker"] .topic-card-name').all_inner_texts()
-                assert rendered_topics == [t["name"] for t in topics], rendered_topics
+                expect(page.locator('[data-testid="topic-picker"]')).to_have_count(0)
+                expect(page.locator(".home-intro-line")).to_have_text("Learn to read with real science, one sound at a time.")
+                nav_text = page.locator(".site-nav").inner_text()
+                assert "Lessons" in nav_text and "Find My Start" in nav_text, nav_text
+                assert "Units" not in nav_text and "Sound Check" not in nav_text, nav_text
                 check_home("1.1", 0, "home-fresh")
+                expect(page.locator(".next-story-start-label")).to_have_text("Start: Today's Mission")
+                expect(page.locator(".next-story-start-sub")).to_have_text("Step 1 of 10 · Stop any time. We save your spot.")
+                expect(page.locator('[data-testid="coming-next"]')).to_contain_text("Coming up next:")
+                home_text = page.locator("#app").inner_text()
+                assert "Pick a topic" not in home_text
+                assert "ART PLACEHOLDER" not in home_text.upper()
+                assert "Read a story again" not in home_text
+                dark = page.locator("#app img").evaluate_all("els => els.map(e => e.getAttribute('src') || '')")
+                assert not any(any(bad in src for bad in ["hero-codelab", "topic-", "hook-l", "dive-antenna", "dive-pullback", "dive-sensillum"]) for src in dark), dark
                 layout(page, f"{device} Home")
                 shot("01-home")
-                picker = page.locator('[data-testid="topic-picker"]')
-                page.locator('[data-testid="topic-picker"] .topic-card').first.scroll_into_view_if_needed()
-                page.evaluate("""() => {
-                  const el = document.querySelector('[data-testid="topic-picker"]');
-                  const bar = document.querySelector('.site-bar');
-                  window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (bar ? bar.getBoundingClientRect().height : 0) - 8);
-                }""")
-                page.locator('[data-testid="topic-picker"] img').evaluate_all(
-                    "els => els.forEach(e => { e.loading = 'eager'; })")
-                page.wait_for_function("""() => [...document.querySelectorAll('[data-testid="topic-picker"] img')]
-                    .every(e => e.complete && e.naturalWidth > 0)""")
-                expect(picker.locator(".topic-thumb-placeholder")).to_have_count(sum(1 for t in topics if not t["image"]))
-                layout(page, f"{device} topic picker")
-                shot("01-topic-picker")
 
 
                 # 2. 22-Unit Map (Student Mode: 1.1 unlocked, 1.2 locked)
@@ -384,7 +385,7 @@ def run():
                 layout(page, f"{device} Unit Map")
                 expect(page.locator("#app .btn-primary")).to_have_count(1)
                 expect(page.locator(".map-current .btn-primary")).to_have_text("Continue →")
-                expect(page.locator(".page-wrap .where-crumb")).to_have_text("Home › All units")
+                expect(page.locator(".page-wrap .where-crumb")).to_have_text("Home › Lessons")
                 page.evaluate("window.scrollTo(0, 0)")
                 shot("02-unit-map")
                 scroll_to(page, '.unit-card[data-unit="2"]')
@@ -465,7 +466,7 @@ def run():
                             layout(page, f"{device} clustered lesson card")
                             shot("cluster-lesson-card")
                             page.goto(base + "#/home", wait_until="networkidle")
-                            expect(page.locator('[data-testid="current-lesson"] .topic-pill')).to_have_text(expected_topic_label(scoped_lesson))
+                            expect(page.locator('[data-testid="current-lesson"] .next-story-kicker')).to_contain_text(expected_topic_label(scoped_lesson))
                             layout(page, f"{device} clustered home")
                             shot("cluster-home")
                             page.goto(base + "#/units", wait_until="networkidle")
@@ -641,7 +642,7 @@ def run():
                             check_home("1.2", 1, "home-after-1.1")
                         else:
                             check_home("2.1", 0, "home-after-unit-1")
-                        page.locator('[data-testid="current-lesson"] .current-continue').click()
+                        page.locator('[data-testid="current-lesson"] .next-story-start').click()
                         expected_next = "1.2" if lesson_id == "1.1" else "2.1"
                         expect(page.locator(".lesson-head-card")).to_be_visible()
                         assert f"#/lesson/{expected_next}" in page.url, page.url
@@ -650,12 +651,12 @@ def run():
                     if lesson_id == "3.2":
                         assert page.evaluate("ASR_NAV.isUnitUnlocked(4)")
                         assert not page.evaluate("ASR_NAV.isUnitUnlocked(5)")
-                        expect(page.locator(".done-card")).to_contain_text("Lesson 4.1 is now unlocked.")
+                        expect(page.locator(".done-card")).to_contain_text("The next lesson is now unlocked.")
                     if lesson_id == "4.2":
                         assert page.evaluate("ASR_NAV.isUnitUnlocked(5)")
                         assert not page.evaluate("ASR_NAV.isLessonUnlocked('5.2')")
                         assert page.evaluate("ASR_NAV.nextStudentLesson().id") == "5.1"
-                        expect(page.locator(".done-card")).to_contain_text("Lesson 5.1 is now unlocked.")
+                        expect(page.locator(".done-card")).to_contain_text("The next lesson is now unlocked.")
                     print(f"PASS {device}: lesson {lesson_id}, all 10 stops", flush=True)
 
 
@@ -727,10 +728,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v20')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v21')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v20" in keys, keys
-            print("PASS service worker: cache asr-20270102-v20 active.")
+            assert "asr-20270102-v21" in keys, keys
+            print("PASS service worker: cache asr-20270102-v21 active.")
             sw_ctx.close()
             browser.close()
     finally:

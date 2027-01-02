@@ -20,36 +20,100 @@
     return { done, total };
   }
 
-  function renderCurrentCard(nextL, teacher) {
-    const u = NAV.getScopeUnit(nextL.unit);
-    const progress = unitProgress(u);
-    const topic = NAV.getTopicForLesson(nextL.id);
+  function lessonData(id) {
+    const hit = window.ASR_LESSON_ENGINE && window.ASR_LESSON_ENGINE.findUnitLesson(id);
+    return hit ? hit.lesson : null;
+  }
+
+  function firstPassageSentence(id) {
+    const lesson = lessonData(id);
+    const paras = lesson && lesson.passage && lesson.passage.paragraphs;
+    const text = Array.isArray(paras) ? paras.join(' ') : '';
+    const m = text.match(/.*?[.?!](?=\s|$)/);
+    return (m ? m[0] : text).trim();
+  }
+
+  function resumeStopIndex(id) {
+    const done = NAV.getStopProgress(id);
+    for (let i = 0; i < 10; i++) if (!done.has(i)) return i;
+    return 0;
+  }
+
+  function brightLessonPhoto(id) {
+    const topic = NAV.getTopicForLesson(id);
+    const art = topic && topic.lessonArt && topic.lessonArt[id];
+    if (art && art.hook) return art.hook;
+    if (topic && topic.image) return topic.image;
+    return null;
+  }
+
+  function allLessonsDone() {
+    const list = NAV.allScopeLessons();
+    return list.length > 0 && list.every((l) => NAV.isLessonDone(l.id));
+  }
+
+  function speakBtn(src, label) {
+    return window.ASR.speakerBtn(() => {
+      window.ASR.Snd.manual = true;
+      let r;
+      try { r = window.ASR.Snd.play(src, { manual: true }); } finally { window.ASR.Snd.manual = false; }
+      return r;
+    }, label, label);
+  }
+
+  function renderNextStory(nextL, teacher) {
+    const lesson = lessonData(nextL.id);
+    const stops = (lesson && lesson.stops) || [];
+    const step = resumeStopIndex(nextL.id);
+    const started = step > 0 || NAV.getStopProgress(nextL.id).size > 0;
+    const stepName = (stops[step] && stops[step].name) || "Today's Mission";
+    const world = NAV.getTopicLabel(nextL.id) || '';
+    const photo = brightLessonPhoto(nextL.id);
+    const teaser = (lesson && lesson.teaser) || firstPassageSentence(nextL.id);
+    const hook = (lesson && lesson.hook) || nextL.hook || '';
     const graphemes = nextL.focus || [];
+    const audioPrefix = lesson ? ('audio/u' + lesson.unit + '_' + lesson.lesson) : '';
+    const action = started ? 'Continue: ' + stepName : "Start: Today's Mission";
+    const stepLine = 'Step ' + (step + 1) + ' of 10 · Stop any time. We save your spot.';
+    const href = '#/lesson/' + nextL.id + (step > 0 ? '/' + step : '');
+
     return h('section', {
-      class: 'card current-card' + (teacher ? ' is-compact' : ''),
+      class: 'card next-story',
       'data-testid': 'current-lesson',
       'data-lesson': nextL.id,
-      'aria-label': 'You are here'
+      'data-step': String(step + 1),
+      'aria-label': 'Next story'
     },
-      h('div', { class: 'current-top' },
-        h('span', { class: 'kicker' }, 'You are here'),
-        h('span', { class: 'current-progress' }, progress.done + ' of ' + progress.total + ' lessons')
-      ),
-      h('h2', { class: 'section-title current-unit' }, 'Unit ' + u.n + ' · ' + u.name),
-      h('div', { class: 'current-sound' },
-        h('div', { class: 'current-skill' }, nextL.skill),
-        graphemes.length ? h('div', { class: 'current-graphemes' },
-          graphemes.map((g) => h('span', { class: 'letter-tile current-grapheme' }, g))) : null
-      ),
-      h('div', { class: 'current-next' },
-        h('div', { class: 'current-title' }, 'Lesson ' + nextL.id + ': ' + (nextL.title || nextL.skill)),
-        topic ? h('span', { class: 'topic-pill' }, NAV.getTopicLabel(nextL.id)) : null
-      ),
-      h('button', {
-        class: 'btn-primary current-continue',
-        type: 'button',
-        onclick: () => nav('#/lesson/' + nextL.id)
-      }, 'Continue →')
+      photo
+        ? h('img', { class: 'next-story-photo', src: photo, alt: world || 'Next story' })
+        : h('div', { class: 'next-story-photo is-planned', 'aria-hidden': 'true' }),
+      h('div', { class: 'next-story-body' },
+        h('div', { class: 'next-story-meta' },
+          h('span', { class: 'next-story-kicker' }, 'Next story · ' + world),
+          h('span', { class: 'sound-focus-chip next-story-sound' },
+            nextL.skill,
+            graphemes.length ? h('span', { class: 'sound-focus-graphemes' }, graphemes.join('  ')) : null
+          ),
+          teacher ? h('span', { class: 'teacher-id' }, 'Lesson ' + nextL.id) : null
+        ),
+        h('div', { class: 'next-story-teaser-row' },
+          h('p', { class: 'next-story-teaser' }, teaser),
+          teaser ? speakBtn(audioPrefix + '_teaser.mp3', 'Hear the teaser') : null
+        ),
+        h('p', { class: 'next-story-time' }, h('span', { 'aria-hidden': 'true' }, '◷'), ' About 15–20 min · 10 short steps'),
+        h('div', { class: 'next-story-hook-row' },
+          h('p', { class: 'next-story-hook' }, hook),
+          hook && audioPrefix ? speakBtn(audioPrefix + '_hook.mp3', 'Hear the question') : null
+        ),
+        h('button', {
+          class: 'btn-primary next-story-start',
+          type: 'button',
+          onclick: () => nav(href)
+        },
+          h('span', { class: 'next-story-start-label' }, action),
+          h('span', { class: 'next-story-start-sub' }, stepLine)
+        )
+      )
     );
   }
 
@@ -58,48 +122,44 @@
      ====================================================================== */
   function renderHome(root) {
     const teacher = NAV.isTeacherMode();
+    const list = NAV.allScopeLessons();
+    const finished = allLessonsDone();
     const nextL = NAV.nextStudentLesson();
+    const nextIndex = list.findIndex((l) => l.id === nextL.id);
+    const coming = !finished && nextIndex >= 0 && nextIndex + 1 < list.length ? list[nextIndex + 1] : null;
     const topics = NAV.getTopics();
-    const pl = (S().placement) || {};
+
+    const comingText = coming
+      ? 'Coming up next: ' + (NAV.getTopicLabel(coming.id) || '') + ' · ' + (firstPassageSentence(coming.id) || coming.title || '')
+      : null;
 
     root.append(
       NAV.renderTopBar('home', nav),
       h('section', { class: 'page-wrap home-wrap' },
-        h('div', { class: 'home-where where-crumb' }, 'Home › Unit ' + nextL.unit + ' › Lesson ' + nextL.id),
-        renderCurrentCard(nextL, teacher),
-        /* Data-driven Topic Themes (picker filters Unit Map; no separate worlds maze) */
-        topics.length ? h('div', { class: 'section-block' },
-          h('div', { class: 'section-head' },
-            h('div', null,
-              h('h2', { class: 'section-title' }, 'Pick a topic')
-            )
-          ),
-          h('div', { class: 'topic-strip', 'data-testid': 'topic-picker' },
-            topics.map((t) => h('button', {
-              class: 'topic-card',
-              type: 'button',
-              'data-topic-id': t.id,
-              onclick: () => { activeTopicFilter = t.id; nav('#/units'); }
-            },
-              t.image
-                ? h('img', { class: 'topic-thumb', src: t.image, alt: t.alt || t.name, loading: 'lazy' })
-                : h('div', { class: 'topic-thumb topic-thumb-placeholder' },
-                    h('strong', null, t.name),
-                    h('span', null, 'Art placeholder')),
-              h('div', { class: 'topic-card-body' },
-                h('span', { class: 'topic-card-name' }, t.name),
-                h('span', { class: 'topic-card-blurb' }, t.blurb)
+        h('div', { class: 'home-intro' },
+          h('p', { class: 'home-intro-line' }, 'Learn to read with real science, one sound at a time.'),
+          speakBtn('audio/home-intro.mp3', 'Hear the intro')
+        ),
+        finished
+          ? h('section', { class: 'card next-story', 'data-testid': 'current-lesson', 'data-finished': 'true' },
+              h('div', { class: 'next-story-body' },
+                h('p', { class: 'next-story-kicker' }, 'All stories finished'),
+                h('p', { class: 'next-story-teaser' }, 'You finished every story. Open Lessons to read one again.'),
+                h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/units') }, 'Lessons')
               )
-            ))
-          )
+            )
+          : renderNextStory(nextL, teacher),
+        comingText ? h('p', { class: 'coming-next', 'data-testid': 'coming-next' }, comingText) : null,
+        teacher ? h('details', { class: 'teacher-worlds' },
+          h('summary', null, 'World descriptions'),
+          h('ul', null, topics.map((t) => h('li', null, h('strong', null, t.name + '. '), t.blurb || '')))
         ) : null,
-
         h('div', { class: 'section-block' },
           h('div', { class: 'btn-row' },
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/units') }, 'All units'),
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/units') }, 'Lessons'),
             h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games') }, 'Word games'),
             h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/review') }, 'Words to review'),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, pl.done ? 'Sound Check Results' : 'Sound Check'),
+            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/soundcheck') }, 'Find My Start'),
             h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/about') }, teacher ? 'How Code Lab Works & Sources' : 'Help and sources')
           )
         )
@@ -126,7 +186,7 @@
       onclick: () => {
         if (!unlocked) {
           if (noticeTarget) {
-            noticeTarget.textContent = 'Lesson ' + l.id + ' is locked. Finish the lesson before it first.';
+            noticeTarget.textContent = NAV.isTeacherMode() ? ('Lesson ' + l.id + ' is locked. Finish the lesson before it first.') : 'This lesson is locked. Finish the lesson before it first.';
             noticeTarget.hidden = false;
           }
           return;
@@ -135,7 +195,7 @@
       }
     },
       h('div', { class: 'lesson-card-top' },
-        h('span', { class: 'lesson-code' }, l.id),
+        NAV.isTeacherMode() ? h('span', { class: 'lesson-code' }, l.id) : null,
         h('span', { class: 'lesson-status' + (done ? ' is-done' : (!unlocked ? ' is-locked' : '')) }, statusLabel)
       ),
       h('strong', { class: 'lesson-card-title' }, l.title || l.skill),
@@ -170,18 +230,18 @@
       h('section', { class: 'page-wrap' },
         h('div', { class: 'where-bar' },
           h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/') }, '← Back'),
-          h('span', { class: 'where-crumb' }, 'Home › All units')
+          h('span', { class: 'where-crumb' }, 'Home › Lessons')
         ),
         h('section', { class: 'card map-current' },
           h('div', null,
             h('span', { class: 'kicker' }, 'You are here'),
-            h('h2', { class: 'section-title' }, 'Unit ' + nextL.unit + ' · ' + nextL.unitName),
-            h('p', { class: 'map-current-lesson' }, 'Lesson ' + nextL.id + ' · ' + nextL.skill)
+            h('h2', { class: 'section-title' }, NAV.isTeacherMode() ? ('Unit ' + nextL.unit + ' · ' + nextL.unitName) : nextL.unitName),
+            h('p', { class: 'map-current-lesson' }, NAV.isTeacherMode() ? ('Lesson ' + nextL.id + ' · ' + nextL.skill) : nextL.skill)
           ),
           h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + nextL.id) }, 'Continue →')
         ),
         h('div', { class: 'page-head' },
-          h('h1', { class: 'page-title' }, 'All units'),
+          h('h1', { class: 'page-title' }, 'All lessons'),
           h('p', { class: 'muted' }, teacher
             ? 'Teacher Mode is ON — tap any unit or lesson to open it directly.'
             : 'Do the lessons in order to open the next one.')
@@ -222,7 +282,7 @@
             },
               h('div', { class: 'unit-card-head' },
                 h('div', { class: 'unit-card-titles' },
-                  h('h2', { class: 'unit-card-name' }, 'Unit ' + u.n + ' · ' + u.name),
+                  h('h2', { class: 'unit-card-name' }, NAV.isTeacherMode() ? ('Unit ' + u.n + ' · ' + u.name) : u.name),
                   h('p', { class: 'unit-card-patterns' }, u.patterns),
                   h('p', { class: 'unit-status' }, !unlocked ? 'Locked' : (hasUnitData ? (u.n === nextL.unit ? 'You are here' : 'Ready') : 'Lesson coming soon'))
                 ),
@@ -238,7 +298,7 @@
                     'data-lesson': l.id,
                     onclick: () => {
                       if (!lUnlocked) {
-                        lockNotice.textContent = 'Lesson ' + l.id + ' is locked. Finish the lesson before it first.';
+                        lockNotice.textContent = NAV.isTeacherMode() ? ('Lesson ' + l.id + ' is locked. Finish the lesson before it first.') : 'This lesson is locked. Finish the lesson before it first.';
                         lockNotice.hidden = false;
                         lockNotice.scrollIntoView({ block: 'center' });
                         return;
@@ -246,7 +306,7 @@
                       nav('#/lesson/' + l.id);
                     }
                   },
-                    h('span', { class: 'mini-lesson-skill' }, l.id + ' ' + l.skill),
+                    h('span', { class: 'mini-lesson-skill' }, NAV.isTeacherMode() ? (l.id + ' ' + l.skill) : l.skill),
                     NAV.getClusterLabel(l.id) ? h('span', { class: 'mini-lesson-topic' }, NAV.getTopicLabel(l.id)) : null,
                     l.title ? h('span', { class: 'mini-lesson-title' }, l.title,
                       l.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null) : null
@@ -258,7 +318,7 @@
                   class: 'btn-secondary',
                   type: 'button',
                   onclick: () => nav('#/unit/' + u.n)
-                }, 'Open Unit ' + u.n)
+                }, NAV.isTeacherMode() ? ('Open Unit ' + u.n) : 'Open lessons')
               )
             );
           })
@@ -286,18 +346,18 @@
       h('section', { class: 'page-wrap' },
         h('div', { class: 'where-bar' },
           h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/units') }, '← Back'),
-          h('span', { class: 'where-crumb' }, 'All units › Unit ' + u.n + ' · ' + u.name)
+          h('span', { class: 'where-crumb' }, NAV.isTeacherMode() ? ('All lessons › Unit ' + u.n + ' · ' + u.name) : ('Lessons › ' + u.name))
         ),
         h('div', { class: 'page-head' },
-          h('h1', { class: 'unit-banner-title' }, 'Unit ' + u.n + ': ' + u.name),
+          h('h1', { class: 'unit-banner-title' }, NAV.isTeacherMode() ? ('Unit ' + u.n + ': ' + u.name) : u.name),
           h('p', { class: 'unit-banner-patterns' }, u.patterns)
         ),
         unitNext ? h('div', { class: 'btn-row' },
-          h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + unitNext.id) }, 'Continue Lesson ' + unitNext.id + ' →')
+          h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + unitNext.id) }, NAV.isTeacherMode() ? ('Continue Lesson ' + unitNext.id + ' →') : 'Continue →')
         ) : null,
         lockNotice,
         h('div', { class: 'section-block' },
-          h('h2', { class: 'section-title' }, 'Lessons in Unit ' + u.n),
+          h('h2', { class: 'section-title' }, NAV.isTeacherMode() ? ('Lessons in Unit ' + u.n) : 'Lessons'),
           h('div', { class: 'lesson-grid' },
             u.lessons.map((l) => renderLessonCard(u, l, lockNotice))
           )
@@ -312,8 +372,8 @@
           )
         ),
         h('div', { class: 'stop-footer' },
-          prevU ? h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + prevU) }, '← Back to Unit ' + prevU) : h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/units') }, '← Back'),
-          nextU ? h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + nextU) }, 'Next: Unit ' + nextU + ' →') : h('span')
+          prevU ? h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + prevU) }, NAV.isTeacherMode() ? ('← Back to Unit ' + prevU) : '← Previous lessons') : h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/units') }, '← Back'),
+          nextU ? h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + nextU) }, NAV.isTeacherMode() ? ('Next: Unit ' + nextU + ' →') : 'Next lessons →') : h('span')
         )
       )
     );
@@ -348,7 +408,7 @@
     const sources = Object.values(window.ASR_UNITS || {}).flatMap((u) =>
       (u.lessons || []).flatMap((l) =>
         ((l.passage && l.passage.facts) || []).filter((f) => f.source).map((f) => ({
-          title: 'Lesson ' + l.id + ' · ' + (f.source_name || l.title),
+          title: (NAV.isTeacherMode() ? ('Lesson ' + l.id + ' · ') : '') + (f.source_name || l.title),
           url: f.source
         }))));
     root.append(
@@ -397,7 +457,7 @@
       app.append(NAV.renderTopBar('soundcheck', nav));
       app.append(h('div', { class: 'page-wrap route-where where-bar' },
         h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/') }, '← Back'),
-        h('span', { class: 'where-crumb' }, 'Home › Sound Check')));
+        h('span', { class: 'where-crumb' }, 'Home › Find My Start')));
       const wrap = h('div', { class: 'page-wrap route-content' });
       app.append(wrap);
       window.ASR_SOUNDCHECK.renderSoundCheck(wrap, nav);
@@ -411,7 +471,7 @@
         h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav(sub ? '#/games' : '#/') }, '← Back'),
         h('span', { class: 'where-crumb' }, sub ? 'Home › Games › ' + ({
           soundbox: 'Sound Box Fix', choice: 'Pattern Choice', detective: 'Spelling Detective', review: 'Words to review', sprint: 'Speed Read'
-        }[sub.split('/')[0]] || 'Game') + (sub.split('/')[1] ? ' › Unit ' + sub.split('/')[1] : '') : 'Home › Games')));
+        }[sub.split('/')[0]] || 'Game') + (sub.split('/')[1] && NAV.isTeacherMode() ? ' › Unit ' + sub.split('/')[1] : '') : 'Home › Games')));
       const wrap = h('div', { class: 'page-wrap route-content' });
       app.append(wrap);
       if (!sub) { window.ASR_GAMES.renderGamesHub(wrap, nav); return; }

@@ -720,3 +720,38 @@ html { scroll-padding-bottom: 88px; }
 @media (min-width: 1024px) {
   .passage-card .word-help-bar { top: 76px; }
 }
+
+/* Next Story home */
+.home-intro { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; }
+.home-intro-line { margin: 0; font-size: 1.05rem; font-weight: 650; }
+.next-story { padding: 0; overflow: hidden; }
+.next-story-photo { display: block; width: 100%; height: 220px; object-fit: cover; background: #e8eef2; }
+.next-story-photo.is-planned { background: #e7eef3; }
+.next-story-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.next-story-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.next-story-kicker { font-size: .82rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #0f5f73; }
+.next-story-teaser-row, .next-story-hook-row { display: flex; align-items: flex-start; gap: 8px; }
+.next-story-teaser { margin: 0; font-size: 1.45rem; line-height: 1.3; font-weight: 750; }
+.next-story-hook { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.next-story-time { margin: 0; color: #334155; font-weight: 650; }
+.next-story-start { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 10px; padding-bottom: 10px; }
+.next-story-start-label { font-size: 1.08rem; font-weight: 800; }
+.next-story-start-sub { font-size: .86rem; font-weight: 600; opacity: .95; }
+.coming-next { margin: 12px 2px 0; color: #334155; }
+.teacher-id { font-size: .85rem; font-weight: 700; color: #334155; }
+.teacher-worlds { margin-top: 14px; }
+.site-nav-link { flex-direction: column; line-height: 1.1; gap: 1px; }
+.site-nav-sub { display: none; font-size: .72rem; font-weight: 600; color: #475569; }
+.repeat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+@media (min-width: 820px) {
+  .site-nav-sub { display: block; }
+  .next-story { display: grid; grid-template-columns: minmax(280px, 42%) 1fr; }
+  .next-story-photo { height: 100%; min-height: 340px; }
+  .next-story-body { padding: 22px 24px; justify-content: center; }
+}
+@media (max-width: 819px) {
+  .next-story-photo { height: 150px; }
+  .next-story-body { padding: 12px 14px 14px; gap: 8px; }
+}
+.band-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.band-chips .chip { border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; background: var(--surface); font-size: .9rem; }
