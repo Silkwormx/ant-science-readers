@@ -1562,7 +1562,7 @@ window.ASR_UNITS["19"] = {
             ]
           },
           {
-            "word": "safely",
+            "word": "quickly",
             "tiles": [
               "q",
               "u",

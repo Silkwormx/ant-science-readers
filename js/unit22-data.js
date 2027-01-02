@@ -783,7 +783,7 @@ window.ASR_UNITS["22"] = {
             ]
           },
           {
-            "word": "location",
+            "word": "direction",
             "tiles": [
               "d",
               "i",
