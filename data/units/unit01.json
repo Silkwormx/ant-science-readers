@@ -1285,7 +1285,7 @@
     "paragraphs": [
      "Is it an ant? No, it is a tardigrade. A tardigrade is not an ant, and it is not a dog. It can sit in a drop.",
      "A tardigrade can stop. It is not a nap. If it is hot, a tardigrade can stop. If it is cold, a tardigrade can stop.",
-     "It can stop on top of a log, and it can stop in a drop. It can stop, and stop, and stop.",
+     "It can stop on top of a log, and it can stop in a drop.",
      "Is it a nap? No. A tardigrade can stop, and it can sit. It can stop in a drop, and it can stop on top."
     ],
     "facts": [
@@ -1298,8 +1298,8 @@
     ],
     "teacher_note": "'Tardigrade' is a topic heart word. 'Dry', 'space', and 'survive' are not decodable in Unit 1, so the passage uses 'stop' for the dried, shut-down state. Give the space fact in the spoken hook and in the last question.",
     "check": {
-     "word_count": 99,
-     "fk_grade": -0.1,
+     "word_count": 92,
+     "fk_grade": -0.03,
      "non_decodable": []
     }
    },

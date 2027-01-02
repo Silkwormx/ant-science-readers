@@ -192,10 +192,6 @@ window.ASR_UNITS["5"] = {
       "introduced": "4.2"
     },
     {
-      "word": "synesthesia",
-      "introduced": "4.3"
-    },
-    {
       "word": "oxygen",
       "introduced": "5.1"
     },
@@ -363,7 +359,6 @@ window.ASR_UNITS["5"] = {
         "fungus",
         "they",
         "alarm",
-        "synesthesia",
         "oxygen"
       ],
       "warmup": {
@@ -382,8 +377,7 @@ window.ASR_UNITS["5"] = {
         "heart_review": [
           "fungus",
           "they",
-          "alarm",
-          "synesthesia"
+          "alarm"
         ],
         "note": "Review ng and nk from Unit 4."
       },
@@ -1218,7 +1212,6 @@ window.ASR_UNITS["5"] = {
         "fungus",
         "they",
         "alarm",
-        "synesthesia",
         "oxygen",
         "have",
         "live",

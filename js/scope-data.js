@@ -205,7 +205,7 @@ window.ASR_SCOPE = {
           "title": "The Fungus That Makes an Ant Bite and Die",
           "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "4.2",
@@ -221,7 +221,7 @@ window.ASR_SCOPE = {
           "title": "The Alarm Signal Ants Can Smell",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },

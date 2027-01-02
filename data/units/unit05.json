@@ -190,10 +190,6 @@
    "introduced": "4.2"
   },
   {
-   "word": "synesthesia",
-   "introduced": "4.3"
-  },
-  {
    "word": "oxygen",
    "introduced": "5.1"
   },
@@ -361,7 +357,6 @@
     "fungus",
     "they",
     "alarm",
-    "synesthesia",
     "oxygen"
    ],
    "warmup": {
@@ -380,8 +375,7 @@
     "heart_review": [
      "fungus",
      "they",
-     "alarm",
-     "synesthesia"
+     "alarm"
     ],
     "note": "Review ng and nk from Unit 4."
    },
@@ -1216,7 +1210,6 @@
     "fungus",
     "they",
     "alarm",
-    "synesthesia",
     "oxygen",
     "have",
     "live",
