@@ -1,5 +1,5 @@
 /* Service worker: code is network-first; media is cache-first. */
-const CACHE = 'asr-20270102-v30';
+const CACHE = 'asr-20270102-v31';
 const ASSETS = [
   "./",
   "index.html",
@@ -2825,7 +2825,34 @@ const ASSETS = [
   "audio/w_station.mp3",
   "audio/w_capture.mp3",
   "audio/w_payment.mp3",
-  "audio/w_shipment.mp3"
+  "audio/w_shipment.mp3",
+  "audio/w_clan.mp3",
+  "audio/w_colder.mp3",
+  "audio/w_coldest.mp3",
+  "audio/w_dumped.mp3",
+  "audio/w_fit.mp3",
+  "audio/w_germ.mp3",
+  "audio/w_harder.mp3",
+  "audio/w_harderhardest.mp3",
+  "audio/w_huntedkickedjumped.mp3",
+  "audio/w_kick.mp3",
+  "audio/w_kicked.mp3",
+  "audio/w_kicks.mp3",
+  "audio/w_nose.mp3",
+  "audio/w_people.mp3",
+  "audio/w_prepay.mp3",
+  "audio/w_remake.mp3",
+  "audio/w_remakepredict.mp3",
+  "audio/w_seabed.mp3",
+  "audio/w_shone.mp3",
+  "audio/w_sill.mp3",
+  "audio/w_softly.mp3",
+  "audio/w_steps.mp3",
+  "audio/w_stranger.mp3",
+  "audio/w_things.mp3",
+  "audio/w_unit.mp3",
+  "audio/w_whiff.mp3",
+  "audio/w_wig.mp3"
 ];
 
 self.addEventListener('install', (e) => {

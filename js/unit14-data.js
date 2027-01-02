@@ -156,10 +156,6 @@ window.ASR_UNITS["14"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,92 @@ window.ASR_UNITS["14"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "sword",
+      "introduced": "14.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "larva",
+      "introduced": "14.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "shuttle",
+      "introduced": "14.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "other",
+      "introduced": "14.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: a patterned steel blade on a museum table in daylight, and weaver ants holding green leaves together in a sunny tree, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "Steel With a Water Pattern",
+    "pages": [
+      "An old sword blade shows pale streaks that twist like water running over stone. The pattern is part of the steel itself.",
+      "Damascus steel is known for hardness and for this watered, streaked look. The streaks come from varying carbon levels in the original material.",
+      "The steel can hold as much as 1.8 percent carbon. Some spots have more carbon, and some spots have less.",
+      "The streaks draw a watery line across the blade. The pattern is drawn in the steel, and the bands can crawl like slow water. Makers kept the method secret, and the watered pattern is still visible on surviving blades.",
+      "If you saw the blade, you would see the waves, and they are not marks from a claw or paint. At dawn, the waves are still there. Why do old Damascus blades show a wavy, watered pattern?"
+    ],
+    "focus_words": [
+      {
+        "word": "draw",
+        "pattern": "aw"
+      },
+      {
+        "word": "drawn",
+        "pattern": "aw"
+      },
+      {
+        "word": "saw",
+        "pattern": "aw"
+      },
+      {
+        "word": "claw",
+        "pattern": "aw"
+      },
+      {
+        "word": "dawn",
+        "pattern": "aw"
+      },
+      {
+        "word": "crawl",
+        "pattern": "aw"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "draw",
+        "drawn",
+        "saw",
+        "claw",
+        "dawn",
+        "crawl"
+      ],
+      "distractors": [
+        "steel",
+        "blade",
+        "pattern",
+        "sword"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a Damascus steel blade on a table, showing the watered streaks. One soft highlight traces the wavy bands caused by varying carbon. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.britannica.com/technology/Damascus-steel",
+        "source_name": "Britannica, Damascus steel",
+        "fact": "Damascus steel is characterized by hardness and a watered, streaked appearance caused by the varying carbon levels of the original material. It is an iron-carbon alloy containing as much as 1.8 percent carbon, and its manufacture involved a secret process.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -426,7 +503,7 @@ window.ASR_UNITS["14"] = {
                 "answer": "haul",
                 "choices": [
                   "haul",
-                  "hall",
+                  "hawk",
                   "hail"
                 ]
               },
@@ -517,7 +594,18 @@ window.ASR_UNITS["14"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "sword",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "sword",
+          "line": "Tap to hear \"sword\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -531,7 +619,6 @@ window.ASR_UNITS["14"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -575,7 +662,8 @@ window.ASR_UNITS["14"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "sword"
       ],
       "warmup": {
         "review_sounds": [
@@ -585,7 +673,7 @@ window.ASR_UNITS["14"] = {
         ],
         "review_words": [
           "new",
-          "few",
+          "dew",
           "chew",
           "fruit",
           "glue",
@@ -753,7 +841,7 @@ window.ASR_UNITS["14"] = {
           "An old sword has a pattern on the steel. The pattern looks like water, with streaks that twist.",
           "The steel is hard. It can have a lot of carbon in it.",
           "The streaks come from the carbon. Some spots have more carbon, and some spots have less.",
-          "Men made the steel long ago. The way they made it was kept hidden. The watered pattern is still on the blades."
+          "The steel was made long ago. The way to make the steel was kept hidden. The watered pattern is still on the blades."
         ],
         "facts": [
           {
@@ -763,16 +851,16 @@ window.ASR_UNITS["14"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Damascus' is not needed in the passage. The passage says the way the steel was made was kept hidden, matching Britannica's secret carburization process. Say Damascus in the spoken hook. No new heart words.",
+        "teacher_note": "'Damascus' is not needed in the passage. The passage says the way the steel was made was kept hidden, matching Britannica's secret carburization process. Say Damascus in the spoken hook. Tap-to-hear words for this lesson only: sword.",
         "check": {
-          "word_count": 69,
-          "fk_grade": 0.91,
+          "word_count": 70,
+          "fk_grade": 0.93,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What does the pattern look like?",
+          "q": "The pattern looks like ___.",
           "a": "Water, with streaks that twist.",
           "evidence": "The pattern looks like water, with streaks that twist."
         },
@@ -782,14 +870,14 @@ window.ASR_UNITS["14"] = {
           "evidence": "The steel is hard."
         },
         {
-          "q": "Where do the streaks come from?",
+          "q": "The streaks come from ___.",
           "a": "The carbon.",
           "evidence": "The streaks come from the carbon."
         },
         {
-          "q": "What was kept hidden?",
+          "q": "This was kept hidden: ___.",
           "a": "The way they made the steel.",
-          "evidence": "The way they made it was kept hidden."
+          "evidence": "The way to make the steel was kept hidden."
         }
       ],
       "dictation": {
@@ -1490,7 +1578,38 @@ window.ASR_UNITS["14"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "larva",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "larva",
+          "line": "Tap to hear \"larva\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "shuttle",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "shuttle",
+          "line": "Tap to hear \"shuttle\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "other",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "other",
+          "line": "Tap to hear \"other\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1504,7 +1623,6 @@ window.ASR_UNITS["14"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1548,7 +1666,10 @@ window.ASR_UNITS["14"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "larva",
+        "shuttle",
+        "other"
       ],
       "warmup": {
         "review_sounds": [
@@ -1740,7 +1861,7 @@ window.ASR_UNITS["14"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Weaver' and 'larvae' are not decodable, so the passage says 'these ants' and 'a larva'. Say weaver ants and larvae in the spoken hook. No new heart words.",
+        "teacher_note": "'Weaver' and 'larvae' are not decodable, so the passage says 'these ants' and 'a larva'. Say weaver ants and larvae in the spoken hook. Tap-to-hear words for this lesson only: larva, shuttle, other.",
         "check": {
           "word_count": 68,
           "fk_grade": 1.09,
@@ -1749,22 +1870,22 @@ window.ASR_UNITS["14"] = {
       },
       "questions": [
         {
-          "q": "Where do these ants live?",
+          "q": "These ants live ___.",
           "a": "In trees.",
           "evidence": "These ants live in trees."
         },
         {
-          "q": "What do they make a nest from?",
+          "q": "They make a nest from ___.",
           "a": "Living leaves.",
           "evidence": "They make a nest from living leaves."
         },
         {
-          "q": "What do other ants bring to the edges?",
+          "q": "More ants bring ___ to the edges.",
           "a": "A larva.",
           "evidence": "Then other ants bring a larva to the edges."
         },
         {
-          "q": "How do the ants pass the larva?",
+          "q": "The ants pass the baby ant ___.",
           "a": "Back and forth, like a shuttle.",
           "evidence": "The ants pass the larva back and forth, like a shuttle, and the silk glues the leaves."
         }
@@ -1968,7 +2089,7 @@ window.ASR_UNITS["14"] = {
             "choices": [
               "trees",
               "trays",
-              "tries"
+              "trims"
             ]
           },
           {
@@ -1976,8 +2097,8 @@ window.ASR_UNITS["14"] = {
             "answer": "living",
             "choices": [
               "living",
-              "loving",
-              "leaving"
+              "lending",
+              "landing"
             ]
           },
           {

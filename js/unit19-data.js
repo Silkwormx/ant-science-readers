@@ -156,10 +156,6 @@ window.ASR_UNITS["19"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,107 @@ window.ASR_UNITS["19"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "lichen",
+      "introduced": "19.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "months",
+      "introduced": "19.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "smaller",
+      "introduced": "19.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "Nazca",
+      "introduced": "19.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "were",
+      "introduced": "19.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "above",
+      "introduced": "19.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "largest",
+      "introduced": "19.1",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: a lichen on a sunlit rock, and huge desert drawings seen from above in daylight, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "Alive After Months in Space",
+    "pages": [
+      "Outside a space station, there is no air, and the sunlight is harsh. A small lichen was left there for months.",
+      "Lichens and tiny animals called tardigrades have spent months attached outside the International Space Station and returned to Earth alive and well.",
+      "A lichen is smaller than a hand, but it can last longer than many living things in open space. The station is larger than the lichen.",
+      "The atmosphere protects life from the Sun's harsh rays, but outside the station that shield is gone. You might expect only the fastest life to last, yet this small lichen came back alive and well.",
+      "The longest stays outside still ended with the lichen alive. It does not have to be the largest living thing to survive. Can a lichen survive months in open space?"
+    ],
+    "focus_words": [
+      {
+        "word": "smaller",
+        "pattern": "-er"
+      },
+      {
+        "word": "longer",
+        "pattern": "-er"
+      },
+      {
+        "word": "larger",
+        "pattern": "-er"
+      },
+      {
+        "word": "fastest",
+        "pattern": "-est"
+      },
+      {
+        "word": "longest",
+        "pattern": "-est"
+      },
+      {
+        "word": "largest",
+        "pattern": "-est"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "smaller",
+        "longer",
+        "larger",
+        "fastest",
+        "longest",
+        "largest"
+      ],
+      "distractors": [
+        "space",
+        "months",
+        "alive",
+        "trip"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, cinematic view of a lichen on a sunlit rock, with a space station in the bright sky above. One soft highlight outlines the lichen, the living patch that survived outside. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Exobiology",
+        "source_name": "European Space Agency, Exobiology",
+        "fact": "Both lichen and tardigrades have spent months attached outside the International Space Station and returned to Earth alive and well.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -365,13 +457,13 @@ window.ASR_UNITS["19"] = {
         "why": "The base word stays, and the suffix is added.",
         "rule_pill": "-er and -est compare.",
         "mouth_cue": "Say the base, then the suffix.",
-        "keyword": "larger, largest",
+        "keyword": "harder, hardest",
         "beats": [
           {
             "beat": 1,
             "label": "I do",
             "lines": [
-              "larger, smaller, faster: -er and -est compare.",
+              "harder, colder, faster: -er and -est compare.",
               "A suffix is a word part at the end. -er compares two. -est compares three or more."
             ]
           },
@@ -381,14 +473,14 @@ window.ASR_UNITS["19"] = {
             "prompt": "Read the word, then tap the new part.",
             "items": [
               {
-                "frame": "larger",
-                "answer": "larger",
-                "word": "larger"
+                "frame": "harder",
+                "answer": "harder",
+                "word": "harder"
               },
               {
-                "frame": "smaller",
-                "answer": "smaller",
-                "word": "smaller"
+                "frame": "colder",
+                "answer": "colder",
+                "word": "colder"
               },
               {
                 "frame": "faster",
@@ -396,9 +488,9 @@ window.ASR_UNITS["19"] = {
                 "word": "faster"
               },
               {
-                "frame": "largest",
-                "answer": "largest",
-                "word": "largest"
+                "frame": "hardest",
+                "answer": "hardest",
+                "word": "hardest"
               },
               {
                 "frame": "longest",
@@ -418,27 +510,27 @@ window.ASR_UNITS["19"] = {
             "prompt": "Tap the word you hear.",
             "items": [
               {
-                "answer": "larger",
+                "answer": "harder",
                 "choices": [
-                  "larger",
-                  "smaller",
+                  "harder",
+                  "colder",
                   "faster"
                 ]
               },
               {
-                "answer": "smaller",
+                "answer": "colder",
                 "choices": [
-                  "smaller",
+                  "colder",
                   "faster",
-                  "largest"
+                  "hardest"
                 ]
               },
               {
                 "answer": "faster",
                 "choices": [
                   "faster",
-                  "largest",
-                  "larger"
+                  "hardest",
+                  "harder"
                 ]
               }
             ]
@@ -453,7 +545,7 @@ window.ASR_UNITS["19"] = {
           "faster",
           "fastest",
           "longer",
-          "smallest"
+          "coldest"
         ],
         "build": [
           {
@@ -475,16 +567,16 @@ window.ASR_UNITS["19"] = {
             "word": "longer"
           },
           {
-            "pre": "small",
+            "pre": "cold",
             "team": "er",
             "post": "",
-            "word": "smaller"
+            "word": "colder"
           },
           {
-            "pre": "small",
+            "pre": "cold",
             "team": "est",
             "post": "",
-            "word": "smallest"
+            "word": "coldest"
           },
           {
             "pre": "long",
@@ -499,13 +591,13 @@ window.ASR_UNITS["19"] = {
             "choices": [
               "faster",
               "longer",
-              "smallest"
+              "coldest"
             ]
           },
           {
             "answer": "fastest",
             "choices": [
-              "smallest",
+              "coldest",
               "fastest",
               "faster"
             ]
@@ -514,13 +606,54 @@ window.ASR_UNITS["19"] = {
             "answer": "longer",
             "choices": [
               "faster",
-              "smallest",
+              "coldest",
               "longer"
             ]
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "lichen",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "lichen",
+          "line": "Tap to hear \"lichen\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "months",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "months",
+          "line": "Tap to hear \"months\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "smaller",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "smaller",
+          "line": "Tap to hear \"smaller\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "largest",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "largest",
+          "line": "Tap to hear \"largest\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -534,7 +667,6 @@ window.ASR_UNITS["19"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -578,7 +710,11 @@ window.ASR_UNITS["19"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "lichen",
+        "months",
+        "smaller",
+        "largest"
       ],
       "warmup": {
         "review_sounds": [
@@ -601,15 +737,15 @@ window.ASR_UNITS["19"] = {
       },
       "word_list": [
         {
-          "word": "larger",
+          "word": "harder",
           "map": [
-            "larger"
+            "harder"
           ]
         },
         {
-          "word": "smaller",
+          "word": "colder",
           "map": [
-            "smaller"
+            "colder"
           ]
         },
         {
@@ -619,9 +755,9 @@ window.ASR_UNITS["19"] = {
           ]
         },
         {
-          "word": "largest",
+          "word": "hardest",
           "map": [
-            "largest"
+            "hardest"
           ]
         },
         {
@@ -647,26 +783,26 @@ window.ASR_UNITS["19"] = {
       "chains": [
         {
           "steps": [
-            "larger",
-            "smaller",
+            "harder",
+            "colder",
             "faster",
             "longer"
           ],
           "changes": [
-            "change l to sm and a to ll?",
-            "change sm to f",
-            "change f to l and a to o"
+            "change hard to cold",
+            "change cold to fast",
+            "change fast to long"
           ]
         },
         {
           "steps": [
-            "largest",
+            "hardest",
             "longest",
             "toughest"
           ],
           "changes": [
-            "change ar to on",
-            "change l to t and on to ough"
+            "change hard to long",
+            "change long to tough"
           ]
         }
       ],
@@ -683,8 +819,8 @@ window.ASR_UNITS["19"] = {
       "passage": {
         "title": "The Lichen That Lived Outside the Space Station",
         "paragraphs": [
-          "The last tale was about a dried egg that waits for water. This tale is about a lichen in space.",
-          "A lichen can live in a hard place. Men set lichens outside a ship in space. The lichens spent months there.",
+          "The last tale was about a dry egg that waits for water. This tale is about a lichen in space.",
+          "A lichen can live in a hard place. A team set lichens outside a ship in space. The lichens spent months outside the ship.",
           "The lichens came back alive. A lichen is smaller than a hand, but it can last longer than a trip in open space."
         ],
         "facts": [
@@ -695,28 +831,28 @@ window.ASR_UNITS["19"] = {
             "source_name": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Exobiology"
           }
         ],
-        "teacher_note": "Station and Earth are not decodable, so the passage says a ship in space and came back alive. Say space station in the spoken hook. The first paragraph points back to the dried egg in 18.2. No new heart words.",
+        "teacher_note": "Station and Earth are not decodable, so the passage says a ship in space and came back alive. Say space station in the spoken hook. The first paragraph points back to the dry egg in 18.2. Tap-to-hear words for this lesson only: lichen, months, smaller, largest.",
         "check": {
-          "word_count": 64,
-          "fk_grade": 2.36,
+          "word_count": 67,
+          "fk_grade": 2.58,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
-          "a": "A dried egg that waits for water.",
-          "evidence": "The last tale was about a dried egg that waits for water."
+          "q": "The last tale was about ___.",
+          "a": "A dry egg that waits for water.",
+          "evidence": "The last tale was about a dry egg that waits for water."
         },
         {
-          "q": "Where did men set the lichens?",
+          "q": "A team set the lichens ___.",
           "a": "Outside a ship in space.",
-          "evidence": "Men set lichens outside a ship in space."
+          "evidence": "A team set lichens outside a ship in space."
         },
         {
-          "q": "How long did the lichens spend there?",
+          "q": "The lichens spent ___ outside the ship.",
           "a": "Months.",
-          "evidence": "The lichens spent months there."
+          "evidence": "The lichens spent months outside the ship."
         },
         {
           "q": "Did the lichens come back alive?",
@@ -726,9 +862,9 @@ window.ASR_UNITS["19"] = {
       ],
       "dictation": {
         "words": [
-          "larger",
-          "largest",
-          "smaller",
+          "harder",
+          "hardest",
+          "colder",
           "longer"
         ],
         "sentence": "The largest path is longer.",
@@ -737,33 +873,33 @@ window.ASR_UNITS["19"] = {
       "games": {
         "hear_and_tap": [
           {
-            "word": "larger",
+            "word": "harder",
             "choices": [
-              "larger",
-              "smaller",
+              "harder",
+              "colder",
               "faster"
             ]
           },
           {
-            "word": "smaller",
+            "word": "colder",
             "choices": [
-              "smaller",
+              "colder",
               "faster",
-              "largest"
+              "hardest"
             ]
           },
           {
             "word": "faster",
             "choices": [
               "faster",
-              "largest",
+              "hardest",
               "longest"
             ]
           },
           {
-            "word": "largest",
+            "word": "hardest",
             "choices": [
-              "largest",
+              "hardest",
               "longest",
               "longer"
             ]
@@ -781,18 +917,18 @@ window.ASR_UNITS["19"] = {
             "choices": [
               "longer",
               "toughest",
-              "larger"
+              "harder"
             ]
           }
         ],
         "picture_match": [
           {
-            "word": "larger",
-            "image": "photo: a larger rock beside a smaller rock in sunlight"
+            "word": "harder",
+            "image": "photo: a steel nail and a soft lump of clay in sunlight, showing the harder nail"
           },
           {
-            "word": "smaller",
-            "image": "photo: a smaller leaf beside a larger leaf in sunlight"
+            "word": "colder",
+            "image": "photo: a colder cup of ice water beside a warmer cup of water in sunlight"
           },
           {
             "word": "longest",
@@ -812,11 +948,11 @@ window.ASR_UNITS["19"] = {
           ],
           "items": [
             {
-              "word": "larger",
+              "word": "harder",
               "bin": "-er"
             },
             {
-              "word": "smaller",
+              "word": "colder",
               "bin": "-er"
             },
             {
@@ -828,7 +964,7 @@ window.ASR_UNITS["19"] = {
               "bin": "-er"
             },
             {
-              "word": "largest",
+              "word": "hardest",
               "bin": "-est"
             },
             {
@@ -843,24 +979,23 @@ window.ASR_UNITS["19"] = {
         },
         "build": [
           {
-            "word": "larger",
+            "word": "harder",
             "tiles": [
-              "l",
+              "h",
               "a",
               "r",
-              "g",
+              "d",
               "e",
               "r"
             ]
           },
           {
-            "word": "smaller",
+            "word": "colder",
             "tiles": [
-              "s",
-              "m",
-              "a",
+              "c",
+              "o",
               "l",
-              "l",
+              "d",
               "e",
               "r"
             ]
@@ -877,12 +1012,12 @@ window.ASR_UNITS["19"] = {
             ]
           },
           {
-            "word": "largest",
+            "word": "hardest",
             "tiles": [
-              "l",
+              "h",
               "a",
               "r",
-              "g",
+              "d",
               "e",
               "s",
               "t"
@@ -914,10 +1049,10 @@ window.ASR_UNITS["19"] = {
         ],
         "read_and_choose": [
           {
-            "text": "larger is the word.",
-            "answer": "larger",
+            "text": "harder is the word.",
+            "answer": "harder",
             "choices": [
-              "larger",
+              "harder",
               "smaller",
               "faster"
             ]
@@ -928,7 +1063,7 @@ window.ASR_UNITS["19"] = {
             "choices": [
               "smaller",
               "faster",
-              "larger"
+              "harder"
             ]
           },
           {
@@ -936,7 +1071,7 @@ window.ASR_UNITS["19"] = {
             "answer": "faster",
             "choices": [
               "faster",
-              "larger",
+              "harder",
               "smaller"
             ]
           }
@@ -954,16 +1089,6 @@ window.ASR_UNITS["19"] = {
               ]
             },
             {
-              "word": "builder",
-              "map": [
-                "b",
-                "ui",
-                "l",
-                "d",
-                "er"
-              ]
-            },
-            {
               "word": "hunter",
               "map": [
                 "h",
@@ -974,21 +1099,23 @@ window.ASR_UNITS["19"] = {
               ]
             },
             {
-              "word": "larger",
+              "word": "harder",
               "map": [
-                "l",
+                "h",
                 "ar",
-                "g",
+                "d",
                 "er"
               ]
             },
             {
-              "word": "largest",
+              "word": "hardest",
               "map": [
-                "l",
+                "h",
                 "ar",
-                "g",
-                "est"
+                "d",
+                "e",
+                "s",
+                "t"
               ]
             },
             {
@@ -1001,35 +1128,12 @@ window.ASR_UNITS["19"] = {
               ]
             },
             {
-              "word": "careful",
+              "word": "colder",
               "map": [
                 "c",
-                "are",
-                "f",
-                "u",
-                "l"
-              ]
-            },
-            {
-              "word": "helpful",
-              "map": [
-                "h",
-                "e",
+                "o",
                 "l",
-                "p",
-                "f",
-                "u",
-                "l"
-              ]
-            },
-            {
-              "word": "smaller",
-              "map": [
-                "s",
-                "m",
-                "a",
-                "l",
-                "l",
+                "d",
                 "er"
               ]
             },
@@ -1041,17 +1145,6 @@ window.ASR_UNITS["19"] = {
                 "s",
                 "t",
                 "est"
-              ]
-            },
-            {
-              "word": "useful",
-              "map": [
-                "u",
-                "s",
-                "e",
-                "f",
-                "u",
-                "l"
               ]
             }
           ],
@@ -1065,24 +1158,10 @@ window.ASR_UNITS["19"] = {
             },
             {
               "pattern": "-er -est",
-              "misspelling": "largst",
-              "correct": "largest",
+              "misspelling": "hardst",
+              "correct": "hardest",
               "type": "missing sound",
               "cue": "The suffix is est."
-            },
-            {
-              "pattern": "-ly -ful",
-              "misspelling": "carefull",
-              "correct": "careful",
-              "type": "extra letter",
-              "cue": "The suffix is ful, with one l."
-            },
-            {
-              "pattern": "-ly -ful",
-              "misspelling": "helpfull",
-              "correct": "helpful",
-              "type": "extra letter",
-              "cue": "ful has one l."
             },
             {
               "pattern": "-er -est",
@@ -1092,7 +1171,7 @@ window.ASR_UNITS["19"] = {
               "cue": "The suffix is er, not or."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: slowly, quickly, safely, powerful."
+          "note": "Held back from this lesson because the spelling is not taught yet: slowly, quickly, safely, powerful. Held back from this lesson because the spelling is not taught yet: builder, careful, helpful, useful."
         },
         "spelling_detective": []
       },
@@ -1286,14 +1365,14 @@ window.ASR_UNITS["19"] = {
                 "choices": [
                   "slowly",
                   "safely",
-                  "safely"
+                  "careful"
                 ]
               },
               {
                 "answer": "safely",
                 "choices": [
                   "safely",
-                  "safely",
+                  "slowly",
                   "careful"
                 ]
               },
@@ -1384,7 +1463,38 @@ window.ASR_UNITS["19"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "Nazca",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "Nazca",
+          "line": "Tap to hear \"Nazca\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "were",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "were",
+          "line": "Tap to hear \"were\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "above",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "above",
+          "line": "Tap to hear \"above\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1398,7 +1508,6 @@ window.ASR_UNITS["19"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1442,7 +1551,10 @@ window.ASR_UNITS["19"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "Nazca",
+        "were",
+        "above"
       ],
       "warmup": {
         "review_sounds": [
@@ -1450,9 +1562,9 @@ window.ASR_UNITS["19"] = {
           "-est"
         ],
         "review_words": [
-          "larger",
-          "smaller",
-          "largest",
+          "harder",
+          "colder",
+          "hardest",
           "longest",
           "longer"
         ],
@@ -1537,15 +1649,15 @@ window.ASR_UNITS["19"] = {
       "sentences": [
         "The lines are slowly worn.",
         "They were made carefully.",
-        "A helpful view is a high view.",
+        "A helpful look is from high up.",
         "The careful ant is helpful."
       ],
       "passage": {
         "title": "The Desert Drawings Made to Be Seen From Above",
         "paragraphs": [
-          "The last cluster was about life that waits. This cluster is about ancient places built long ago.",
+          "The last cluster was about life that waits. This cluster is about old places.",
           "The Nazca Lines are huge drawings on a desert plain. Most were made long ago. They often show plants and beasts.",
-          "The lines are slowly worn, but they last. They were made carefully, and they are best seen from above. A helpful view is a high view."
+          "The lines are slowly worn, but they last. They were made carefully, and they are best seen from above. A helpful look is from above."
         ],
         "facts": [
           {
@@ -1555,21 +1667,21 @@ window.ASR_UNITS["19"] = {
             "source_name": "https://www.britannica.com/topic/Nazca-Lines"
           }
         ],
-        "teacher_note": "The first paragraph starts the ancient-places cluster. No new heart words.",
+        "teacher_note": "The first paragraph starts the ancient-places cluster. Tap-to-hear words for this lesson only: Nazca, were, above.",
         "check": {
-          "word_count": 64,
-          "fk_grade": 2.46,
+          "word_count": 60,
+          "fk_grade": 2.28,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What are the Nazca Lines?",
+          "q": "The Nazca Lines are ___.",
           "a": "Huge drawings on a desert plain.",
           "evidence": "The Nazca Lines are huge drawings on a desert plain."
         },
         {
-          "q": "What do they often show?",
+          "q": "They often show ___.",
           "a": "Plants and beasts.",
           "evidence": "They often show plants and beasts."
         },
@@ -1579,7 +1691,7 @@ window.ASR_UNITS["19"] = {
           "evidence": "They were made carefully, and they are best seen from above."
         },
         {
-          "q": "Where are they best seen from?",
+          "q": "They are best seen ___.",
           "a": "From above.",
           "evidence": "They were made carefully, and they are best seen from above."
         }
@@ -1714,13 +1826,12 @@ window.ASR_UNITS["19"] = {
             ]
           },
           {
-            "word": "quickly",
+            "word": "softly",
             "tiles": [
-              "q",
-              "u",
-              "i",
-              "c",
-              "k",
+              "s",
+              "o",
+              "f",
+              "t",
               "l",
               "y"
             ]
@@ -1814,16 +1925,6 @@ window.ASR_UNITS["19"] = {
               ]
             },
             {
-              "word": "builder",
-              "map": [
-                "b",
-                "ui",
-                "l",
-                "d",
-                "er"
-              ]
-            },
-            {
               "word": "hunter",
               "map": [
                 "h",
@@ -1831,24 +1932,6 @@ window.ASR_UNITS["19"] = {
                 "n",
                 "t",
                 "er"
-              ]
-            },
-            {
-              "word": "larger",
-              "map": [
-                "l",
-                "ar",
-                "g",
-                "er"
-              ]
-            },
-            {
-              "word": "largest",
-              "map": [
-                "l",
-                "ar",
-                "g",
-                "est"
               ]
             },
             {
@@ -1889,17 +1972,6 @@ window.ASR_UNITS["19"] = {
                 "f",
                 "u",
                 "l"
-              ]
-            },
-            {
-              "word": "smaller",
-              "map": [
-                "s",
-                "m",
-                "a",
-                "l",
-                "l",
-                "er"
               ]
             },
             {
@@ -1954,13 +2026,6 @@ window.ASR_UNITS["19"] = {
               "cue": "The suffix is er."
             },
             {
-              "pattern": "-er -est",
-              "misspelling": "largst",
-              "correct": "largest",
-              "type": "missing sound",
-              "cue": "The suffix is est."
-            },
-            {
               "pattern": "-ly -ful",
               "misspelling": "slowley",
               "correct": "slowly",
@@ -1989,7 +2054,7 @@ window.ASR_UNITS["19"] = {
               "cue": "The suffix is er, not or."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: quickly."
+          "note": "Held back from this lesson because the spelling is not taught yet: quickly. Held back from this lesson because the spelling is not taught yet: builder, larger, largest, smaller."
         },
         "spelling_detective": []
       },

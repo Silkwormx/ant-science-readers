@@ -154,11 +154,91 @@ window.ASR_UNITS["1"] = {
     {
       "word": "you",
       "introduced": "1.4"
+    },
+    {
+      "word": "cold",
+      "introduced": "1.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "wall",
+      "introduced": "1.4",
+      "tap_to_hear": true
+    },
+    {
+      "word": "old",
+      "introduced": "1.4",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene combining the unit's worlds: a sunlit forest trail with realistic black ants, all the same size, crossing a twig; a clear water droplet on moss with a tiny tardigrade; a whale at the surface of a bright blue sea; and a sunlit ancient stone wall in the foreground, vivid natural colors, no people, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Trail That Should Have Jammed",
+    "pages": [
+      "Thousands of ants pour onto one thin trail, heading out and heading back. On a packed road, that crowd would stop. On this trail, the ants keep moving.",
+      "As the path gets crowded, the ants adjust their speed. They avoid collisions, and some stay off a trail that is already packed. The flow does not stall.",
+      "In one test, ant traffic showed no decline even when the bridge was 80 percent occupied. Cars and people often slow once a path is much less full than that.",
+      "Watch the line. No one directs them, yet the ants stay fast on the same track, and they run past every gap. How can thousands of ants crowd one thin trail and never jam?"
+    ],
+    "focus_words": [
+      {
+        "word": "ants",
+        "pattern": "short a"
+      },
+      {
+        "word": "ant",
+        "pattern": "short a"
+      },
+      {
+        "word": "jam",
+        "pattern": "short a"
+      },
+      {
+        "word": "fast",
+        "pattern": "short a"
+      },
+      {
+        "word": "past",
+        "pattern": "short a"
+      },
+      {
+        "word": "gap",
+        "pattern": "short a"
+      },
+      {
+        "word": "can",
+        "pattern": "short a"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "ants",
+        "ant",
+        "jam",
+        "fast",
+        "past",
+        "gap",
+        "can"
+      ],
+      "distractors": [
+        "crowd",
+        "moving",
+        "speed",
+        "flow"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic nature-documentary view of realistic black ants, all the same size, moving both ways on one narrow trail. One soft highlight traces the open path between the two streams, showing that the trail is crowded but still moving. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://elifesciences.org/articles/48945",
+        "source_name": "eLife, Experimental investigation of ant traffic under crowded conditions (2019)",
+        "fact": "Ants avoid traffic jams at high density, adjust their speed, and avoid entering overcrowded trails. Ant traffic flow showed no decline even when bridge occupancy reached 80%, while pedestrian and car flow can slow once occupancy passes 40%.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -603,22 +683,22 @@ window.ASR_UNITS["1"] = {
       "questions": [
         {
           "q": "Can a man jam a van?",
-          "a": "Yes. A man can jam a van.",
+          "a": "A man can jam a van.",
           "evidence": "A man can jam a van."
         },
         {
-          "q": "Did the ants jam?",
+          "q": "Can the ants jam?",
           "a": "No. No jam.",
           "evidence": "Can ants jam a gap? No. The ants ran past the gap. No jam."
         },
         {
-          "q": "Did the ants stop, or did the ants run fast?",
+          "q": "The ants ran ___.",
           "a": "The ants ran fast.",
           "evidence": "The ants ran fast."
         },
         {
-          "q": "Did the ants run past the gap?",
-          "a": "Yes. The ants ran past the gap.",
+          "q": "The ants ran past ___.",
+          "a": "The ants ran past the gap.",
           "evidence": "The ants ran past the gap."
         }
       ],
@@ -898,7 +978,7 @@ window.ASR_UNITS["1"] = {
         },
         "spelling_detective": [
           {
-            "sentence_with_errors": "Ants can pas fast, and the ants do not jam.",
+            "sentence_with_errors": "Ants can pas fast, and the ants can miss a jam.",
             "errors": [
               {
                 "wrong": "pas",
@@ -1225,6 +1305,16 @@ window.ASR_UNITS["1"] = {
           ],
           "tricky_part": "ar",
           "line": "Memorize for now: ar says /ar/, and the a_e at the end says long a. Bossy r is Unit 9 and silent e is Unit 5. Topic word."
+        },
+        {
+          "word": "cold",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "cold",
+          "line": "Tap to hear \"cold\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -1235,7 +1325,8 @@ window.ASR_UNITS["1"] = {
         "no",
         "is",
         "of",
-        "tardigrade"
+        "tardigrade",
+        "cold"
       ],
       "warmup": {
         "review_sounds": [
@@ -1358,12 +1449,11 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "cold",
+          "word": "dim",
           "map": [
-            "c",
-            "o",
-            "l",
-            "d"
+            "d",
+            "i",
+            "m"
           ],
           "note": "ends in ld; both consonants keep their sound"
         },
@@ -1457,7 +1547,7 @@ window.ASR_UNITS["1"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Tardigrade' is a topic heart word. 'Dry', 'space', and 'survive' are not decodable in Unit 1, so the passage uses 'stop' for the dried, shut-down state. Give the space fact in the spoken hook and in the last question.",
+        "teacher_note": "'Tardigrade' is a topic heart word. 'Dry', 'space', and 'survive' are not decodable in Unit 1, so the passage uses 'stop' for the dried, shut-down state. Give the space fact in the spoken hook and in the last question. Tap-to-hear words for this lesson only: cold.",
         "check": {
           "word_count": 92,
           "fk_grade": -0.03,
@@ -1471,7 +1561,7 @@ window.ASR_UNITS["1"] = {
           "evidence": "Is it an ant? No, it is a tardigrade."
         },
         {
-          "q": "Where can a tardigrade sit?",
+          "q": "A tardigrade can sit ___.",
           "a": "In a drop.",
           "evidence": "It can sit in a drop."
         },
@@ -1482,7 +1572,7 @@ window.ASR_UNITS["1"] = {
         },
         {
           "q": "Can a tardigrade stop?",
-          "a": "Yes. A tardigrade can stop.",
+          "a": "A tardigrade can stop.",
           "evidence": "A tardigrade can stop."
         }
       ],
@@ -2325,12 +2415,12 @@ window.ASR_UNITS["1"] = {
           "evidence": "But a whale at its end can drop, not swim up. If a whale is at its end, it can drop."
         },
         {
-          "q": "Where can a whale drop?",
+          "q": "A whale can drop ___.",
           "a": "To the mud.",
           "evidence": "A whale can drop to the mud."
         },
         {
-          "q": "Who can hunt it?",
+          "q": "___ can hunt it.",
           "a": "A bug and a crab.",
           "evidence": "A bug can hunt it. A crab can hunt it."
         },
@@ -2373,7 +2463,7 @@ window.ASR_UNITS["1"] = {
             "choices": [
               "sun",
               "sin",
-              "son"
+              "sad"
             ]
           },
           {
@@ -2397,7 +2487,7 @@ window.ASR_UNITS["1"] = {
             "choices": [
               "wet",
               "wit",
-              "wat"
+              "wig"
             ]
           }
         ],
@@ -2873,21 +2963,21 @@ window.ASR_UNITS["1"] = {
         ]
       },
       "direct": {
-        "caption": "After one short vowel, end a short word with double f, l, or s, like wall.",
-        "keyword": "wall",
-        "picture_subject": "An ancient weathered stone and concrete wall in warm sunlight, with cracks through the stones. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "caption": "After one short vowel, end a short word with double f, l, or s, like bell.",
+        "keyword": "bell",
+        "picture_subject": "A brass bell resting on a sunlit stone ledge. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
         "examples": [
-          "wall",
+          "bell",
           "fill",
           "off",
           "pass"
         ],
         "build": [
           {
-            "pre": "wa",
+            "pre": "be",
             "team": "ll",
             "post": "",
-            "word": "wall"
+            "word": "bell"
           },
           {
             "pre": "fi",
@@ -2922,9 +3012,9 @@ window.ASR_UNITS["1"] = {
         ],
         "checks": [
           {
-            "answer": "wall",
+            "answer": "bell",
             "choices": [
-              "wall",
+              "bell",
               "off",
               "cliff"
             ]
@@ -2956,6 +3046,26 @@ window.ASR_UNITS["1"] = {
           ],
           "tricky_part": "ou",
           "line": "Memorize the tricky part: y is regular, but ou says /oo/."
+        },
+        {
+          "word": "wall",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "wall",
+          "line": "Tap to hear \"wall\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "old",
+          "tricky": [
+            0,
+            3
+          ],
+          "tricky_part": "old",
+          "line": "Tap to hear \"old\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -2970,7 +3080,9 @@ window.ASR_UNITS["1"] = {
         "has",
         "to",
         "whale",
-        "you"
+        "you",
+        "wall",
+        "old"
       ],
       "warmup": {
         "review_sounds": [
@@ -3018,10 +3130,10 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "wall",
+          "word": "bell",
           "map": [
-            "w",
-            "a",
+            "b",
+            "e",
             "ll"
           ]
         },
@@ -3093,11 +3205,11 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "old",
+          "word": "wet",
           "map": [
-            "o",
-            "l",
-            "d"
+            "w",
+            "e",
+            "t"
           ]
         },
         {
@@ -3188,7 +3300,7 @@ window.ASR_UNITS["1"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Crack' uses ck, taught in Unit 3, so the passage says 'split' and 'gap'. 'Concrete', 'Roman', and 'lime' are not decodable in Unit 1; name them in the spoken hook. The passage says a gap can fill; the MIT finding is that lime clasts can dissolve and recrystallize to fill cracks. The passage says 'an old wall' and 'an old slab' so it does not suggest that every wall heals itself. 'Roman' is not decodable in Unit 1, so the spoken hook names old Roman walls and Roman concrete.",
+        "teacher_note": "'Crack' uses ck, taught in Unit 3, so the passage says 'split' and 'gap'. 'Concrete', 'Roman', and 'lime' are not decodable in Unit 1; name them in the spoken hook. The passage says a gap can fill; the MIT finding is that lime clasts can dissolve and recrystallize to fill cracks. The passage says 'an old wall' and 'an old slab' so it does not suggest that every wall heals itself. 'Roman' is not decodable in Unit 1, so the spoken hook names old Roman walls and Roman concrete. Tap-to-hear words for this lesson only: wall, old.",
         "check": {
           "word_count": 95,
           "fk_grade": -0.7,
@@ -3221,7 +3333,7 @@ window.ASR_UNITS["1"] = {
         "words": [
           "still",
           "fill",
-          "wall",
+          "bell",
           "mess"
         ],
         "sentence": "A gap can fill, and the wall is still.",
@@ -3242,7 +3354,7 @@ window.ASR_UNITS["1"] = {
             "choices": [
               "still",
               "spill",
-              "stall"
+              "sill"
             ]
           },
           {
@@ -3280,8 +3392,8 @@ window.ASR_UNITS["1"] = {
         ],
         "picture_match": [
           {
-            "word": "wall",
-            "image": "photo: an old stone wall in bright sunlight"
+            "word": "bell",
+            "image": "photo: a brass bell in bright sunlight"
           },
           {
             "word": "slab",
@@ -3437,7 +3549,7 @@ window.ASR_UNITS["1"] = {
             "choices": [
               "fill",
               "fell",
-              "full"
+              "fuss"
             ]
           },
           {
@@ -3592,7 +3704,7 @@ window.ASR_UNITS["1"] = {
         },
         "spelling_detective": [
           {
-            "sentence_with_errors": "Ants can pas fast, and the ants do not jam.",
+            "sentence_with_errors": "Ants can pas fast, and the ants can miss a jam.",
             "errors": [
               {
                 "wrong": "pas",

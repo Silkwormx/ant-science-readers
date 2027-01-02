@@ -156,10 +156,6 @@ window.ASR_UNITS["4"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -190,11 +186,106 @@ window.ASR_UNITS["4"] = {
     {
       "word": "alarm",
       "introduced": "4.2"
+    },
+    {
+      "word": "stalk",
+      "introduced": "4.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "climb",
+      "introduced": "4.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "uses",
+      "introduced": "4.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "scent",
+      "introduced": "4.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "turn",
+      "introduced": "4.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "warn",
+      "introduced": "4.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: realistic same-size black ants on a sunlit stem and leaf, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Ant That Climbed and Stayed",
+    "pages": [
+      "An ant leaves its nest and climbs a stem. It bites a leaf and hangs on. It will not drop, even when the fungus inside it has taken over.",
+      "A cordyceps fungus forces the infected ant to leave the forest floor and bite down on a leaf or branch. Then the fungus kills the ant.",
+      "The ant can cling to the stem and hang on. A long stalk can spring up from the dead ant, out through the base of the head.",
+      "The stalk is strong, and it releases spores that can infect more ants. Where the ant dies helps the fungus spread those spores. How can a fungus make an ant climb up, bite down, and die in place?"
+    ],
+    "focus_words": [
+      {
+        "word": "hangs",
+        "pattern": "ng"
+      },
+      {
+        "word": "hang",
+        "pattern": "ng"
+      },
+      {
+        "word": "fungus",
+        "pattern": "ng"
+      },
+      {
+        "word": "cling",
+        "pattern": "ng"
+      },
+      {
+        "word": "long",
+        "pattern": "ng"
+      },
+      {
+        "word": "spring",
+        "pattern": "ng"
+      },
+      {
+        "word": "strong",
+        "pattern": "ng"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "hangs",
+        "hang",
+        "fungus",
+        "cling",
+        "long",
+        "spring",
+        "strong"
+      ],
+      "distractors": [
+        "leaf",
+        "bite",
+        "stem",
+        "nest"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic nature-documentary close-up of a realistic black ant clamped to the underside of a leaf, with a fungal stalk rising from its body. One soft highlight marks the stalk and the spores leaving it. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants",
+        "source_name": "National Geographic, How a cordyceps fungus turns ants into zombies",
+        "fact": "Ophiocordyceps unilateralis forces an infected ant to climb off the forest floor and bite down on a leaf or branch, then kills the ant, grows out of its body, and releases spores. Where the ant dies helps the fungus disperse its spores.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -380,6 +471,36 @@ window.ASR_UNITS["4"] = {
           ],
           "tricky_part": "u",
           "line": "Memorize for now: the u is not a short u, and the word has two syllables. Topic word."
+        },
+        {
+          "word": "stalk",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "stalk",
+          "line": "Tap to hear \"stalk\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "climb",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "climb",
+          "line": "Tap to hear \"climb\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "uses",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "uses",
+          "line": "Tap to hear \"uses\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -395,13 +516,15 @@ window.ASR_UNITS["4"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
         "mechanism",
         "moon",
-        "fungus"
+        "fungus",
+        "stalk",
+        "climb",
+        "uses"
       ],
       "warmup": {
         "review_sounds": [
@@ -523,13 +646,12 @@ window.ASR_UNITS["4"] = {
           ]
         },
         {
-          "word": "stalk",
+          "word": "stem",
           "map": [
             "s",
             "t",
-            "a",
-            "l",
-            "k"
+            "e",
+            "m"
           ]
         }
       ],
@@ -598,7 +720,7 @@ window.ASR_UNITS["4"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Fungus' is a topic heart word. 'Spore' and 'infect' are not used; the passage says the stalk can drop bits on ants that pass. Give the species name and the spore fact in the spoken hook.",
+        "teacher_note": "'Fungus' is a topic heart word. 'Spore' and 'infect' are not used; the passage says the stalk can drop bits on ants that pass. Give the species name and the spore fact in the spoken hook. Tap-to-hear words for this lesson only: stalk, climb, uses.",
         "check": {
           "word_count": 109,
           "fk_grade": 0.62,
@@ -607,22 +729,22 @@ window.ASR_UNITS["4"] = {
       },
       "questions": [
         {
-          "q": "What can get in the ant?",
+          "q": "___ can get in the ant.",
           "a": "A fungus.",
           "evidence": "But a fungus can get in the ant."
         },
         {
-          "q": "Where will the ant climb?",
+          "q": "The ant will climb up ___.",
           "a": "Up a stem.",
           "evidence": "It will climb up a stem, and it will chomp on a leaf."
         },
         {
-          "q": "What can spring up from the ant?",
+          "q": "___ can spring up from the ant.",
           "a": "A long stalk.",
           "evidence": "Then a long stalk can spring up from the ant."
         },
         {
-          "q": "What can the stalk do?",
+          "q": "The stalk can ___.",
           "a": "It can drop bits on ants that pass.",
           "evidence": "The stalk is strong, and it can drop bits on ants that pass."
         }
@@ -1237,6 +1359,36 @@ window.ASR_UNITS["4"] = {
           ],
           "tricky_part": "ar",
           "line": "Memorize for now: ar says /ar/. Bossy r is taught in Unit 9. Topic word."
+        },
+        {
+          "word": "scent",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "scent",
+          "line": "Tap to hear \"scent\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "turn",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "turn",
+          "line": "Tap to hear \"turn\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "warn",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "warn",
+          "line": "Tap to hear \"warn\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -1252,7 +1404,6 @@ window.ASR_UNITS["4"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1260,7 +1411,10 @@ window.ASR_UNITS["4"] = {
         "moon",
         "fungus",
         "they",
-        "alarm"
+        "alarm",
+        "scent",
+        "turn",
+        "warn"
       ],
       "warmup": {
         "review_sounds": [
@@ -1363,13 +1517,12 @@ window.ASR_UNITS["4"] = {
           ]
         },
         {
-          "word": "scent",
+          "word": "smell",
           "map": [
             "s",
-            "c",
+            "m",
             "e",
-            "n",
-            "t"
+            "ll"
           ]
         },
         {
@@ -1429,7 +1582,7 @@ window.ASR_UNITS["4"] = {
         "The scent is strong.",
         "They stop, and they turn.",
         "Lots rush in.",
-        "The alarm will not hang on for long."
+        "The alarm will not hang on long."
       ],
       "passage": {
         "title": "The Alarm Signal Ants Can Smell",
@@ -1437,7 +1590,7 @@ window.ASR_UNITS["4"] = {
           "An ant has no yell, but it can send an alarm. The alarm is a smell.",
           "If an ant is at risk, it can let off a scent. The scent is strong, but it will not last long.",
           "The rest of the ants can smell it. They stop, and they turn. Lots rush in, and lots run back to the nest.",
-          "An ant can warn the rest with no yell. The scent is the alarm, and the alarm will not hang on for long."
+          "An ant can warn the rest with no yell. The scent is the alarm, and the alarm will not hang on long."
         ],
         "facts": [
           {
@@ -1447,16 +1600,16 @@ window.ASR_UNITS["4"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'They' and 'alarm' are new heart words. 'Pheromone' is not decodable yet; the passage says 'a smell' and 'a scent'. Give the word pheromone in the spoken hook.",
+        "teacher_note": "'They' and 'alarm' are new heart words. 'Pheromone' is not decodable yet; the passage says 'a smell' and 'a scent'. Give the word pheromone in the spoken hook. Tap-to-hear words for this lesson only: scent, turn, warn.",
         "check": {
-          "word_count": 84,
-          "fk_grade": 0.41,
+          "word_count": 83,
+          "fk_grade": 0.38,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What is the alarm?",
+          "q": "The alarm is ___.",
           "a": "A smell.",
           "evidence": "The alarm is a smell."
         },
@@ -1466,14 +1619,14 @@ window.ASR_UNITS["4"] = {
           "evidence": "The scent is strong, but it will not last long."
         },
         {
-          "q": "What do the rest of the ants do?",
+          "q": "The rest of the ants ___.",
           "a": "They stop and turn. Lots rush in, and lots run back to the nest.",
           "evidence": "They stop, and they turn. Lots rush in, and lots run back to the nest."
         },
         {
-          "q": "Will the alarm hang on for long?",
-          "a": "No. The alarm will not hang on for long.",
-          "evidence": "The scent is the alarm, and the alarm will not hang on for long."
+          "q": "Will the alarm hang on long?",
+          "a": "No. The alarm will not hang on long.",
+          "evidence": "The scent is the alarm, and the alarm will not hang on long."
         }
       ],
       "dictation": {

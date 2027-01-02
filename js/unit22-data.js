@@ -156,10 +156,6 @@ window.ASR_UNITS["22"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,102 @@ window.ASR_UNITS["22"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "could",
+      "introduced": "22.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "Telegraph",
+      "introduced": "22.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "their",
+      "introduced": "22.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "nowhere",
+      "introduced": "22.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "whole",
+      "introduced": "22.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "movement",
+      "introduced": "22.3",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: telegraph wires under a bright sky, a curled desert plant in sunlight, and a desert pool in daylight, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Morning the Wires Worked Alone",
+    "pages": [
+      "On the morning of September 2, 1859, telegraph operators in Boston found their lines overflowing with current. It was 9:30 a.m.",
+      "They unplugged the batteries connected to their machines and kept working, using the current already in the lines. Messages still went through.",
+      "In the early hours of that night, brilliant auroras had broken out across the sky, and people in Havana and Florida reported seeing them.",
+      "The action of the storm sent current down the wires. The motion of that current kept the signals moving from one location to the next.",
+      "Operators used caution and paid attention, but the lines still worked. Under that condition, the batteries were off, yet the lines still carried messages. How could telegraph lines carry messages after operators disconnected their batteries?"
+    ],
+    "focus_words": [
+      {
+        "word": "action",
+        "pattern": "-tion"
+      },
+      {
+        "word": "motion",
+        "pattern": "-tion"
+      },
+      {
+        "word": "location",
+        "pattern": "-tion"
+      },
+      {
+        "word": "caution",
+        "pattern": "-tion"
+      },
+      {
+        "word": "attention",
+        "pattern": "-tion"
+      },
+      {
+        "word": "condition",
+        "pattern": "-tion"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "action",
+        "motion",
+        "location",
+        "caution",
+        "attention",
+        "condition"
+      ],
+      "distractors": [
+        "wires",
+        "storm",
+        "current",
+        "lines"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic view of old telegraph wires crossing a bright sky. One soft highlight traces current moving along the wires after the batteries are disconnected. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.wired.com/2011/09/0902magnetic-storm-disrupts-telegraphy-carrington-event/",
+        "source_name": "WIRED, Sept. 2, 1859: Telegraphs Run on Electric Air in Crazy Magnetic Storm",
+        "fact": "On Sept. 2, 1859, at a telegraph office in Boston, the operators' lines were overflowing with current, so they unplugged the batteries and kept working using the electricity in the lines. In the early hours of that night, brilliant auroras broke out, and people in Havana and Florida reported seeing them.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -519,7 +606,38 @@ window.ASR_UNITS["22"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "could",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "could",
+          "line": "Tap to hear \"could\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "Telegraph",
+          "tricky": [
+            0,
+            9
+          ],
+          "tricky_part": "Telegraph",
+          "line": "Tap to hear \"Telegraph\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "their",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "their",
+          "line": "Tap to hear \"their\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -533,7 +651,6 @@ window.ASR_UNITS["22"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -577,7 +694,10 @@ window.ASR_UNITS["22"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "could",
+        "Telegraph",
+        "their"
       ],
       "warmup": {
         "review_sounds": [
@@ -589,7 +709,7 @@ window.ASR_UNITS["22"] = {
         "review_words": [
           "unlock",
           "discover",
-          "rebuild",
+          "remake",
           "predict"
         ],
         "heart_review": [],
@@ -668,14 +788,14 @@ window.ASR_UNITS["22"] = {
         "The action of the storm sent a signal down the wires.",
         "The action needs caution.",
         "Telegraph lines filled with current.",
-        "Bright lights were seen far south."
+        "Bright lights shone far south."
       ],
       "passage": {
         "title": "The Night the Telegraphs Ran Without Batteries",
         "paragraphs": [
           "The last tale was about a secret fire that could burn on water. This tale is about a solar storm.",
-          "In 1859, a magnetic storm hit. Telegraph lines filled with current. Men in Boston unplugged their power cells.",
-          "The lines kept working on the current in the lines. Bright lights were seen far south. The action of the storm sent a signal down the wires."
+          "In 1859, a magnetic storm hit. Telegraph lines filled with current. A team in Boston unplugged their power cells.",
+          "The lines kept working on the current in the lines. Bright lights shone far south. The action of the storm sent a signal down the wires."
         ],
         "facts": [
           {
@@ -685,7 +805,7 @@ window.ASR_UNITS["22"] = {
             "source_name": "https://www.wired.com/2011/09/0902magnetic-storm-disrupts-telegraphy-carrington-event/"
           }
         ],
-        "teacher_note": "Batteries and auroras are not decodable, so the passage says power cells and bright lights. The first paragraph points back to Greek fire in 21.2. No new heart words.",
+        "teacher_note": "Batteries and auroras are not decodable, so the passage says power cells and bright lights. The first paragraph points back to Greek fire in 21.2. Tap-to-hear words for this lesson only: could, Telegraph, their.",
         "check": {
           "word_count": 65,
           "fk_grade": 2.83,
@@ -694,22 +814,22 @@ window.ASR_UNITS["22"] = {
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "A secret fire that could burn on water.",
           "evidence": "The last tale was about a secret fire that could burn on water."
         },
         {
-          "q": "What filled with current?",
+          "q": "These filled with current: ___.",
           "a": "Telegraph lines.",
           "evidence": "Telegraph lines filled with current."
         },
         {
-          "q": "What did men in Boston unplug?",
+          "q": "A team in Boston unplugged ___.",
           "a": "Their power cells.",
-          "evidence": "Men in Boston unplugged their power cells."
+          "evidence": "A team in Boston unplugged their power cells."
         },
         {
-          "q": "What did the action of the storm send?",
+          "q": "The action of the storm sent ___.",
           "a": "A signal down the wires.",
           "evidence": "The action of the storm sent a signal down the wires."
         }
@@ -970,45 +1090,6 @@ window.ASR_UNITS["22"] = {
               ]
             },
             {
-              "word": "structure",
-              "map": [
-                "s",
-                "t",
-                "r",
-                "u",
-                "c",
-                "ture"
-              ]
-            },
-            {
-              "word": "creature",
-              "map": [
-                "c",
-                "r",
-                "ea",
-                "ture"
-              ]
-            },
-            {
-              "word": "picture",
-              "map": [
-                "p",
-                "i",
-                "c",
-                "ture"
-              ]
-            },
-            {
-              "word": "movement",
-              "map": [
-                "m",
-                "o",
-                "v",
-                "e",
-                "ment"
-              ]
-            },
-            {
               "word": "location",
               "map": [
                 "l",
@@ -1016,26 +1097,6 @@ window.ASR_UNITS["22"] = {
                 "c",
                 "a",
                 "tion"
-              ]
-            },
-            {
-              "word": "mixture",
-              "map": [
-                "m",
-                "i",
-                "x",
-                "ture"
-              ]
-            },
-            {
-              "word": "statement",
-              "map": [
-                "s",
-                "t",
-                "a",
-                "t",
-                "e",
-                "ment"
               ]
             },
             {
@@ -1064,30 +1125,9 @@ window.ASR_UNITS["22"] = {
               "correct": "protection",
               "type": "missing sound",
               "cue": "Keep the base, then add tion."
-            },
-            {
-              "pattern": "-ture -ment",
-              "misspelling": "strucher",
-              "correct": "structure",
-              "type": "wrong grapheme",
-              "cue": "The ending is ture."
-            },
-            {
-              "pattern": "-ture -ment",
-              "misspelling": "creacher",
-              "correct": "creature",
-              "type": "wrong grapheme",
-              "cue": "The ending is ture."
-            },
-            {
-              "pattern": "-ture -ment",
-              "misspelling": "movment",
-              "correct": "movement",
-              "type": "missing letter",
-              "cue": "Keep the e in movement."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: direction, treatment, agreement."
+          "note": "Held back from this lesson because the spelling is not taught yet: direction, treatment, agreement. Held back from this lesson because the spelling is not taught yet: structure, creature, picture, movement, mixture, statement."
         },
         "spelling_detective": []
       },
@@ -1387,7 +1427,6 @@ window.ASR_UNITS["22"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1530,7 +1569,7 @@ window.ASR_UNITS["22"] = {
       },
       "questions": [
         {
-          "q": "What does this plant do when it is dry?",
+          "q": "When this plant is dry, ___.",
           "a": "It curls up tight.",
           "evidence": "This plant curls up tight when it is dry."
         },
@@ -1545,7 +1584,7 @@ window.ASR_UNITS["22"] = {
           "evidence": "It can stay dry for years."
         },
         {
-          "q": "What happens when water returns?",
+          "q": "When water returns, ___.",
           "a": "The plant opens.",
           "evidence": "When water returns, the plant opens."
         }
@@ -1813,16 +1852,6 @@ window.ASR_UNITS["22"] = {
               ]
             },
             {
-              "word": "movement",
-              "map": [
-                "m",
-                "o",
-                "v",
-                "e",
-                "ment"
-              ]
-            },
-            {
               "word": "location",
               "map": [
                 "l",
@@ -1839,17 +1868,6 @@ window.ASR_UNITS["22"] = {
                 "i",
                 "x",
                 "ture"
-              ]
-            },
-            {
-              "word": "statement",
-              "map": [
-                "s",
-                "t",
-                "a",
-                "t",
-                "e",
-                "ment"
               ]
             },
             {
@@ -1892,16 +1910,9 @@ window.ASR_UNITS["22"] = {
               "correct": "creature",
               "type": "wrong grapheme",
               "cue": "The ending is ture."
-            },
-            {
-              "pattern": "-ture -ment",
-              "misspelling": "movment",
-              "correct": "movement",
-              "type": "missing letter",
-              "cue": "Keep the e in movement."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: direction, treatment, agreement."
+          "note": "Held back from this lesson because the spelling is not taught yet: direction, treatment, agreement. Held back from this lesson because the spelling is not taught yet: movement, statement."
         },
         "spelling_detective": []
       },
@@ -2182,7 +2193,38 @@ window.ASR_UNITS["22"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "nowhere",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "nowhere",
+          "line": "Tap to hear \"nowhere\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "whole",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "whole",
+          "line": "Tap to hear \"whole\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "movement",
+          "tricky": [
+            0,
+            8
+          ],
+          "tricky_part": "movement",
+          "line": "Tap to hear \"movement\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -2196,7 +2238,6 @@ window.ASR_UNITS["22"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2240,7 +2281,10 @@ window.ASR_UNITS["22"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "nowhere",
+        "whole",
+        "movement"
       ],
       "warmup": {
         "review_sounds": [
@@ -2302,17 +2346,17 @@ window.ASR_UNITS["22"] = {
         "note": "Not used in these lessons."
       },
       "sentences": [
-        "The movement of the water is little.",
+        "The movement of the water is slow.",
         "The pool is the whole home of the fish.",
         "The movement is slow.",
-        "Devils Hole is a little desert pool."
+        "Devils Hole is a tiny desert pool."
       ],
       "passage": {
         "title": "The Desert Pool With Only One Kind of Fish",
         "paragraphs": [
           "The last tale was about a plant that curls up and waits for rain. This tale is about a fish in one desert pool.",
-          "Devils Hole is a little desert pool. It is the sole wild home of one kind of fish.",
-          "The fish live in that pool and nowhere else in the wild. The movement of the water is little. The pool is the whole home of the fish."
+          "Devils Hole is a tiny desert pool. It is the sole wild home of one kind of fish.",
+          "The fish live in that pool and nowhere else in the wild. The movement of the water is slow. The pool is the whole home of the fish."
         ],
         "facts": [
           {
@@ -2322,31 +2366,31 @@ window.ASR_UNITS["22"] = {
             "source_name": "https://www.nps.gov/deva/learn/nature/devils-hole.htm"
           }
         ],
-        "teacher_note": "Pupfish is not needed in the passage, so it says one kind of fish. Say pupfish in the spoken hook. The first paragraph points back to the curled plant in 22.2. No new heart words.",
+        "teacher_note": "Pupfish is not needed in the passage, so it says one kind of fish. Say pupfish in the spoken hook. The first paragraph points back to the curled plant in 22.2. Tap-to-hear words for this lesson only: nowhere, whole, movement.",
         "check": {
           "word_count": 70,
-          "fk_grade": 1.8,
+          "fk_grade": 1.63,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "A plant that curls up and waits for rain.",
           "evidence": "The last tale was about a plant that curls up and waits for rain."
         },
         {
-          "q": "What is Devils Hole?",
-          "a": "A little desert pool.",
-          "evidence": "Devils Hole is a little desert pool."
+          "q": "Devils Hole is ___.",
+          "a": "A tiny desert pool.",
+          "evidence": "Devils Hole is a tiny desert pool."
         },
         {
-          "q": "What is it the sole wild home of?",
+          "q": "It is the sole wild home of ___.",
           "a": "One kind of fish.",
           "evidence": "It is the sole wild home of one kind of fish."
         },
         {
-          "q": "Where else do the fish live in the wild?",
+          "q": "The fish live in that pool and ___ in the wild.",
           "a": "Nowhere else.",
           "evidence": "The fish live in that pool and nowhere else in the wild."
         }

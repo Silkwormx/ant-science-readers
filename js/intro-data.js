@@ -25,7 +25,7 @@ window.ASR_INTRO = {
     {
       "id": "science",
       "title": "The science behind it",
-      "body": "Reading research shows that struggling readers of any age improve when sounds and spellings are taught directly, in a set order, with lots of practice. Code Lab adds instant, clear feedback, which helps learning, and connected stories on real topics, which help readers build knowledge and vocabulary. Every word in a story uses only sounds you've already learned, so you can read it yourself.",
+      "body": "Reading research shows that struggling readers of any age improve when sounds and spellings are taught directly, in a set order, with lots of practice. Code Lab adds instant, clear feedback, which helps learning, and connected stories on real topics, which help readers build knowledge and vocabulary. Story words use sounds you've already learned, plus a few tricky words you can tap to hear.",
       "sources": [
         {
           "label": "What Works Clearinghouse: Foundational Skills to Support Reading (IES practice guide)",

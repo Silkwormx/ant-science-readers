@@ -156,10 +156,6 @@ window.ASR_UNITS["11"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,101 @@ window.ASR_UNITS["11"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "stores",
+      "introduced": "11.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "power",
+      "introduced": "11.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "stored",
+      "introduced": "11.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "earlier",
+      "introduced": "11.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "smaller",
+      "introduced": "11.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "people",
+      "introduced": "11.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: a realistic black trap-jaw ant, with long jaws open, on a sunlit leaf, and a tiny transparent jellyfish in sunlit blue water, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "Jaws Faster Than a Blink",
+    "pages": [
+      "Some ants hold their jaws wide open, like a trap waiting to spring. When the ants hunt, the jaws stay open. Then, when prey comes close, the jaws slam shut.",
+      "High-speed cameras showed that some trap-jaw ants can snap their jaws shut in half a millisecond. That is about 700 times faster than the blink of an eye.",
+      "Two species use special joints and muscles to spring-load their huge jaws, then release them onto prey. On a forest trail, the stored power is strong, and the snap can hit prey in a flash.",
+      "By day, the strike is over before a blink can finish. There is no slow way to watch it, and it is faster than you can say it. How can an ant snap its jaws shut in half a millisecond?"
+    ],
+    "focus_words": [
+      {
+        "word": "waiting",
+        "pattern": "ai"
+      },
+      {
+        "word": "stay",
+        "pattern": "ay"
+      },
+      {
+        "word": "trail",
+        "pattern": "ai"
+      },
+      {
+        "word": "day",
+        "pattern": "ay"
+      },
+      {
+        "word": "way",
+        "pattern": "ay"
+      },
+      {
+        "word": "say",
+        "pattern": "ay"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "waiting",
+        "stay",
+        "trail",
+        "day",
+        "way",
+        "say"
+      ],
+      "distractors": [
+        "ants",
+        "jaws",
+        "blink",
+        "prey"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a realistic trap-jaw ant with its long jaws held wide open. One soft highlight marks the spring-loaded joint at the base of the jaws. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/animals/article/ants-trap-jaws-speed-insects-malaysia",
+        "source_name": "National Geographic, Watch 'Monster' Ants Attack Faster Than the Blink of an Eye (2017)",
+        "fact": "Some ants can snap their jaws shut in half a millisecond, 700 times faster than the blink of an eye. Two species of trap-jaw ant use special joints and muscles to spring-load their mandibles before slamming them shut on prey.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -534,6 +620,36 @@ window.ASR_UNITS["11"] = {
           ],
           "tricky_part": "ey",
           "line": "Memorize: the ey in prey says long a, not long e."
+        },
+        {
+          "word": "stores",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "stores",
+          "line": "Tap to hear \"stores\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "power",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "power",
+          "line": "Tap to hear \"power\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "stored",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "stored",
+          "line": "Tap to hear \"stored\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -549,7 +665,6 @@ window.ASR_UNITS["11"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -593,7 +708,10 @@ window.ASR_UNITS["11"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "stores",
+        "power",
+        "stored"
       ],
       "warmup": {
         "review_sounds": [
@@ -796,31 +914,31 @@ window.ASR_UNITS["11"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Millisecond' and the number 700 are not decodable here. The passage says 'in a flash, far faster than a blink'. Give half a millisecond and 700 times in the spoken hook. New heart words: jaws, prey. 'trail' is already a heart word from 8.3.",
+        "teacher_note": "'Millisecond' and the number 700 are not decodable here. The passage says 'in a flash, far faster than a blink'. Give half a millisecond and 700 times in the spoken hook. New heart words: jaws, prey. 'trail' is already a heart word from 8.3. Tap-to-hear words for this lesson only: stores, power, stored.",
         "check": {
           "word_count": 62,
-          "fk_grade": -0.39,
+          "fk_grade": -0.01,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "How do the ants hold the jaws?",
+          "q": "The ants hold the jaws ___.",
           "a": "Wide, like a trap.",
           "evidence": "They hold the jaws wide, like a trap."
         },
         {
-          "q": "What are the jaws set like?",
+          "q": "The jaws are set ___.",
           "a": "Like a spring.",
           "evidence": "The jaws are set like a spring."
         },
         {
-          "q": "How fast do the jaws snap shut?",
+          "q": "The jaws snap shut ___.",
           "a": "In a flash, far faster than a blink.",
           "evidence": "The jaws snap shut in a flash, far faster than a blink."
         },
         {
-          "q": "What can the snap do?",
+          "q": "The snap can ___.",
           "a": "It can hit prey.",
           "evidence": "The snap can hit prey."
         }
@@ -1505,7 +1623,38 @@ window.ASR_UNITS["11"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "earlier",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "earlier",
+          "line": "Tap to hear \"earlier\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "smaller",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "smaller",
+          "line": "Tap to hear \"smaller\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1519,7 +1668,6 @@ window.ASR_UNITS["11"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1563,7 +1711,10 @@ window.ASR_UNITS["11"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "earlier",
+        "smaller",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -1756,7 +1907,7 @@ window.ASR_UNITS["11"] = {
           "A jellyfish drifts in the sea. It is smaller than a nail.",
           "If it is hurt, or if it has no lunch, it can shift back. It sinks and turns back into an earlier step in its life.",
           "That step buds jellyfish. The jellyfish match the hurt one.",
-          "Cells in the jellyfish can switch jobs. Men test this, and it may help them see the fix for hurt cells."
+          "Cells in the jellyfish can switch jobs. People test this, and it may help them see the fix for hurt cells."
         ],
         "facts": [
           {
@@ -1766,7 +1917,7 @@ window.ASR_UNITS["11"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Polyp' is not decodable, so the passage says 'an earlier step in its life' and 'that step buds jellyfish'. Say polyp in the spoken hook. The passage says 'smaller than a nail', matching the source's 'smaller than a pinky nail'. No new heart words.",
+        "teacher_note": "'Polyp' is not decodable, so the passage says 'an earlier step in its life' and 'that step buds jellyfish'. Say polyp in the spoken hook. The passage says 'smaller than a nail', matching the source's 'smaller than a pinky nail'. Tap-to-hear words for this lesson only: earlier, smaller, people.",
         "check": {
           "word_count": 69,
           "fk_grade": 1.8,
@@ -1775,7 +1926,7 @@ window.ASR_UNITS["11"] = {
       },
       "questions": [
         {
-          "q": "Where does the jellyfish drift?",
+          "q": "The jellyfish drifts ___.",
           "a": "In the sea.",
           "evidence": "A jellyfish drifts in the sea."
         },
@@ -1785,12 +1936,12 @@ window.ASR_UNITS["11"] = {
           "evidence": "If it is hurt, or if it has no lunch, it can shift back."
         },
         {
-          "q": "What does that step bud?",
+          "q": "That step buds ___.",
           "a": "Jellyfish.",
           "evidence": "That step buds jellyfish."
         },
         {
-          "q": "What can cells in the jellyfish do?",
+          "q": "Cells in the jellyfish can ___.",
           "a": "They can switch jobs.",
           "evidence": "Cells in the jellyfish can switch jobs."
         }

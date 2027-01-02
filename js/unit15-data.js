@@ -156,10 +156,6 @@ window.ASR_UNITS["15"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,97 @@ window.ASR_UNITS["15"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "half",
+      "introduced": "15.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "group",
+      "introduced": "15.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "door",
+      "introduced": "15.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "swap",
+      "introduced": "15.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "half",
+      "introduced": "15.3",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: a coin on a sunny table, people watching a game in daylight, and a brown wooden door in sunlight, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "Imagine an Apple. See Nothing.",
+    "pages": [
+      "Picture an apple with your eyes closed. Many people see it, faintly or clearly, as if it floats in front of them.",
+      "Some people do not see it at all. They can think about an apple, its shape, its color, and its taste, but they do not see an apple in the mind.",
+      "This is called aphantasia. Some minds can see a coin. They can point to it, and they can join the parts of it.",
+      "Some minds see no coin, yet that mind can still think of a coin. This is not a lack of joy.",
+      "A mind can enjoy a toy, and it can boil water, and still see no coin. What is it like to imagine an apple and see nothing at all?"
+    ],
+    "focus_words": [
+      {
+        "word": "coin",
+        "pattern": "oi"
+      },
+      {
+        "word": "point",
+        "pattern": "oi"
+      },
+      {
+        "word": "join",
+        "pattern": "oi"
+      },
+      {
+        "word": "joy",
+        "pattern": "oy"
+      },
+      {
+        "word": "toy",
+        "pattern": "oy"
+      },
+      {
+        "word": "boil",
+        "pattern": "oi"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "coin",
+        "point",
+        "join",
+        "joy",
+        "toy",
+        "boil"
+      ],
+      "distractors": [
+        "apple",
+        "mind",
+        "think",
+        "shape"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic still life of a red apple on a wooden table. One soft highlight outlines the apple, while a faint empty outline beside it suggests a mind that knows the apple but does not picture it. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.quantamagazine.org/what-happens-in-a-mind-that-cant-see-mental-images-20240801/",
+        "source_name": "Quanta Magazine, What Happens in a Mind That Can't See Mental Images",
+        "fact": "A person with aphantasia can think about an apple, including its taste, shape, and color, without seeing an apple in the mind.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -535,7 +617,6 @@ window.ASR_UNITS["15"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -748,12 +829,12 @@ window.ASR_UNITS["15"] = {
       },
       "questions": [
         {
-          "q": "What can some minds see?",
+          "q": "Some minds can see ___.",
           "a": "A coin.",
           "evidence": "Some minds can see a coin."
         },
         {
-          "q": "What stays dark?",
+          "q": "This stays dark: ___.",
           "a": "The mind.",
           "evidence": "If you ask a mind to see a coin, it stays dark."
         },
@@ -1402,7 +1483,28 @@ window.ASR_UNITS["15"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "half",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "half",
+          "line": "Tap to hear \"half\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "group",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "group",
+          "line": "Tap to hear \"group\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1416,7 +1518,6 @@ window.ASR_UNITS["15"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1460,7 +1561,9 @@ window.ASR_UNITS["15"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "half",
+        "group"
       ],
       "warmup": {
         "review_sounds": [
@@ -1604,7 +1707,7 @@ window.ASR_UNITS["15"] = {
       "sentences": [
         "The cloud is loud.",
         "A shout is loud.",
-        "The man walks out.",
+        "The man steps out.",
         "They count each pass.",
         "About half miss the man."
       ],
@@ -1612,7 +1715,7 @@ window.ASR_UNITS["15"] = {
         "title": "The Gorilla Half the Viewers Missed",
         "paragraphs": [
           "The last tale was about a mind that sees no coin. This tale is about eyes that look and still miss.",
-          "A group sees a game. They count each pass. A man in a dark suit walks out. About half miss the man in the suit.",
+          "A group sees a game. They count each pass. A man in a dark suit steps out. About half miss the man in the suit.",
           "They look at the game, but they say no word about the man in the suit. The eyes can point at a thing, and the mind can still miss it. A loud shout will not help if the mind is on the count."
         ],
         "facts": [
@@ -1623,7 +1726,7 @@ window.ASR_UNITS["15"] = {
             "checked": true
           }
         ],
-        "teacher_note": "Gorilla is not decodable, so the passage says a man in a dark suit. Say gorilla suit in the spoken hook. The first paragraph points back to the coin in 15.1. No new heart words.",
+        "teacher_note": "Gorilla is not decodable, so the passage says a man in a dark suit. Say gorilla suit in the spoken hook. The first paragraph points back to the coin in 15.1. Tap-to-hear words for this lesson only: half, group.",
         "check": {
           "word_count": 89,
           "fk_grade": 0.6,
@@ -1632,22 +1735,22 @@ window.ASR_UNITS["15"] = {
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "A mind that sees no coin.",
           "evidence": "The last tale was about a mind that sees no coin."
         },
         {
-          "q": "What do they count?",
+          "q": "They count ___.",
           "a": "Each pass.",
           "evidence": "They count each pass."
         },
         {
-          "q": "Who walks out?",
+          "q": "___ steps out.",
           "a": "A man in a dark suit.",
-          "evidence": "A man in a dark suit walks out."
+          "evidence": "A man in a dark suit steps out."
         },
         {
-          "q": "About how much of the group miss the man in the suit?",
+          "q": "___ miss the man in the suit.",
           "a": "About half.",
           "evidence": "About half miss the man in the suit."
         }
@@ -1843,7 +1946,7 @@ window.ASR_UNITS["15"] = {
             ]
           },
           {
-            "text": "A man in a dark suit walks ___.",
+            "text": "A man in a dark suit steps ___.",
             "answer": "out",
             "choices": [
               "out",
@@ -2346,7 +2449,38 @@ window.ASR_UNITS["15"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "door",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "door",
+          "line": "Tap to hear \"door\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "swap",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "swap",
+          "line": "Tap to hear \"swap\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "half",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "half",
+          "line": "Tap to hear \"half\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -2360,7 +2494,6 @@ window.ASR_UNITS["15"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2404,7 +2537,10 @@ window.ASR_UNITS["15"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "door",
+        "swap",
+        "half"
       ],
       "warmup": {
         "review_sounds": [
@@ -2552,8 +2688,8 @@ window.ASR_UNITS["15"] = {
       "passage": {
         "title": "The Stranger Who Was Swapped Behind a Door",
         "paragraphs": [
-          "The last tale was about a man in a dark suit that half the group missed. This tale is about a swap.",
-          "A man asks for the way to town. Then 2 men pass by with a brown door. While the door passes by, the man is swapped.",
+          "The last tale was about a man in a dark suit. About half missed him. This tale is about a swap.",
+          "A man asks for the way to town. Then 2 men pass by with a brown door. While the door passes by, a new man takes his spot.",
           "About half miss the swap. They keep on with the way to town. The mind can miss a new look, even when the eyes look down."
         ],
         "facts": [
@@ -2564,26 +2700,26 @@ window.ASR_UNITS["15"] = {
             "checked": true
           }
         ],
-        "teacher_note": "The first paragraph points back to the man in the dark suit from 15.2. The source describes two men carrying a door between the people; '2' is written as a number because 'two' is not decodable here. No new heart words.",
+        "teacher_note": "The first paragraph points back to the man in the dark suit from 15.2. The source describes two men carrying a door between the people; the passage uses 'door' as a tap-to-hear word. '2' is written as a number because 'two' is not decodable here. Tap-to-hear words for this lesson only: door, swap, half.",
         "check": {
-          "word_count": 74,
-          "fk_grade": 0.61,
+          "word_count": 75,
+          "fk_grade": 0.4,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
-          "a": "A man in a dark suit that half the group missed.",
-          "evidence": "The last tale was about a man in a dark suit that half the group missed."
+          "q": "The last tale was about ___.",
+          "a": "A man in a dark suit. About half missed him.",
+          "evidence": "The last tale was about a man in a dark suit. About half missed him."
         },
         {
-          "q": "What does the man ask for?",
+          "q": "The man asks for ___.",
           "a": "The way to town.",
           "evidence": "A man asks for the way to town."
         },
         {
-          "q": "Who passes by with a brown door?",
+          "q": "___ pass by with a brown door.",
           "a": "2 men.",
           "evidence": "Then 2 men pass by with a brown door."
         },

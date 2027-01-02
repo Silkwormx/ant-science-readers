@@ -156,10 +156,6 @@ window.ASR_UNITS["16"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,117 @@ window.ASR_UNITS["16"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "fluid",
+      "introduced": "16.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "swap",
+      "introduced": "16.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "half",
+      "introduced": "16.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "turtle",
+      "introduced": "16.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "soldier",
+      "introduced": "16.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "door",
+      "introduced": "16.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "fluid",
+      "introduced": "16.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "soldier",
+      "introduced": "16.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "door",
+      "introduced": "16.3",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: realistic black ants at a sunny nest, a turtle ant blocking a nest hole, and red wood ants on a sunlit mound, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Ant That Tears Itself Open",
+    "pages": [
+      "Amid the treetops of Borneo, a small worker ant faces a threat near the nest. It does not only bite. It can rupture its own body.",
+      "Minor workers of this ant can contract their muscles until the body wall bursts. A toxic secretion comes out, and the ant dies. The fluid can stop an enemy.",
+      "Only the minor workers can do this. The ant is filled with glandular sacs that hold the toxic secretion.",
+      "This is not a vein of sap. It is a last act. Eight ants may stand near, but one worker ant can burst to defend the nest.",
+      "Scientists can weigh what the burst does, and the weight of the act is the ant's own life. No rein holds the ant back from that last act. Why would an ant tear open its own body?"
+    ],
+    "focus_words": [
+      {
+        "word": "vein",
+        "pattern": "ei"
+      },
+      {
+        "word": "eight",
+        "pattern": "eigh"
+      },
+      {
+        "word": "weigh",
+        "pattern": "eigh"
+      },
+      {
+        "word": "weight",
+        "pattern": "eigh"
+      },
+      {
+        "word": "their",
+        "pattern": "ei"
+      },
+      {
+        "word": "rein",
+        "pattern": "ei"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "vein",
+        "eight",
+        "weigh",
+        "weight",
+        "their",
+        "rein"
+      ],
+      "distractors": [
+        "ant",
+        "nest",
+        "body",
+        "enemy"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a realistic black ant on a leaf near its nest, body tensed. One soft highlight marks the body wall where the toxic secretion is released. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.smithsonianmag.com/smart-news/exploding-ant-ruptures-its-own-body-defend-its-nest-180968857/",
+        "source_name": "Smithsonian, Exploding ant ruptures its own body to defend its nest",
+        "fact": "Amid the treetops of Borneo, this ant can tear its body apart to release a toxic secretion, killing itself. Only the minor workers are able to rupture their body wall.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -521,7 +623,38 @@ window.ASR_UNITS["16"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "fluid",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "fluid",
+          "line": "Tap to hear \"fluid\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "swap",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "swap",
+          "line": "Tap to hear \"swap\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "half",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "half",
+          "line": "Tap to hear \"half\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -535,7 +668,6 @@ window.ASR_UNITS["16"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -579,7 +711,10 @@ window.ASR_UNITS["16"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "fluid",
+        "swap",
+        "half"
       ],
       "warmup": {
         "review_sounds": [
@@ -711,7 +846,7 @@ window.ASR_UNITS["16"] = {
       "passage": {
         "title": "The Ant That Bursts to Defend the Nest",
         "paragraphs": [
-          "The last tale was about a swap that half the group missed. This tale starts a new set, about ants that defend a nest.",
+          "The last tale was about a swap that about half missed. This tale starts a new set, about ants that defend a nest.",
           "A worker ant can defend the nest in a hard way. It can tighten until it bursts. A toxic fluid comes out. The ant dies, and the fluid can stop a foe.",
           "This is not a vein of sap. It is a last act. Eight ants may stand near, but one worker ant can burst to defend the nest."
         ],
@@ -723,26 +858,26 @@ window.ASR_UNITS["16"] = {
             "checked": true
           }
         ],
-        "teacher_note": "Colobopsis and Bornean are not needed in the passage. The first paragraph points back to the swap in 15.3, then starts the ant cluster. No new heart words.",
+        "teacher_note": "Colobopsis and Bornean are not needed in the passage. The first paragraph points back to the swap in 15.3, then starts the ant cluster. Tap-to-hear words for this lesson only: fluid, swap, half.",
         "check": {
-          "word_count": 83,
-          "fk_grade": 1.51,
+          "word_count": 82,
+          "fk_grade": 1.63,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What can a worker ant do to defend the nest?",
+          "q": "This is one way a worker ant defends the nest: ___.",
           "a": "It can burst.",
           "evidence": "A worker ant can defend the nest in a hard way. It can tighten until it bursts."
         },
         {
-          "q": "What comes out?",
+          "q": "This comes out: ___.",
           "a": "A toxic fluid.",
           "evidence": "A toxic fluid comes out."
         },
         {
-          "q": "What happens to the ant?",
+          "q": "After it bursts, ___.",
           "a": "The ant dies.",
           "evidence": "The ant dies, and the fluid can stop a foe."
         },
@@ -989,7 +1124,7 @@ window.ASR_UNITS["16"] = {
         },
         "spelling_detective": [
           {
-            "sentence_with_errors": "Some ants can lift ate times their weight.",
+            "sentence_with_errors": "Some ants can lift ate times the weight of one ant.",
             "errors": [
               {
                 "wrong": "ate",
@@ -1032,13 +1167,6 @@ window.ASR_UNITS["16"] = {
                 "v",
                 "ei",
                 "n"
-              ]
-            },
-            {
-              "word": "few",
-              "map": [
-                "f",
-                "ew"
               ]
             },
             {
@@ -1103,7 +1231,7 @@ window.ASR_UNITS["16"] = {
               "cue": "vein uses ei."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: cough, tough, rough, through, thought, enough."
+          "note": "Held back from this lesson because the spelling is not taught yet: cough, tough, rough, through, thought, enough. Held back from this lesson because the spelling is not taught yet: few."
         }
       },
       "art": [
@@ -1394,7 +1522,38 @@ window.ASR_UNITS["16"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "turtle",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "turtle",
+          "line": "Tap to hear \"turtle\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "soldier",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "soldier",
+          "line": "Tap to hear \"soldier\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "door",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "door",
+          "line": "Tap to hear \"door\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1408,7 +1567,6 @@ window.ASR_UNITS["16"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1452,7 +1610,10 @@ window.ASR_UNITS["16"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "turtle",
+        "soldier",
+        "door"
       ],
       "warmup": {
         "review_sounds": [
@@ -1607,7 +1768,7 @@ window.ASR_UNITS["16"] = {
             "checked": true
           }
         ],
-        "teacher_note": "The first paragraph points back to the worker ant that bursts in 16.1. No new heart words.",
+        "teacher_note": "The first paragraph points back to the worker ant that bursts in 16.1. Tap-to-hear words for this lesson only: turtle, soldier, door.",
         "check": {
           "word_count": 70,
           "fk_grade": 0.59,
@@ -1616,22 +1777,22 @@ window.ASR_UNITS["16"] = {
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "A worker ant that bursts to defend the nest.",
           "evidence": "The last tale was about a worker ant that bursts to defend the nest."
         },
         {
-          "q": "What fits the nest door?",
+          "q": "This fits the nest gate: ___.",
           "a": "The head.",
           "evidence": "The head fits the nest door."
         },
         {
-          "q": "Who can block the door?",
+          "q": "This can block the gate: ___.",
           "a": "The soldier.",
           "evidence": "The soldier can block the door with its head."
         },
         {
-          "q": "Who must wait at the door?",
+          "q": "These must wait at the gate: ___.",
           "a": "A few ants that come back with food.",
           "evidence": "A few ants come back with food. They must wait at the door."
         }
@@ -1871,7 +2032,7 @@ window.ASR_UNITS["16"] = {
         },
         "spelling_detective": [
           {
-            "sentence_with_errors": "A fu ants wait at the door.",
+            "sentence_with_errors": "A fu ants wait at the gate.",
             "errors": [
               {
                 "wrong": "fu",
@@ -2276,7 +2437,38 @@ window.ASR_UNITS["16"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "fluid",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "fluid",
+          "line": "Tap to hear \"fluid\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "soldier",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "soldier",
+          "line": "Tap to hear \"soldier\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "door",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "door",
+          "line": "Tap to hear \"door\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -2290,7 +2482,6 @@ window.ASR_UNITS["16"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2334,7 +2525,10 @@ window.ASR_UNITS["16"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "fluid",
+        "soldier",
+        "door"
       ],
       "warmup": {
         "review_sounds": [
@@ -2471,7 +2665,7 @@ window.ASR_UNITS["16"] = {
             "checked": true
           }
         ],
-        "teacher_note": "Formic acid is not decodable here, so the passage says a fluid. Say formic acid in the spoken hook. through is an Island Readers heart word for 16.3, but it is not used in this lesson. The first paragraph points back to the soldier door in 16.2. No new heart words.",
+        "teacher_note": "Formic acid is not decodable here, so the passage uses fluid as a tap-to-hear word. Say formic acid in the spoken hook. through is an Island Readers heart word for 16.3, but it is not used in this lesson. The first paragraph points back to the soldier door in 16.2. Tap-to-hear words for this lesson only: fluid, soldier, door.",
         "check": {
           "word_count": 85,
           "fk_grade": 1.46,
@@ -2480,22 +2674,22 @@ window.ASR_UNITS["16"] = {
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "A soldier that blocks the door with its head.",
           "evidence": "The last tale was about a soldier that blocks the door with its head."
         },
         {
-          "q": "What do the ants do to a foe they bite?",
+          "q": "The ants bite a foe. Next: ___.",
           "a": "They spray the fluid into the cut.",
           "evidence": "The ants bite a foe and spray the fluid into the cut."
         },
         {
-          "q": "Where do they make the fluid?",
+          "q": "They make the wet stuff ___.",
           "a": "In a gland at the back.",
           "evidence": "Wood ants make a fluid in a gland at the back."
         },
         {
-          "q": "What can the spray do?",
+          "q": "The tale tells us about the spray: ___.",
           "a": "It can drive a foe off.",
           "evidence": "Though the ants are not big, the spray can drive a foe off."
         }

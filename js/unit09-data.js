@@ -156,10 +156,6 @@ window.ASR_UNITS["9"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -326,11 +322,96 @@ window.ASR_UNITS["9"] = {
     {
       "word": "your",
       "introduced": "9.1"
+    },
+    {
+      "word": "front",
+      "introduced": "9.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "shoves",
+      "introduced": "9.4",
+      "tap_to_hear": true
+    },
+    {
+      "word": "people",
+      "introduced": "9.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "people",
+      "introduced": "9.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "people",
+      "introduced": "9.4",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: a sunlit desk with a realistic rubber hand beside a hidden hand, pink bacterial colonies in a clear dish, a deep-sea fish shape suggested in bright water, and dark rocks on a flat desert bed, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Hand That Was Not Yours",
+    "pages": [
+      "Your real hand rests on a desk, hidden by a card. A rubber hand rests next to it, in plain view. Someone brushes both hands at the same time.",
+      "After about 20 or 30 seconds, many people feel the touch on the rubber hand, as if it were their own. The feeling seems to start in the fake hand, not in the hidden one.",
+      "The brain is matching what the eyes see with what the skin feels. When the brushes move together, the fake hand can start to be felt as part of your arm.",
+      "The trick is hard to shake, and the feeling can be sharp and strange. How can your brain start to feel a rubber hand as your own?"
+    ],
+    "focus_words": [
+      {
+        "word": "card",
+        "pattern": "ar"
+      },
+      {
+        "word": "start",
+        "pattern": "ar"
+      },
+      {
+        "word": "part",
+        "pattern": "ar"
+      },
+      {
+        "word": "arm",
+        "pattern": "ar"
+      },
+      {
+        "word": "hard",
+        "pattern": "ar"
+      },
+      {
+        "word": "sharp",
+        "pattern": "ar"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "card",
+        "start",
+        "part",
+        "arm",
+        "hard",
+        "sharp"
+      ],
+      "distractors": [
+        "desk",
+        "brush",
+        "touch",
+        "hidden"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic view of a table with a hidden real hand behind a card and a rubber hand in view, both being brushed. One soft highlight marks the rubber hand where the person begins to feel the touch. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.scientificamerican.com/article/the-phantom-hand-2008-05/",
+        "source_name": "Scientific American, The Phantom Hand",
+        "fact": "In the rubber-hand illusion, a person can become convinced that they feel a rubber hand being touched just as if it were their own.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -531,7 +612,6 @@ window.ASR_UNITS["9"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -791,17 +871,17 @@ window.ASR_UNITS["9"] = {
       },
       "questions": [
         {
-          "q": "What hides your hand?",
+          "q": "___ hides your hand.",
           "a": "A card.",
           "evidence": "A card hides your hand, so you spot the fake hand."
         },
         {
-          "q": "What taps the fake hand?",
+          "q": "___ taps the fake hand.",
           "a": "A brush.",
           "evidence": "A brush taps the fake hand."
         },
         {
-          "q": "What can the fake hand start to be felt as?",
+          "q": "The fake hand can start to be felt as ___.",
           "a": "Part of your arm.",
           "evidence": "Then the fake hand can start to be felt as part of your arm."
         },
@@ -1392,7 +1472,18 @@ window.ASR_UNITS["9"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1406,7 +1497,6 @@ window.ASR_UNITS["9"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1448,7 +1538,8 @@ window.ASR_UNITS["9"] = {
         "soil",
         "sugar",
         "trail",
-        "your"
+        "your",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -1631,7 +1722,7 @@ window.ASR_UNITS["9"] = {
         "Strong blasts can snap the code inside this bug.",
         "This bug fixes it.",
         "It can fix lots of splits.",
-        "Men test this bug to spot the fix.",
+        "People test this bug to spot the fix.",
         "A bug can last in a spot that kills most bugs."
       ],
       "passage": {
@@ -1640,7 +1731,7 @@ window.ASR_UNITS["9"] = {
           "A bug can last in a spot that kills most bugs. This bug is hard to kill.",
           "Strong blasts can snap the code inside this bug. Most bugs will not fix that snap. This bug can.",
           "The blasts split the code, and this bug fixes it. It can fix lots of splits.",
-          "Men test this bug to spot the fix. It is one of the hardest bugs to kill."
+          "People test this bug to spot the fix. It is one of the hardest bugs to kill."
         ],
         "facts": [
           {
@@ -1650,10 +1741,10 @@ window.ASR_UNITS["9"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Bacterium', 'radiation', and 'DNA' are not decodable here. The passage says 'bug', 'strong blasts', and 'code'. Say the names bacterium and radiation in the spoken hook. No new heart words.",
+        "teacher_note": "'Bacterium', 'radiation', and 'DNA' are not decodable here. The passage says 'bug', 'strong blasts', and 'code'. Say the names bacterium and radiation in the spoken hook. Tap-to-hear words for this lesson only: people.",
         "check": {
           "word_count": 69,
-          "fk_grade": -0.29,
+          "fk_grade": -0.12,
           "non_decodable": []
         }
       },
@@ -1664,7 +1755,7 @@ window.ASR_UNITS["9"] = {
           "evidence": "This bug is hard to kill."
         },
         {
-          "q": "What can strong blasts do to the code inside this bug?",
+          "q": "Strong blasts can ___ the code inside this bug.",
           "a": "They can snap the code.",
           "evidence": "Strong blasts can snap the code inside this bug."
         },
@@ -1674,7 +1765,7 @@ window.ASR_UNITS["9"] = {
           "evidence": "Most bugs will not fix that snap. This bug can."
         },
         {
-          "q": "What does this bug do after the blasts split the code?",
+          "q": "When the blasts split the code, this bug ___.",
           "a": "It fixes it.",
           "evidence": "The blasts split the code, and this bug fixes it."
         }
@@ -2218,15 +2309,15 @@ window.ASR_UNITS["9"] = {
                 "choices": [
                   "under",
                   "udder",
-                  "undo"
+                  "upper"
                 ]
               },
               {
                 "answer": "river",
                 "choices": [
                   "river",
-                  "rider",
-                  "rover"
+                  "silver",
+                  "sister"
                 ]
               }
             ]
@@ -2308,7 +2399,28 @@ window.ASR_UNITS["9"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "front",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "front",
+          "line": "Tap to hear \"front\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -2322,7 +2434,6 @@ window.ASR_UNITS["9"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2364,7 +2475,9 @@ window.ASR_UNITS["9"] = {
         "soil",
         "sugar",
         "trail",
-        "your"
+        "your",
+        "front",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -2561,7 +2674,7 @@ window.ASR_UNITS["9"] = {
         "Under the dome, its eyes tilt up.",
         "The eyes can shift to the front.",
         "The fish has big, flat fins.",
-        "Men seldom spot this fish."
+        "People seldom spot this fish."
       ],
       "passage": {
         "title": "The Fish With a See-Through Head",
@@ -2569,7 +2682,7 @@ window.ASR_UNITS["9"] = {
           "A fish lives deep in the sea. A dome sits on top of the fish.",
           "Under the dome, its eyes tilt up. The eyes can spot lunch up in the dim water.",
           "The eyes can shift to the front. Then the fish can spot its lunch as it munches.",
-          "The fish has big, flat fins. It can hang still in the water, or it can swim with skill. Men seldom spot this fish."
+          "The fish has big, flat fins. It can hang still in the water, or it can swim with skill. People seldom spot this fish."
         ],
         "facts": [
           {
@@ -2579,31 +2692,31 @@ window.ASR_UNITS["9"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Barreleye', 'transparent', 'head', and 'green' are not decodable here. The passage says 'a fish', 'a dome', and 'its eyes tilt up'. The source says the eyes are green; give that in the spoken hook. No new heart words.",
+        "teacher_note": "'Barreleye', 'transparent', 'head', and 'green' are not decodable here. The passage says 'a fish', 'a dome', and 'its eyes tilt up'. The source says the eyes are green; give that in the spoken hook. Tap-to-hear words for this lesson only: front, people.",
         "check": {
           "word_count": 73,
-          "fk_grade": 0.18,
+          "fk_grade": 0.34,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "Where does the fish live?",
+          "q": "The fish lives ___.",
           "a": "Deep in the sea.",
           "evidence": "A fish lives deep in the sea."
         },
         {
-          "q": "What sits on top of the fish?",
+          "q": "___ sits on top of the fish.",
           "a": "A dome.",
           "evidence": "A dome sits on top of the fish."
         },
         {
-          "q": "Which way do its eyes tilt?",
+          "q": "Its eyes tilt ___.",
           "a": "Up.",
           "evidence": "Under the dome, its eyes tilt up."
         },
         {
-          "q": "Where can the eyes shift?",
+          "q": "The eyes can shift to ___.",
           "a": "To the front.",
           "evidence": "The eyes can shift to the front."
         }
@@ -2641,22 +2754,22 @@ window.ASR_UNITS["9"] = {
             "choices": [
               "under",
               "udder",
-              "undo"
+              "upper"
             ]
           },
           {
             "word": "river",
             "choices": [
               "river",
-              "rider",
-              "rover"
+              "silver",
+              "sister"
             ]
           },
           {
             "word": "after",
             "choices": [
               "after",
-              "alter",
+              "winter",
               "actor"
             ]
           },
@@ -3273,7 +3386,28 @@ window.ASR_UNITS["9"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "shoves",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "shoves",
+          "line": "Tap to hear \"shoves\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -3287,7 +3421,6 @@ window.ASR_UNITS["9"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -3329,7 +3462,9 @@ window.ASR_UNITS["9"] = {
         "soil",
         "sugar",
         "trail",
-        "your"
+        "your",
+        "shoves",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -3512,7 +3647,7 @@ window.ASR_UNITS["9"] = {
       "sentences": [
         "Big rocks sit on a flat desert bed.",
         "Long trails run from the rocks, as if the rocks slid.",
-        "Then men set up trackers.",
+        "Then people set up trackers.",
         "The sun melts it, and the wind shifts the frozen film.",
         "The frozen film shoves the rocks.",
         "The rocks cut trails in the wet mud."
@@ -3521,7 +3656,7 @@ window.ASR_UNITS["9"] = {
         "title": "The Rocks That Slide and Leave Trails",
         "paragraphs": [
           "Big rocks sit on a flat desert bed. Long trails run from the rocks, as if the rocks slid.",
-          "For years, men did not spot the rocks as they slid. Then men set up trackers.",
+          "For years, people did not spot the rocks as they slid. Then people set up trackers.",
           "After a storm, a thin frozen film forms on the bed. The sun melts it, and the wind shifts the frozen film.",
           "The frozen film shoves the rocks, and the rocks cut trails in the wet mud. The rocks slid just a bit at a time, but the trails last."
         ],
@@ -3533,31 +3668,31 @@ window.ASR_UNITS["9"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Playa' is not decodable. The passage says 'a flat desert bed'. The source says a light breeze moved the ice; 'breeze' uses ee, so the passage says 'the wind shifts the frozen film'. No new heart words.",
+        "teacher_note": "'Playa' is not decodable. The passage says 'a flat desert bed'. The source says a light breeze moved the ice; 'breeze' uses ee, so the passage says 'the wind shifts the frozen film'. Tap-to-hear words for this lesson only: shoves, people.",
         "check": {
-          "word_count": 84,
-          "fk_grade": 0.73,
+          "word_count": 85,
+          "fk_grade": 1.46,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "Where do the big rocks sit?",
+          "q": "The big rocks sit ___.",
           "a": "On a flat desert bed.",
           "evidence": "Big rocks sit on a flat desert bed."
         },
         {
-          "q": "What runs from the rocks?",
+          "q": "___ run from the rocks.",
           "a": "Long trails.",
           "evidence": "Long trails run from the rocks, as if the rocks slid."
         },
         {
-          "q": "What forms on the bed after a storm?",
+          "q": "After a storm, ___ forms on the bed.",
           "a": "A thin frozen film.",
           "evidence": "After a storm, a thin frozen film forms on the bed."
         },
         {
-          "q": "What shoves the rocks?",
+          "q": "___ drags the rocks.",
           "a": "The frozen film.",
           "evidence": "The frozen film shoves the rocks, and the rocks cut trails in the wet mud."
         }

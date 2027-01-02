@@ -156,10 +156,6 @@ window.ASR_UNITS["8"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -322,11 +318,82 @@ window.ASR_UNITS["8"] = {
     {
       "word": "trail",
       "introduced": "8.3"
+    },
+    {
+      "word": "people",
+      "introduced": "8.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "proven",
+      "introduced": "8.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: a blue crater lake in sunlight, a sunny forest floor with tree roots, and realistic black ants, all the same size, in a line on a sunny path, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Night the Lake Breathed Out",
+    "pages": [
+      "At 9:30 p.m. on August 21, 1986, a cloudy mix of carbon dioxide and water droplets rose violently from Lake Nyos in Cameroon.",
+      "The gas was heavier than air, so it hugged the ground. It stretched down nearby valleys and killed over 1,700 people, thousands of cattle, and many birds and animals.",
+      "Most experts now think the deep water, rich in gas, was somehow brought up to the surface. Pipes later let that deep water rise bit by bit, so the lake is less of a risk.",
+      "Scientists still try to catch every clue in a patch of that valley. The cloud did not match an ordinary mist. No one could switch the rising gas off once it left the lake.",
+      "A later sketch of the valleys can show how far the cloud ran. How could a lake release a cloud of gas that killed over 1,700 people?"
+    ],
+    "focus_words": [
+      {
+        "word": "stretched",
+        "pattern": "tch"
+      },
+      {
+        "word": "catch",
+        "pattern": "tch"
+      },
+      {
+        "word": "patch",
+        "pattern": "tch"
+      },
+      {
+        "word": "match",
+        "pattern": "tch"
+      },
+      {
+        "word": "switch",
+        "pattern": "tch"
+      },
+      {
+        "word": "sketch",
+        "pattern": "tch"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "stretched",
+        "catch",
+        "patch",
+        "match",
+        "switch",
+        "sketch"
+      ],
+      "distractors": [
+        "lake",
+        "cloud",
+        "gas",
+        "valley"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic view of Lake Nyos in daylight, with green hills around the water. One soft highlight traces gas rising from the deep water and flowing down a valley. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://volcanoes.sdsu.edu/Nyos.html",
+        "source_name": "San Diego State University, How Volcanoes Work: the eruption at Lake Nyos",
+        "fact": "At 9:30 p.m. on August 21, 1986, a cloudy mixture of carbon dioxide and water droplets rose from Lake Nyos and killed over 1,700 people, thousands of cattle, and many birds and animals. CO2 is about 1.5 times the density of air, so the cloud hugged the ground. Most experts favor the idea that lower lake layers were somehow brought to the surface. Pipes now siphon water from the lower layers.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -539,6 +606,16 @@ window.ASR_UNITS["8"] = {
           ],
           "tricky_part": "igh",
           "line": "Memorize: the igh in night says long i, and gh is silent."
+        },
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -554,7 +631,6 @@ window.ASR_UNITS["8"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -591,7 +667,8 @@ window.ASR_UNITS["8"] = {
         "water",
         "air",
         "deep",
-        "night"
+        "night",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -797,8 +874,8 @@ window.ASR_UNITS["8"] = {
         "paragraphs": [
           "One night, a thick mist rose up from a lake. The mist was a gas, and the gas can kill.",
           "The gas sat deep in the lake, held in by the lake on top. Then the deep water rose up, and the gas got up fast.",
-          "The gas is dense, and it sinks in the air, so it sat close to the land. It slid off the slopes and into the huts. It killed lots of men, and it killed the oxen.",
-          "Men still debate the thing that set the gas off. Pipes let the gas up bit by bit, and the lake is less of a risk."
+          "The gas is dense, and it sinks in the air, so it sat close to the land. It slid off the slopes and into the huts. It killed lots of people, and it killed the oxen.",
+          "People still debate the thing that set the gas off. Pipes let the gas up bit by bit, and the lake is less of a risk."
         ],
         "facts": [
           {
@@ -814,31 +891,31 @@ window.ASR_UNITS["8"] = {
             "checked": true
           }
         ],
-        "teacher_note": "The passage says 'a lake' and 'the huts' because the names and 'villages' are not needed. It says 'lots of men' rather than 'over 1,700 people', because people is not decodable; give the number in the spoken hook. The cause is debated, and the passage says 'Men still debate the thing that set the gas off.' The passage is respectful and not graphic.",
+        "teacher_note": "The passage says 'a lake' and 'the huts' because the names and 'villages' are not needed. It says 'lots of men' rather than 'over 1,700 people', because people is not decodable; give the number in the spoken hook. The cause is debated, and the passage says 'Men still debate the thing that set the gas off.' The passage is respectful and not graphic. Tap-to-hear words for this lesson only: people.",
         "check": {
           "word_count": 108,
-          "fk_grade": 1.33,
+          "fk_grade": 1.55,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What rose up from the lake?",
+          "q": "___ rose up from the lake.",
           "a": "A thick mist, which was a gas.",
           "evidence": "One night, a thick mist rose up from a lake. The mist was a gas, and the gas can kill."
         },
         {
-          "q": "Where did the gas sit?",
+          "q": "The gas sat ___.",
           "a": "Deep in the lake.",
           "evidence": "The gas sat deep in the lake, held in by the lake on top."
         },
         {
-          "q": "Why did the gas sit close to the land?",
+          "q": "The gas sat close to the land. The gas is dense, and it ___.",
           "a": "It is dense, and it sinks in the air.",
           "evidence": "The gas is dense, and it sinks in the air, so it sat close to the land."
         },
         {
-          "q": "What do pipes do now?",
+          "q": "The pipes can ___.",
           "a": "They let the gas up bit by bit.",
           "evidence": "Pipes let the gas up bit by bit, and the lake is less of a risk."
         }
@@ -1147,66 +1224,6 @@ window.ASR_UNITS["8"] = {
               ]
             },
             {
-              "word": "ledge",
-              "map": [
-                "l",
-                "e",
-                "dge"
-              ]
-            },
-            {
-              "word": "edge",
-              "map": [
-                "e",
-                "dge"
-              ]
-            },
-            {
-              "word": "bridge",
-              "map": [
-                "b",
-                "r",
-                "i",
-                "dge"
-              ]
-            },
-            {
-              "word": "find",
-              "map": [
-                "f",
-                "i",
-                "n",
-                "d"
-              ]
-            },
-            {
-              "word": "kind",
-              "map": [
-                "k",
-                "i",
-                "n",
-                "d"
-              ]
-            },
-            {
-              "word": "cold",
-              "map": [
-                "c",
-                "o",
-                "l",
-                "d"
-              ]
-            },
-            {
-              "word": "hold",
-              "map": [
-                "h",
-                "o",
-                "l",
-                "d"
-              ]
-            },
-            {
               "word": "stretch",
               "map": [
                 "s",
@@ -1223,40 +1240,6 @@ window.ASR_UNITS["8"] = {
                 "n",
                 "a",
                 "tch"
-              ]
-            },
-            {
-              "word": "ridge",
-              "map": [
-                "r",
-                "i",
-                "dge"
-              ]
-            },
-            {
-              "word": "dodge",
-              "map": [
-                "d",
-                "o",
-                "dge"
-              ]
-            },
-            {
-              "word": "gold",
-              "map": [
-                "g",
-                "o",
-                "l",
-                "d"
-              ]
-            },
-            {
-              "word": "most",
-              "map": [
-                "m",
-                "o",
-                "s",
-                "t"
               ]
             }
           ],
@@ -1288,57 +1271,9 @@ window.ASR_UNITS["8"] = {
               "correct": "stretch",
               "type": "missing letter",
               "cue": "Short vowel, then tch."
-            },
-            {
-              "pattern": "dge",
-              "misspelling": "lej",
-              "correct": "ledge",
-              "type": "wrong grapheme",
-              "cue": "Right after a short vowel, /j/ is usually spelled dge."
-            },
-            {
-              "pattern": "dge",
-              "misspelling": "eg",
-              "correct": "edge",
-              "type": "missing letter",
-              "cue": "Short vowel, then dge."
-            },
-            {
-              "pattern": "dge",
-              "misspelling": "brij",
-              "correct": "bridge",
-              "type": "wrong grapheme",
-              "cue": "/j/ at the end after a short vowel is dge."
-            },
-            {
-              "pattern": "dge",
-              "misspelling": "rij",
-              "correct": "ridge",
-              "type": "wrong grapheme",
-              "cue": "Spell /j/ as dge."
-            },
-            {
-              "pattern": "-ild -old -ind -ost",
-              "misspelling": "fiind",
-              "correct": "find",
-              "type": "extra letter",
-              "cue": "Before nd, long i is spelled i, not ii."
-            },
-            {
-              "pattern": "-ild -old -ind -ost",
-              "misspelling": "coald",
-              "correct": "cold",
-              "type": "extra letter",
-              "cue": "Before ld, long o is spelled o."
-            },
-            {
-              "pattern": "-ild -old -ind -ost",
-              "misspelling": "moast",
-              "correct": "most",
-              "type": "extra letter",
-              "cue": "Before st, long o is spelled o."
             }
-          ]
+          ],
+          "note": "Held back from this lesson because the spelling is not taught yet: ledge, edge, bridge, find, kind, cold, hold, ridge, dodge, gold, most."
         }
       },
       "art": [
@@ -1651,6 +1586,16 @@ window.ASR_UNITS["8"] = {
           ],
           "tricky_part": "u",
           "line": "Memorize: sugar says /shug-er/. The s says /sh/, and ar says /er/."
+        },
+        {
+          "word": "proven",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "proven",
+          "line": "Tap to hear \"proven\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -1666,7 +1611,6 @@ window.ASR_UNITS["8"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1706,7 +1650,8 @@ window.ASR_UNITS["8"] = {
         "night",
         "root",
         "soil",
-        "sugar"
+        "sugar",
+        "proven"
       ],
       "warmup": {
         "review_sounds": [
@@ -1921,7 +1866,7 @@ window.ASR_UNITS["8"] = {
             "checked": true
           }
         ],
-        "teacher_note": "The passage treats the 'trees share food' idea as a tale that is not proven, which matches the 2023 analysis. 'threads' is not decodable, so the passage says 'strings'. 'scientists' is not decodable, so the passage says 'a test'. The passage is accurate and honest about the debate. The long sentences were split, so FK is now about 1.",
+        "teacher_note": "The passage treats the 'trees share food' idea as a tale that is not proven, which matches the 2023 analysis. 'threads' is not decodable, so the passage says 'strings'. 'scientists' is not decodable, so the passage says 'a test'. The passage is accurate and honest about the debate. The long sentences were split, so FK is now about 1. Tap-to-hear words for this lesson only: proven.",
         "check": {
           "word_count": 113,
           "fk_grade": 1.37,
@@ -1930,22 +1875,22 @@ window.ASR_UNITS["8"] = {
       },
       "questions": [
         {
-          "q": "What does the fungus link up with?",
+          "q": "The fungus links up with ___.",
           "a": "The roots of trees.",
           "evidence": "In the soil, thin strings of fungus link up with the roots of trees."
         },
         {
-          "q": "What do the trees give the fungus?",
+          "q": "The trees give the fungus ___.",
           "a": "Sugar.",
           "evidence": "The trees give the fungus sugar."
         },
         {
-          "q": "What did a test in 2023 say?",
+          "q": "A test in 2023 gave this result: ___.",
           "a": "The facts are not as strong as the tale.",
           "evidence": "But a test in 2023 said the facts are not as strong as the tale."
         },
         {
-          "q": "Where else can lunch pass?",
+          "q": "Lunch can pass ___.",
           "a": "From root to root, and in the soil.",
           "evidence": "Lunch can pass from root to root. It can pass in the soil."
         }
@@ -2149,7 +2094,7 @@ window.ASR_UNITS["8"] = {
             "choices": [
               "sugar",
               "sugars",
-              "salt"
+              "sand"
             ]
           },
           {
@@ -2157,7 +2102,7 @@ window.ASR_UNITS["8"] = {
             "answer": "soil",
             "choices": [
               "soil",
-              "salt",
+              "sand",
               "silk"
             ]
           },
@@ -2270,42 +2215,6 @@ window.ASR_UNITS["8"] = {
               ]
             },
             {
-              "word": "find",
-              "map": [
-                "f",
-                "i",
-                "n",
-                "d"
-              ]
-            },
-            {
-              "word": "kind",
-              "map": [
-                "k",
-                "i",
-                "n",
-                "d"
-              ]
-            },
-            {
-              "word": "cold",
-              "map": [
-                "c",
-                "o",
-                "l",
-                "d"
-              ]
-            },
-            {
-              "word": "hold",
-              "map": [
-                "h",
-                "o",
-                "l",
-                "d"
-              ]
-            },
-            {
               "word": "stretch",
               "map": [
                 "s",
@@ -2338,24 +2247,6 @@ window.ASR_UNITS["8"] = {
                 "d",
                 "o",
                 "dge"
-              ]
-            },
-            {
-              "word": "gold",
-              "map": [
-                "g",
-                "o",
-                "l",
-                "d"
-              ]
-            },
-            {
-              "word": "most",
-              "map": [
-                "m",
-                "o",
-                "s",
-                "t"
               ]
             }
           ],
@@ -2415,29 +2306,9 @@ window.ASR_UNITS["8"] = {
               "correct": "ridge",
               "type": "wrong grapheme",
               "cue": "Spell /j/ as dge."
-            },
-            {
-              "pattern": "-ild -old -ind -ost",
-              "misspelling": "fiind",
-              "correct": "find",
-              "type": "extra letter",
-              "cue": "Before nd, long i is spelled i, not ii."
-            },
-            {
-              "pattern": "-ild -old -ind -ost",
-              "misspelling": "coald",
-              "correct": "cold",
-              "type": "extra letter",
-              "cue": "Before ld, long o is spelled o."
-            },
-            {
-              "pattern": "-ild -old -ind -ost",
-              "misspelling": "moast",
-              "correct": "most",
-              "type": "extra letter",
-              "cue": "Before st, long o is spelled o."
             }
-          ]
+          ],
+          "note": "Held back from this lesson because the spelling is not taught yet: find, kind, cold, hold, gold, most."
         }
       },
       "art": [
@@ -2628,7 +2499,7 @@ window.ASR_UNITS["8"] = {
                 "answer": "find",
                 "choices": [
                   "find",
-                  "finned",
+                  "fit",
                   "fond"
                 ]
               },
@@ -2751,7 +2622,6 @@ window.ASR_UNITS["8"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2993,7 +2863,7 @@ window.ASR_UNITS["8"] = {
           "Ants have no map, but they can find lunch and get back home. They make a smell trail.",
           "An ant that finds lunch drops a smell as it runs back to the nest. The next ants pick up the smell and go to the lunch. If lots of ants pass, the trail gets strong.",
           "A trail smell lasts. An alarm smell fades fast, but a trail smell is long lasting, and it can help the ants.",
-          "Ants also tap. In the nest, an ant can tap, and the taps tell the next ants to act."
+          "Ants can tap. In the nest, an ant can tap, and the taps tell the next ants to act."
         ],
         "facts": [
           {
@@ -3012,28 +2882,28 @@ window.ASR_UNITS["8"] = {
         "teacher_note": "'trail' is a heart word because of ai. The passage says 'smell trail' and 'lunch' because pheromone and food are not decodable. 'finds food' was changed to 'finds lunch'. The passage is accurate.",
         "check": {
           "word_count": 95,
-          "fk_grade": 0.7,
+          "fk_grade": 0.58,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "How do ants find lunch and get back home?",
+          "q": "Ants find lunch and get back home with ___.",
           "a": "They make a smell trail.",
           "evidence": "They make a smell trail."
         },
         {
-          "q": "What does an ant do when it finds lunch?",
+          "q": "When an ant finds lunch, it ___.",
           "a": "It drops a smell as it runs back to the nest.",
           "evidence": "An ant that finds lunch drops a smell as it runs back to the nest."
         },
         {
-          "q": "Which smell lasts, a trail smell or an alarm smell?",
+          "q": "Of a trail smell and an alarm smell, ___ lasts.",
           "a": "A trail smell lasts. An alarm smell fades fast.",
           "evidence": "A trail smell lasts. An alarm smell fades fast, but a trail smell is long lasting, and it can help the ants."
         },
         {
-          "q": "What can an ant do in the nest to tell other ants to act?",
+          "q": "In the nest, an ant can ___ to tell the next ants to act.",
           "a": "It can tap.",
           "evidence": "In the nest, an ant can tap, and the taps tell the next ants to act."
         }
@@ -3055,7 +2925,7 @@ window.ASR_UNITS["8"] = {
             "choices": [
               "find",
               "fond",
-              "finned"
+              "fit"
             ]
           },
           {
@@ -3234,7 +3104,7 @@ window.ASR_UNITS["8"] = {
             "choices": [
               "find",
               "fond",
-              "finned"
+              "fit"
             ]
           },
           {

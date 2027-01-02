@@ -154,10 +154,6 @@
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -240,11 +236,87 @@
     {
       "word": "by",
       "introduced": "6.3"
+    },
+    {
+      "word": "people",
+      "introduced": "6.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "pulsed",
+      "introduced": "6.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: a sunlit Siberian forest with fallen trees, a bombardier beetle on a green leaf, and reddish-brown leafcutter ants carrying leaf pieces, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Morning the Forest Fell",
+    "pages": [
+      "On June 30, 1908, a fireball crossed the sky over Siberia. Witnesses heard a huge explosion. Forest fires followed, and trees were blown over for miles.",
+      "The asteroid exploded in the sky. Later surveys outlined a butterfly-shaped area of destruction, with millions of trees knocked over. Rocks and sites across the forest show the fallen trees.",
+      "Near the center, some trees stayed standing, but the blast broke the branches off them. Scientists still debate whether a nearby lake marks a crater. The case is not closed.",
+      "Flashes lit the trees, and the forest fell in long lines. The first scientific expedition did not reach the area until 1927. What flattened millions of trees in Siberia in 1908 without leaving a crater?"
+    ],
+    "focus_words": [
+      {
+        "word": "trees",
+        "pattern": "-s"
+      },
+      {
+        "word": "miles",
+        "pattern": "-s"
+      },
+      {
+        "word": "branches",
+        "pattern": "-es"
+      },
+      {
+        "word": "flashes",
+        "pattern": "-es"
+      },
+      {
+        "word": "rocks",
+        "pattern": "-s"
+      },
+      {
+        "word": "sites",
+        "pattern": "-s"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "trees",
+        "miles",
+        "branches",
+        "flashes",
+        "rocks",
+        "sites"
+      ],
+      "distractors": [
+        "sky",
+        "rock",
+        "blast",
+        "crater"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic aerial view of a Siberian forest with long lines of fallen trees. One soft highlight follows the lines of fallen trees across the blast area. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/",
+        "source_name": "NASA, 115 Years Ago: The Tunguska Asteroid Impact Event",
+        "fact": "On June 30, 1908, an asteroid exploded in the skies over Siberia. Witnesses reported a fireball, a large explosion, forest fires, and trees blown over for miles. Later surveys outlined a butterfly-shaped area with millions of trees knocked over. Near the epicenter, some trees remained standing but with broken branches.",
+        "checked": true
+      },
+      {
+        "url": "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488/",
+        "source_name": "NASA Earth Observatory, A Cosmic Explosion Over Siberia",
+        "fact": "Direct evidence of a crater remains elusive and debated; some researchers propose a nearby lake formed from a fragment, and other teams dispute that.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -449,6 +521,16 @@
           ],
           "tricky_part": "ee",
           "line": "Memorize: the ee in tree says long e. Topic word."
+        },
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -464,7 +546,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -482,7 +563,8 @@
         "done",
         "are",
         "for",
-        "tree"
+        "tree",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -706,8 +788,8 @@
         "The blast hit the trees, and the trees fell in long lines.",
         "Flashes lit the trees, and thick smoke hung on the hills.",
         "The branches broke off some trees.",
-        "Men got to the site a long time past the blast.",
-        "Some men think a lake at the site is a hole from the rock.",
+        "People got to the site a long time past the blast.",
+        "Some people think a lake at the site is a hole from the rock.",
         "The rocks and stones are still at the site."
       ],
       "passage": {
@@ -715,7 +797,7 @@
         "paragraphs": [
           "In June, a big rock came at the land. It did not strike the land. It sent a blast and shock waves for miles.",
           "Flashes lit the trees. Flames rose, and thick smoke hung on the hills. The blast hit the trees, and the trees fell in long lines. Some trees did not drop, but the blast broke the branches off them.",
-          "Men got to the site a long time past the blast. They did not spot a big hole from the rock. Some men think a lake at the site is a hole from the rock. Some men think it is not. The case is not done."
+          "People got to the site a long time past the blast. They did not spot a big hole from the rock. Some people think a lake at the site is a hole from the rock. Some people think it is not. The case is not done."
         ],
         "facts": [
           {
@@ -731,10 +813,10 @@
             "checked": true
           }
         ],
-        "teacher_note": "The crater question is debated, so the passage says it plainly: men did not spot a big hole, and some men think a lake is one. The NASA sources do not name the type of tree knocked down in 1908, so the passage says 'trees'. 'tree' is taught here as a heart word until ee in Unit 11. The passage is in the present and simple past without -ed, because -ed is taught in 6.2. It repeats 'the blast' and 'the trees', but less than the Unit 5 passages.",
+        "teacher_note": "The crater question is debated, so the passage says it plainly: people did not spot a big hole, and some people think a lake is one. The NASA sources do not name the type of tree knocked down in 1908, so the passage says 'trees'. 'tree' is taught here as a heart word until ee in Unit 11. The passage is in the present and simple past without -ed, because -ed is taught in 6.2. It repeats 'the blast' and 'the trees', but less than the Unit 5 passages. Tap-to-hear words for this lesson only: people.",
         "check": {
           "word_count": 108,
-          "fk_grade": -0.06,
+          "fk_grade": 0.27,
           "non_decodable": []
         }
       },
@@ -745,19 +827,19 @@
           "evidence": "It did not strike the land. It sent a blast and shock waves for miles."
         },
         {
-          "q": "What did the blast do to the trees?",
-          "a": "The trees fell in long lines, and some lost their branches.",
+          "q": "The blast hit the trees. Then the trees ___.",
+          "a": "The trees fell in long lines, and some lost branches.",
           "evidence": "The blast hit the trees, and the trees fell in long lines. Some trees did not drop, but the blast broke the branches off them."
         },
         {
-          "q": "What did men fail to spot at the site?",
+          "q": "People did not spot ___ at the site.",
           "a": "A big hole from the rock.",
           "evidence": "They did not spot a big hole from the rock."
         },
         {
-          "q": "Is it settled that the site has no crater?",
-          "a": "Not fully. Some men think a lake at the site is a hole from the rock, and some think it is not.",
-          "evidence": "Some men think a lake at the site is a hole from the rock. Some men think it is not. The case is not done."
+          "q": "Is it a fact that the site has no big hole from the rock?",
+          "a": "No. Some people think a lake at the site is a hole from the rock, and some people think it is not.",
+          "evidence": "Some people think a lake at the site is a hole from the rock. Some people think it is not. The case is not done."
         }
       ],
       "dictation": {
@@ -964,7 +1046,7 @@
             ]
           },
           {
-            "text": "The ___ broke off some trees.",
+            "text": "The blast broke off some ___.",
             "answer": "branches",
             "choices": [
               "branches",
@@ -982,7 +1064,7 @@
             ]
           },
           {
-            "text": "Men got to the ___ a long time past the blast.",
+            "text": "People got to the ___ a long time past the blast.",
             "answer": "site",
             "choices": [
               "site",
@@ -1099,67 +1181,6 @@
               ]
             },
             {
-              "word": "jumped",
-              "map": [
-                "j",
-                "u",
-                "m",
-                "p",
-                "ed"
-              ]
-            },
-            {
-              "word": "jumping",
-              "map": [
-                "j",
-                "u",
-                "m",
-                "p",
-                "ing"
-              ]
-            },
-            {
-              "word": "hunted",
-              "map": [
-                "h",
-                "u",
-                "n",
-                "t",
-                "ed"
-              ]
-            },
-            {
-              "word": "hunting",
-              "map": [
-                "h",
-                "u",
-                "n",
-                "t",
-                "ing"
-              ]
-            },
-            {
-              "word": "nesting",
-              "map": [
-                "n",
-                "e",
-                "s",
-                "t",
-                "ing"
-              ]
-            },
-            {
-              "word": "planted",
-              "map": [
-                "p",
-                "l",
-                "a",
-                "n",
-                "t",
-                "ed"
-              ]
-            },
-            {
               "word": "smells",
               "map": [
                 "s",
@@ -1210,43 +1231,9 @@
               "correct": "ants",
               "type": "wrong grapheme",
               "cue": "The plural ending is spelled s, even when it sounds like /z/."
-            },
-            {
-              "pattern": "-ed",
-              "misspelling": "jumpt",
-              "correct": "jumped",
-              "type": "wrong grapheme",
-              "cue": "The past ending is spelled ed, even when it sounds like /t/."
-            },
-            {
-              "pattern": "-ed",
-              "misspelling": "huntid",
-              "correct": "hunted",
-              "type": "wrong vowel",
-              "cue": "The past ending is ed, not id."
-            },
-            {
-              "pattern": "-ed",
-              "misspelling": "plantid",
-              "correct": "planted",
-              "type": "wrong vowel",
-              "cue": "Spell the ending ed."
-            },
-            {
-              "pattern": "-ing",
-              "misspelling": "jumppin",
-              "correct": "jumping",
-              "type": "wrong grapheme",
-              "cue": "The ending is ing."
-            },
-            {
-              "pattern": "-ing",
-              "misspelling": "huntin",
-              "correct": "hunting",
-              "type": "missing letter",
-              "cue": "Add the g at the end of ing."
             }
-          ]
+          ],
+          "note": "Held back from this lesson because the spelling is not taught yet: jumped, jumping, hunted, hunting, nesting, planted."
         }
       },
       "art": [
@@ -1377,14 +1364,14 @@
         "why": "The spelling stays ed even when the sound changes, so we read the base word first and then add the ending that fits the last sound.",
         "rule_pill": "-ed: three sounds, one spelling.",
         "mouth_cue": "Say the base word, then add /ed/, /d/, or /t/.",
-        "keyword": "hunted, pulsed, jumped",
+        "keyword": "hunted, kicked, jumped",
         "beats": [
           {
             "beat": 1,
             "label": "I do",
             "lines": [
               "hunt becomes hunted. After t, -ed adds a beat: hunt-ed.",
-              "pulse becomes pulsed. After the hiss of s, the ending sounds like /t/.",
+              "kick becomes kicked. After k, the ending sounds like /t/.",
               "jump becomes jumped. The ending sounds like /t/, but it is still spelled ed."
             ]
           },
@@ -1399,9 +1386,9 @@
                 "word": "hunted"
               },
               {
-                "frame": "puls__",
+                "frame": "kick__",
                 "answer": "ed",
-                "word": "pulsed"
+                "word": "kicked"
               },
               {
                 "frame": "jump__",
@@ -1439,11 +1426,11 @@
                 ]
               },
               {
-                "answer": "pulsed",
+                "answer": "kicked",
                 "choices": [
-                  "pulsed",
-                  "pulse",
-                  "pulses"
+                  "kicked",
+                  "kick",
+                  "kicks"
                 ]
               },
               {
@@ -1542,6 +1529,16 @@
           ],
           "tricky_part": "a",
           "line": "Memorize: the a in was says short u, /wuz/."
+        },
+        {
+          "word": "pulsed",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "pulsed",
+          "line": "Tap to hear \"pulsed\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -1557,7 +1554,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1576,7 +1572,8 @@
         "are",
         "for",
         "tree",
-        "was"
+        "was",
+        "pulsed"
       ],
       "warmup": {
         "review_sounds": [
@@ -1610,12 +1607,11 @@
           ]
         },
         {
-          "word": "pulsed",
+          "word": "kicked",
           "map": [
-            "p",
-            "u",
-            "l",
-            "s",
+            "k",
+            "i",
+            "ck",
             "ed"
           ]
         },
@@ -1757,15 +1753,15 @@
             "jumped",
             "bumped",
             "pumped",
-            "pulsed",
+            "dumped",
             "mixed"
           ],
           "changes": [
             "add ed",
             "change j to b",
             "change b to p",
-            "change mp to ls",
-            "change pul to mi and s to x"
+            "change p to d",
+            "change dump to mix"
           ]
         },
         {
@@ -1803,7 +1799,7 @@
         "paragraphs": [
           "An ant can hunt this bug, but this bug has a trick. It sends a hot jet from its back end, and the jet stings.",
           "The bug has tanks in its back end. It mixes the stuff from them, and the mix blasts. The jet is hot, and it can kill an ant.",
-          "The bug pulsed the jet. It did not send one long jet. It pulsed, then it pulsed, then it pulsed. A long jet is bad for the bug, but the pulses let the bug rest in the gaps.",
+          "The bug pulsed the jet. It did not send a long jet. It pulsed, then it pulsed, then it pulsed. A long jet is bad for the bug, but the pulses let the bug rest in the gaps.",
           "The bug shifted the tip and set the jet on the ant. The ant jumped back, and the hot jet did stop the ant."
         ],
         "facts": [
@@ -1814,7 +1810,7 @@
             "checked": true
           }
         ],
-        "teacher_note": "The passage calls the bombardier beetle 'this bug', because 'beetle' uses ee. 'liquid' has qu, so the passage says 'stuff'. The cooling benefit of pulsing is in the source; the passage says the pulses 'let the bug rest in the gaps', which is a simpler way to say the chamber gets time to cool. Give the 100 degrees C and the pulses per second in the spoken hook.",
+        "teacher_note": "The passage calls the bombardier beetle 'this bug', because 'beetle' uses ee. 'liquid' has qu, so the passage says 'stuff'. The cooling benefit of pulsing is in the source; the passage says the pulses 'let the bug rest in the gaps', which is a simpler way to say the chamber gets time to cool. Give the 100 degrees C and the pulses per second in the spoken hook. Tap-to-hear words for this lesson only: pulsed.",
         "check": {
           "word_count": 115,
           "fk_grade": 0.6,
@@ -1823,22 +1819,22 @@
       },
       "questions": [
         {
-          "q": "What does this bug send from its back end?",
+          "q": "This bug sends ___ from its back end.",
           "a": "A hot jet that stings.",
           "evidence": "It sends a hot jet from its back end, and the jet stings."
         },
         {
-          "q": "What happens when the bug mixes the stuff from its tanks?",
+          "q": "When the bug mixes the stuff from its tanks, ___.",
           "a": "The mix blasts.",
           "evidence": "It mixes the stuff from them, and the mix blasts."
         },
         {
-          "q": "Did the bug send one long jet?",
+          "q": "Did the bug send a long jet?",
           "a": "No. It pulsed, then it pulsed, then it pulsed.",
-          "evidence": "It did not send one long jet. It pulsed, then it pulsed, then it pulsed."
+          "evidence": "It did not send a long jet. It pulsed, then it pulsed, then it pulsed."
         },
         {
-          "q": "Why do the pulses help the bug?",
+          "q": "The pulses help the bug: ___.",
           "a": "A long jet is bad for the bug, but the pulses let the bug rest in the gaps.",
           "evidence": "A long jet is bad for the bug, but the pulses let the bug rest in the gaps."
         }
@@ -1846,7 +1842,7 @@
       "dictation": {
         "words": [
           "hunted",
-          "pulsed",
+          "kicked",
           "jumped",
           "mixed"
         ],
@@ -1864,11 +1860,11 @@
             ]
           },
           {
-            "word": "pulsed",
+            "word": "kicked",
             "choices": [
-              "pulsed",
-              "pulse",
-              "pulses"
+              "kicked",
+              "kick",
+              "kicks"
             ]
           },
           {
@@ -1975,7 +1971,7 @@
               "bin": "/t/"
             },
             {
-              "word": "pulsed",
+              "word": "kicked",
               "bin": "/t/"
             },
             {
@@ -2000,12 +1996,11 @@
             ]
           },
           {
-            "word": "pulsed",
+            "word": "kicked",
             "tiles": [
-              "p",
-              "u",
-              "l",
-              "s",
+              "k",
+              "i",
+              "ck",
               "ed"
             ]
           },
@@ -2185,16 +2180,6 @@
               ]
             },
             {
-              "word": "jumping",
-              "map": [
-                "j",
-                "u",
-                "m",
-                "p",
-                "ing"
-              ]
-            },
-            {
               "word": "hunted",
               "map": [
                 "h",
@@ -2202,26 +2187,6 @@
                 "n",
                 "t",
                 "ed"
-              ]
-            },
-            {
-              "word": "hunting",
-              "map": [
-                "h",
-                "u",
-                "n",
-                "t",
-                "ing"
-              ]
-            },
-            {
-              "word": "nesting",
-              "map": [
-                "n",
-                "e",
-                "s",
-                "t",
-                "ing"
               ]
             },
             {
@@ -2307,22 +2272,9 @@
               "correct": "planted",
               "type": "wrong vowel",
               "cue": "Spell the ending ed."
-            },
-            {
-              "pattern": "-ing",
-              "misspelling": "jumppin",
-              "correct": "jumping",
-              "type": "wrong grapheme",
-              "cue": "The ending is ing."
-            },
-            {
-              "pattern": "-ing",
-              "misspelling": "huntin",
-              "correct": "hunting",
-              "type": "missing letter",
-              "cue": "Add the g at the end of ing."
             }
-          ]
+          ],
+          "note": "Held back from this lesson because the spelling is not taught yet: jumping, hunting, nesting."
         }
       },
       "art": [
@@ -2640,7 +2592,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2669,7 +2620,7 @@
         ],
         "review_words": [
           "hunted",
-          "pulsed",
+          "kicked",
           "jumped",
           "mixed",
           "landed",
@@ -2905,7 +2856,7 @@
       },
       "questions": [
         {
-          "q": "What are the ants bringing to the nest?",
+          "q": "The ants are bringing ___ to the nest.",
           "a": "Bits of leaf.",
           "evidence": "Long lines of ants are bringing bits of leaf to the nest."
         },
@@ -2915,12 +2866,12 @@
           "evidence": "They clip the bits from plants, but they are not munching them."
         },
         {
-          "q": "What are the ants planting on the pulp?",
+          "q": "The ants are planting ___ on the pulp.",
           "a": "Fungus.",
           "evidence": "They are planting fungus on the pulp and tending it."
         },
         {
-          "q": "What is lunch for the ants?",
+          "q": "Lunch for the ants is ___.",
           "a": "The fungus.",
           "evidence": "The fungus is lunch for the ants."
         }
@@ -3041,7 +2992,7 @@
               "bin": "-ed"
             },
             {
-              "word": "pulsed",
+              "word": "kicked",
               "bin": "-ed"
             },
             {

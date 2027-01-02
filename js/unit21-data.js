@@ -156,10 +156,6 @@ window.ASR_UNITS["21"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,87 @@ window.ASR_UNITS["21"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "could",
+      "introduced": "21.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "war",
+      "introduced": "21.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "pressure",
+      "introduced": "21.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: a huge flower on a forest floor in sunlight, and a museum display of an old ship in daylight, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "A Flower Hidden in a Vine",
+    "pages": [
+      "In a rainforest, a huge flower opens on the forest floor. Before it blooms, the plant itself is almost impossible to see.",
+      "Rafflesia lives as thin, threadlike strands inside a host vine. It has no leaves, no roots, and no stem of its own. It is unseen until a bud comes out.",
+      "It is unable to make its own food from sunlight. It gets its food from the host.",
+      "The strands disappear inside the vine until the flower appears. Scientists discover the plant only then. Rafflesia arnoldii has the largest known flower, and it can reach nearly one meter across.",
+      "You cannot unlock the vine and unpack the strands from outside. The plant stays hidden until the bud breaks out. How can the world's largest flower live hidden inside another plant?"
+    ],
+    "focus_words": [
+      {
+        "word": "unseen",
+        "pattern": "un-"
+      },
+      {
+        "word": "unable",
+        "pattern": "un-"
+      },
+      {
+        "word": "disappear",
+        "pattern": "dis-"
+      },
+      {
+        "word": "discover",
+        "pattern": "dis-"
+      },
+      {
+        "word": "unlock",
+        "pattern": "un-"
+      },
+      {
+        "word": "unpack",
+        "pattern": "un-"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "unseen",
+        "unable",
+        "disappear",
+        "discover",
+        "unlock",
+        "unpack"
+      ],
+      "distractors": [
+        "flower",
+        "vine",
+        "plant",
+        "bud"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic cutaway of a host vine, showing thin strands of Rafflesia inside the vine and a huge flower emerging. One soft highlight traces the hidden strands inside the vine. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.britannica.com/plant/Rafflesia",
+        "source_name": "Britannica, Rafflesia",
+        "fact": "Rafflesia plants are endoparasites that exist as threadlike strands within a host vine and lack leaves, roots, and stems. They obtain their food from the host. Their presence is not made known until the flowers emerge. Rafflesia arnoldii has the largest known individual flower.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -371,7 +443,7 @@ window.ASR_UNITS["21"] = {
             "beat": 1,
             "label": "I do",
             "lines": [
-              "unlock, unpack, unable: un- and dis- mean not.",
+              "unlock, unpack, unsafe: un- and dis- mean not.",
               "The prefixes un- and dis- mean not, or the opposite."
             ]
           },
@@ -391,9 +463,9 @@ window.ASR_UNITS["21"] = {
                 "word": "unpack"
               },
               {
-                "frame": "unable",
-                "answer": "unable",
-                "word": "unable"
+                "frame": "unsafe",
+                "answer": "unsafe",
+                "word": "unsafe"
               },
               {
                 "frame": "unseen",
@@ -422,21 +494,21 @@ window.ASR_UNITS["21"] = {
                 "choices": [
                   "unlock",
                   "unpack",
-                  "unable"
+                  "unsafe"
                 ]
               },
               {
                 "answer": "unpack",
                 "choices": [
                   "unpack",
-                  "unable",
+                  "unsafe",
                   "unseen"
                 ]
               },
               {
-                "answer": "unable",
+                "answer": "unsafe",
                 "choices": [
-                  "unable",
+                  "unsafe",
                   "unseen",
                   "unlock"
                 ]
@@ -452,7 +524,7 @@ window.ASR_UNITS["21"] = {
         "examples": [
           "unlock",
           "unseen",
-          "unable",
+          "unsafe",
           "disagree"
         ],
         "build": [
@@ -471,8 +543,8 @@ window.ASR_UNITS["21"] = {
           {
             "pre": "",
             "team": "un",
-            "post": "able",
-            "word": "unable"
+            "post": "safe",
+            "word": "unsafe"
           },
           {
             "pre": "",
@@ -498,7 +570,7 @@ window.ASR_UNITS["21"] = {
             "answer": "unlock",
             "choices": [
               "unlock",
-              "unable",
+              "unsafe",
               "disconnect"
             ]
           },
@@ -534,7 +606,6 @@ window.ASR_UNITS["21"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -609,9 +680,9 @@ window.ASR_UNITS["21"] = {
           ]
         },
         {
-          "word": "unable",
+          "word": "unsafe",
           "map": [
-            "unable"
+            "unsafe"
           ]
         },
         {
@@ -645,13 +716,13 @@ window.ASR_UNITS["21"] = {
           "steps": [
             "unlock",
             "unpack",
-            "unable",
+            "unsafe",
             "unseen"
           ],
           "changes": [
             "change lock to pack",
-            "change pack to able",
-            "change able to seen"
+            "change pack to safe",
+            "change safe to seen"
           ]
         },
         {
@@ -672,7 +743,7 @@ window.ASR_UNITS["21"] = {
       },
       "sentences": [
         "It is unseen until a bud comes out.",
-        "It is unable to make its own food from the sun.",
+        "It cannot make its own food from the sun.",
         "The ants unpack the leaf.",
         "This flower has no leaves, roots, or stem."
       ],
@@ -681,7 +752,7 @@ window.ASR_UNITS["21"] = {
         "paragraphs": [
           "The last tale was about an eel that leaps to shock. This tale is about a flower that lives inside a vine.",
           "This flower has no leaves, roots, or stem. It lives as thin threads inside a host vine. It is unseen until a bud comes out.",
-          "The flower can be huge. It is unable to make its own food from the sun. It takes food from the vine."
+          "The flower can be huge. It cannot make its own food from the sun. It takes food from the vine."
         ],
         "facts": [
           {
@@ -693,29 +764,29 @@ window.ASR_UNITS["21"] = {
         ],
         "teacher_note": "Rafflesia is not decodable, so the passage says this flower. Say Rafflesia in the spoken hook. The first paragraph points back to the eel in 20.3. No new heart words.",
         "check": {
-          "word_count": 69,
-          "fk_grade": 1.45,
+          "word_count": 67,
+          "fk_grade": 1.24,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "An eel that leaps to shock.",
           "evidence": "The last tale was about an eel that leaps to shock."
         },
         {
-          "q": "What does this flower lack?",
+          "q": "This flower has no ___.",
           "a": "Leaves, roots, or stem.",
           "evidence": "This flower has no leaves, roots, or stem."
         },
         {
-          "q": "Where does it live?",
+          "q": "It lives ___.",
           "a": "Inside a host vine.",
           "evidence": "It lives as thin threads inside a host vine."
         },
         {
-          "q": "Where does it take food from?",
+          "q": "It takes food ___.",
           "a": "From the vine.",
           "evidence": "It takes food from the vine."
         }
@@ -723,7 +794,7 @@ window.ASR_UNITS["21"] = {
       "dictation": {
         "words": [
           "unlock",
-          "unable",
+          "unsafe",
           "unseen",
           "discover"
         ],
@@ -737,21 +808,21 @@ window.ASR_UNITS["21"] = {
             "choices": [
               "unlock",
               "unpack",
-              "unable"
+              "unsafe"
             ]
           },
           {
             "word": "unpack",
             "choices": [
               "unpack",
-              "unable",
+              "unsafe",
               "unseen"
             ]
           },
           {
-            "word": "unable",
+            "word": "unsafe",
             "choices": [
-              "unable",
+              "unsafe",
               "unseen",
               "discover"
             ]
@@ -816,7 +887,7 @@ window.ASR_UNITS["21"] = {
               "bin": "un-"
             },
             {
-              "word": "unable",
+              "word": "unsafe",
               "bin": "un-"
             },
             {
@@ -861,13 +932,13 @@ window.ASR_UNITS["21"] = {
             ]
           },
           {
-            "word": "unable",
+            "word": "unsafe",
             "tiles": [
               "u",
               "n",
+              "s",
               "a",
-              "b",
-              "l",
+              "f",
               "e"
             ]
           },
@@ -916,7 +987,7 @@ window.ASR_UNITS["21"] = {
             "choices": [
               "unlock",
               "unpack",
-              "unable"
+              "unsafe"
             ]
           },
           {
@@ -924,15 +995,15 @@ window.ASR_UNITS["21"] = {
             "answer": "unpack",
             "choices": [
               "unpack",
-              "unable",
+              "unsafe",
               "unlock"
             ]
           },
           {
-            "text": "Read unable.",
-            "answer": "unable",
+            "text": "Read unsafe.",
+            "answer": "unsafe",
             "choices": [
-              "unable",
+              "unsafe",
               "unlock",
               "unpack"
             ]
@@ -992,17 +1063,6 @@ window.ASR_UNITS["21"] = {
               ]
             },
             {
-              "word": "rebuild",
-              "map": [
-                "r",
-                "e",
-                "b",
-                "ui",
-                "l",
-                "d"
-              ]
-            },
-            {
               "word": "refill",
               "map": [
                 "r",
@@ -1022,17 +1082,6 @@ window.ASR_UNITS["21"] = {
                 "i",
                 "c",
                 "t"
-              ]
-            },
-            {
-              "word": "preview",
-              "map": [
-                "p",
-                "r",
-                "e",
-                "v",
-                "ie",
-                "w"
               ]
             },
             {
@@ -1072,13 +1121,13 @@ window.ASR_UNITS["21"] = {
               ]
             },
             {
-              "word": "unable",
+              "word": "unsafe",
               "map": [
                 "u",
                 "n",
+                "s",
                 "a",
-                "b",
-                "l",
+                "f",
                 "e"
               ]
             },
@@ -1110,20 +1159,13 @@ window.ASR_UNITS["21"] = {
             },
             {
               "pattern": "prefixes",
-              "misspelling": "rebild",
-              "correct": "rebuild",
-              "type": "wrong grapheme",
-              "cue": "The base build keeps ui."
-            },
-            {
-              "pattern": "prefixes",
               "misspelling": "disapear",
               "correct": "disappear",
               "type": "missing letter",
               "cue": "disappear has two p's."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: reuse."
+          "note": "Held back from this lesson because the spelling is not taught yet: reuse. Held back from this lesson because the spelling is not taught yet: rebuild, preview."
         },
         "spelling_detective": []
       },
@@ -1259,13 +1301,13 @@ window.ASR_UNITS["21"] = {
         "why": "Cover the prefix and a real word is left.",
         "rule_pill": "re- means again. pre- means before.",
         "mouth_cue": "Say the prefix, then the base.",
-        "keyword": "rebuild, predict",
+        "keyword": "remake, predict",
         "beats": [
           {
             "beat": 1,
             "label": "I do",
             "lines": [
-              "return, rebuild, refill: re- means again. pre- means before.",
+              "return, remake, refill: re- means again. pre- means before.",
               "re- means again. pre- means before."
             ]
           },
@@ -1280,9 +1322,9 @@ window.ASR_UNITS["21"] = {
                 "word": "return"
               },
               {
-                "frame": "rebuild",
-                "answer": "rebuild",
-                "word": "rebuild"
+                "frame": "remake",
+                "answer": "remake",
+                "word": "remake"
               },
               {
                 "frame": "refill",
@@ -1300,9 +1342,9 @@ window.ASR_UNITS["21"] = {
                 "word": "predict"
               },
               {
-                "frame": "preview",
-                "answer": "preview",
-                "word": "preview"
+                "frame": "prepay",
+                "answer": "prepay",
+                "word": "prepay"
               }
             ]
           },
@@ -1315,14 +1357,14 @@ window.ASR_UNITS["21"] = {
                 "answer": "return",
                 "choices": [
                   "return",
-                  "rebuild",
+                  "remake",
                   "refill"
                 ]
               },
               {
-                "answer": "rebuild",
+                "answer": "remake",
                 "choices": [
-                  "rebuild",
+                  "remake",
                   "refill",
                   "reuse"
                 ]
@@ -1340,11 +1382,11 @@ window.ASR_UNITS["21"] = {
         ]
       },
       "direct": {
-        "caption": "re means again, like rebuild. pre means before, like preheat.",
-        "keyword": "rebuild",
-        "picture_subject": "Two unnamed adults rebuilding a stone wall of an old tower in bright sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "caption": "re means again, like remake. pre means before, like preheat.",
+        "keyword": "remake",
+        "picture_subject": "Two unnamed hands shaping flat clay into a new pot in bright sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
         "examples": [
-          "rebuild",
+          "remake",
           "refill",
           "preheat",
           "return"
@@ -1353,8 +1395,8 @@ window.ASR_UNITS["21"] = {
           {
             "pre": "",
             "team": "re",
-            "post": "build",
-            "word": "rebuild"
+            "post": "make",
+            "word": "remake"
           },
           {
             "pre": "",
@@ -1377,8 +1419,8 @@ window.ASR_UNITS["21"] = {
           {
             "pre": "",
             "team": "pre",
-            "post": "view",
-            "word": "preview"
+            "post": "pay",
+            "word": "prepay"
           },
           {
             "pre": "",
@@ -1389,32 +1431,63 @@ window.ASR_UNITS["21"] = {
         ],
         "checks": [
           {
-            "answer": "rebuild",
+            "answer": "remake",
             "choices": [
-              "rebuild",
+              "remake",
               "preheat",
-              "preview"
+              "prepay"
             ]
           },
           {
             "answer": "refill",
             "choices": [
-              "preview",
+              "prepay",
               "refill",
-              "rebuild"
+              "remake"
             ]
           },
           {
             "answer": "preheat",
             "choices": [
-              "rebuild",
-              "preview",
+              "remake",
+              "prepay",
               "preheat"
             ]
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "could",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "could",
+          "line": "Tap to hear \"could\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "war",
+          "tricky": [
+            0,
+            3
+          ],
+          "tricky_part": "war",
+          "line": "Tap to hear \"war\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "pressure",
+          "tricky": [
+            0,
+            8
+          ],
+          "tricky_part": "pressure",
+          "line": "Tap to hear \"pressure\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1428,7 +1501,6 @@ window.ASR_UNITS["21"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1472,7 +1544,10 @@ window.ASR_UNITS["21"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "could",
+        "war",
+        "pressure"
       ],
       "warmup": {
         "review_sounds": [
@@ -1481,7 +1556,7 @@ window.ASR_UNITS["21"] = {
         ],
         "review_words": [
           "unlock",
-          "unable",
+          "unsafe",
           "unseen",
           "discover"
         ],
@@ -1496,9 +1571,9 @@ window.ASR_UNITS["21"] = {
           ]
         },
         {
-          "word": "rebuild",
+          "word": "remake",
           "map": [
-            "rebuild"
+            "remake"
           ]
         },
         {
@@ -1520,9 +1595,9 @@ window.ASR_UNITS["21"] = {
           ]
         },
         {
-          "word": "preview",
+          "word": "prepay",
           "map": [
-            "preview"
+            "prepay"
           ]
         }
       ],
@@ -1531,25 +1606,25 @@ window.ASR_UNITS["21"] = {
         {
           "steps": [
             "return",
-            "rebuild",
+            "remake",
             "refill",
             "reuse"
           ],
           "changes": [
-            "change turn to build",
-            "change build to fill",
+            "change turn to make",
+            "change make to fill",
             "change fill to use"
           ]
         },
         {
           "steps": [
             "predict",
-            "preview",
+            "prepay",
             "return"
           ],
           "changes": [
-            "change dict to view",
-            "change pre to re and view to turn"
+            "change dict to pay",
+            "change pre to re and pay to turn"
           ]
         }
       ],
@@ -1558,17 +1633,17 @@ window.ASR_UNITS["21"] = {
         "note": "Not used in these lessons."
       },
       "sentences": [
-        "Later, men could not rebuild the mix.",
-        "The ants return and rebuild.",
+        "Later, no one could make the mix again.",
+        "The ants return and remake.",
         "Greek fire could burn on water.",
         "The fire helped defend a town."
       ],
       "passage": {
         "title": "The Secret Fire That Burned on Water",
         "paragraphs": [
-          "The last cluster was about living off other life. This cluster starts with a secret fire.",
+          "The last cluster was about living off living things. This cluster starts with a secret fire.",
           "Greek fire was a secret fire in war. It was sprayed under pressure or thrown in bombs. It could burn on water.",
-          "The exact mix was never revealed. Later, men could not rebuild the mix, since the mix was kept secret. The fire helped defend a town."
+          "The exact mix was never revealed. Later, no one could make the mix again, since the mix was kept secret. The fire helped defend a town."
         ],
         "facts": [
           {
@@ -1578,16 +1653,16 @@ window.ASR_UNITS["21"] = {
             "source_name": "https://www.worldhistory.org/Greek_Fire/"
           }
         ],
-        "teacher_note": "Weapon and formula are not decodable, so the passage says secret fire and mix. No new heart words.",
+        "teacher_note": "Weapon and formula are not decodable, so the passage says secret fire and mix. Tap-to-hear words for this lesson only: could, war, pressure.",
         "check": {
-          "word_count": 63,
-          "fk_grade": 3.21,
+          "word_count": 64,
+          "fk_grade": 3.2,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What was Greek fire?",
+          "q": "Greek fire was ___.",
           "a": "A secret fire in war.",
           "evidence": "Greek fire was a secret fire in war."
         },
@@ -1602,19 +1677,19 @@ window.ASR_UNITS["21"] = {
           "evidence": "The exact mix was never revealed."
         },
         {
-          "q": "Why could men not rebuild the mix later?",
+          "q": "Later, no one could make the mix again ___.",
           "a": "Since the mix was kept secret.",
-          "evidence": "Later, men could not rebuild the mix, since the mix was kept secret."
+          "evidence": "Later, no one could make the mix again, since the mix was kept secret."
         }
       ],
       "dictation": {
         "words": [
           "return",
-          "rebuild",
+          "remake",
           "predict",
-          "preview"
+          "prepay"
         ],
-        "sentence": "The ants return and rebuild.",
+        "sentence": "The ants return and remake.",
         "sentence_note": "Same sentence as spelling-games.json Unit 21, lesson 21.2. Source: original sentence."
       },
       "games": {
@@ -1623,14 +1698,14 @@ window.ASR_UNITS["21"] = {
             "word": "return",
             "choices": [
               "return",
-              "rebuild",
+              "remake",
               "refill"
             ]
           },
           {
-            "word": "rebuild",
+            "word": "remake",
             "choices": [
-              "rebuild",
+              "remake",
               "refill",
               "reuse"
             ]
@@ -1648,23 +1723,23 @@ window.ASR_UNITS["21"] = {
             "choices": [
               "reuse",
               "predict",
-              "preview"
+              "prepay"
             ]
           },
           {
             "word": "predict",
             "choices": [
               "predict",
-              "preview",
+              "prepay",
               "return"
             ]
           },
           {
-            "word": "preview",
+            "word": "prepay",
             "choices": [
-              "preview",
+              "prepay",
               "return",
-              "rebuild"
+              "remake"
             ]
           }
         ],
@@ -1674,12 +1749,12 @@ window.ASR_UNITS["21"] = {
             "image": "photo: a bird returning to a sunny nest"
           },
           {
-            "word": "rebuild",
-            "image": "photo: rebuilt stones in sunlight"
+            "word": "remake",
+            "image": "photo: clay being shaped into a new pot in sunlight"
           },
           {
-            "word": "preview",
-            "image": "photo: a preview sketch on a sunny desk"
+            "word": "prepay",
+            "image": "photo: coins beside a paid ticket on a sunny desk"
           }
         ],
         "sort": {
@@ -1699,7 +1774,7 @@ window.ASR_UNITS["21"] = {
               "bin": "re-"
             },
             {
-              "word": "rebuild",
+              "word": "remake",
               "bin": "re-"
             },
             {
@@ -1715,7 +1790,7 @@ window.ASR_UNITS["21"] = {
               "bin": "pre-"
             },
             {
-              "word": "preview",
+              "word": "prepay",
               "bin": "pre-"
             }
           ]
@@ -1733,15 +1808,14 @@ window.ASR_UNITS["21"] = {
             ]
           },
           {
-            "word": "rebuild",
+            "word": "remake",
             "tiles": [
               "r",
               "e",
-              "b",
-              "u",
-              "i",
-              "l",
-              "d"
+              "m",
+              "a",
+              "k",
+              "e"
             ]
           },
           {
@@ -1778,15 +1852,14 @@ window.ASR_UNITS["21"] = {
             ]
           },
           {
-            "word": "preview",
+            "word": "prepay",
             "tiles": [
               "p",
               "r",
               "e",
-              "v",
-              "i",
-              "e",
-              "w"
+              "p",
+              "a",
+              "y"
             ]
           }
         ],
@@ -1796,15 +1869,15 @@ window.ASR_UNITS["21"] = {
             "answer": "return",
             "choices": [
               "return",
-              "rebuild",
+              "remake",
               "refill"
             ]
           },
           {
-            "text": "Read rebuild.",
-            "answer": "rebuild",
+            "text": "Read remake.",
+            "answer": "remake",
             "choices": [
-              "rebuild",
+              "remake",
               "refill",
               "return"
             ]
@@ -1815,7 +1888,7 @@ window.ASR_UNITS["21"] = {
             "choices": [
               "refill",
               "return",
-              "rebuild"
+              "remake"
             ]
           }
         ],
@@ -1873,14 +1946,14 @@ window.ASR_UNITS["21"] = {
               ]
             },
             {
-              "word": "rebuild",
+              "word": "remake",
               "map": [
                 "r",
                 "e",
-                "b",
-                "ui",
-                "l",
-                "d"
+                "m",
+                "a",
+                "k",
+                "e"
               ]
             },
             {
@@ -1916,14 +1989,13 @@ window.ASR_UNITS["21"] = {
               ]
             },
             {
-              "word": "preview",
+              "word": "prepay",
               "map": [
                 "p",
                 "r",
                 "e",
-                "v",
-                "ie",
-                "w"
+                "p",
+                "ay"
               ]
             },
             {
@@ -1963,17 +2035,6 @@ window.ASR_UNITS["21"] = {
               ]
             },
             {
-              "word": "unable",
-              "map": [
-                "u",
-                "n",
-                "a",
-                "b",
-                "l",
-                "e"
-              ]
-            },
-            {
               "word": "unseen",
               "map": [
                 "u",
@@ -2001,10 +2062,10 @@ window.ASR_UNITS["21"] = {
             },
             {
               "pattern": "prefixes",
-              "misspelling": "rebild",
-              "correct": "rebuild",
-              "type": "wrong grapheme",
-              "cue": "The base build keeps ui."
+              "misspelling": "remak",
+              "correct": "remake",
+              "type": "missing letter",
+              "cue": "The base make keeps its final e."
             },
             {
               "pattern": "prefixes",
@@ -2013,7 +2074,8 @@ window.ASR_UNITS["21"] = {
               "type": "missing letter",
               "cue": "disappear has two p's."
             }
-          ]
+          ],
+          "note": "Held back from this lesson because the spelling is not taught yet: unable."
         },
         "spelling_detective": []
       },

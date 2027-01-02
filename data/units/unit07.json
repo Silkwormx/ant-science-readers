@@ -154,10 +154,6 @@
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -288,11 +284,87 @@
     {
       "word": "least",
       "introduced": "7.3"
+    },
+    {
+      "word": "gone",
+      "introduced": "7.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "showed",
+      "introduced": "7.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "people",
+      "introduced": "7.3",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: a close-up of a human eye in daylight, an African lungfish in a sunlit pond, and a large gray shark in clear sunlit water, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Gap You Never See",
+    "pages": [
+      "Close one eye and look straight ahead. Somewhere in that view is a small blank spot, and you almost never notice it.",
+      "Each eye has a blind spot where the optic nerve leaves the retina. There are no rods or cones there, so that patch inside the view is not detected.",
+      "The blind spots of the two eyes are not in the same place. With both eyes open, the views overlap, and the gaps are hidden. Even with one eye shut, the brain can fill in or ignore the missing patch.",
+      "Each eyeball still has the gap. The gap sits inside the view, and light can fall into that blank patch without being seen. It is as hidden as a tunnel inside an anthill.",
+      "You cannot see the blindspot. Why does each eye have a blind spot that you never notice?"
+    ],
+    "focus_words": [
+      {
+        "word": "inside",
+        "pattern": "compound"
+      },
+      {
+        "word": "eyeball",
+        "pattern": "compound"
+      },
+      {
+        "word": "cannot",
+        "pattern": "compound"
+      },
+      {
+        "word": "blindspot",
+        "pattern": "compound"
+      },
+      {
+        "word": "anthill",
+        "pattern": "compound"
+      },
+      {
+        "word": "into",
+        "pattern": "compound"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "inside",
+        "eyeball",
+        "cannot",
+        "blindspot",
+        "anthill",
+        "into"
+      ],
+      "distractors": [
+        "eye",
+        "view",
+        "brain",
+        "gap"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic cutaway of a human eye, showing the retina. One soft highlight marks the small patch where the optic nerve leaves and no rods or cones sit. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.britannica.com/science/blind-spot",
+        "source_name": "Britannica, Blind spot",
+        "fact": "The blind spot is the optic disk, which has no rods or cones, so there is no image detection there. With both eyes open the blind spots are not perceived because the visual fields overlap, and even with one eye closed the brain can fill in or ignore the missing portion.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -505,6 +577,16 @@
           ],
           "tricky_part": "ai",
           "line": "Memorize: the ai in brain says long a."
+        },
+        {
+          "word": "gone",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "gone",
+          "line": "Tap to hear \"gone\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -520,7 +602,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -545,7 +626,8 @@
         "one",
         "blind",
         "eye",
-        "brain"
+        "brain",
+        "gone"
       ],
       "warmup": {
         "review_sounds": [
@@ -558,7 +640,7 @@
           "rocks",
           "branches",
           "hunted",
-          "pulsed",
+          "kicked",
           "bringing",
           "tending"
         ],
@@ -809,7 +891,7 @@
             "checked": true
           }
         ],
-        "teacher_note": "New heart words in this lesson: one, blind, eye, brain. 'two', 'right', 'nerve', and 'image' were dropped to keep the heart-word load at 4: the passage says 'the left eye and the next eye' instead of 'two eyes', and 'that spot has no rods and cones, and it is blank' instead of naming the nerve and the image. The passage repeats 'blind spot' because it is the topic. The test at the end is the classic blind-spot demonstration.",
+        "teacher_note": "New heart words in this lesson: one, blind, eye, brain. 'two', 'right', 'nerve', and 'image' were dropped to keep the heart-word load at 4: the passage says 'the left eye and the next eye' instead of 'two eyes', and 'that spot has no rods and cones, and it is blank' instead of naming the nerve and the image. The passage repeats 'blind spot' because it is the topic. The test at the end is the classic blind-spot demonstration. Tap-to-hear words for this lesson only: gone.",
         "check": {
           "word_count": 111,
           "fk_grade": -0.08,
@@ -818,22 +900,22 @@
       },
       "questions": [
         {
-          "q": "Where does the blind spot sit?",
+          "q": "The blind spot sits ___.",
           "a": "At the back, inside.",
           "evidence": "It sits at the back, inside."
         },
         {
-          "q": "What is at the blind spot?",
+          "q": "At the blind spot, ___.",
           "a": "No rods and cones, and the spot is blank.",
           "evidence": "That spot has no rods and cones, and it is blank."
         },
         {
-          "q": "What can the brain do with one eye shut?",
+          "q": "With one eye shut, the brain can ___.",
           "a": "It can fill in the gap.",
           "evidence": "With one eye shut, the brain can fill in the gap."
         },
         {
-          "q": "In the test, what happens to the dot at one spot?",
+          "q": "In the test, at one spot, the dot ___.",
           "a": "The dot is gone.",
           "evidence": "At one spot, the dot is gone."
         }
@@ -1104,17 +1186,6 @@
               ]
             },
             {
-              "word": "helmet",
-              "map": [
-                "h",
-                "e",
-                "l",
-                "m",
-                "e",
-                "t"
-              ]
-            },
-            {
               "word": "napkin",
               "map": [
                 "n",
@@ -1126,28 +1197,6 @@
               ]
             },
             {
-              "word": "signal",
-              "map": [
-                "s",
-                "i",
-                "g",
-                "n",
-                "a",
-                "l"
-              ]
-            },
-            {
-              "word": "basket",
-              "map": [
-                "b",
-                "a",
-                "s",
-                "k",
-                "e",
-                "t"
-              ]
-            },
-            {
               "word": "insect",
               "map": [
                 "i",
@@ -1156,17 +1205,6 @@
                 "e",
                 "c",
                 "t"
-              ]
-            },
-            {
-              "word": "tunnel",
-              "map": [
-                "t",
-                "u",
-                "n",
-                "n",
-                "e",
-                "l"
               ]
             },
             {
@@ -1226,15 +1264,6 @@
                 "e",
                 "m"
               ]
-            },
-            {
-              "word": "baby",
-              "map": [
-                "b",
-                "a",
-                "b",
-                "y"
-              ]
             }
           ],
           "mistakes": [
@@ -1247,24 +1276,10 @@
             },
             {
               "pattern": "two closed syllables",
-              "misspelling": "tunel",
-              "correct": "tunnel",
-              "type": "missing letter",
-              "cue": "tunnel has two n's in the middle."
-            },
-            {
-              "pattern": "two closed syllables",
               "misspelling": "rabit",
               "correct": "rabbit",
               "type": "missing letter",
               "cue": "rabbit has two b's in the middle."
-            },
-            {
-              "pattern": "two closed syllables",
-              "misspelling": "sigal",
-              "correct": "signal",
-              "type": "missing sound",
-              "cue": "Say both syllables: sig-nal. The n is in the second syllable."
             },
             {
               "pattern": "compound words",
@@ -1279,15 +1294,9 @@
               "correct": "sunset",
               "type": "extra letter",
               "cue": "set ends in one t."
-            },
-            {
-              "pattern": "open syllables",
-              "misspelling": "babe",
-              "correct": "baby",
-              "type": "wrong grapheme",
-              "cue": "At the end of a two-syllable word, long e is often spelled y."
             }
-          ]
+          ],
+          "note": "Held back from this lesson because the spelling is not taught yet: helmet, signal, basket, tunnel, baby."
         }
       },
       "art": [
@@ -1622,7 +1631,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1906,7 +1914,7 @@
         "paragraphs": [
           "A lungfish lives in a pond. If the pond gets dry, the lungfish digs into the mud.",
           "It is bent up in the mud and gives off lots of mucus. The mucus gets stiff and makes a shell, like a cocoon. In that shell, the lungfish can rest for a long time, until the pond is wet.",
-          "The shell is not just a shell. It is alive. It has white cells that trap bugs. These cells help stop illness while the lungfish rests in the mud.",
+          "The shell is not just a shell. It is alive. It has white cells that trap bugs. Those cells help stop illness while the lungfish rests in the mud.",
           "When the wet time comes back, the lungfish wakes up and swims off."
         ],
         "facts": [
@@ -1926,22 +1934,22 @@
       },
       "questions": [
         {
-          "q": "What does the lungfish do if the pond gets dry?",
+          "q": "If the pond gets dry, the lungfish ___.",
           "a": "It digs into the mud.",
           "evidence": "If the pond gets dry, the lungfish digs into the mud."
         },
         {
-          "q": "What makes the shell?",
+          "q": "___ makes the shell.",
           "a": "The mucus gets stiff and makes a shell.",
           "evidence": "The mucus gets stiff and makes a shell, like a cocoon."
         },
         {
-          "q": "What does the shell have that traps bugs?",
+          "q": "The shell has ___ that trap bugs.",
           "a": "White cells.",
-          "evidence": "It has white cells that trap bugs. These cells help stop illness while the lungfish rests in the mud."
+          "evidence": "It has white cells that trap bugs. Those cells help stop illness while the lungfish rests in the mud."
         },
         {
-          "q": "What happens when the wet time comes back?",
+          "q": "When the wet time comes back, ___.",
           "a": "The lungfish wakes up and swims off.",
           "evidence": "When the wet time comes back, the lungfish wakes up and swims off."
         }
@@ -2370,15 +2378,6 @@
                 "e",
                 "m"
               ]
-            },
-            {
-              "word": "baby",
-              "map": [
-                "b",
-                "a",
-                "b",
-                "y"
-              ]
             }
           ],
           "mistakes": [
@@ -2423,15 +2422,9 @@
               "correct": "sunset",
               "type": "extra letter",
               "cue": "set ends in one t."
-            },
-            {
-              "pattern": "open syllables",
-              "misspelling": "babe",
-              "correct": "baby",
-              "type": "wrong grapheme",
-              "cue": "At the end of a two-syllable word, long e is often spelled y."
             }
-          ]
+          ],
+          "note": "Held back from this lesson because the spelling is not taught yet: baby."
         }
       },
       "art": [
@@ -2622,7 +2615,7 @@
                 "choices": [
                   "go",
                   "got",
-                  "gone"
+                  "gum"
                 ]
               },
               {
@@ -2637,7 +2630,7 @@
                 "answer": "open",
                 "choices": [
                   "open",
-                  "oven",
+                  "unit",
                   "opened"
                 ]
               }
@@ -2756,6 +2749,26 @@
           ],
           "tricky_part": "ea",
           "line": "Memorize: the ea in least says long e."
+        },
+        {
+          "word": "showed",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "showed",
+          "line": "Tap to hear \"showed\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -2771,7 +2784,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2804,7 +2816,9 @@
         "shark",
         "sea",
         "years",
-        "least"
+        "least",
+        "showed",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -3017,18 +3031,18 @@
       "sentences": [
         "A big shark lives in the sea.",
         "It is not a fast fish, and it can live for a long time.",
-        "Men tested the lens in the eye of 28 female sharks.",
+        "People tested the lens in the eye of 28 female sharks.",
         "This shark can live for at least 272 years.",
-        "No fish that men have tested has lived as long.",
-        "Men think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
+        "No fish that people have tested has lived as long.",
+        "People think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
       ],
       "passage": {
         "title": "The Shark That Can Live for Centuries",
         "paragraphs": [
           "A big shark lives in the sea. It is not a fast fish, and it can live for a long time.",
-          "Men tested the lens in the eye of 28 female sharks. The lens can tell them if the shark has lived a long time.",
-          "The tests showed that this shark can live for at least 272 years. One shark was big, and none of the rest was as big. Men think that this shark was 392 years, with a gap of 120 years. No fish that men have tested has lived as long.",
-          "Men think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
+          "People tested the lens in the eye of 28 female sharks. The lens can tell them if the shark has lived a long time.",
+          "The tests showed that this shark can live for at least 272 years. One shark was big, and not one of the rest was as big. People think that this shark was 392 years, with a gap of 120 years. No fish that people have tested has lived as long.",
+          "People think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
         ],
         "facts": [
           {
@@ -3038,33 +3052,33 @@
             "checked": true
           }
         ],
-        "teacher_note": "'Greenland' uses ee, so the passage says 'a big shark'. The passage says 'No fish that men have tested has lived as long' rather than 'the longest-lived vertebrate', because vertebrate is not decodable. New heart words are kept to 4: shark, sea, years, least. 'cold', 'slow', and 'old' were dropped; the passage says 'not a fast fish' and 'has lived a long time'. The passage matches the Science paper: a life span of at least 272 years; the largest shark, estimated at 392 ± 120 years; and sexual maturity at least 156 ± 22 years. 'Men think' marks the estimates.",
+        "teacher_note": "'Greenland' uses ee, so the passage says 'a big shark'. The passage says 'No fish that men have tested has lived as long' rather than 'the longest-lived vertebrate', because vertebrate is not decodable. New heart words are kept to 4: shark, sea, years, least. 'cold', 'slow', and 'old' were dropped; the passage says 'not a fast fish' and 'has lived a long time'. The passage matches the Science paper: a life span of at least 272 years; the largest shark, estimated at 392 ± 120 years; and sexual maturity at least 156 ± 22 years. 'Men think' marks the estimates. Tap-to-hear words for this lesson only: showed, people.",
         "check": {
-          "word_count": 116,
-          "fk_grade": 1.64,
+          "word_count": 117,
+          "fk_grade": 2.09,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "Where does the big shark live?",
+          "q": "The big shark lives ___.",
           "a": "In the sea.",
           "evidence": "A big shark lives in the sea."
         },
         {
-          "q": "What did men test?",
+          "q": "People tested ___.",
           "a": "The lens in the eye of 28 female sharks.",
-          "evidence": "Men tested the lens in the eye of 28 female sharks."
+          "evidence": "People tested the lens in the eye of 28 female sharks."
         },
         {
-          "q": "How long can this shark live, from the tests?",
-          "a": "At least 272 years. Men think the big shark was 392 years, with a gap of 120 years.",
-          "evidence": "The tests showed that this shark can live for at least 272 years. One shark was big, and none of the rest was as big. Men think that this shark was 392 years, with a gap of 120 years."
+          "q": "From the tests, this shark can live ___.",
+          "a": "At least 272 years. People think the big shark was 392 years, with a gap of 120 years.",
+          "evidence": "The tests showed that this shark can live for at least 272 years. One shark was big, and not one of the rest was as big. People think that this shark was 392 years, with a gap of 120 years."
         },
         {
-          "q": "When do men think this shark is an adult?",
-          "a": "Men think it is an adult when it has lived for at least 156 years, with a gap of 22 years.",
-          "evidence": "Men think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
+          "q": "People think this shark is an adult when ___.",
+          "a": "People think it is an adult when it has lived for at least 156 years, with a gap of 22 years.",
+          "evidence": "People think this shark is an adult when it has lived for at least 156 years, with a gap of 22 years."
         }
       ],
       "dictation": {
@@ -3092,7 +3106,7 @@
             "choices": [
               "open",
               "opened",
-              "oven"
+              "unit"
             ]
           },
           {
@@ -3100,7 +3114,7 @@
             "choices": [
               "even",
               "event",
-              "oven"
+              "item"
             ]
           },
           {
@@ -3281,7 +3295,7 @@
             ]
           },
           {
-            "text": "Men tested the ___ in the eye of 28 female sharks.",
+            "text": "People tested the ___ in the eye of 28 female sharks.",
             "answer": "lens",
             "choices": [
               "lens",
@@ -3290,7 +3304,7 @@
             ]
           },
           {
-            "text": "Men think that this shark is an ___ when it has lived for at least 156 years, with a gap of 22 years.",
+            "text": "People think that this shark is an ___ when it has lived for at least 156 years, with a gap of 22 years.",
             "answer": "adult",
             "choices": [
               "adult",

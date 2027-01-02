@@ -156,10 +156,6 @@ window.ASR_UNITS["18"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,82 @@ window.ASR_UNITS["18"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "salt",
+      "introduced": "18.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "denser",
+      "introduced": "18.1",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright nature-documentary wide scene: a brine pool on the seafloor lit by submersible lamps, and dried brine shrimp eggs in sunlight, natural color, no text, no letters."
+  },
+  "intro_story": {
+    "title": "A Lake Beneath the Sea",
+    "pages": [
+      "On the seafloor, a pool sits with an edge that looks like a shore. It is a lake under the ocean.",
+      "The pool is brine, water with more salt than the sea around it. Because it is denser, the brine flows along the seafloor and collects in pools.",
+      "You can know this lake by its edge. The sea stays on top. The brine stays below.",
+      "It is not wrong to call the pool a lake, even though both sides are water. The pool was found during a 2017 expedition in the Gulf of Mexico.",
+      "A diver might knock a tool against the rim, or wrap a line near the shore-like edge. Scientists write down what they see, and a written note can mark the edge. How can a lake exist under the ocean?"
+    ],
+    "focus_words": [
+      {
+        "word": "know",
+        "pattern": "kn"
+      },
+      {
+        "word": "wrong",
+        "pattern": "wr"
+      },
+      {
+        "word": "knock",
+        "pattern": "kn"
+      },
+      {
+        "word": "wrap",
+        "pattern": "wr"
+      },
+      {
+        "word": "write",
+        "pattern": "wr"
+      },
+      {
+        "word": "written",
+        "pattern": "wr"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "know",
+        "wrong",
+        "knock",
+        "wrap",
+        "write",
+        "written"
+      ],
+      "distractors": [
+        "lake",
+        "salt",
+        "pool",
+        "shore"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, cinematic nature-documentary view of a brine pool on the seafloor, lit by bright lamps with natural color. One soft highlight traces the shoreline-like edge where the denser brine meets the seawater. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200720/",
+        "source_name": "NOAA Ocean Exploration, Brine Pool",
+        "fact": "A brine pool is essentially an underwater lake. Brine is denser than surrounding seawater because it contains more salt, so it flows along the seafloor and collects in pools.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -520,7 +587,28 @@ window.ASR_UNITS["18"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "salt",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "salt",
+          "line": "Tap to hear \"salt\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "denser",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "denser",
+          "line": "Tap to hear \"denser\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -534,7 +622,6 @@ window.ASR_UNITS["18"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -578,7 +665,9 @@ window.ASR_UNITS["18"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "salt",
+        "denser"
       ],
       "warmup": {
         "review_sounds": [
@@ -688,8 +777,8 @@ window.ASR_UNITS["18"] = {
       "passage": {
         "title": "The Lake That Sits on the Seafloor",
         "paragraphs": [
-          "The last tale was about a worm on a hot vent. This tale is about a lake on the sea floor.",
-          "A brine pool is a lake under the sea. The brine has more salt than the sea, so it is denser. It flows along the sea floor and sits in a pool.",
+          "The last tale was about a worm on a hot vent. This tale is about a lake on the seabed.",
+          "A brine pool is a lake under the sea. The brine has more salt than the sea, so it is denser. It flows along the seabed and sits in a pool.",
           "You can know this lake by its edge. The edge can look like a shore. The pool stays in place, and the sea stays on top."
         ],
         "facts": [
@@ -700,33 +789,33 @@ window.ASR_UNITS["18"] = {
             "source_name": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20200720/"
           }
         ],
-        "teacher_note": "The first paragraph points back to the vent worm in 17.2. No new heart words.",
+        "teacher_note": "The first paragraph points back to the vent worm in 17.2. Tap-to-hear words for this lesson only: salt, denser.",
         "check": {
-          "word_count": 79,
-          "fk_grade": 0.81,
+          "word_count": 77,
+          "fk_grade": 1.04,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "A worm on a hot vent.",
           "evidence": "The last tale was about a worm on a hot vent."
         },
         {
-          "q": "What is a brine pool?",
+          "q": "A brine pool is ___.",
           "a": "A lake under the sea.",
           "evidence": "A brine pool is a lake under the sea."
         },
         {
-          "q": "Why is the brine denser?",
+          "q": "The brine is more dense since ___.",
           "a": "It has more salt than the sea.",
           "evidence": "The brine has more salt than the sea, so it is denser."
         },
         {
-          "q": "Where does the brine sit?",
+          "q": "The brine sits ___.",
           "a": "In a pool.",
-          "evidence": "It flows along the sea floor and sits in a pool."
+          "evidence": "It flows along the seabed and sits in a pool."
         }
       ],
       "dictation": {
@@ -1354,7 +1443,6 @@ window.ASR_UNITS["18"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1493,7 +1581,7 @@ window.ASR_UNITS["18"] = {
       },
       "sentences": [
         "A limb of the new shrimp comes out.",
-        "The dried egg can wait.",
+        "The dry egg can wait.",
         "The limb can climb high.",
         "The egg can still hatch."
       ],
@@ -1501,8 +1589,8 @@ window.ASR_UNITS["18"] = {
         "title": "The Dried Egg That Waits for Water",
         "paragraphs": [
           "The last cluster was about strange deep sea homes. This cluster is about life that waits.",
-          "A brine shrimp can dry out. It makes a dried egg. The dried egg can wait for water.",
-          "The dried egg can sit still. When water comes, the egg can take it in and hatch. A limb of the new shrimp comes out. The wait can be long, and the egg can still hatch."
+          "A brine shrimp can dry out. It makes a dry egg. The dry egg can wait for water.",
+          "The dry egg can sit still. When water comes, the egg can take it in and hatch. A limb of the new shrimp comes out. The wait can be long, and the egg can still hatch."
         ],
         "facts": [
           {
@@ -1512,7 +1600,7 @@ window.ASR_UNITS["18"] = {
             "source_name": "https://www.fao.org/4/W3732E/w3732e0n.htm"
           }
         ],
-        "teacher_note": "Cyst is not decodable, so the passage says dried egg. The first paragraph points back to the deep-sea cluster. No new heart words.",
+        "teacher_note": "Cyst is not decodable, so the passage says dry egg. The first paragraph points back to the deep-sea cluster. No new heart words.",
         "check": {
           "word_count": 70,
           "fk_grade": 0.25,
@@ -1521,22 +1609,22 @@ window.ASR_UNITS["18"] = {
       },
       "questions": [
         {
-          "q": "What can a brine shrimp make when it dries out?",
-          "a": "A dried egg.",
-          "evidence": "It makes a dried egg."
+          "q": "A brine shrimp can make ___.",
+          "a": "A dry egg.",
+          "evidence": "It makes a dry egg."
         },
         {
-          "q": "What can the dried egg wait for?",
+          "q": "The dry egg can wait for ___.",
           "a": "Water.",
-          "evidence": "The dried egg can wait for water."
+          "evidence": "The dry egg can wait for water."
         },
         {
-          "q": "What happens when water comes?",
+          "q": "When water comes, ___.",
           "a": "The egg can take it in and hatch.",
           "evidence": "When water comes, the egg can take it in and hatch."
         },
         {
-          "q": "What comes out?",
+          "q": "This comes out: ___.",
           "a": "A limb of the new shrimp.",
           "evidence": "A limb of the new shrimp comes out."
         }

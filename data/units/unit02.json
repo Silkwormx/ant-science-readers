@@ -154,21 +154,102 @@
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
     {
       "word": "from",
       "introduced": "2.2"
+    },
+    {
+      "word": "maze",
+      "introduced": "2.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "find",
+      "introduced": "2.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "hurt",
+      "introduced": "2.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "mind",
+      "introduced": "2.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "cold",
+      "introduced": "2.4",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene combining the unit's worlds: a yellow slime mold on a mossy log, realistic black ants, all the same size, carrying leaf pieces, an adult hand in sunlight, and a wood frog on brown leaves, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "A Blob With No Brain",
+    "pages": [
+      "A yellow blob spreads flat across a damp log. It has no brain, no legs, and no eyes, yet it can slip through a maze and find food.",
+      "This is a slime mold. It stretches thin tubes as it crawls, and it can change shape as it moves. The yellow blob can slip across the damp log, and it can slip past a bend.",
+      "Scientists placed the blob in a maze with food at two ends. The blob filled the paths, then pulled back from the dead ends. What stayed was a short route, like a flat slab, between the food.",
+      "The blob solved the maze without a brain to plan the trip, and it can slip on a log or on a stem. A plug of tubes stays on the short route. How can a blob with no brain find the shortest path through a maze?"
+    ],
+    "focus_words": [
+      {
+        "word": "blob",
+        "pattern": "bl"
+      },
+      {
+        "word": "flat",
+        "pattern": "fl"
+      },
+      {
+        "word": "slip",
+        "pattern": "sl"
+      },
+      {
+        "word": "plan",
+        "pattern": "pl"
+      },
+      {
+        "word": "slab",
+        "pattern": "sl"
+      },
+      {
+        "word": "plug",
+        "pattern": "pl"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "blob",
+        "flat",
+        "slip",
+        "plan",
+        "slab",
+        "plug"
+      ],
+      "distractors": [
+        "maze",
+        "food",
+        "brain",
+        "shape"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a yellow slime mold spreading across damp bark. One soft highlight follows the shortest route through the maze paths between two bits of food. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/35035159",
+        "source_name": "Nature, Maze-solving by an amoeboid organism (2000)",
+        "fact": "The plasmodium of the slime mold Physarum polycephalum can find the minimum-length path between two points in a maze.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -354,11 +435,22 @@
         {
           "word": "maze",
           "tricky": [
-            1,
-            2
+            0,
+            4
           ],
-          "tricky_part": "a",
-          "line": "Memorize for now: the a says its name because of the silent e. Silent e is taught in Unit 5. Topic word."
+          "tricky_part": "maze",
+          "line": "Tap to hear \"maze\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "find",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "find",
+          "line": "Tap to hear \"find\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -374,7 +466,8 @@
         "to",
         "whale",
         "you",
-        "maze"
+        "maze",
+        "find"
       ],
       "warmup": {
         "review_sounds": [
@@ -392,7 +485,7 @@
           "leg",
           "still",
           "fill",
-          "wall"
+          "bell"
         ],
         "heart_review": [
           "I",
@@ -604,7 +697,7 @@
             "checked": true
           }
         ],
-        "teacher_note": "'Maze' is a topic heart word. 'Path' uses th, taught in Unit 3, so the passage says 'spot'. The slime mold has no brain; say that in the spoken hook.",
+        "teacher_note": "The passage uses 'maze' and 'find' as tap-to-hear words. 'Path' uses th, taught in Unit 3, so the passage says 'spot'. The slime mold has no brain; say that in the spoken hook. Tap-to-hear words for this lesson only: maze, find.",
         "check": {
           "word_count": 98,
           "fk_grade": -0.32,
@@ -1244,7 +1337,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from"
       ],
@@ -1277,8 +1369,7 @@
           "has",
           "to",
           "whale",
-          "you",
-          "maze"
+          "you"
         ],
         "note": "Review l-blends from 2.1."
       },
@@ -1454,7 +1545,7 @@
       },
       "questions": [
         {
-          "q": "What can an ant drag?",
+          "q": "An ant can drag ___.",
           "a": "A leaf.",
           "evidence": "An ant can drag a leaf."
         },
@@ -2074,7 +2165,28 @@
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "hurt",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "hurt",
+          "line": "Tap to hear \"hurt\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "mind",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "mind",
+          "line": "Tap to hear \"mind\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -2088,9 +2200,10 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
-        "from"
+        "from",
+        "hurt",
+        "mind"
       ],
       "warmup": {
         "review_sounds": [
@@ -2108,8 +2221,7 @@
         ],
         "heart_review": [
           "leaf",
-          "from",
-          "maze"
+          "from"
         ],
         "note": "Review l-blends and r-blends."
       },
@@ -2288,7 +2400,7 @@
             "checked": true
           }
         ],
-        "teacher_note": "'Phantom' and 'arm' are not decodable here. The passage uses 'hand' and 'lost'. The word phantom limb, and the fact that many patients feel they can move it, belong in the spoken hook and the last question. 'get felt' is the decodable way to say the missing hand can still be felt.",
+        "teacher_note": "'Phantom' and 'arm' are not decodable here. The passage uses 'hand' and 'lost'. The word phantom limb, and the fact that many patients feel they can move it, belong in the spoken hook and the last question. 'get felt' is the decodable way to say the missing hand can still be felt. Tap-to-hear words for this lesson only: hurt, mind.",
         "check": {
           "word_count": 78,
           "fk_grade": -0.41,
@@ -2312,7 +2424,7 @@
           "evidence": "The lost hand can still hurt."
         },
         {
-          "q": "What does the mind still do?",
+          "q": "The mind still acts as if ___.",
           "a": "It still acts as if the hand is on.",
           "evidence": "The mind still acts as if the hand is on."
         }
@@ -2815,7 +2927,7 @@
                 "choices": [
                   "frost",
                   "frog",
-                  "first"
+                  "fist"
                 ]
               }
             ]
@@ -2897,7 +3009,18 @@
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "cold",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "cold",
+          "line": "Tap to hear \"cold\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -2911,9 +3034,9 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
-        "from"
+        "from",
+        "cold"
       ],
       "warmup": {
         "review_sounds": [
@@ -2931,8 +3054,7 @@
         ],
         "heart_review": [
           "leaf",
-          "from",
-          "maze"
+          "from"
         ],
         "note": "Review s-blends, and earlier blends."
       },
@@ -3046,12 +3168,11 @@
           ]
         },
         {
-          "word": "cold",
+          "word": "log",
           "map": [
-            "c",
-            "o",
             "l",
-            "d"
+            "o",
+            "g"
           ]
         }
       ],
@@ -3064,14 +3185,14 @@
             "lump",
             "lamp",
             "limp",
-            "limb"
+            "lip"
           ],
           "changes": [
             "change j to b",
             "change b to l",
             "change u to a",
             "change a to i",
-            "change p to b"
+            "remove m"
           ]
         },
         {
@@ -3126,7 +3247,7 @@
             "checked": true
           }
         ],
-        "teacher_note": "'Freeze', 'ice', and 'heart' are not decodable here. The passage says the frog 'can stop' and 'is stiff'. Give the 70% ice figure and the glucose fact in the spoken hook and the last question.",
+        "teacher_note": "'Freeze', 'ice', and 'heart' are not decodable here. The passage says the frog 'can stop' and 'is stiff'. Give the 70% ice figure and the glucose fact in the spoken hook and the last question. Tap-to-hear words for this lesson only: cold.",
         "check": {
           "word_count": 92,
           "fk_grade": -1.03,
@@ -3135,12 +3256,12 @@
       },
       "questions": [
         {
-          "q": "What can a frog do?",
+          "q": "A frog can ___.",
           "a": "A frog can jump, bend, and hop.",
           "evidence": "A frog can jump. A frog can bend, and a frog can hop."
         },
         {
-          "q": "If it is cold, what can the frog do?",
+          "q": "If it is cold, the frog can ___.",
           "a": "The frog can stop.",
           "evidence": "If it is cold, the frog can stop."
         },
@@ -3276,14 +3397,14 @@
             },
             {
               "word": "stop",
-              "bin": "end"
+              "bin": "none"
             },
             {
               "word": "lift",
               "bin": "end"
             },
             {
-              "word": "cold",
+              "word": "log",
               "bin": "none"
             },
             {

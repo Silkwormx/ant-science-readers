@@ -156,10 +156,6 @@ window.ASR_UNITS["3"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -178,11 +174,96 @@ window.ASR_UNITS["3"] = {
     {
       "word": "moon",
       "introduced": "3.2"
+    },
+    {
+      "word": "small",
+      "introduced": "3.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "wreck",
+      "introduced": "3.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "old",
+      "introduced": "3.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "dark",
+      "introduced": "3.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: a sunlit blue sea with an anglerfish near the light, and corroded bronze gear fragments on a sunny rock in the foreground, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "The Fish That Never Lets Go",
+    "pages": [
+      "Deep in the ocean, a small male fish searches for a mate. If he finds a female anglerfish, he does not just swim beside her. He bites on and stays.",
+      "In some deep-sea anglerfish, the male fuses his tissue with the female for life. After that, the two share one blood supply and one digestive system.",
+      "Their bodies can join because these fish lost a key part of the immune system, so one body does not reject the other. The male is fed by the female from then on.",
+      "This fish is odd, and the match lasts. The small fish stays with the big fish, and it will not swim off. Why would a deep-sea male attach to a female and never let go?"
+    ],
+    "focus_words": [
+      {
+        "word": "fish",
+        "pattern": "sh"
+      },
+      {
+        "word": "anglerfish",
+        "pattern": "sh"
+      },
+      {
+        "word": "with",
+        "pattern": "th"
+      },
+      {
+        "word": "that",
+        "pattern": "th"
+      },
+      {
+        "word": "then",
+        "pattern": "th"
+      },
+      {
+        "word": "this",
+        "pattern": "th"
+      },
+      {
+        "word": "match",
+        "pattern": "ch"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "fish",
+        "anglerfish",
+        "with",
+        "that",
+        "then",
+        "this",
+        "match"
+      ],
+      "distractors": [
+        "deep",
+        "ocean",
+        "mate",
+        "life"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, cinematic nature-documentary view of a female anglerfish and a much smaller male attached to her side, lit by bright lamps with natural color. One soft highlight marks the joined tissue where the two bodies meet. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.wired.com/story/the-anglerfish-deleted-its-immune-system-to-fuse-with-its-mate/",
+        "source_name": "WIRED, The Anglerfish Deleted Its Immune System to Fuse With Its Mate",
+        "fact": "In some deep-sea anglerfish, males fuse their tissue with the female for life and share a respiratory and digestive system. These anglerfish lost a key part of the immune system, so the bodies can join without rejection.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -371,6 +452,16 @@ window.ASR_UNITS["3"] = {
           ],
           "tricky_part": "ng",
           "line": "Memorize for now: ng is one glued sound, taught in Unit 4. Topic word."
+        },
+        {
+          "word": "small",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "small",
+          "line": "Tap to hear \"small\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -386,10 +477,10 @@ window.ASR_UNITS["3"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
-        "anglerfish"
+        "anglerfish",
+        "small"
       ],
       "warmup": {
         "review_sounds": [
@@ -417,7 +508,6 @@ window.ASR_UNITS["3"] = {
           "to",
           "whale",
           "you",
-          "maze",
           "leaf",
           "from"
         ],
@@ -606,7 +696,7 @@ window.ASR_UNITS["3"] = {
         "title": "The Male That Fuses to His Mate for Life",
         "paragraphs": [
           "A fish can swim, and a fish can hunt. But this fish is odd. It is an anglerfish.",
-          "The small fish must find a big fish. If it can, it will grip on. Then its skin can grip the big fish.",
+          "The small fish must get to a big fish. If it can, it will grip on. Then its skin can grip the big fish.",
           "It will not swim off. It is with the big fish. The big fish can hunt, and the small fish can get fed from it.",
           "This is an odd fish. The small fish grips the big fish. It is a fact, but it is odd."
         ],
@@ -618,10 +708,10 @@ window.ASR_UNITS["3"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Anglerfish' is a topic heart word because ng is taught in Unit 4. 'Male', 'female', and 'fuse' use silent e, taught in Unit 5, so the passage says 'the small fish' and 'the big fish' and 'grip'. Give the immune-system fact in the spoken hook and the last question.",
+        "teacher_note": "'Anglerfish' is a topic heart word because ng is taught in Unit 4. 'Male', 'female', and 'fuse' use silent e, taught in Unit 5, so the passage says 'the small fish' and 'the big fish' and 'grip'. Give the immune-system fact in the spoken hook and the last question. Tap-to-hear words for this lesson only: small.",
         "check": {
-          "word_count": 90,
-          "fk_grade": -0.6,
+          "word_count": 87,
+          "fk_grade": -0.69,
           "non_decodable": []
         }
       },
@@ -632,9 +722,9 @@ window.ASR_UNITS["3"] = {
           "evidence": "But this fish is odd."
         },
         {
-          "q": "What must the small fish find?",
+          "q": "The small fish must get to ___.",
           "a": "A big fish.",
-          "evidence": "The small fish must find a big fish."
+          "evidence": "The small fish must get to a big fish."
         },
         {
           "q": "Can the small fish swim off?",
@@ -1246,6 +1336,36 @@ window.ASR_UNITS["3"] = {
           ],
           "tricky_part": "oo",
           "line": "Memorize for now: oo says /oo/. Vowel teams are taught in Unit 13. Topic word."
+        },
+        {
+          "word": "wreck",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "wreck",
+          "line": "Tap to hear \"wreck\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "old",
+          "tricky": [
+            0,
+            3
+          ],
+          "tricky_part": "old",
+          "line": "Tap to hear \"old\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "dark",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "dark",
+          "line": "Tap to hear \"dark\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -1261,12 +1381,14 @@ window.ASR_UNITS["3"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
         "mechanism",
-        "moon"
+        "moon",
+        "wreck",
+        "old",
+        "dark"
       ],
       "warmup": {
         "review_sounds": [
@@ -1431,9 +1553,9 @@ window.ASR_UNITS["3"] = {
       "passage": {
         "title": "The Computer Pulled From a Shipwreck",
         "paragraphs": [
-          "When a ship went down, it left a lump in the wreck. The lump is black, and it is not just a rock. It is a mechanism.",
-          "Which stuff can it track? It can track the path of the moon. It can track the sun. It can check when the sun or the moon will get dark.",
-          "The lump has a lot of cogs in it. When a shaft is spun, the cogs turn, and a disk can shift.",
+          "A wreck held a lump. The lump is black, and it is not just a rock. It is a mechanism.",
+          "Which stuff can it track? It can track the path of the moon. It can track the sun. It can check when the sun will get dark, and when the moon will get dark.",
+          "The lump has a lot of cogs in it. When a shaft is spun, the cogs spin, and a disk can shift.",
           "It is a lump from a wreck, but it can tell when the sun will shift. That is a shock. It is old, but it is rich with skill."
         ],
         "facts": [
@@ -1450,10 +1572,10 @@ window.ASR_UNITS["3"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Mechanism' and 'moon' are topic heart words. 'Antikythera', 'gear', 'eclipse', and 'bronze' are not decodable yet; the passage says 'mechanism', 'cogs', and 'the sun or the moon will get dark' for an eclipse. Give the name Antikythera and the 30 gear wheels in the spoken hook.",
+        "teacher_note": "'Mechanism' and 'moon' are topic heart words. 'Antikythera', 'gear', 'eclipse', and 'bronze' are not decodable yet; the passage says 'mechanism', 'cogs', and 'the sun or the moon will get dark' for an eclipse. Give the name Antikythera and the 30 gear wheels in the spoken hook. Tap-to-hear words for this lesson only: wreck, old, dark.",
         "check": {
-          "word_count": 108,
-          "fk_grade": 0.05,
+          "word_count": 105,
+          "fk_grade": -0.04,
           "non_decodable": []
         }
       },
@@ -1464,17 +1586,17 @@ window.ASR_UNITS["3"] = {
           "evidence": "The lump is black, and it is not just a rock. It is a mechanism."
         },
         {
-          "q": "What can it track?",
+          "q": "It can track ___.",
           "a": "The path of the moon, and the sun.",
           "evidence": "It can track the path of the moon. It can track the sun."
         },
         {
-          "q": "What is in the lump?",
+          "q": "The lump has ___.",
           "a": "A lot of cogs.",
           "evidence": "The lump has a lot of cogs in it."
         },
         {
-          "q": "What can the lump tell?",
+          "q": "The lump can tell ___.",
           "a": "When the sun will shift.",
           "evidence": "It is a lump from a wreck, but it can tell when the sun will shift."
         }
@@ -1527,7 +1649,7 @@ window.ASR_UNITS["3"] = {
             "word": "which",
             "choices": [
               "which",
-              "witch",
+              "whiff",
               "wish"
             ]
           },

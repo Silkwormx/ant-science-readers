@@ -156,10 +156,6 @@ window.ASR_UNITS["13"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,102 @@ window.ASR_UNITS["13"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "gah",
+      "introduced": "13.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "bah",
+      "introduced": "13.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "dah",
+      "introduced": "13.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "bellies",
+      "introduced": "13.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "swollen",
+      "introduced": "13.3",
+      "tap_to_hear": true
+    },
+    {
+      "word": "stored",
+      "introduced": "13.3",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: lips in daylight, a plump frog on damp soil after rain, and realistic ants with swollen round abdomens in a sunlit nest, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "What Your Eyes Do to a Sound",
+    "pages": [
+      "Watch a mouth say one sound while the ears hear another. The brain may report a third sound that was never spoken.",
+      "In a famous test, a video showed a person shaping the syllable gah, but the sound played was bah. People watching heard dah. The test took only a moment, yet the mix felt real.",
+      "You look at the lips. The lips look like gah. Then you can hear dah.",
+      "A person who stood and watched still heard the mixed sound. The eyes and the ears did not match, so the brain mixed them.",
+      "Take a good look, even if the clip sits on a wood table beside a book, and the sound can still fool you. Why can watching someone's lips make you hear a different sound?"
+    ],
+    "focus_words": [
+      {
+        "word": "took",
+        "pattern": "oo"
+      },
+      {
+        "word": "look",
+        "pattern": "oo"
+      },
+      {
+        "word": "stood",
+        "pattern": "oo"
+      },
+      {
+        "word": "good",
+        "pattern": "oo"
+      },
+      {
+        "word": "book",
+        "pattern": "oo"
+      },
+      {
+        "word": "wood",
+        "pattern": "oo"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "took",
+        "look",
+        "stood",
+        "good",
+        "book",
+        "wood"
+      ],
+      "distractors": [
+        "lips",
+        "sound",
+        "brain",
+        "video"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic close-up of a person's mouth forming a speech sound, with the face clearly lit. One soft highlight marks the lips, showing the visual cue that can change what is heard. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.britannica.com/science/McGurk-effect",
+        "source_name": "Britannica, McGurk effect",
+        "fact": "The McGurk effect is an audiovisual speech illusion. In the experiment, a video showed a person articulating gah dubbed with audio of bah, and the syllable was perceived as dah.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -417,7 +504,7 @@ window.ASR_UNITS["13"] = {
                 "answer": "book",
                 "choices": [
                   "book",
-                  "boot",
+                  "bag",
                   "look"
                 ]
               },
@@ -516,7 +603,38 @@ window.ASR_UNITS["13"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "gah",
+          "tricky": [
+            0,
+            3
+          ],
+          "tricky_part": "gah",
+          "line": "Tap to hear \"gah\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "bah",
+          "tricky": [
+            0,
+            3
+          ],
+          "tricky_part": "bah",
+          "line": "Tap to hear \"bah\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "dah",
+          "tricky": [
+            0,
+            3
+          ],
+          "tricky_part": "dah",
+          "line": "Tap to hear \"dah\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -530,7 +648,6 @@ window.ASR_UNITS["13"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -574,7 +691,10 @@ window.ASR_UNITS["13"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "gah",
+        "bah",
+        "dah"
       ],
       "warmup": {
         "review_sounds": [
@@ -741,7 +861,7 @@ window.ASR_UNITS["13"] = {
         "note": "Not used in these lessons."
       },
       "sentences": [
-        "A person says gah on a film.",
+        "On a film, the lips make gah.",
         "The speech you hear is bah.",
         "You look at the lips.",
         "Then you can hear dah.",
@@ -751,10 +871,10 @@ window.ASR_UNITS["13"] = {
       "passage": {
         "title": "The Sound Your Eyes Change",
         "paragraphs": [
-          "A person says gah on a film. The speech you hear is bah.",
+          "On a film, the lips make gah. The speech you hear is bah.",
           "You look at the lips. The lips look like gah.",
           "Then you can hear dah. Dah is not gah, and dah is not bah.",
-          "The lips shift the speech you hear. The eyes and the ears will not match, so the brain mixes them. Men ran this test."
+          "The lips shift the speech you hear. The eyes and the ears will not match, so the brain mixes them. This test was run with a film."
         ],
         "facts": [
           {
@@ -764,31 +884,31 @@ window.ASR_UNITS["13"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Sound' uses ou, taught later, so the passage uses the syllables gah, bah, and dah and the word speech. Say McGurk in the spoken hook. put is a heart-like exception; teach u as in put with support if used. No new heart words.",
+        "teacher_note": "'Sound' uses ou, taught later, so the passage uses the original syllables gah, bah, and dah as tap-to-hear words. Say McGurk in the spoken hook. put is a heart-like exception; teach u as in put with support if used. Tap-to-hear words for this lesson only: gah, bah, dah.",
         "check": {
-          "word_count": 61,
-          "fk_grade": -0.76,
+          "word_count": 64,
+          "fk_grade": -0.83,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What speech do you hear?",
+          "q": "The speech you hear is ___.",
           "a": "bah.",
           "evidence": "The speech you hear is bah."
         },
         {
-          "q": "What do the lips look like?",
+          "q": "The lips make ___.",
           "a": "gah.",
           "evidence": "The lips look like gah."
         },
         {
-          "q": "What can you hear then?",
+          "q": "Then you can hear ___.",
           "a": "dah.",
           "evidence": "Then you can hear dah."
         },
         {
-          "q": "What do the lips shift?",
+          "q": "The lips shift ___.",
           "a": "The speech you hear.",
           "evidence": "The lips shift the speech you hear."
         }
@@ -809,7 +929,7 @@ window.ASR_UNITS["13"] = {
             "word": "book",
             "choices": [
               "book",
-              "boot",
+              "bag",
               "look"
             ]
           },
@@ -833,7 +953,7 @@ window.ASR_UNITS["13"] = {
             "word": "foot",
             "choices": [
               "foot",
-              "food",
+              "fit",
               "hook"
             ]
           },
@@ -1031,7 +1151,9 @@ window.ASR_UNITS["13"] = {
               }
             ],
             "fact": "Worker ants forage daily and bring collected food to the nest.",
-            "fact_source": "https://www.britannica.com/animal/ant"
+            "fact_source": "https://www.britannica.com/animal/ant",
+            "use_in": "13.2",
+            "note": "Uses food (oo as in moon), so save this sentence for Lesson 13.2."
           }
         ],
         "spelling_sound_box_fix": {
@@ -1062,25 +1184,9 @@ window.ASR_UNITS["13"] = {
               ]
             },
             {
-              "word": "food",
-              "map": [
-                "f",
-                "oo",
-                "d"
-              ]
-            },
-            {
               "word": "moon",
               "map": [
                 "m",
-                "oo",
-                "n"
-              ]
-            },
-            {
-              "word": "soon",
-              "map": [
-                "s",
                 "oo",
                 "n"
               ]
@@ -1092,14 +1198,6 @@ window.ASR_UNITS["13"] = {
                 "t",
                 "oo",
                 "d"
-              ]
-            },
-            {
-              "word": "tooth",
-              "map": [
-                "t",
-                "oo",
-                "th"
               ]
             }
           ],
@@ -1117,16 +1215,9 @@ window.ASR_UNITS["13"] = {
               "correct": "good",
               "type": "wrong grapheme",
               "cue": "Short oo is spelled oo, not u."
-            },
-            {
-              "pattern": "oo",
-              "misspelling": "fud",
-              "correct": "food",
-              "type": "wrong grapheme",
-              "cue": "Long oo is spelled oo."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: few, new, clue, glue, chew, suit, fruit."
+          "note": "Held back from this lesson because the spelling is not taught yet: few, new, clue, glue, chew, suit, fruit. Held back from this lesson because the spelling is not taught yet: food, soon, tooth."
         }
       },
       "art": [
@@ -1425,7 +1516,6 @@ window.ASR_UNITS["13"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1650,7 +1740,7 @@ window.ASR_UNITS["13"] = {
         "note": "Not used in these lessons."
       },
       "sentences": [
-        "A frog lives where the rain can stop for a long time.",
+        "A frog lives on land that can go a long time with no rain.",
         "After the rain, the frog digs deep in the soil.",
         "It rests in a cocoon made from its skin.",
         "The cocoon is filled with water.",
@@ -1660,7 +1750,7 @@ window.ASR_UNITS["13"] = {
       "passage": {
         "title": "The Frog That Sleeps in a Water-Filled Skin",
         "paragraphs": [
-          "A frog lives where the rain can stop for a long time.",
+          "A frog lives on land that can go a long time with no rain.",
           "After the rain, the frog digs deep in the soil. It rests in a cocoon made from its skin.",
           "The cocoon is filled with water. The frog can stay in it and wait.",
           "When the rain comes back, the frog can come up. The cocoon kept it from drying."
@@ -1675,29 +1765,29 @@ window.ASR_UNITS["13"] = {
         ],
         "teacher_note": "The passage says the frog digs deep and rests in a cocoon made from its skin, matching Britannica. Say Cyclorana and water-holding frog in the spoken hook. No new heart words.",
         "check": {
-          "word_count": 61,
-          "fk_grade": 0.77,
+          "word_count": 63,
+          "fk_grade": 0.84,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "Where does the frog dig after the rain?",
+          "q": "After the rain, the frog digs ___.",
           "a": "Deep in the soil.",
           "evidence": "After the rain, the frog digs deep in the soil."
         },
         {
-          "q": "What does the frog rest in?",
+          "q": "The frog rests in ___.",
           "a": "A cocoon made from its skin.",
           "evidence": "It rests in a cocoon made from its skin."
         },
         {
-          "q": "What is the cocoon filled with?",
+          "q": "The cocoon is filled with ___.",
           "a": "Water.",
           "evidence": "The cocoon is filled with water."
         },
         {
-          "q": "What did the cocoon keep the frog from doing?",
+          "q": "The cocoon kept the frog from ___.",
           "a": "Drying.",
           "evidence": "The cocoon kept it from drying."
         }
@@ -1925,13 +2015,13 @@ window.ASR_UNITS["13"] = {
             "choices": [
               "drying",
               "dry",
-              "dried"
+              "dust"
             ]
           }
         ],
         "spelling_detective": [
           {
-            "sentence_with_errors": "Honey ants store fud in swollen bodies.",
+            "sentence_with_errors": "Some ants store fud in the body.",
             "errors": [
               {
                 "wrong": "fud",
@@ -2173,7 +2263,7 @@ window.ASR_UNITS["13"] = {
             "beat": 1,
             "label": "I do",
             "lines": [
-              "new, few, chew: ew says long oo.",
+              "new, dew, chew: ew says long oo.",
               "fruit, suit: ui says long oo.",
               "glue, clue, blue: ue says long oo."
             ]
@@ -2189,9 +2279,9 @@ window.ASR_UNITS["13"] = {
                 "word": "new"
               },
               {
-                "frame": "f__",
+                "frame": "d__",
                 "answer": "ew",
-                "word": "few"
+                "word": "dew"
               },
               {
                 "frame": "ch__",
@@ -2224,15 +2314,15 @@ window.ASR_UNITS["13"] = {
                 "answer": "new",
                 "choices": [
                   "new",
-                  "now",
-                  "few"
+                  "nose",
+                  "dew"
                 ]
               },
               {
                 "answer": "fruit",
                 "choices": [
                   "fruit",
-                  "front",
+                  "frost",
                   "suit"
                 ]
               },
@@ -2323,7 +2413,38 @@ window.ASR_UNITS["13"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "bellies",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "bellies",
+          "line": "Tap to hear \"bellies\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "swollen",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "swollen",
+          "line": "Tap to hear \"swollen\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "stored",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "stored",
+          "line": "Tap to hear \"stored\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -2337,7 +2458,6 @@ window.ASR_UNITS["13"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2381,7 +2501,10 @@ window.ASR_UNITS["13"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "bellies",
+        "swollen",
+        "stored"
       ],
       "warmup": {
         "review_sounds": [
@@ -2410,9 +2533,9 @@ window.ASR_UNITS["13"] = {
           ]
         },
         {
-          "word": "few",
+          "word": "dew",
           "map": [
-            "f",
+            "d",
             "ew"
           ]
         },
@@ -2518,15 +2641,15 @@ window.ASR_UNITS["13"] = {
         {
           "steps": [
             "new",
-            "few",
-            "flew",
+            "dew",
+            "drew",
             "grew",
             "crew"
           ],
           "changes": [
-            "change n to f",
-            "add l",
-            "change fl to gr",
+            "change n to d",
+            "add r",
+            "change d to g",
             "change g to c"
           ]
         },
@@ -2574,7 +2697,7 @@ window.ASR_UNITS["13"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Honeypot', 'replete', and 'liquid' are not decodable here. The passage says 'swollen part' and 'sweet stuff'. Say honeypot ants and repletes in the spoken hook. No new heart words.",
+        "teacher_note": "'Honeypot', 'replete', and 'liquid' are not decodable here. The passage says 'swollen part' and 'sweet stuff'. Say honeypot ants and repletes in the spoken hook. Tap-to-hear words for this lesson only: bellies, swollen, stored.",
         "check": {
           "word_count": 64,
           "fk_grade": 0.07,
@@ -2583,34 +2706,34 @@ window.ASR_UNITS["13"] = {
       },
       "questions": [
         {
-          "q": "What do the bellies do?",
+          "q": "The body of one of these ants swells up, like ___.",
           "a": "They swell up, like grapes.",
           "evidence": "The bellies swell up, like grapes."
         },
         {
-          "q": "What do these ants store?",
+          "q": "These ants store ___.",
           "a": "Sweet stuff in the swollen part.",
           "evidence": "These ants store sweet stuff in the swollen part."
         },
         {
-          "q": "When does an ant in need come to one of them?",
+          "q": "An ant in need comes to one of them ___.",
           "a": "When food is low.",
           "evidence": "When food is low, an ant in need comes to one of them."
         },
         {
-          "q": "What does the swollen ant give?",
+          "q": "That big ant gives ___.",
           "a": "The sweet stuff.",
           "evidence": "The swollen ant gives the sweet stuff to that ant."
         }
       ],
       "dictation": {
         "words": [
-          "few",
+          "dew",
           "new",
           "chew",
           "fruit"
         ],
-        "sentence": "A few ants chew the fruit.",
+        "sentence": "Some ants chew the fruit.",
         "sentence_note": "Same sentence as spelling-games.json Unit 13, lesson 13.3. Source: original sentence."
       },
       "games": {
@@ -2620,13 +2743,13 @@ window.ASR_UNITS["13"] = {
             "choices": [
               "new",
               "net",
-              "few"
+              "dew"
             ]
           },
           {
-            "word": "few",
+            "word": "dew",
             "choices": [
-              "few",
+              "dew",
               "flew",
               "new"
             ]
@@ -2636,14 +2759,14 @@ window.ASR_UNITS["13"] = {
             "choices": [
               "chew",
               "crew",
-              "few"
+              "dew"
             ]
           },
           {
             "word": "fruit",
             "choices": [
               "fruit",
-              "front",
+              "frost",
               "suit"
             ]
           },
@@ -2719,7 +2842,7 @@ window.ASR_UNITS["13"] = {
               "bin": "ue"
             },
             {
-              "word": "few",
+              "word": "dew",
               "bin": "ew"
             },
             {
@@ -2750,9 +2873,9 @@ window.ASR_UNITS["13"] = {
             ]
           },
           {
-            "word": "few",
+            "word": "dew",
             "tiles": [
-              "f",
+              "d",
               "e",
               "w"
             ]
@@ -2841,7 +2964,7 @@ window.ASR_UNITS["13"] = {
               "answer": "ew"
             },
             {
-              "word": "few",
+              "word": "dew",
               "answer": "ew"
             },
             {
@@ -2928,9 +3051,9 @@ window.ASR_UNITS["13"] = {
               ]
             },
             {
-              "word": "few",
+              "word": "dew",
               "map": [
-                "f",
+                "d",
                 "ew"
               ]
             },
@@ -3023,8 +3146,8 @@ window.ASR_UNITS["13"] = {
             },
             {
               "pattern": "ew ue ui",
-              "misspelling": "fu",
-              "correct": "few",
+              "misspelling": "du",
+              "correct": "dew",
               "type": "missing letter",
               "cue": "Long oo at the end can be ew."
             },

@@ -156,10 +156,6 @@ window.ASR_UNITS["5"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -218,11 +214,106 @@ window.ASR_UNITS["5"] = {
     {
       "word": "done",
       "introduced": "5.2"
+    },
+    {
+      "word": "low",
+      "introduced": "5.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "switch",
+      "introduced": "5.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "burns",
+      "introduced": "5.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "dark",
+      "introduced": "5.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "down",
+      "introduced": "5.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "love",
+      "introduced": "5.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "worms",
+      "introduced": "5.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: a naked mole-rat at a sunny burrow entrance, and clear shallow water over rocks, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "Eighteen Minutes Underground",
+    "pages": [
+      "A naked mole-rat can hide in a hole, its home where the air can run thin. Most mammals cannot last long when oxygen drops away. The tunnels can be crowded, and the air can get stuffy.",
+      "This mole-rat can. It can survive up to 18 minutes with no oxygen, and it suffers no lasting effects. It can last for a time with no oxygen at all.",
+      "When oxygen runs out, it can use fructose, a plant sugar, instead of its usual fuel. Unlike every other mammal, it can metabolize fructose this way.",
+      "The hole stays closed, yet the mole-rat keeps going, and it is safe when oxygen is low. Humans, by contrast, can start to suffer brain damage after only about 3 minutes without oxygen. How can a mammal survive 18 minutes with no oxygen at all?"
+    ],
+    "focus_words": [
+      {
+        "word": "hide",
+        "pattern": "i_e"
+      },
+      {
+        "word": "hole",
+        "pattern": "o_e"
+      },
+      {
+        "word": "home",
+        "pattern": "o_e"
+      },
+      {
+        "word": "time",
+        "pattern": "i_e"
+      },
+      {
+        "word": "use",
+        "pattern": "u_e"
+      },
+      {
+        "word": "safe",
+        "pattern": "a_e"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "hide",
+        "hole",
+        "home",
+        "time",
+        "use",
+        "safe"
+      ],
+      "distractors": [
+        "air",
+        "thin",
+        "brain",
+        "sugar"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic cutaway of an underground naked mole-rat tunnel, with the mole-rat in a chamber. One soft highlight marks the mole-rat as it keeps going when oxygen is gone. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.livescience.com/58765-naked-mole-rats-survive-without-oxygen.html",
+        "source_name": "Live Science, How Naked Mole Rats Can Survive Without Oxygen for 18 Minutes",
+        "fact": "Naked mole rats can live up to 18 minutes without oxygen and suffer no lasting effects. Unlike every other mammal, they can metabolize the plant sugar fructose.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -411,6 +502,36 @@ window.ASR_UNITS["5"] = {
           ],
           "tricky_part": "o",
           "line": "Memorize for now: the first o says short o, and y is a vowel here. Topic word."
+        },
+        {
+          "word": "low",
+          "tricky": [
+            0,
+            3
+          ],
+          "tricky_part": "low",
+          "line": "Tap to hear \"low\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "switch",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "switch",
+          "line": "Tap to hear \"switch\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "burns",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "burns",
+          "line": "Tap to hear \"burns\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -426,7 +547,6 @@ window.ASR_UNITS["5"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -435,7 +555,10 @@ window.ASR_UNITS["5"] = {
         "fungus",
         "they",
         "alarm",
-        "oxygen"
+        "oxygen",
+        "low",
+        "switch",
+        "burns"
       ],
       "warmup": {
         "review_sounds": [
@@ -618,18 +741,18 @@ window.ASR_UNITS["5"] = {
       "sentences": [
         "A mole rat can hide in a hole.",
         "It is safe when oxygen is low.",
-        "It can last for a time with no oxygen at all.",
+        "It can last a while with no oxygen.",
         "This mole rat is safe.",
         "The gas in the hole can get thin.",
-        "Most rats will not last long."
+        "Lots of rats will not last long."
       ],
       "passage": {
         "title": "Eighteen Minutes With No Oxygen",
         "paragraphs": [
-          "A mole rat can hide in a hole. The gas in the hole can get thin. Most rats will not last long if that gas is thin. But this mole rat can.",
-          "It is safe when oxygen is low. It can last for a time with no oxygen at all.",
-          "When oxygen is gone, it can switch. It can switch the stuff it burns and still last.",
-          "This mole rat is safe in a spot that can kill most rats."
+          "A mole rat can hide in a hole. The gas in the hole can get thin. Lots of rats will not last long if that gas is thin. But this mole rat can.",
+          "It is safe when oxygen is low. It can last a while with no oxygen.",
+          "If it has no oxygen, it can switch. It can switch the stuff it burns and still last.",
+          "This mole rat is safe in a spot that can kill lots of rats."
         ],
         "facts": [
           {
@@ -639,7 +762,7 @@ window.ASR_UNITS["5"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Oxygen' is a topic heart word. The passage cannot say 18 minutes, fructose, or naked, because those use later patterns or number words. The passage says 'It can switch the stuff it burns', which matches the fact that the body switches to burning fructose, a sugar, as fuel. It does not say the mole-rat eats sap. Give the 18 minutes and fructose in the spoken hook. 'live' is a tricky silent-e word taught in 5.2, so this passage uses 'last' instead.",
+        "teacher_note": "'Oxygen' is a topic heart word. The passage cannot say 18 minutes, fructose, or naked, because those use later patterns or number words. The passage says 'It can switch the stuff it burns', which matches the fact that the body switches to burning fructose, a sugar, as fuel. It does not say the mole-rat eats sap. Give the 18 minutes and fructose in the spoken hook. 'live' is a tricky silent-e word taught in 5.2, so this passage uses 'last' instead. Tap-to-hear words for this lesson only: low, switch, burns.",
         "check": {
           "word_count": 80,
           "fk_grade": 0.56,
@@ -648,7 +771,7 @@ window.ASR_UNITS["5"] = {
       },
       "questions": [
         {
-          "q": "Where can a mole rat hide?",
+          "q": "A mole rat can hide ___.",
           "a": "In a hole.",
           "evidence": "A mole rat can hide in a hole."
         },
@@ -658,14 +781,14 @@ window.ASR_UNITS["5"] = {
           "evidence": "It is safe when oxygen is low."
         },
         {
-          "q": "What can it switch when oxygen is gone?",
+          "q": "If oxygen is lost, this mole rat can shift ___.",
           "a": "The stuff it burns.",
           "evidence": "It can switch the stuff it burns and still last."
         },
         {
-          "q": "Can this mole rat last with no oxygen at all?",
-          "a": "Yes. It can last for a time with no oxygen at all.",
-          "evidence": "It can last for a time with no oxygen at all."
+          "q": "Can this mole rat last with no oxygen?",
+          "a": "Yes. It can last a while with no oxygen.",
+          "evidence": "It can last a while with no oxygen."
         }
       ],
       "dictation": {
@@ -887,7 +1010,7 @@ window.ASR_UNITS["5"] = {
             ]
           },
           {
-            "text": "It can ___ it for a time.",
+            "text": "It can ___ a hole.",
             "answer": "make",
             "choices": [
               "make",
@@ -1345,6 +1468,46 @@ window.ASR_UNITS["5"] = {
           ],
           "tricky_part": "o",
           "line": "Tricky silent e: e is silent, but o says short u."
+        },
+        {
+          "word": "dark",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "dark",
+          "line": "Tap to hear \"dark\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "down",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "down",
+          "line": "Tap to hear \"down\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "love",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "love",
+          "line": "Tap to hear \"love\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "worms",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "worms",
+          "line": "Tap to hear \"worms\". This word is for this lesson only.",
+          "tap_to_hear": true
         }
       ],
       "heart_words_cumulative": [
@@ -1360,7 +1523,6 @@ window.ASR_UNITS["5"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1375,7 +1537,11 @@ window.ASR_UNITS["5"] = {
         "some",
         "come",
         "give",
-        "done"
+        "done",
+        "dark",
+        "down",
+        "love",
+        "worms"
       ],
       "warmup": {
         "review_sounds": [
@@ -1529,7 +1695,7 @@ window.ASR_UNITS["5"] = {
       "sentences": [
         "Life can live in the dark.",
         "Hot mud and hot gas come up from cracks.",
-        "These spots have a name: vents.",
+        "Those spots have a name: vents.",
         "Those specks give lunch to crabs and clams.",
         "Some have no sun.",
         "Fish can live at the vents as well."
@@ -1537,11 +1703,11 @@ window.ASR_UNITS["5"] = {
       "passage": {
         "title": "Life With No Sunlight at All",
         "paragraphs": [
-          "Far down, the sun will not shine. But life can live in the dark.",
-          "Hot mud and hot gas come up from cracks. These spots have a name: vents.",
-          "Small specks of life use the stuff in the vents. They can live with no sun.",
+          "Down at the vents, the sun will not shine. But life can live in the dark.",
+          "Hot mud and hot gas come up from cracks. Those spots have a name: vents.",
+          "Specks of life use the stuff in the vents. They can live with no sun.",
           "Those specks give lunch to crabs and clams. Tube worms live at the vents. Fish can live at the vents as well.",
-          "Life can live with no sun at all. The vents give lunch in the dark."
+          "Life can live with no sun. The vents give lunch in the dark."
         ],
         "facts": [
           {
@@ -1551,10 +1717,10 @@ window.ASR_UNITS["5"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Microbes', 'chemicals', 'chemosynthesis', 'sunlight', and 'energy' are not decodable yet. The passage says 'small specks of life' and 'hot gas'. 'Lunch' stands in for food, because food is a vowel team. Give the words microbes and chemosynthesis in the spoken hook. A line saying tubeworms have no mouth was left out because that detail was not on the NOAA page checked.",
+        "teacher_note": "'Microbes', 'chemicals', 'chemosynthesis', 'sunlight', and 'energy' are not decodable yet. The passage says 'Specks of life' and 'hot gas'. 'Lunch' stands in for food, because food is a vowel team. Give the words microbes and chemosynthesis in the spoken hook. A line saying tubeworms have no mouth was left out because that detail was not on the NOAA page checked. Tap-to-hear words for this lesson only: dark, down, love, worms.",
         "check": {
-          "word_count": 82,
-          "fk_grade": -0.88,
+          "word_count": 81,
+          "fk_grade": -0.92,
           "non_decodable": []
         }
       },
@@ -1565,19 +1731,19 @@ window.ASR_UNITS["5"] = {
           "evidence": "But life can live in the dark."
         },
         {
-          "q": "What comes up from cracks?",
+          "q": "___ comes up from cracks.",
           "a": "Hot mud and hot gas.",
           "evidence": "Hot mud and hot gas come up from cracks."
         },
         {
-          "q": "What do the small specks give to crabs and clams?",
+          "q": "The specks give ___ to crabs and clams.",
           "a": "Lunch.",
           "evidence": "Those specks give lunch to crabs and clams."
         },
         {
-          "q": "Can life live with no sun at all?",
-          "a": "Yes. Life can live with no sun at all.",
-          "evidence": "Life can live with no sun at all."
+          "q": "Can life live with no sun?",
+          "a": "Yes. Life can live with no sun.",
+          "evidence": "Life can live with no sun."
         }
       ],
       "dictation": {
@@ -1798,7 +1964,7 @@ window.ASR_UNITS["5"] = {
             ]
           },
           {
-            "text": "These spots ___ a name.",
+            "text": "Those spots ___ a name.",
             "answer": "have",
             "choices": [
               "have",

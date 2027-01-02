@@ -156,10 +156,6 @@ window.ASR_UNITS["20"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,102 @@ window.ASR_UNITS["20"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "Gobekli",
+      "introduced": "20.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "Tepe",
+      "introduced": "20.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "circles",
+      "introduced": "20.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "other",
+      "introduced": "20.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "once",
+      "introduced": "20.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "flies",
+      "introduced": "20.3",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: tall stone circles in daylight, a trap plant in sunlight, and an electric eel in clear water, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "Stone Circles Before Cities",
+    "pages": [
+      "On a hill in southeastern Turkey, tall stones stand in circles. Some are shaped like a T, and some are taller than a person.",
+      "Göbekli Tepe is a Neolithic site marked by T-shaped limestone pillars arranged in circular formations. It is estimated to date to the 9th to 10th millennium BCE. Some pillars surpass 16 feet in height and weigh as much as 50 tons.",
+      "The stones were planned and set in place long before farming cities. Men dug there, and the digging showed the circles. Some pillars are bigger than a person, and some are carved with animals.",
+      "The stones are not sitting loose. Each finished circle was later covered with dirt, and the work stopped there before a new circle began on top.",
+      "Remains at the site indicate it was built by hunter-gatherers. People raised these circles very early. Who raised huge carved stone pillars long before cities?"
+    ],
+    "focus_words": [
+      {
+        "word": "planned",
+        "pattern": "double"
+      },
+      {
+        "word": "digging",
+        "pattern": "double"
+      },
+      {
+        "word": "bigger",
+        "pattern": "double"
+      },
+      {
+        "word": "sitting",
+        "pattern": "double"
+      },
+      {
+        "word": "taller",
+        "pattern": "double"
+      },
+      {
+        "word": "stopped",
+        "pattern": "double"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "planned",
+        "digging",
+        "bigger",
+        "sitting",
+        "taller",
+        "stopped"
+      ],
+      "distractors": [
+        "stone",
+        "circles",
+        "site",
+        "person"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, sunlit, cinematic view of T-shaped stone pillars standing in a circle at an ancient hilltop site. One soft highlight traces one circular ring of pillars. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.britannica.com/place/Gobekli-Tepe",
+        "source_name": "Britannica, Göbekli Tepe",
+        "fact": "Göbekli Tepe is a Neolithic site in southeastern Turkey marked by T-shaped limestone megaliths arranged in circular formations, estimated to date to the 9th-10th millennium BCE. Remains indicate it was constructed by hunter-gatherers who had not yet begun farming.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -519,7 +606,38 @@ window.ASR_UNITS["20"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "Gobekli",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "Gobekli",
+          "line": "Tap to hear \"Gobekli\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "Tepe",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "Tepe",
+          "line": "Tap to hear \"Tepe\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "circles",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "circles",
+          "line": "Tap to hear \"circles\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -533,7 +651,6 @@ window.ASR_UNITS["20"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -577,7 +694,10 @@ window.ASR_UNITS["20"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "Gobekli",
+        "Tepe",
+        "circles"
       ],
       "warmup": {
         "review_sounds": [
@@ -587,8 +707,8 @@ window.ASR_UNITS["20"] = {
           "-ful"
         ],
         "review_words": [
-          "larger",
-          "largest",
+          "harder",
+          "hardest",
           "slowly",
           "helpful"
         ],
@@ -665,8 +785,8 @@ window.ASR_UNITS["20"] = {
         "note": "Not used in these lessons."
       },
       "sentences": [
-        "Men dug there, and the digging showed the circles.",
-        "The stones were planned.",
+        "A team dug at the site, and the digging showed the circles.",
+        "The stones stand as planned.",
         "The ants are digging.",
         "Some stones are higher than a man."
       ],
@@ -675,7 +795,7 @@ window.ASR_UNITS["20"] = {
         "paragraphs": [
           "The last tale was about huge drawings on a desert plain. This tale is about stone circles.",
           "Gobekli Tepe is an old site. It has high stones with flat tops, set in circles. Some stones are higher than a man.",
-          "The site is older than farming towns. Men dug there, and the digging showed the circles. The stones were planned and set in place."
+          "The site is older than farming towns. A team dug at the site, and the digging showed the circles. The stones stand as planned, in circles."
         ],
         "facts": [
           {
@@ -685,28 +805,28 @@ window.ASR_UNITS["20"] = {
             "source_name": "https://www.britannica.com/place/Gobekli-Tepe"
           }
         ],
-        "teacher_note": "The first paragraph points back to the Nazca Lines in 19.2. Göbekli is said in the spoken hook. No new heart words.",
+        "teacher_note": "The first paragraph points back to the Nazca Lines in 19.2. Göbekli is said in the spoken hook. Tap-to-hear words for this lesson only: Gobekli, Tepe, circles.",
         "check": {
-          "word_count": 64,
-          "fk_grade": 1.73,
+          "word_count": 66,
+          "fk_grade": 1.93,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "Huge drawings on a desert plain.",
           "evidence": "The last tale was about huge drawings on a desert plain."
         },
         {
-          "q": "What is set in circles?",
+          "q": "These are set in rings: ___.",
           "a": "High stones with flat tops.",
           "evidence": "It has high stones with flat tops, set in circles."
         },
         {
-          "q": "What did the digging show?",
+          "q": "The digging showed ___.",
           "a": "The circles.",
-          "evidence": "Men dug there, and the digging showed the circles."
+          "evidence": "A team dug at the site, and the digging showed the circles."
         },
         {
           "q": "Is the site older than farming towns?",
@@ -987,36 +1107,6 @@ window.ASR_UNITS["20"] = {
               ]
             },
             {
-              "word": "hoped",
-              "map": [
-                "h",
-                "o",
-                "p",
-                "ed"
-              ]
-            },
-            {
-              "word": "babies",
-              "map": [
-                "b",
-                "a",
-                "b",
-                "i",
-                "es"
-              ]
-            },
-            {
-              "word": "carried",
-              "map": [
-                "c",
-                "a",
-                "r",
-                "r",
-                "i",
-                "ed"
-              ]
-            },
-            {
               "word": "planned",
               "map": [
                 "p",
@@ -1055,15 +1145,6 @@ window.ASR_UNITS["20"] = {
                 "n",
                 "n",
                 "ing"
-              ]
-            },
-            {
-              "word": "saved",
-              "map": [
-                "s",
-                "a",
-                "v",
-                "ed"
               ]
             }
           ],
@@ -1104,27 +1185,6 @@ window.ASR_UNITS["20"] = {
               "cue": "Drop the silent e before ing."
             },
             {
-              "pattern": "drop the e",
-              "misspelling": "hopeed",
-              "correct": "hoped",
-              "type": "extra letter",
-              "cue": "Drop the silent e before ed."
-            },
-            {
-              "pattern": "y to i",
-              "misspelling": "babys",
-              "correct": "babies",
-              "type": "wrong grapheme",
-              "cue": "Change y to i before es."
-            },
-            {
-              "pattern": "y to i",
-              "misspelling": "carryed",
-              "correct": "carried",
-              "type": "wrong grapheme",
-              "cue": "Change y to i before ed."
-            },
-            {
               "pattern": "y to i",
               "misspelling": "tryed",
               "correct": "tried",
@@ -1139,7 +1199,7 @@ window.ASR_UNITS["20"] = {
               "cue": "hop has a short vowel and one final consonant, so double the p before ed."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: using."
+          "note": "Held back from this lesson because the spelling is not taught yet: using. Held back from this lesson because the spelling is not taught yet: hoped, babies, carried, saved."
         },
         "spelling_detective": []
       },
@@ -1430,7 +1490,28 @@ window.ASR_UNITS["20"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "other",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "other",
+          "line": "Tap to hear \"other\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "once",
+          "tricky": [
+            0,
+            4
+          ],
+          "tricky_part": "once",
+          "line": "Tap to hear \"once\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1444,7 +1525,6 @@ window.ASR_UNITS["20"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1488,7 +1568,9 @@ window.ASR_UNITS["20"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "other",
+        "once"
       ],
       "warmup": {
         "review_sounds": [
@@ -1581,7 +1663,7 @@ window.ASR_UNITS["20"] = {
       "passage": {
         "title": "The Plant That Counts to Two",
         "paragraphs": [
-          "The last cluster was about ancient places. This cluster is about living off other life.",
+          "The last cluster was about old places. This cluster is about living off other life.",
           "A trap plant has hairs on its trap. If a bug taps a hair once, the trap stays open. If the bug taps again soon, the trap snaps shut.",
           "The plant is making a choice. It is not hoping the tap is food. It waits for a second tap. Then it is closing on the bug."
         ],
@@ -1593,31 +1675,31 @@ window.ASR_UNITS["20"] = {
             "source_name": "https://www.sciencenews.org/article/how-venus-flytraps-store-short-term-memories-prey"
           }
         ],
-        "teacher_note": "Venus flytrap is not fully needed in the passage, so it says a trap plant. Say Venus flytrap in the spoken hook. No new heart words.",
+        "teacher_note": "Venus flytrap is not fully needed in the passage, so it says a trap plant. Say Venus flytrap in the spoken hook. Tap-to-hear words for this lesson only: other, once.",
         "check": {
           "word_count": 71,
-          "fk_grade": 1.61,
+          "fk_grade": 1.45,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What happens if a bug taps a hair once?",
+          "q": "If a bug taps a hair one time, ___.",
           "a": "The trap stays open.",
           "evidence": "If a bug taps a hair once, the trap stays open."
         },
         {
-          "q": "What happens if the bug taps again soon?",
+          "q": "If the bug taps again soon, ___.",
           "a": "The trap snaps shut.",
           "evidence": "If the bug taps again soon, the trap snaps shut."
         },
         {
-          "q": "What does the plant wait for?",
+          "q": "The plant waits for ___.",
           "a": "A second tap.",
           "evidence": "It waits for a second tap."
         },
         {
-          "q": "What is the plant doing then?",
+          "q": "Then the plant is ___.",
           "a": "Closing on the bug.",
           "evidence": "Then it is closing on the bug."
         }
@@ -1898,27 +1980,6 @@ window.ASR_UNITS["20"] = {
               ]
             },
             {
-              "word": "babies",
-              "map": [
-                "b",
-                "a",
-                "b",
-                "i",
-                "es"
-              ]
-            },
-            {
-              "word": "carried",
-              "map": [
-                "c",
-                "a",
-                "r",
-                "r",
-                "i",
-                "ed"
-              ]
-            },
-            {
               "word": "planned",
               "map": [
                 "p",
@@ -2014,20 +2075,6 @@ window.ASR_UNITS["20"] = {
             },
             {
               "pattern": "y to i",
-              "misspelling": "babys",
-              "correct": "babies",
-              "type": "wrong grapheme",
-              "cue": "Change y to i before es."
-            },
-            {
-              "pattern": "y to i",
-              "misspelling": "carryed",
-              "correct": "carried",
-              "type": "wrong grapheme",
-              "cue": "Change y to i before ed."
-            },
-            {
-              "pattern": "y to i",
               "misspelling": "tryed",
               "correct": "tried",
               "type": "wrong grapheme",
@@ -2041,7 +2088,7 @@ window.ASR_UNITS["20"] = {
               "cue": "hop has a short vowel and one final consonant, so double the p before ed."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: using."
+          "note": "Held back from this lesson because the spelling is not taught yet: using. Held back from this lesson because the spelling is not taught yet: babies, carried."
         },
         "spelling_detective": []
       },
@@ -2331,7 +2378,18 @@ window.ASR_UNITS["20"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "flies",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "flies",
+          "line": "Tap to hear \"flies\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -2345,7 +2403,6 @@ window.ASR_UNITS["20"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2389,7 +2446,8 @@ window.ASR_UNITS["20"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "flies"
       ],
       "warmup": {
         "review_sounds": [
@@ -2494,7 +2552,7 @@ window.ASR_UNITS["20"] = {
             "source_name": "https://www.scientificamerican.com/podcast/episode/electric-eels-increase-shock-by-leaving-water/"
           }
         ],
-        "teacher_note": "The first paragraph points back to the trap plant in 20.2. No new heart words.",
+        "teacher_note": "The first paragraph points back to the trap plant in 20.2. Tap-to-hear words for this lesson only: flies.",
         "check": {
           "word_count": 72,
           "fk_grade": 2.68,
@@ -2503,22 +2561,22 @@ window.ASR_UNITS["20"] = {
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "A plant that waits for a second tap.",
           "evidence": "The last tale was about a plant that waits for a second tap."
         },
         {
-          "q": "Why would the eel leap out?",
+          "q": "The eel can leap out ___.",
           "a": "To shock a threat.",
           "evidence": "An electric eel can leap out of the water to shock a threat."
         },
         {
-          "q": "What happens to some of the shock under water?",
+          "q": "Under the water, ___.",
           "a": "Some of the shock is lost to the water.",
           "evidence": "When the eel is under water, some of the shock is lost to the water."
         },
         {
-          "q": "What gives a stronger shock?",
+          "q": "This gives a stronger shock: ___.",
           "a": "Leaving the water.",
           "evidence": "Leaving the water gives a stronger shock."
         }

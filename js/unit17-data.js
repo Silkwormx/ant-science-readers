@@ -156,10 +156,6 @@ window.ASR_UNITS["17"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -339,6 +335,67 @@ window.ASR_UNITS["17"] = {
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright nature-documentary wide scene: a deep-sea siphonophore and a vent chimney with worm tubes, lit by submersible lamps with natural color, no text, no letters."
+  },
+  "intro_story": {
+    "title": "One Animal, or Many?",
+    "pages": [
+      "A long chain drifts in the deep sea. At first glance it looks like one animal, with a single body moving through the water.",
+      "It is a siphonophore. It is a colony of individual animals, each specialized for a different job, such as swimming, feeding, or making new life.",
+      "Since the parts stay joined, the chain can act like one creature. Some parts swim. Some parts catch food.",
+      "Some parts make new life. The place is deep, and the open space around the chain is wide.",
+      "Seen from a distance, the face of the chain still looks like one beast, and the joined parts do not dance off alone. From far away, the chain can look nice and whole. How can many separate animals live as one body?"
+    ],
+    "focus_words": [
+      {
+        "word": "since",
+        "pattern": "ce"
+      },
+      {
+        "word": "place",
+        "pattern": "ce"
+      },
+      {
+        "word": "space",
+        "pattern": "ce"
+      },
+      {
+        "word": "face",
+        "pattern": "ce"
+      },
+      {
+        "word": "dance",
+        "pattern": "ce"
+      },
+      {
+        "word": "nice",
+        "pattern": "ce"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "since",
+        "place",
+        "space",
+        "face",
+        "dance",
+        "nice"
+      ],
+      "distractors": [
+        "chain",
+        "deep",
+        "parts",
+        "colony"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, cinematic nature-documentary view of a deep-sea siphonophore lit by bright lamps with natural color. One soft highlight traces the joined parts that make the colony look like one animal. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://oceanexplorer.noaa.gov/multimedia/siphonophore-6/",
+        "source_name": "NOAA Ocean Exploration, Siphonophore",
+        "fact": "Although it looks like a single organism, a siphonophore is a colony of individual hydrozoans, each specialized for different functions such as swimming, feeding, and reproduction.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -536,7 +593,6 @@ window.ASR_UNITS["17"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -757,7 +813,7 @@ window.ASR_UNITS["17"] = {
       },
       "questions": [
         {
-          "q": "What does the long chain look like?",
+          "q": "The long chain looks like ___.",
           "a": "One beast.",
           "evidence": "It looks like one beast."
         },
@@ -767,12 +823,12 @@ window.ASR_UNITS["17"] = {
           "evidence": "It is not one beast. It is a set of parts."
         },
         {
-          "q": "What can some parts catch?",
+          "q": "Some parts can catch ___.",
           "a": "Food.",
           "evidence": "Some parts catch food."
         },
         {
-          "q": "Why can the chain act like one?",
+          "q": "The chain can act like one ___.",
           "a": "Since the parts stay joined.",
           "evidence": "Since the parts stay joined, the chain can act like one."
         }
@@ -1134,16 +1190,9 @@ window.ASR_UNITS["17"] = {
               "correct": "face",
               "type": "wrong grapheme",
               "cue": "Soft c before e is c."
-            },
-            {
-              "pattern": "soft g",
-              "misspelling": "jent",
-              "correct": "gent",
-              "type": "wrong grapheme",
-              "cue": "Soft g says /j/ before e, i, or y."
             }
           ],
-          "note": "Held back from this lesson because the spelling is not taught yet: city, giant, page, gem, cage, huge, gentle."
+          "note": "Held back from this lesson because the spelling is not taught yet: city, giant, page, gem, cage, huge, gentle. Held back from this lesson because the spelling is not taught yet: gent."
         }
       },
       "art": [
@@ -1286,7 +1335,7 @@ window.ASR_UNITS["17"] = {
             "beat": 1,
             "label": "I do",
             "lines": [
-              "gem, gentle: g says /j/ before e.",
+              "gem, germ: g says /j/ before e.",
               "giant: g says /j/ before i.",
               "cage, page, huge: ge at the end."
             ]
@@ -1322,9 +1371,9 @@ window.ASR_UNITS["17"] = {
                 "word": "huge"
               },
               {
-                "frame": "__entle",
+                "frame": "__erm",
                 "answer": "g",
-                "word": "gentle"
+                "word": "germ"
               }
             ]
           },
@@ -1346,7 +1395,7 @@ window.ASR_UNITS["17"] = {
                 "choices": [
                   "giant",
                   "gift",
-                  "gentle"
+                  "germ"
                 ]
               },
               {
@@ -1450,7 +1499,6 @@ window.ASR_UNITS["17"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1555,13 +1603,11 @@ window.ASR_UNITS["17"] = {
           ]
         },
         {
-          "word": "gentle",
+          "word": "germ",
           "map": [
             "g",
-            "e",
-            "n",
-            "t",
-            "le"
+            "er",
+            "m"
           ]
         },
         {
@@ -1603,14 +1649,14 @@ window.ASR_UNITS["17"] = {
         {
           "steps": [
             "gem",
-            "gentle",
+            "germ",
             "giant",
             "cage",
             "page"
           ],
           "changes": [
-            "add tle?",
-            "change e to i and tle to ant?",
+            "add r",
+            "change germ to giant",
             "change giant to cage",
             "change c to p"
           ]
@@ -1638,7 +1684,7 @@ window.ASR_UNITS["17"] = {
       "sentences": [
         "The heat is huge.",
         "A worm lives in a tube.",
-        "The worm can live there.",
+        "The worm can live in that heat.",
         "The last tale was about a chain.",
         "This tale goes to a hot vent."
       ],
@@ -1647,7 +1693,7 @@ window.ASR_UNITS["17"] = {
         "paragraphs": [
           "The last tale was about a chain in the deep sea that looks like one beast. This tale goes to a hot vent.",
           "A worm lives in a tube on a vent chimney. The water at the tail end can be hot. At times the water can pass the boiling point.",
-          "The worm stays in the tube. The heat is huge, and the worm can live there. This tale is the next one in the deep sea, after the drifting chain."
+          "The worm stays in the tube. The heat is huge, and the worm can live in that heat. This tale is the next one in the deep sea, after the drifting chain."
         ],
         "facts": [
           {
@@ -1659,19 +1705,19 @@ window.ASR_UNITS["17"] = {
         ],
         "teacher_note": "Pompeii is not decodable, so the passage says a worm on a vent chimney. Say Pompeii worm in the spoken hook. The first paragraph points back to the drifting chain in 17.1. No new heart words.",
         "check": {
-          "word_count": 81,
-          "fk_grade": 1.18,
+          "word_count": 83,
+          "fk_grade": 1.25,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What was the last tale about?",
+          "q": "The last tale was about ___.",
           "a": "A chain in the deep sea that looks like one beast.",
           "evidence": "The last tale was about a chain in the deep sea that looks like one beast."
         },
         {
-          "q": "Where does the worm live?",
+          "q": "The worm lives ___.",
           "a": "In a tube on a vent chimney.",
           "evidence": "A worm lives in a tube on a vent chimney."
         },
@@ -1681,9 +1727,9 @@ window.ASR_UNITS["17"] = {
           "evidence": "The water at the tail end can be hot."
         },
         {
-          "q": "Can the worm live there?",
-          "a": "Yes. The worm can live there.",
-          "evidence": "The heat is huge, and the worm can live there."
+          "q": "Can the worm live in that heat?",
+          "a": "Yes. The worm can live in that heat.",
+          "evidence": "The heat is huge, and the worm can live in that heat."
         }
       ],
       "dictation": {
@@ -1711,7 +1757,7 @@ window.ASR_UNITS["17"] = {
             "choices": [
               "giant",
               "gift",
-              "gentle"
+              "germ"
             ]
           },
           {
@@ -1739,9 +1785,9 @@ window.ASR_UNITS["17"] = {
             ]
           },
           {
-            "word": "gentle",
+            "word": "germ",
             "choices": [
-              "gentle",
+              "germ",
               "get",
               "giant"
             ]
@@ -1862,13 +1908,12 @@ window.ASR_UNITS["17"] = {
             ]
           },
           {
-            "word": "gentle",
+            "word": "germ",
             "tiles": [
               "g",
-              "e",
-              "n",
-              "t",
-              "le"
+              "er",
+              "m",
+              "t"
             ]
           }
         ],
@@ -1925,7 +1970,7 @@ window.ASR_UNITS["17"] = {
               "answer": "soft g"
             },
             {
-              "word": "gentle",
+              "word": "germ",
               "answer": "soft g"
             }
           ]
@@ -2057,14 +2102,11 @@ window.ASR_UNITS["17"] = {
               ]
             },
             {
-              "word": "gentle",
+              "word": "germ",
               "map": [
                 "g",
-                "e",
-                "n",
-                "t",
-                "l",
-                "e"
+                "er",
+                "m"
               ]
             },
             {

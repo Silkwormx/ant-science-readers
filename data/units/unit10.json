@@ -154,10 +154,6 @@
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -324,11 +320,87 @@
     {
       "word": "your",
       "introduced": "9.1"
+    },
+    {
+      "word": "bubble",
+      "introduced": "10.1",
+      "tap_to_hear": true
+    },
+    {
+      "word": "front",
+      "introduced": "10.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "people",
+      "introduced": "10.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny photoreal wide scene: a pistol shrimp on sunlit sand with one large claw, and a person in a sunny room looking at two simple squares, vivid natural colors, no readable text, no letters."
+  },
+  "intro_story": {
+    "title": "A Snap Louder Than It Looks",
+    "pages": [
+      "A small shrimp lifts one oversized claw and snaps it shut. The claw is one of a pair, and the snap shoots a jet of water so fast that a bubble forms.",
+      "The bubble collapses, and that collapse makes a shock wave. Snapping shrimp can use this to stun prey, and they can also use the snap to communicate.",
+      "The burst happens in the water, not in the air. The claw is not large, but the snap is strong. The shock can stun prey.",
+      "Watch the claw, and do not stare. The snap is easy to share as a signal in the water.",
+      "Prey cannot spare itself once the shock hits, and the burst can scare small animals nearby. How can a shrimp's claw snap create a shock wave?"
+    ],
+    "focus_words": [
+      {
+        "word": "pair",
+        "pattern": "air"
+      },
+      {
+        "word": "air",
+        "pattern": "air"
+      },
+      {
+        "word": "stare",
+        "pattern": "are"
+      },
+      {
+        "word": "scare",
+        "pattern": "are"
+      },
+      {
+        "word": "share",
+        "pattern": "are"
+      },
+      {
+        "word": "spare",
+        "pattern": "are"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "pair",
+        "air",
+        "stare",
+        "scare",
+        "share",
+        "spare"
+      ],
+      "distractors": [
+        "shrimp",
+        "claw",
+        "snap",
+        "water"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, cinematic nature-documentary close-up of a snapping shrimp with one large claw, in clear sunlit shallow water. One soft highlight marks the collapsing bubble and the shock wave leaving the claw. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41598-017-14312-0",
+        "source_name": "Scientific Reports, Unveiling the physical mechanism behind pistol shrimp cavitation (2017)",
+        "fact": "Snapping shrimps have one enlarged claw that can form cavitation bubbles. The collapse of a cavitation bubble generates shock waves, and this may be used for hunting or stunning prey and for communication.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -506,7 +578,18 @@
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "bubble",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "bubble",
+          "line": "Tap to hear \"bubble\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -520,7 +603,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -562,7 +644,8 @@
         "soil",
         "sugar",
         "trail",
-        "your"
+        "your",
+        "bubble"
       ],
       "warmup": {
         "review_sounds": [
@@ -759,7 +842,7 @@
             "checked": true
           }
         ],
-        "teacher_note": "'Pistol', 'claw', and 'cavitation' are not decodable here. The passage says 'shrimp', 'pincher', and 'bubble'. The source says the snap makes a cavitation bubble and a shock wave that can stun prey. No new heart words.",
+        "teacher_note": "'Pistol', 'claw', and 'cavitation' are not decodable here. The passage says 'shrimp', 'pincher', and 'bubble'. The source says the snap makes a cavitation bubble and a shock wave that can stun prey. Tap-to-hear words for this lesson only: bubble.",
         "check": {
           "word_count": 74,
           "fk_grade": 1.09,
@@ -768,22 +851,22 @@
       },
       "questions": [
         {
-          "q": "What can the shrimp snap shut fast?",
+          "q": "The shrimp can snap ___ shut fast.",
           "a": "One big pincher.",
           "evidence": "A shrimp has one big pincher. It can snap that pincher shut fast."
         },
         {
-          "q": "What does the snap send?",
+          "q": "The snap sends ___.",
           "a": "A jet of water.",
           "evidence": "The snap sends a jet of water."
         },
         {
-          "q": "What forms in the water?",
+          "q": "___ forms in the water.",
           "a": "A bubble.",
           "evidence": "The jet is so fast that a bubble forms in the water."
         },
         {
-          "q": "What does the pop make?",
+          "q": "The pop makes ___.",
           "a": "A shock wave.",
           "evidence": "The bubble pops, and the pop makes a shock wave."
         }
@@ -985,7 +1068,7 @@
             "choices": [
               "pincher",
               "pitcher",
-              "picture"
+              "pin"
             ]
           },
           {
@@ -1364,7 +1447,7 @@
                 "answer": "near",
                 "choices": [
                   "near",
-                  "neat",
+                  "net",
                   "dear"
                 ]
               },
@@ -1372,7 +1455,7 @@
                 "answer": "clear",
                 "choices": [
                   "clear",
-                  "clean",
+                  "clan",
                   "dear"
                 ]
               }
@@ -1455,7 +1538,28 @@
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "front",
+          "tricky": [
+            0,
+            5
+          ],
+          "tricky_part": "front",
+          "line": "Tap to hear \"front\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1469,7 +1573,6 @@
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1511,7 +1614,9 @@
         "soil",
         "sugar",
         "trail",
-        "your"
+        "your",
+        "front",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -1670,7 +1775,7 @@
         "paragraphs": [
           "The eyes send signals to the brain, but the brain sends signals back.",
           "The brain plans the next thing in front of the eyes. Then it checks the plan.",
-          "Men ran a test with a trick. Spots flash, one and then the next. It is as if one spot jumps, but the spots did not jump.",
+          "People ran a test with a trick. Spots flash, one and then the next. It is as if one spot jumps, but the spots did not jump.",
           "The brain updates its plan when the eyes shift. The spots flash, one and then the next, and it is as if one spot jumps."
         ],
         "facts": [
@@ -1681,31 +1786,31 @@
             "checked": true
           }
         ],
-        "teacher_note": "'Illusion', 'motion', and 'square' are not decodable here. The passage says 'trick' and 'spots'. The title says illusions fool you every time; the passage shows one trick of apparent motion and the brain's prediction. No new heart words.",
+        "teacher_note": "'Illusion', 'motion', and 'square' are not decodable here. The passage says 'trick' and 'spots'. The title says illusions fool you every time; the passage shows one trick of apparent motion and the brain's prediction. Tap-to-hear words for this lesson only: front, people.",
         "check": {
           "word_count": 81,
-          "fk_grade": 0.6,
+          "fk_grade": 0.74,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "Where does the brain send signals?",
+          "q": "The brain sends signals ___.",
           "a": "Back.",
           "evidence": "The eyes send signals to the brain, but the brain sends signals back."
         },
         {
-          "q": "What does the brain plan?",
+          "q": "The brain plans ___.",
           "a": "The next thing in front of the eyes.",
           "evidence": "The brain plans the next thing in front of the eyes."
         },
         {
-          "q": "What do the spots do?",
+          "q": "The spots ___.",
           "a": "They flash, one and then the next.",
           "evidence": "Spots flash, one and then the next."
         },
         {
-          "q": "When does the brain update its plan?",
+          "q": "The brain updates its plan when ___.",
           "a": "When the eyes shift.",
           "evidence": "The brain updates its plan when the eyes shift."
         }

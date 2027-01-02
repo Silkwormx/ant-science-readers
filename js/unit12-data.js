@@ -156,10 +156,6 @@ window.ASR_UNITS["12"] = {
       "introduced": "Unit 1"
     },
     {
-      "word": "maze",
-      "introduced": "2.1"
-    },
-    {
       "word": "leaf",
       "introduced": "2.2"
     },
@@ -334,11 +330,81 @@ window.ASR_UNITS["12"] = {
     {
       "word": "prey",
       "introduced": "11.1"
+    },
+    {
+      "word": "spotted",
+      "introduced": "12.2",
+      "tap_to_hear": true
+    },
+    {
+      "word": "people",
+      "introduced": "12.2",
+      "tap_to_hear": true
     }
   ],
   "cover_art": {
     "kind": "bright",
     "prompt": "Bright, sunny nature-documentary wide scene: a deep-sea animal lit by submersible lamps with natural color, an ancient glass cup on a sunny museum table, and pale fungus in sunlit soil, vivid natural colors, no text, no letters."
+  },
+  "intro_story": {
+    "title": "Dinner That Falls From Above",
+    "pages": [
+      "Deep in the sea, a dark red animal drifts with its arms spread. Its name says vampire squid, but it is neither a vampire nor a squid.",
+      "It is the last surviving member of an ancient group of cephalopods. Instead of hunting prey, it feeds on marine snow: bits of dead plankton and other material sinking from above.",
+      "Two long, thin, sticky filaments reach out and collect the falling bits. Once the filaments are loaded with food, the animal pulls them in and eats. The load is small, but it is enough.",
+      "It can float and wait, like a boat on a quiet road of water, while the bits come to it. Its dark, reddish-brown coat helps it stay hidden in twilight water. Why would a squid eat drifting bits of dead plankton instead of hunting?"
+    ],
+    "focus_words": [
+      {
+        "word": "loaded",
+        "pattern": "oa"
+      },
+      {
+        "word": "load",
+        "pattern": "oa"
+      },
+      {
+        "word": "float",
+        "pattern": "oa"
+      },
+      {
+        "word": "boat",
+        "pattern": "oa"
+      },
+      {
+        "word": "road",
+        "pattern": "oa"
+      },
+      {
+        "word": "coat",
+        "pattern": "oa"
+      }
+    ],
+    "tap_check": {
+      "targets": [
+        "loaded",
+        "load",
+        "float",
+        "boat",
+        "road",
+        "coat"
+      ],
+      "distractors": [
+        "deep",
+        "sea",
+        "food",
+        "arms"
+      ]
+    },
+    "wow_image_subject": "Bright, clean, cinematic nature-documentary view of a vampire squid drifting in the deep sea, lit by bright lamps with natural color. One soft highlight traces a thin filament collecting bits of marine snow. No dark background, no text, letters, or labels.",
+    "sources": [
+      {
+        "url": "https://www.mbari.org/animal/vampire-squid/",
+        "source_name": "MBARI, Vampire squid",
+        "fact": "Despite the name, the vampire squid is neither a vampire nor a squid, but the last surviving member of an ancient group of cephalopods. It feeds on marine snow. Two long, thin, sticky filaments collect bits of it, and once loaded, the filaments are pulled in.",
+        "checked": true
+      }
+    ]
   },
   "lessons": [
     {
@@ -530,7 +596,6 @@ window.ASR_UNITS["12"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -786,22 +851,22 @@ window.ASR_UNITS["12"] = {
       },
       "questions": [
         {
-          "q": "Where does the beast drift?",
+          "q": "The beast drifts ___.",
           "a": "Deep in the sea.",
           "evidence": "Deep in the sea, a beast drifts."
         },
         {
-          "q": "Does it hunt?",
+          "q": "Will it hunt?",
           "a": "No. It will not hunt.",
           "evidence": "It will not hunt."
         },
         {
-          "q": "What does it eat?",
+          "q": "It eats ___.",
           "a": "Bits that sink from the water up top.",
           "evidence": "It eats bits that sink from the water up top."
         },
         {
-          "q": "What happens to bits on its arms?",
+          "q": "Bits on its arms ___.",
           "a": "They stick to them.",
           "evidence": "The arms stick, and bits stick to them."
         }
@@ -1444,7 +1509,28 @@ window.ASR_UNITS["12"] = {
           }
         ]
       },
-      "heart_words_new": [],
+      "heart_words_new": [
+        {
+          "word": "spotted",
+          "tricky": [
+            0,
+            7
+          ],
+          "tricky_part": "spotted",
+          "line": "Tap to hear \"spotted\". This word is for this lesson only.",
+          "tap_to_hear": true
+        },
+        {
+          "word": "people",
+          "tricky": [
+            0,
+            6
+          ],
+          "tricky_part": "people",
+          "line": "Tap to hear \"people\". This word is for this lesson only.",
+          "tap_to_hear": true
+        }
+      ],
       "heart_words_cumulative": [
         "I",
         "a",
@@ -1458,7 +1544,6 @@ window.ASR_UNITS["12"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -1502,7 +1587,9 @@ window.ASR_UNITS["12"] = {
         "trail",
         "your",
         "jaws",
-        "prey"
+        "prey",
+        "spotted",
+        "people"
       ],
       "warmup": {
         "review_sounds": [
@@ -1683,7 +1770,7 @@ window.ASR_UNITS["12"] = {
         "It is green when a lamp shines on it.",
         "When a lamp shines in from the back, the cup glows red.",
         "The glass has bits of gold and silver inside it.",
-        "Men tested the glass.",
+        "People tested the glass.",
         "The cup can glow red, or it can be green."
       ],
       "passage": {
@@ -1692,7 +1779,7 @@ window.ASR_UNITS["12"] = {
           "A glass cup sits in a case. It is green when a lamp shines on it.",
           "When a lamp shines in from the back, the cup glows red.",
           "The glass has bits of gold and silver inside it.",
-          "Men tested the glass and spotted the bits of gold and silver. The cup can glow red, or it can be green."
+          "People tested the glass and spotted the bits of gold and silver. The cup can glow red, or it can be green."
         ],
         "facts": [
           {
@@ -1702,33 +1789,33 @@ window.ASR_UNITS["12"] = {
             "checked": true
           }
         ],
-        "teacher_note": "'Light' uses igh, taught in 12.3, so the passage says 'a lamp shines'. 'Through' is not decodable, so the passage says the lamp shines in from the back. Say Lycurgus and the nanoparticles in the spoken hook. No new heart words.",
+        "teacher_note": "'Light' uses igh, taught in 12.3, so the passage says 'a lamp shines'. 'Through' is not decodable, so the passage says the lamp shines in from the back. Say Lycurgus and the nanoparticles in the spoken hook. Tap-to-hear words for this lesson only: spotted, people.",
         "check": {
           "word_count": 60,
-          "fk_grade": 1.09,
+          "fk_grade": 1.29,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "What color is the cup when a lamp shines on it?",
+          "q": "When a lamp shines on the cup, it is ___.",
           "a": "Green.",
           "evidence": "It is green when a lamp shines on it."
         },
         {
-          "q": "What happens when a lamp shines in from the back?",
+          "q": "When a lamp shines in from the back, ___.",
           "a": "The cup glows red.",
           "evidence": "When a lamp shines in from the back, the cup glows red."
         },
         {
-          "q": "What is inside the glass?",
+          "q": "Inside the glass are ___.",
           "a": "Bits of gold and silver.",
           "evidence": "The glass has bits of gold and silver inside it."
         },
         {
-          "q": "What did men spot in the glass?",
+          "q": "People tested the glass and can spot ___.",
           "a": "The bits of gold and silver.",
-          "evidence": "Men tested the glass and spotted the bits of gold and silver."
+          "evidence": "People tested the glass and spotted the bits of gold and silver."
         }
       ],
       "dictation": {
@@ -2429,7 +2516,6 @@ window.ASR_UNITS["12"] = {
         "to",
         "whale",
         "you",
-        "maze",
         "leaf",
         "from",
         "anglerfish",
@@ -2682,22 +2768,22 @@ window.ASR_UNITS["12"] = {
       },
       "questions": [
         {
-          "q": "Where does the fungus live?",
+          "q": "The fungus lives ___.",
           "a": "In the soil.",
           "evidence": "A fungus lives in the soil."
         },
         {
-          "q": "What can the fungus catch?",
+          "q": "The fungus can catch ___.",
           "a": "A worm.",
           "evidence": "It can catch a worm."
         },
         {
-          "q": "What is the ring made of?",
+          "q": "The ring is made of ___.",
           "a": "Three cells.",
           "evidence": "The ring is made of three cells."
         },
         {
-          "q": "What happens when a worm slides into the ring?",
+          "q": "When a worm slides into the ring, ___.",
           "a": "The cells swell, and the ring snaps shut and holds the worm.",
           "evidence": "When a worm slides into the ring, the cells swell. The ring snaps shut and holds the worm."
         }
