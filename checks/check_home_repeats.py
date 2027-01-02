@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Home Next Story states, hidden IDs, and repeat controls that do not change progress."""
 import json
+import re
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -164,9 +165,18 @@ def check_upcoming(device, width, height, shots):
                     u = next(u for u in scope["units"] if u["n"] == l["unit"])
                     expect(box.locator(".up-next-unit")).to_have_text(f"Unit {u['n']} · {u['name']}")
                     expect(box.locator(".up-next-skill")).to_have_text(l["skill"])
-                    if l.get("focus"):
+                    skill_tokens = set(re.findall(r"[a-z_]+", l["skill"].lower()))
+                    extra = []
+                    for f in l.get("focus") or []:
+                        key = f.strip("-/").lower()
+                        if key not in skill_tokens:
+                            extra.append(f)
+                            skill_tokens.add(key)
+                    if extra:
                         expect(box.locator(".up-next-focus")).to_be_visible()
-                        assert box.locator(".up-next-focus").text_content().split() == " ".join(l["focus"]).split()
+                        assert box.locator(".up-next-focus").text_content().split() == " ".join(extra).split()
+                    else:
+                        expect(box.locator(".up-next-focus")).to_have_count(0)
                     assert abs(art["width"] - art["height"]) < 1, art
                     assert title["x"] >= art["x"] + art["width"], (art, title)
                 assert box.locator(".up-next-art").evaluate("e => getComputedStyle(e, '::after').backgroundColor") not in ("transparent", "rgba(0, 0, 0, 0)")

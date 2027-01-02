@@ -142,7 +142,7 @@
         code: current.id,
         title: current.title || current.skill,
         skill: current.skill,
-        skillDetail: (current.focus || []).join(', ')
+        skillDetail: window.ASR_NAV.soundLabel(current).extra.join(', ')
       };
 
       const view = h('section', { class: 'panel' },

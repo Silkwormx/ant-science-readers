@@ -80,6 +80,31 @@
     return 'Unit ' + u.n + ' · ' + l.skill + ' · Lesson ' + (index + 1) + ' of ' + u.lessons.length;
   }
 
+  /* ---------- Shared sound labels ---------- */
+  function patternKey(value) {
+    return String(value || '').trim().toLowerCase().replace(/^[-/]+|[-/]+$/g, '');
+  }
+
+  // Show the lesson skill once, then only the focus patterns it does not already name.
+  function soundLabel(l) {
+    const skill = String((l && l.skill) || '');
+    const seen = new Set((skill.match(/[a-z]+(?:_[a-z]+)?/gi) || []).map(patternKey));
+    const extra = [];
+    ((l && l.focus) || []).forEach((f) => {
+      const key = patternKey(f);
+      if (key && !seen.has(key)) {
+        seen.add(key);
+        extra.push(f);
+      }
+    });
+    return { skill, extra };
+  }
+
+  function soundLabelText(l, separator) {
+    const label = soundLabel(l);
+    return [label.skill, label.extra.join(separator || ', ')].filter(Boolean).join(' · ');
+  }
+
   function allScopeLessons() {
     return getUnits().flatMap((u) => u.lessons.map((l) => Object.assign({ unit: u.n, unitName: u.name }, l)));
   }
@@ -221,7 +246,7 @@
   window.ASR_NAV = {
     isTeacherMode, setTeacherMode, applyBodyMode,
     getTopics, getTopic, getTopicForLesson, getClusterLabel, getTopicLabel,
-    getUnits, getScopeUnit, allScopeLessons, getScopeLesson, getLessonPosition,
+    getUnits, getScopeUnit, allScopeLessons, getScopeLesson, getLessonPosition, soundLabel, soundLabelText,
     getStopProgress, markStopDone, isStopUnlocked,
     isLessonDone, markLessonDone, isLessonUnlocked, isUnitUnlocked, nextStudentLesson,
     renderTopBar

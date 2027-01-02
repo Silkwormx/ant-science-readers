@@ -87,7 +87,8 @@
     const photo = brightLessonPhoto(nextL.id);
     const teaser = lessonTeaser(nextL.id);
     const hook = (lesson && lesson.hook) || nextL.hook || '';
-    const graphemes = nextL.focus || [];
+    const sound = NAV.soundLabel(nextL);
+    const graphemes = sound.extra;
     const audioPrefix = lesson ? ('audio/u' + lesson.unit + '_' + lesson.lesson) : '';
     const action = reopen ? 'Read it again' : (started ? 'Continue: ' + stepName : "Start: Today's Mission");
     const stepLine = reopen ? '10 short steps' : 'Step ' + (step + 1) + ' of 10 · Stop any time. We save your spot.';
@@ -109,7 +110,7 @@
         h('div', { class: 'next-story-meta' },
           h('span', { class: 'next-story-kicker' }, (reopen ? 'Read it again · ' : 'Next story · ') + world),
           h('span', { class: 'sound-focus-chip next-story-sound' },
-            nextL.skill,
+            sound.skill,
             graphemes.length ? h('span', { class: 'sound-focus-graphemes' }, graphemes.join('  ')) : null
           ),
           teacher ? h('span', { class: 'teacher-id' }, 'Lesson ' + nextL.id) : null
@@ -139,6 +140,7 @@
     const photo = brightLessonPhoto(l.id);
     const locked = !NAV.isLessonUnlocked(l.id);
     const teaser = lessonTeaser(l.id);
+    const sound = NAV.soundLabel(l);
     return h('button', {
       class: 'up-next-box' + (locked ? ' is-locked' : ''),
       type: 'button',
@@ -155,8 +157,8 @@
       h('span', { class: 'up-next-body' },
         h('span', { class: 'up-next-unit' }, 'Unit ' + l.unit + ' · ' + NAV.getScopeUnit(l.unit).name),
         h('span', { class: 'up-next-teaser' }, teaser),
-        h('span', { class: 'up-next-skill' }, l.skill),
-        (l.focus || []).length ? h('span', { class: 'up-next-focus' }, l.focus.join('  ')) : null
+        h('span', { class: 'up-next-skill' }, sound.skill),
+        sound.extra.length ? h('span', { class: 'up-next-focus' }, sound.extra.join('  ')) : null
       )
     );
   }
@@ -306,7 +308,7 @@
       h('span', { class: 'up-next-body' },
         h('span', { class: 'up-next-teaser' }, title),
         kind === 'dropdown' ? h('span', { class: 'dropdown-lesson-skill' },
-          (NAV.isTeacherMode() ? l.id + ' · ' : '') + l.skill) : null,
+          (NAV.isTeacherMode() ? l.id + ' · ' : '') + NAV.soundLabel(l).skill) : null,
         kind === 'dropdown' && NAV.getClusterLabel(l.id) ? h('span', { class: 'mini-lesson-topic' }, NAV.getTopicLabel(l.id)) : null,
         done ? h('span', { class: 'sidebar-done' }, 'Done') : null
       )
@@ -608,7 +610,7 @@
         h('span', { class: 'lesson-status' + (done ? ' is-done' : (!unlocked ? ' is-locked' : '')) }, statusLabel)
       ),
       h('strong', { class: 'lesson-card-title' }, l.title || l.skill),
-      h('span', { class: 'lesson-card-skill' }, l.skill),
+      h('span', { class: 'lesson-card-skill' }, NAV.soundLabel(l).skill),
       h('div', { class: 'lesson-card-meta' },
         topic ? h('span', { class: 'topic-pill' }, NAV.getTopicLabel(l.id)) : null,
         l.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null,
@@ -681,7 +683,7 @@
         h('p', { class: 'lesson-position', 'data-testid': 'lesson-position' }, NAV.getLessonPosition(l.id)),
         h('div', { class: 'next-story-meta' },
           h('span', { class: 'next-story-kicker' }, 'Locked · ' + world),
-          h('span', { class: 'sound-focus-chip next-story-sound' }, l.skill)
+          h('span', { class: 'sound-focus-chip next-story-sound' }, NAV.soundLabelText(l, '  '))
         ),
         h('p', { class: 'next-story-teaser' }, lessonTeaser(l.id)),
         h('p', { class: 'lock-notice', role: 'status' }, icon('lock'), ' This lesson is locked. Finish the lesson before it first.'),
