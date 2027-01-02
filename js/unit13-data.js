@@ -354,6 +354,7 @@ window.ASR_UNITS["13"] = {
       "title": "The Sound Your Eyes Change",
       "hook": "Why can watching someone's lips make you hear a different sound?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: the McGurk effect is an audiovisual speech illusion. When a video of a person saying 'gah' was dubbed with the sound 'bah', viewers perceived 'dah', a third sound blending the visual and auditory cues.",
+      "teaser": "Can lips shift the speech?",
       "teaching": {
         "rule": "oo can say the sound in book. Sometimes u says that sound too, as in put.",
         "why": "The letters oo do not always say the sound in moon. In book, oo is shorter.",
@@ -1173,6 +1174,7 @@ window.ASR_UNITS["13"] = {
       "title": "The Frog That Sleeps in a Water-Filled Skin",
       "hook": "How can a frog wait out a drought inside a cocoon made from its own skin?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: after rainy spells, the Australian water-holding frog Cyclorana burrows deep in the soil and lies in a cocoonlike sac filled with water, formed from a special outer layer of its skin.",
+      "teaser": "A frog waits under the soil",
       "teaching": {
         "rule": "oo can also say the sound in moon. The team oo has two sounds.",
         "why": "The same spelling, oo, can say the book sound or the moon sound.",
@@ -2009,6 +2011,7 @@ window.ASR_UNITS["13"] = {
       "title": "The Ants That Store Food in Their Bodies",
       "hook": "Why would some ants swell up like grapes and hang in the nest?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: some honeypot ant workers, called repletes, develop hugely swollen abdomens that store sugary liquid, which they share with hungry nestmates when food is low.",
+      "teaser": "Ants that store food",
       "teaching": {
         "rule": "ew, ui, and ue say the same sound as oo in moon: new, fruit, glue.",
         "why": "Three more spellings can say the long oo sound.",

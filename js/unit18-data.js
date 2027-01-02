@@ -354,6 +354,7 @@ window.ASR_UNITS["18"] = {
       "title": "The Lake That Sits on the Seafloor",
       "hook": "How can a lake exist under the ocean?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: a brine pool is essentially an underwater lake; brine is denser than surrounding seawater because it contains more salt, so it flows along the seafloor and collects in pools.",
+      "teaser": "A shore under the sea",
       "cluster": {
         "name": "Strange Deep-Sea Homes",
         "position": 3,
@@ -1098,6 +1099,7 @@ window.ASR_UNITS["18"] = {
       "title": "The Dried Egg That Waits for Water",
       "hook": "How can a brine shrimp embryo survive being dried out?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: brine shrimp survive periods of drying, extreme temperatures, and high salinity by producing dormant embryos, called cysts, which can later take up water and hatch.",
+      "teaser": "Can a dried egg hatch?",
       "cluster": {
         "name": "Waiting Out the Extreme",
         "position": 1,

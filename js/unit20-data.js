@@ -353,6 +353,7 @@ window.ASR_UNITS["20"] = {
       "title": "The Stone Circles Older Than Farming Cities",
       "hook": "Who raised huge carved stone pillars long before cities?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Göbekli Tepe is a Neolithic site in southeastern Turkey, marked by T-shaped limestone megaliths arranged in circular formations, estimated to date to the 9th–10th millennium BCE.",
+      "teaser": "Stones older than farming towns",
       "cluster": {
         "name": "Ancient Places People Built",
         "position": 2,
@@ -1188,6 +1189,7 @@ window.ASR_UNITS["20"] = {
       "title": "The Plant That Counts to Two",
       "hook": "How does a Venus flytrap know a touch is prey and not rain?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: if an insect taps a Venus flytrap's sensitive hairs only once, the trap stays open; if it taps again within about 30 seconds, the trap snaps shut.",
+      "teaser": "Will one tap shut the trap?",
       "cluster": {
         "name": "Living Off Other Life",
         "position": 1,
@@ -2013,6 +2015,7 @@ window.ASR_UNITS["20"] = {
       "title": "The Eel That Leaps to Shock",
       "hook": "Why would an electric eel jump out of the water to shock a threat?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: electric eels can leap out of the water to shock a threat; when submerged, some of the electric current is lost to the water, so leaving the water delivers a stronger shock.",
+      "teaser": "An eel that leaps and shocks",
       "cluster": {
         "name": "Living Off Other Life",
         "position": 2,

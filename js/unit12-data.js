@@ -354,6 +354,7 @@ window.ASR_UNITS["12"] = {
       "title": "The Squid That Eats Falling Snow",
       "hook": "Why would a squid eat drifting bits of dead plankton instead of hunting?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: the vampire squid is neither a vampire nor a squid; it feeds on marine snow, and two long, thin, sticky filaments collect bits of it.",
+      "teaser": "This beast will not hunt",
       "teaching": {
         "rule": "oa and oe say the long o sound. oa is usually in the middle of a word. oe is usually at the end.",
         "why": "Two letters team up to say one sound, the name of o.",
@@ -1206,6 +1207,7 @@ window.ASR_UNITS["12"] = {
       "title": "The Cup That Glows Green, Then Red",
       "hook": "How can one Roman glass cup look green from the outside and red when light shines through it?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: the Lycurgus Cup, a glass goblet from the last century of the Roman Empire, appears green when light falls upon it but glows red when a light is shone directly through it. The glass contains nanoparticles of gold and silver.",
+      "teaser": "One cup, green or red",
       "teaching": {
         "rule": "ow can say the long o sound, as in snow and grow. This is not the sound in cow.",
         "why": "The same two letters can say long o at the end of a word or before a consonant.",
@@ -2101,6 +2103,7 @@ window.ASR_UNITS["12"] = {
       "title": "The Fungus That Squeezes Worms in a Living Ring",
       "hook": "How can a fungus catch a worm with a ring that tightens?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: some carnivorous fungi trap nematodes with a constricting ring formed by three cells; when a nematode enters, the cells rapidly triple their volume, close the ring, and hold the nematode while hyphae consume it.",
+      "teaser": "A trap made of three cells",
       "teaching": {
         "rule": "ie and igh say the long i sound. igh is i followed by gh. ie often comes at the end of a short word.",
         "why": "Two or three letters team up to say one sound, the name of i.",

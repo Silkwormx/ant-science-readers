@@ -53,6 +53,28 @@ def spoken_passage(lesson):
     return re.sub(r"\S+", replace, original)
 
 
+def teaser_text(lesson):
+    custom = lesson.get("teaser")
+    if isinstance(custom, str) and custom.strip():
+        return custom.strip()
+    paras = (lesson.get("passage") or {}).get("paragraphs") or []
+    text = " ".join(paras)
+    m = re.search(r"[.?!](?=\s|$)", text)
+    return (text[:m.end()] if m else text).strip()
+
+
+def spoken_teaser(lesson):
+    text = teaser_text(lesson)
+    def replace(match):
+        token = match.group(0)
+        hint = hint_for(lesson, token)
+        if hint is None:
+            return token
+        parts = re.match(r"^(\W*)(.*?)(\W*)$", token, re.S)
+        return parts.group(1) + hint + parts.group(3)
+    return re.sub(r"\S+", replace, text)
+
+
 def collect_jobs():
     jobs = {}
     for path in sorted(UNITS_DIR.glob("unit*.json")):
@@ -66,6 +88,9 @@ def collect_jobs():
             paras = (l.get("passage") or {}).get("paragraphs") or []
             if paras:
                 jobs[f"{prefix}_passage.mp3"] = spoken_passage(l)
+            teaser = teaser_text(l)
+            if teaser:
+                jobs[f"{prefix}_teaser.mp3"] = spoken_teaser(l)
             dict_sent = (l.get("dictation") or {}).get("sentence")
             if dict_sent:
                 jobs[f"{prefix}_dict.mp3"] = dict_sent

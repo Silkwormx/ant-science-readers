@@ -354,6 +354,7 @@ window.ASR_UNITS["19"] = {
       "title": "The Lichen That Lived Outside the Space Station",
       "hook": "Can a lichen survive months in open space?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: ESA reports that both lichens and tardigrades have spent months attached outside the International Space Station and returned to Earth alive.",
+      "teaser": "Lichens came back from space",
       "cluster": {
         "name": "Waiting Out the Extreme",
         "position": 2,
@@ -1142,6 +1143,7 @@ window.ASR_UNITS["19"] = {
       "title": "The Desert Drawings Made to Be Seen From Above",
       "hook": "Who drew huge animals across a desert plain more than 2,000 years ago?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: the Nazca Lines are geoglyphs on the Pampa Colorada in southern Peru, extending over nearly 190 square miles; most were made more than 2,000 years ago by the Nazca culture and often show plants and animals.",
+      "teaser": "Huge drawings seen from above",
       "cluster": {
         "name": "Ancient Places People Built",
         "position": 1,

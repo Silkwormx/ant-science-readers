@@ -354,6 +354,7 @@ window.ASR_UNITS["15"] = {
       "title": "The Mind's Eye That Stays Dark",
       "hook": "What is it like to imagine an apple and see nothing at all?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: people with aphantasia do not experience mental imagery; they can think about an object such as an apple without seeing it in the mind.",
+      "teaser": "Can you see it in your mind?",
       "cluster": {
         "name": "What the Mind Misses",
         "position": 1,
@@ -1159,6 +1160,7 @@ window.ASR_UNITS["15"] = {
       "title": "The Gorilla Half the Viewers Missed",
       "hook": "How can half the people watching a video miss a gorilla walking through the scene?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: in the Simons and Chabris study, viewers counted basketball passes while a person in a gorilla suit walked through the players, and 50 percent of people failed to notice the gorilla.",
+      "teaser": "Did you see the man?",
       "cluster": {
         "name": "What the Mind Misses",
         "position": 2,
@@ -2027,6 +2029,7 @@ window.ASR_UNITS["15"] = {
       "title": "The Stranger Who Was Swapped Behind a Door",
       "hook": "How can someone fail to notice that the person they are talking to has changed?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: in the door study by Simons and Levin, a stranger asking for directions was replaced by a different person while a door passed between them, and 50 percent of participants failed to notice the substitution.",
+      "teaser": "A swap behind a door",
       "cluster": {
         "name": "What the Mind Misses",
         "position": 3,

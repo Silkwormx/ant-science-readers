@@ -352,6 +352,7 @@
       "title": "The Flower With No Leaves, Roots, or Stem",
       "hook": "How can the world's largest flower live hidden inside another plant?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Rafflesia plants are endoparasites living as threadlike strands inside a host vine, and they lack green tissue, leaves, roots, and stems; Rafflesia arnoldii has the largest known flower.",
+      "teaser": "A flower inside a vine",
       "cluster": {
         "name": "Living Off Other Life",
         "position": 3,
@@ -1170,6 +1171,7 @@
       "title": "The Secret Fire That Burned on Water",
       "hook": "How did a secret weapon help defend Constantinople for centuries?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Greek fire was an incendiary weapon first used in Byzantine warfare in 678 CE, made of secret ingredients and sprayed under pressure or thrown in incendiary bombs; its exact formula was never revealed.",
+      "teaser": "Fire that could burn on water",
       "cluster": {
         "name": "A Secret Weapon and a Solar Storm",
         "position": 1,

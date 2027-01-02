@@ -355,6 +355,7 @@ window.ASR_UNITS["17"] = {
       "title": "The Colony That Looks Like One Animal",
       "hook": "How can many separate animals live as one body?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: a siphonophore looks like a single organism but is a colony of individual hydrozoans, each specialized for a different function such as swimming, feeding, or reproduction.",
+      "teaser": "Is this chain one beast?",
       "cluster": {
         "name": "Strange Deep-Sea Homes",
         "position": 1,
@@ -1193,6 +1194,7 @@ window.ASR_UNITS["17"] = {
       "title": "The Worm That Lives on a Boiling Vent",
       "hook": "How can a worm live on a vent chimney where the water can pass boiling point?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: probes inside the tubes of Pompeii worms on vent chimneys have registered 60-80 degrees C at the tail end, and temperature spikes over 100 degrees C do not seem to bother them.",
+      "teaser": "Life in a hot tube",
       "cluster": {
         "name": "Strange Deep-Sea Homes",
         "position": 2,

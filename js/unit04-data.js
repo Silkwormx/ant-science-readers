@@ -209,6 +209,7 @@ window.ASR_UNITS["4"] = {
       "title": "The Fungus That Makes an Ant Bite and Die",
       "hook": "How can a fungus make an ant climb up, bite down, and die in place?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Ophiocordyceps unilateralis forces an infected ant to leave the forest floor and bite down on a leaf or branch. The fungus then kills the ant, grows out of its body, and releases spores that infect more ants.",
+      "teaser": "Can a fungus kill an ant?",
       "teaching": {
         "rule": "ng is a glued sound. The letters n and g stay together and spell one sound at the end of a word: cling, hang, long.",
         "why": "ng is not /n/ plus /g/. It is one glued sound, so read n and g as one unit.",
@@ -981,6 +982,7 @@ window.ASR_UNITS["4"] = {
       "title": "The Alarm Signal Ants Can Smell",
       "hook": "How does one ant warn a whole colony of danger without making a sound?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: ants communicate mainly with pheromones. Alarm pheromones are highly volatile and quickly dissipate to warn other ants of danger.",
+      "teaser": "An alarm ants can smell",
       "teaching": {
         "rule": "nk is a glued sound. The letters n and k stay together and spell one sound at the end of a word: sink, bank, link.",
         "why": "nk is not /n/ plus /k/ said apart. It is one glued sound. Review ng from 4.1.",

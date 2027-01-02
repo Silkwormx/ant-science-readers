@@ -262,6 +262,7 @@ window.ASR_UNITS["6"] = {
       "title": "The Blast That Flattened a Forest",
       "hook": "What flattened millions of trees in Siberia in 1908 without leaving a crater?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: on June 30, 1908, an asteroid exploded in the sky over Siberia and knocked down millions of trees. NASA Earth Observatory says the Tunguska event 'left no permanent mark', but it also says direct evidence of craters is still debated, because some researchers think nearby Lake Cheko formed from a falling fragment and others dispute that. Say both parts.",
+      "teaser": "A rock blast hit the trees",
       "teaching": {
         "rule": "Add -s to show more than one, or to tell what one thing does: rock, rocks. The ending -s can hiss, as in rocks, or buzz, as in trees. After a hissing end (s, ss, x, z, sh, ch), add -es, which adds a beat: branch, branches.",
         "why": "The ending tells us there is more than one, or that one thing does it. When the word already ends in a hiss, we need -es so the ending can be heard as its own beat.",
@@ -1297,6 +1298,7 @@ window.ASR_UNITS["6"] = {
       "title": "The Beetle That Fires Boiling Liquid",
       "hook": "How can a beetle fire boiling liquid from its body without burning itself?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: bombardier beetles spray a burning liquid that can reach about 100 degrees C, fired in 368 to 735 pulses every second. Pulsing gives the reaction chamber time to cool, so the beetle is not harmed by the explosions inside its own body.",
+      "teaser": "A bug with a hot jet",
       "teaching": {
         "rule": "The ending -ed tells that something already happened. It is always spelled e-d, but it has three sounds: an extra beat /ed/ after t or d (hunted, landed), /d/ after a voiced sound (pulsed, mixed), and /t/ after a voiceless sound (jumped, helped).",
         "why": "The spelling stays ed even when the sound changes, so we read the base word first and then add the ending that fits the last sound.",
@@ -2295,6 +2297,7 @@ window.ASR_UNITS["6"] = {
       "title": "Farming, Cutting, and Carrying Leaves",
       "hook": "Why would an ant cut leaves it does not eat?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: leafcutter ants clip pieces of leaves and carry them to underground nests, where they chew the leaves into pulp and grow fungus gardens on them. The fungus is food for the colony. Leafcutter ants are reddish-brown.",
+      "teaser": "Ants are tending a crop",
       "teaching": {
         "rule": "Add -ing to a base word to tell what is happening now: hunt, hunting. The ending -ing is one sound, /ing/.",
         "why": "The ending -ing shows an action going on now. It is always spelled i-n-g, and the base word keeps its spelling when no rule changes it.",

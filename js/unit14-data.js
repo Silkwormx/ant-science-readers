@@ -355,6 +355,7 @@ window.ASR_UNITS["14"] = {
       "title": "The Sword Steel With a Watered Pattern",
       "hook": "Why do old Damascus blades show a wavy, watered pattern?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Damascus steel is known for exceptional hardness and a watered, streaked appearance caused by varying carbon levels; it could contain as much as 1.8 percent carbon.",
+      "teaser": "Steel that looks like water",
       "teaching": {
         "rule": "aw, au, and augh all say the sound in saw: saw, haul, caught.",
         "why": "Three spellings can say the same /aw/ sound.",
@@ -1252,6 +1253,7 @@ window.ASR_UNITS["14"] = {
       "title": "The Larvae Weaver Ants Use as Glue",
       "hook": "How do ants glue leaves together without any glue?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: weaver ants build nests in trees by curling living leaves and gluing them together with silk produced by their larvae. Workers carry larval weaver ants to the leaf edges and use each larva as a living shuttle.",
+      "teaser": "Silk holds this nest shut",
       "teaching": {
         "rule": "ea can also say the sound in bed, as in bread and head. The team ea has two sounds.",
         "why": "ea usually says long e, as in sea. In these words it says short e.",

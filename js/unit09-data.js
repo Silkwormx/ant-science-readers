@@ -345,6 +345,7 @@ window.ASR_UNITS["9"] = {
       "title": "The Rubber Hand Your Brain Adopts",
       "hook": "How can your brain start to feel a rubber hand as your own?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: in the rubber-hand illusion, a person can become convinced that they feel a rubber hand being touched as if it were their own.",
+      "teaser": "A fake hand can trick you",
       "teaching": {
         "rule": "When r follows a, the vowel changes. a and r together say /ar/, as in car.",
         "why": "The r is bossy. It changes the vowel sound, so a does not say short a.",
@@ -1154,6 +1155,7 @@ window.ASR_UNITS["9"] = {
       "title": "The Bacterium That Survives Extreme Radiation",
       "hook": "How can a bacterium survive radiation that would kill most life?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Deinococcus radiodurans is distinguished by its extraordinary capacity to survive high levels of ionizing radiation and the DNA double-strand breaks that such radiation causes.",
+      "teaser": "Can this bug fix its code?",
       "teaching": {
         "rule": "o and r say /or/, as in corn. o, r, e says /or/ too, as in more.",
         "why": "Bossy r changes o. The silent e in ore does not change the /or/ sound.",
@@ -1994,6 +1996,7 @@ window.ASR_UNITS["9"] = {
       "title": "The Fish With a See-Through Head",
       "hook": "Why would a fish have a transparent head with green eyes inside?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: the barreleye has two bright green upward-pointing eyes visible through the transparent dome on its forehead; the eyes can spot prey above and can rotate forward when needed.",
+      "teaser": "Eyes sit under a dome",
       "teaching": {
         "rule": "e and r say /er/, as in her. er is often at the end of a longer word: sister, letter, under.",
         "why": "Bossy r changes e. The second syllable of under is just /er/.",
@@ -2883,6 +2886,7 @@ window.ASR_UNITS["9"] = {
       "title": "The Rocks That Slide and Leave Trails",
       "hook": "How can heavy rocks slide across a flat desert and leave trails?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: at Racetrack Playa in Death Valley, researchers found that thin sheets of ice pushed by light wind move the stones, which leave trails behind them.",
+      "teaser": "Can rocks cut trails in mud?",
       "teaching": {
         "rule": "ir and ur say /er/ too, as in bird and turn. After w, or can say /er/: worm, word.",
         "why": "Three spellings can say the same sound. er is most common at the end of a word; ir and ur usually come in the middle.",

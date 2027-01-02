@@ -309,6 +309,7 @@ window.ASR_UNITS["7"] = {
       "title": "The Hole in Your Vision You Never Notice",
       "hook": "Why does each eye have a blind spot that you never notice?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: the blind spot is the small part of the visual field of each eye that matches the optic disk, where the optic nerve leaves the retina. There are no rods or cones there, so no image is detected. With both eyes open, the blind spots are not noticed because the visual fields overlap, and even with one eye closed the brain can fill in the missing part.",
+      "teaser": "A blank spot in the eye",
       "teaching": {
         "rule": "A compound word is two smaller words joined together: ant + hill = anthill, in + side = inside. Read the first word, read the second word, then say them together.",
         "why": "Each part of a compound word keeps its own spelling and sounds, so a long word becomes two short words you can already read.",
@@ -1335,6 +1336,7 @@ window.ASR_UNITS["7"] = {
       "title": "The Fish That Sleeps in a Cocoon of Mucus",
       "hook": "How can a fish survive years buried in dry mud?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: during dry seasons, African lungfish dig into mud, curl up, and secrete large amounts of mucus that hardens into a cocoon. This lets them survive on land for years until water returns. A study found the cocoon contains immune cells called granulocytes that trap bacteria and protect the animals from infection.",
+      "teaser": "A shell that is alive",
       "teaching": {
         "rule": "A closed syllable ends in a consonant, so its vowel is short. In a two-syllable word with two consonants in the middle, split between them: hel-met, nap-kin, rab-bit. Read part 1, read part 2, then say it fast.",
         "why": "Each part ends with a consonant, which closes the vowel in and keeps it short. Splitting a long word into syllables makes it easier to read.",
@@ -2408,6 +2410,7 @@ window.ASR_UNITS["7"] = {
       "title": "The Shark That Can Live for Centuries",
       "hook": "How can a deep-sea shark live longer than any other vertebrate?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: radiocarbon dating of eye lens nuclei from 28 female Greenland sharks showed a life span of at least 272 years, and the largest animal was estimated at 392 ± 120 years. The study concluded that the Greenland shark is the longest-lived vertebrate known, and that its estimated age at sexual maturity is at least 156 ± 22 years.",
+      "teaser": "Can a shark live 272 years?",
       "teaching": {
         "rule": "An open syllable ends in a vowel, and the vowel says its name: go, me, hi. In a two-syllable word, if the first syllable is open, its vowel says its name: ro-bot, o-pen, e-ven.",
         "why": "No consonant closes the vowel in, so the vowel is free to say its long sound.",

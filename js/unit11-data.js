@@ -354,6 +354,7 @@ window.ASR_UNITS["11"] = {
       "title": "The Ant Whose Jaws Snap Faster Than a Blink",
       "hook": "How can an ant snap its jaws shut in half a millisecond?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: two species of Myrmoteras trap-jaw ant can snap their jaws shut in half a millisecond, about 700 times faster than the blink of an eye, using joints and muscles that spring-load the mandibles.",
+      "teaser": "Ant jaws set like a spring",
       "teaching": {
         "rule": "ai and ay say the long a sound. ai is in the middle of a word. ay is at the end.",
         "why": "Two letters team up to say one sound, the name of a.",
@@ -1267,6 +1268,7 @@ window.ASR_UNITS["11"] = {
       "title": "The Jellyfish That Can Grow Young Again",
       "hook": "How can an adult jellyfish go back to an earlier stage of life?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Turritopsis dohrnii, the so-called immortal jellyfish, can revert to an earlier developmental stage if it is injured or otherwise threatened. It transforms back into a polyp.",
+      "teaser": "Can a hurt jellyfish shift back?",
       "teaching": {
         "rule": "ee, ea, and ey can say the long e sound. ee as in bee, ea as in beach, ey as in key.",
         "why": "Three spellings can say the same long e sound. ey usually comes at the end of a short word.",

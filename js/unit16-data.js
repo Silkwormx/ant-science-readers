@@ -354,6 +354,7 @@ window.ASR_UNITS["16"] = {
       "title": "The Ant That Bursts to Defend the Nest",
       "hook": "Why would an ant tear open its own body?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: minor workers of the Bornean ant Colobopsis explodens can contract their muscles until the body wall bursts, releasing a toxic secretion and killing themselves to defend the nest.",
+      "teaser": "Can an ant burst to defend?",
       "cluster": {
         "name": "Defending the Nest",
         "position": 1,
@@ -1151,6 +1152,7 @@ window.ASR_UNITS["16"] = {
       "title": "The Ant That Blocks the Door With Its Head",
       "hook": "How can an ant use its own head as a door?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: in the turtle ant Cephalotes texanus, the soldier caste has a head shaped like a fitted stopper that seals the nest entrance shut; a returning forager must pass this living door.",
+      "teaser": "This head blocks the door",
       "cluster": {
         "name": "Defending the Nest",
         "position": 2,
@@ -1957,6 +1959,7 @@ window.ASR_UNITS["16"] = {
       "title": "The Ants That Spray Acid to Defend the Nest",
       "hook": "How can wood ants drive off a threat?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: red wood ants spray formic acid produced by a venom gland at the end of the abdomen to ward off a perceived threat.",
+      "teaser": "Can a spray drive off foes?",
       "cluster": {
         "name": "Defending the Nest",
         "position": 3,

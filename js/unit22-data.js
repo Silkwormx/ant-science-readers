@@ -353,6 +353,7 @@ window.ASR_UNITS["22"] = {
       "title": "The Night the Telegraphs Ran Without Batteries",
       "hook": "How could telegraph lines carry messages after operators disconnected their batteries?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: during the great magnetic storm of September 1859, telegraph operators in Boston found their lines overflowing with current, unplugged their batteries, and kept working using the current in the lines; brilliant auroras were seen as far south as the tropics.",
+      "teaser": "A storm sent power down wires",
       "cluster": {
         "name": "A Secret Weapon and a Solar Storm",
         "position": 2,
@@ -1136,6 +1137,7 @@ window.ASR_UNITS["22"] = {
       "title": "The Plant That Curls Up and Waits for Rain",
       "hook": "How can a plant that looks dead open again when water returns?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Selaginella lepidophylla, the resurrection plant, curls into a ball during dry periods and enters dormancy; it can survive for years in this state and rehydrates when moistened.",
+      "teaser": "Dry for years, then open",
       "cluster": {
         "name": "Dry Places, Living On",
         "position": 1,
@@ -1874,6 +1876,7 @@ window.ASR_UNITS["22"] = {
       "title": "The Desert Pool With Only One Kind of Fish",
       "hook": "How can one tiny desert pool hold the only wild population of a fish?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: Devils Hole is habitat for the only naturally occurring population of the endangered Devils Hole pupfish (Cyprinodon diabolis).",
+      "teaser": "This fish lives in one pool",
       "cluster": {
         "name": "Dry Places, Living On",
         "position": 2,

@@ -346,6 +346,7 @@ window.ASR_UNITS["10"] = {
       "title": "The Shrimp That Snaps and Makes a Shock Wave",
       "hook": "How can a shrimp's claw snap create a shock wave?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: pistol shrimp produce a cavitation bubble with a rapid snap of their claw. The bubble collapses and makes a shock wave that can stun prey.",
+      "teaser": "Can a shrimp snap stun bugs?",
       "teaching": {
         "rule": "air and are say the sound in chair and care. Two spellings, one sound.",
         "why": "air is usually in the middle or at the end of a short word. are usually comes at the end.",
@@ -1219,6 +1220,7 @@ window.ASR_UNITS["10"] = {
       "title": "Why Illusions Fool You Every Time",
       "hook": "Why can your brain see motion or color that is not really there?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: when people see, the brain also sends feedback signals back toward the visual system, and researchers used optical illusions and brain imaging to study this feedback. In the illusion, two stationary flashing squares looked as if one square was moving between them.",
+      "teaser": "Did that spot jump?",
       "teaching": {
         "rule": "ear usually says the sound in hear, near, and year.",
         "why": "In a few words, ear says /air/ (bear, pear) or /er/ (learn, heard). Those are heart words.",

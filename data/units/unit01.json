@@ -171,6 +171,7 @@
       "title": "The Road That Never Jams",
       "hook": "How can thousands of ants crowd one thin trail and never jam?",
       "hook_note": "The hook is spoken and shown with the photo. It may use words the learner cannot read yet, because it is listened to, not read.",
+      "teaser": "Can ants jam?",
       "teaching": {
         "rule": "Short a is the sound in the middle of ant and jam. When a consonant closes the syllable, a says its short sound, /a/.",
         "why": "A closed vowel stays short. In ant, the consonants n and t close the a in, so a says /a/, not its name.",
@@ -958,6 +959,7 @@
       "title": "The Tiny Animal That Survived Open Space",
       "hook": "How can a tiny animal dry out, stop, and survive the vacuum of space?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: in 2007 about 3,000 tardigrades spent 12 days in orbit, and the vacuum of space, with its extreme drying, did not kill them. In the passage, 'stop' stands for that shut-down state, because 'dry', 'space', and 'survive' are not decodable yet.",
+      "teaser": "A tardigrade can stop if cold",
       "teaching": {
         "rule": "Short i is the sound in the middle of lid and sit. Short o is the sound in the middle of top and not. When a consonant closes the syllable, i and o say their short sounds.",
         "why": "A closed vowel stays short. The consonant after the vowel closes it in, so the vowel says its short sound.",
@@ -1723,6 +1725,7 @@
       "title": "The Feast That Falls From Above",
       "hook": "What happens on the deep ocean floor when a dead whale sinks to the mud?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: one whale fall can deliver as much organic material to the deep-sea floor as several thousand years' worth of marine snow.",
+      "teaser": "A whale drops to the mud",
       "teaching": {
         "rule": "Short u is the sound in the middle of mud and sun. Short e is the sound in the middle of leg and net. Now all five short vowels are known: a, e, i, o, u.",
         "why": "A closed vowel stays short. The consonant after the vowel closes it in, so u and e say their short sounds.",
@@ -2556,6 +2559,7 @@
       "title": "The Wall That Fills Its Own Splits",
       "hook": "How can a 2,000-year-old Roman wall fill its own splits?",
       "hook_note": "Spoken hook with the photo. Say the fuller fact: in Roman concrete, calcium-rich lime clasts give the material self-healing properties, and hot mixing with quicklime was key to its durability.",
+      "teaser": "Can a wall fill its gaps?",
       "teaching": {
         "rule": "At the end of a short, one-syllable word, right after one short vowel, f, l, and s are usually doubled: off, hill, still, pass, mess.",
         "why": "The two letters spell one sound. Doubling shows the vowel before them is short, and it keeps short words from ending in a single f, l, or s.",
