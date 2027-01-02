@@ -406,7 +406,7 @@ def run():
                     wmap = {w["word"]: w["map"] for w in l1["word_list"]}
                     for it in l1["games"]["build"]:
                         expected = wmap.get(it["word"])
-                        if expected is None:
+                        if expected is None or any(g not in it["tiles"] for g in expected):
                             # Derive the spelling from the tiles supplied by this activity.
                             choices = sorted(set(it["tiles"]), key=len, reverse=True)
                             def segment(rest):
