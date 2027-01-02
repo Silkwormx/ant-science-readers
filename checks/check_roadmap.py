@@ -183,6 +183,19 @@ def run():
     scope = json.loads((ROOT / "data/scope-and-sequence.json").read_text(encoding="utf-8"))
     topics = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))["topics"]
     unit1 = json.loads((ROOT / "data/units/unit01.json").read_text(encoding="utf-8"))
+    colony = json.loads((ROOT / "data/ant-colony-scope.json").read_text(encoding="utf-8"))
+    app_ids = [l["id"] for u in scope["units"] for l in u["lessons"]]
+    colony_lessons = [dict(l, unit=u["n"]) for u in colony["units"] for l in u["lessons"]]
+    assert app_ids == [l["id"] for l in colony_lessons], "Scope lesson IDs differ"
+    spelling = json.loads((ROOT / "data/spelling-games.json").read_text(encoding="utf-8"))
+    assert app_ids == [d["lesson"] for u in spelling["units"] for d in u["dictation"]], "Spelling dictation IDs differ"
+    assert all(d.get("source") for u in spelling["units"] for d in u["dictation"])
+    for u, cu in zip(scope["units"], colony["units"]):
+        assert u["n"] == cu["n"]
+        for l, cl in zip(u["lessons"], cu["lessons"]):
+            assert l["title"] == cl["title"] and not l.get("titleDraft"), l["id"]
+            assert cl["status"] == ("written" if u["n"] <= 5 else "planned"), l["id"]
+            assert l["status"] == ("built" if u["n"] <= 5 else "upcoming"), l["id"]
     assert len(scope["units"]) == 22, len(scope["units"])
     assert scope["totalLessons"] == 59, scope["totalLessons"]
 
@@ -257,7 +270,7 @@ def run():
                 for u in scope["units"]:
                     for sl in u["lessons"]:
                         pill = page.locator(f'#units-map .mini-lesson-pill[data-lesson="{sl["id"]}"]')
-                        expect(pill.locator(".title-draft")).to_have_count(1 if sl.get("titleDraft") else 0)
+                        expect(pill.locator(".title-draft")).to_have_count(0)
                         if sl.get("title"):
                             expect(pill).to_contain_text(sl["title"])
                 layout(page, f"{device} Unit Map")
@@ -278,11 +291,8 @@ def run():
 
                 imported = json.loads((ROOT / "data/imported-units.json").read_text(encoding="utf-8"))["units"]
                 assert page.evaluate("Object.keys(ASR_UNITS).map(Number).sort((a,b)=>a-b)") == imported
-                assert 4 not in imported
+                assert not page.evaluate("ASR_NAV.isLessonUnlocked('4.1')")
                 assert not page.evaluate("ASR_NAV.isLessonUnlocked('5.1')")
-                page.goto(base + "#/lesson/4.1", wait_until="networkidle")
-                expect(page.locator(".lesson-head-card")).to_have_count(0)
-                page.goto(base + "#/units", wait_until="networkidle")
 
                 # Student Mode enforcement: clicking 1.2 shows lock notice and stays on #/units
                 page.locator('#units-map .mini-lesson-pill[data-lesson="1.2"]').click()
@@ -313,10 +323,6 @@ def run():
                     layout(page, f"{device} Lesson {final_id} Passage")
                 page.goto(base + "#/unit/2", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="2.1"] .title-draft')).to_have_count(0)
-                for missing in ["4.1", "4.2"]:
-                    page.goto(base + f"#/lesson/{missing}", wait_until="networkidle")
-                    expect(page.locator(".placeholder-lesson-card")).to_contain_text("coming")
-                    layout(page, f"{device} Unit 4 placeholder {missing}")
                 page.goto(base + "#/unit/13", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="13.3"] .title-draft')).to_have_count(0)
                 expect(page.locator('.lesson-card[data-lesson="13.1"] .title-draft')).to_have_count(0)
@@ -502,10 +508,13 @@ def run():
                     if lesson_id == "1.4":
                         assert page.evaluate("ASR_NAV.isUnitUnlocked(2)")
                     if lesson_id == "3.2":
+                        assert page.evaluate("ASR_NAV.isUnitUnlocked(4)")
+                        assert not page.evaluate("ASR_NAV.isUnitUnlocked(5)")
+                        expect(page.locator(".done-card")).to_contain_text("Lesson 4.1 is now unlocked.")
+                    if lesson_id == "4.2":
                         assert page.evaluate("ASR_NAV.isUnitUnlocked(5)")
                         assert not page.evaluate("ASR_NAV.isLessonUnlocked('5.2')")
                         assert page.evaluate("ASR_NAV.nextStudentLesson().id") == "5.1"
-                        assert page.evaluate("ASR_NAV.nextLessonAfter('3.2').id") == "5.1"
                         expect(page.locator(".done-card")).to_contain_text("Lesson 5.1 is now unlocked.")
                     print(f"PASS {device}: lesson {lesson_id}, all 10 stops", flush=True)
 
