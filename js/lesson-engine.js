@@ -812,9 +812,7 @@
         if (wIdx >= words.length) {
           completeStop(9);
           NAV.markLessonDone(lesson.id);
-          const all = NAV.allScopeLessons();
-          const myPos = all.findIndex((x) => x.id === lesson.id);
-          const nextL = myPos >= 0 && myPos + 1 < all.length ? all[myPos + 1] : null;
+          const nextL = NAV.nextLessonAfter(lesson.id);
           box.append(
             h('div', { class: 'done-card' },
               h('span', { class: 'kicker' }, 'Lesson ' + lesson.id + ' complete'),
