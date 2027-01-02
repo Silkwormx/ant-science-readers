@@ -108,25 +108,13 @@
     if (l.lessonKey) recordActivity('lesson_' + l.lessonKey, 1, 1);
   }
 
-  function hasLessonContent(l) {
-    const u = l && (window.ASR_UNITS || {})[String(l.unit)];
-    return !!(u && (u.lessons || []).some((x) => x.id === l.id));
-  }
-
-  // Units without lesson content between available units do not block progress.
-  function isSkippedGap(list, i) {
-    return !hasLessonContent(list[i]) && list.slice(i + 1).some(hasLessonContent);
-  }
-
   function isLessonUnlocked(code) {
     if (isTeacherMode()) return true;
     const list = allScopeLessons();
     const idx = list.findIndex((l) => l.id === code || l.lessonKey === code);
     if (idx <= 0) return idx === 0;
     if (isLessonDone(list[idx].id)) return true;
-    let prev = idx - 1;
-    while (prev >= 0 && isSkippedGap(list, prev)) prev--;
-    return prev < 0 || isLessonDone(list[prev].id);
+    return isLessonDone(list[idx - 1].id);
   }
 
   function isUnitUnlocked(unitNum) {
@@ -138,17 +126,7 @@
 
   function nextStudentLesson() {
     const list = allScopeLessons();
-    return list.find((l, i) => !isSkippedGap(list, i) && !isLessonDone(l.id)) || list[0];
-  }
-
-  function nextLessonAfter(code) {
-    const list = allScopeLessons();
-    const idx = list.findIndex((l) => l.id === code);
-    if (idx < 0) return null;
-    for (let i = idx + 1; i < list.length; i++) {
-      if (!isSkippedGap(list, i)) return list[i];
-    }
-    return null;
+    return list.find((l) => !isLessonDone(l.id)) || list[0];
   }
 
   /* ---------- Shared Top Navigation Bar ---------- */
@@ -208,7 +186,7 @@
     getTopics, getTopic, getTopicForLesson,
     getUnits, getScopeUnit, allScopeLessons, getScopeLesson,
     getStopProgress, markStopDone, isStopUnlocked,
-    isLessonDone, markLessonDone, isLessonUnlocked, isUnitUnlocked, nextStudentLesson, nextLessonAfter,
+    isLessonDone, markLessonDone, isLessonUnlocked, isUnitUnlocked, nextStudentLesson,
     renderTopBar
   };
 })();
