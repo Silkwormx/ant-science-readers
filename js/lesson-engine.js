@@ -529,8 +529,12 @@
         const it = items[idx];
         const knownElsewhere = !wordMap[norm(it.word)] && (unitData.lessons || [])
           .flatMap((other) => other.word_list || []).find((w) => norm(w.word) === norm(it.word) && w.map);
-        const expected = wordMap[norm(it.word)] || (knownElsewhere && knownElsewhere.map)
+        let expected = wordMap[norm(it.word)] || (knownElsewhere && knownElsewhere.map)
           || tilesForWord(norm(it.word), it.tiles) || it.word.split('');
+        // Split silent-e sound boxes may not match the written-order tiles supplied.
+        if (it.tiles && expected.some((g) => !it.tiles.includes(g))) {
+          expected = tilesForWord(norm(it.word), it.tiles) || expected;
+        }
         const slots = new Array(expected.length).fill('');
         let active = 0;
         const isDictationCheck = idx >= items.length - 2;
