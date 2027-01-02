@@ -1113,7 +1113,7 @@ body.fit-home .home-about { flex: none; margin-top: 2px; justify-content: center
 .welcome-detail { flex: 1; min-height: 0; margin: 0; padding: 12px; display: flex; flex-direction: column; gap: 10px; outline: none; }
 .welcome-detail-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; }
 .welcome-detail-steps { margin-top: auto; }
-.welcome-detail .welcome-figure { display: flex; flex: 1; min-height: 60px; flex-direction: column; padding: 0; }
+.welcome-detail .welcome-figure { display: flex; flex: 1; min-height: 60px; flex-direction: column; padding: 0; align-self: stretch; width: 100%; box-sizing: border-box; }
 .welcome-detail .welcome-figure img { flex: 1; width: 100%; height: 0; min-height: 0; aspect-ratio: auto; object-fit: cover; border-radius: 8px; }
 .welcome-detail .welcome-figure figcaption { flex: none; }
 .welcome-detail .welcome-section-body { display: block; padding: 0; flex: none; }
@@ -1301,7 +1301,6 @@ body.fit-home .home-about { flex: none; margin-top: 2px; justify-content: center
  #app .lesson-focus-bar .lesson-jump {
    width: 86px; font-size: .75rem;
  }
- #app .lesson-focus-bar .stop-rail { max-width: 170px; }
 }
 @media (min-width: 1024px) {
  .fit-content > .lesson-wrap { padding-top: 6px; }
@@ -1353,11 +1352,29 @@ body.fit-home #app .home-about button.about-link {
 .fit-stage > .lesson-direction > span { white-space: nowrap; }
 .fit-stage > .lesson-direction .passage-reading-controls [hidden] { display: none !important; }
 .lesson-focus-meta { flex-wrap: wrap; gap: 0 6px; }
-#app .lesson-focus-bar .sound-focus-chip { flex: none; }
+#app .lesson-focus-bar .sound-focus-chip {
+ flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+}
 #app .lesson-focus-bar .topic-pill { max-width: 100%; }
 @media (max-width: 480px) {
  #app .fit-stage > .lesson-direction [data-action="passage-stop"],
  #app .fit-stage > .lesson-direction [data-action="passage-reread"] { padding: 4px 8px; }
+}
+
+@media (max-width: 480px) {
+ /* Give lesson information the full width; put teacher controls on the next row. */
+ #app header.site-bar.lesson-focus-bar.lesson-head-card:has(.lesson-jump) {
+  grid-template-columns: 44px minmax(0, 1fr);
+  padding-bottom: 6px;
+ }
+ #app .lesson-focus-bar:has(.lesson-jump) .lesson-exit { align-self: start; }
+ #app .lesson-focus-bar:has(.lesson-jump) .lesson-focus-info { grid-column: 2; }
+ #app .lesson-focus-bar:has(.lesson-jump) .stop-rail {
+  grid-column: 2; width: 100%; max-width: none;
+  grid-template-columns: minmax(75px, 1fr) minmax(0, 2fr);
+ }
+ #app .lesson-focus-bar:has(.lesson-jump) .stop-progress-label { justify-self: start; }
+ #app .lesson-focus-bar:has(.lesson-jump) .lesson-jump { width: 100%; max-width: none; padding: 2px 8px; }
 }
 
 /* Stop 1: audio-led Direct Instruction */
@@ -1373,7 +1390,7 @@ body.fit-home #app .home-about button.about-link {
 #app .direct-body .direct-picture.is-planned { background: linear-gradient(145deg, #fff4cc, #ffe7a8); color: #3f3010; border-color: #e7c979; }
 .direct-planned-label { padding: 12px; font: 700 1rem/1.4 var(--font-ui); text-align: center; }
 .direct-picture-word { position: absolute; left: 10px; bottom: 10px; padding: 3px 12px; border-radius: 8px; background: rgba(255,255,255,.94); color: var(--ink); font: 600 1.05rem/1.4 var(--font-read); }
-#app .direct-body .direct-sound { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 132px; padding: 10px; border: 0; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; color: var(--accent-dark); font-family: var(--font-read); font-weight: 700; }
+#app .direct-body .direct-sound { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; align-content: center; gap: 8px; width: 100%; min-height: 132px; padding: 10px; border: 0; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; color: var(--accent-dark); font-family: var(--font-read); font-weight: 700; }
 .direct-glyph { font-size: clamp(3rem, 17vw, 4.5rem); line-height: 1.15; letter-spacing: 0; }
 .direct-sound.has-many .direct-glyph { font-size: 2.25rem; padding: 1px 7px; }
 .direct-caption { margin: 0; text-align: center; color: var(--muted); font: 400 .85rem/1.45 var(--font-ui); }

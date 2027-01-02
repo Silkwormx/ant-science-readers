@@ -93,6 +93,90 @@ MEASURE = r"""() => {
         errors.push('Home content clipped: '+c.className+' '+Math.round(r.top)+'-'+Math.round(r.bottom)+' in '+Math.round(m.top)+'-'+Math.round(m.bottom));
     }
   }
+  const shown = e => {
+    if (!visible(e) || e.closest('.visually-hidden, [hidden]')) return false;
+    const r=e.getBoundingClientRect(), s=getComputedStyle(e);
+    return r.width>2 && r.height>2 && s.display!=='none' && s.display!=='contents' && e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});
+  };
+  const name = e => (e.className && typeof e.className==='string' ? '.'+e.className.trim().split(/\s+/).join('.') : e.tagName.toLowerCase())
+    + '(' + (e.textContent||'').trim().replace(/\s+/g,' ').slice(0,35) + ')';
+  const overlap = (a,b) => {
+    const x=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+    const y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+    return x>1 && y>1 ? [Math.round(x),Math.round(y)] : null;
+  };
+  // Compare top-bar children and the text and controls inside them.
+  // Text can overflow its own box without moving that box.
+  for (const bar of document.querySelectorAll('#app header.site-bar, #app .lesson-direction')) {
+    if (!shown(bar)) continue;
+    const inMenu=e=>!!e.closest('#lessons-dropdown');
+    const tops=[...bar.children].filter(e=>shown(e)&&!inMenu(e));
+    for(let i=0;i<tops.length;i++) for(let j=i+1;j<tops.length;j++) {
+      const hit=overlap(tops[i].getBoundingClientRect(),tops[j].getBoundingClientRect());
+      if(hit) errors.push('top bar overlap '+hit[0]+'x'+hit[1]+'px: '+name(tops[i])+' / '+name(tops[j]));
+    }
+    const parts=[];
+    const br=bar.getBoundingClientRect();
+    for(const e of bar.querySelectorAll('*')) {
+      if(!shown(e) || inMenu(e)) continue;
+      if(e.parentElement && e.parentElement.closest('button, select, svg')) continue;
+      if(e.matches('button, select, a, input, progress, svg')) {
+        parts.push({e,r:e.getBoundingClientRect()});
+        continue;
+      }
+      for(const n of e.childNodes) {
+        if(n.nodeType!==Node.TEXT_NODE || !n.textContent.trim()) continue;
+        const range=document.createRange();range.selectNodeContents(n);
+        for(const rect of range.getClientRects()) {
+          let r={left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom};
+          const cs=getComputedStyle(e);
+          if(cs.overflowX!=='visible' || cs.overflowY!=='visible') {
+            const c=e.getBoundingClientRect();
+            r={left:Math.max(r.left,c.left),right:Math.min(r.right,c.right),top:Math.max(r.top,c.top),bottom:Math.min(r.bottom,c.bottom)};
+          }
+          if(r.right-r.left>1 && r.bottom-r.top>1) parts.push({e,r});
+        }
+      }
+    }
+    for(let i=0;i<parts.length;i++) {
+      const a=parts[i];
+      if(a.r.left<br.left-1 || a.r.right>br.right+1 || a.r.top<br.top-1 || a.r.bottom>br.bottom+1)
+        errors.push('top bar content outside bar: '+name(a.e));
+      for(let j=i+1;j<parts.length;j++) {
+        const b=parts[j];
+        if(a.e===b.e || a.e.contains(b.e) || b.e.contains(a.e)) continue;
+        const hit=overlap(a.r,b.r);
+        if(hit) errors.push('top bar content overlap '+hit[0]+'x'+hit[1]+'px: '+name(a.e)+' / '+name(b.e));
+      }
+    }
+  }
+
+  // Wrapped rows and grouped controls should stay close together.
+  const roots=lesson ? [...document.querySelectorAll('.stop-body')] : [...document.querySelectorAll('.fit-content, .home-main')];
+  for(const root of roots) {
+    for(const box of [root,...root.querySelectorAll('*')]) {
+      if(box.children.length<2 || !shown(box)) continue;
+      const cs=getComputedStyle(box);
+      if(!['flex','inline-flex','grid','inline-grid'].includes(cs.display)) continue;
+      const children=[...box.children].filter(e=>shown(e) && !['absolute','fixed'].includes(getComputedStyle(e).position));
+      if(children.length<2) continue;
+      const rows=[];
+      for(const item of children.map(e=>({e,r:e.getBoundingClientRect()})).sort((a,b)=>a.r.top-b.r.top)) {
+        const row=rows[rows.length-1];
+        if(row && item.r.top < row.bottom-1) row.bottom=Math.max(row.bottom,item.r.bottom);
+        else rows.push({top:item.r.top,bottom:item.r.bottom,e:item.e});
+      }
+      const declared=parseFloat(cs.rowGap)||0;
+      const limit=Math.max(64,declared+24);
+      for(let i=1;i<rows.length;i++) {
+        const gap=rows[i].top-rows[i-1].bottom;
+        // Bottom navigation in the welcome detail is intentionally pinned there.
+        if(box.matches('.welcome-detail') && rows[i].e.matches('.welcome-detail-steps')) continue;
+        if(gap>limit)
+          errors.push('abnormal gap '+Math.round(gap)+'px in '+name(box)+': '+name(rows[i-1].e)+' / '+name(rows[i].e));
+      }
+    }
+  }
   for (const e of document.querySelectorAll('#app *')) {
     const s=getComputedStyle(e);
     if (!['auto','scroll'].includes(s.overflowY)) continue;
@@ -235,7 +319,20 @@ def run_job(job):
                 check("Home science sources panel")
                 page.locator('[data-action="home-panel-back"]').click()
             else:
-                page.evaluate("() => localStorage.setItem('codelab_teacher_mode','1')")
+                mode = "student" if kind == "student" else "teacher"
+                page.evaluate("""mode => {
+                  ASR_NAV.setTeacherMode(mode === 'teacher');
+                  if (mode === 'student') {
+                    ASR.resetAll();
+                    ASR.S().settings.autoplay=false;
+                    ASR.markStarted();
+                    ASR_NAV.allScopeLessons().forEach(l => {
+                      ASR_NAV.markLessonDone(l.id);
+                      for (let i=0;i<10;i++) ASR_NAV.markStopDone(l.id,i);
+                    });
+                    ASR.save();
+                  }
+                }""", mode)
                 lessons = page.evaluate("ASR_NAV.allScopeLessons().map(l=>l.id)")
                 if len(lessons) != 59:
                     fail(f"expected 59 lessons, found {len(lessons)}")
@@ -254,7 +351,7 @@ def run_job(job):
                         if actual != f"Step {stop+1} of 10":
                             label[0] = f"{device} lesson {lid} stop {stop+1}"
                             fail(f"opened different stop: {actual}")
-                        check(f"teacher lesson {lid} stop {stop+1}")
+                        check(f"{mode} lesson {lid} stop {stop+1}")
         except Exception as e:
             fail(str(e).splitlines()[0] if str(e) else repr(e))
         browser.close()
@@ -278,6 +375,7 @@ def main():
         jobs.append((base, device, "screens", 0, 0))
         for start in range(0, 59, 15):
             jobs.append((base, device, "lessons", start, min(start + 15, 59)))
+            jobs.append((base, device, "student", start, min(start + 15, 59)))
     failures, total = [], 0
     try:
         with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
