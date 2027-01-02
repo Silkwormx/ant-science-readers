@@ -325,6 +325,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "A silent e at the end makes the vowel say its name, like in cave.",
+        "keyword": "cave",
+        "picture_subject": "Bright sunlight entering the wide mouth of a dry limestone cave. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "cave",
+          "hide",
+          "bone",
+          "tube"
+        ],
+        "build": [
+          {
+            "pre": "cav",
+            "team": "e",
+            "post": "",
+            "word": "cave"
+          },
+          {
+            "pre": "hid",
+            "team": "e",
+            "post": "",
+            "word": "hide"
+          },
+          {
+            "pre": "bon",
+            "team": "e",
+            "post": "",
+            "word": "bone"
+          },
+          {
+            "pre": "tub",
+            "team": "e",
+            "post": "",
+            "word": "tube"
+          },
+          {
+            "pre": "saf",
+            "team": "e",
+            "post": "",
+            "word": "safe"
+          },
+          {
+            "pre": "hom",
+            "team": "e",
+            "post": "",
+            "word": "home"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "cave",
+            "choices": [
+              "cave",
+              "bone",
+              "safe"
+            ]
+          },
+          {
+            "answer": "hide",
+            "choices": [
+              "safe",
+              "hide",
+              "cave"
+            ]
+          },
+          {
+            "answer": "bone",
+            "choices": [
+              "cave",
+              "safe",
+              "bone"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "oxygen",
@@ -1135,6 +1210,81 @@
                   "home"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "Some words end in e, but the vowel stays short, like give.",
+        "keyword": "give",
+        "picture_subject": "An adult person's open hand offering a handful of seeds to a wild bird on a sunlit fence. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "give",
+          "live",
+          "come",
+          "have"
+        ],
+        "build": [
+          {
+            "pre": "giv",
+            "team": "e",
+            "post": "",
+            "word": "give"
+          },
+          {
+            "pre": "liv",
+            "team": "e",
+            "post": "",
+            "word": "live"
+          },
+          {
+            "pre": "com",
+            "team": "e",
+            "post": "",
+            "word": "come"
+          },
+          {
+            "pre": "hav",
+            "team": "e",
+            "post": "",
+            "word": "have"
+          },
+          {
+            "pre": "som",
+            "team": "e",
+            "post": "",
+            "word": "some"
+          },
+          {
+            "pre": "don",
+            "team": "e",
+            "post": "",
+            "word": "done"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "give",
+            "choices": [
+              "give",
+              "come",
+              "some"
+            ]
+          },
+          {
+            "answer": "live",
+            "choices": [
+              "some",
+              "live",
+              "give"
+            ]
+          },
+          {
+            "answer": "come",
+            "choices": [
+              "give",
+              "some",
+              "come"
             ]
           }
         ]

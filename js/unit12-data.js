@@ -441,6 +441,81 @@ window.ASR_UNITS["12"] = {
           }
         ]
       },
+      "direct": {
+        "caption": "oa and oe both say long o, like in boat and toe.",
+        "keyword": "boat",
+        "picture_subject": "A wooden boat drifting on clear sunlit coastal water. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "boat",
+          "float",
+          "foam",
+          "toe"
+        ],
+        "build": [
+          {
+            "pre": "b",
+            "team": "oa",
+            "post": "t",
+            "word": "boat"
+          },
+          {
+            "pre": "fl",
+            "team": "oa",
+            "post": "t",
+            "word": "float"
+          },
+          {
+            "pre": "f",
+            "team": "oa",
+            "post": "m",
+            "word": "foam"
+          },
+          {
+            "pre": "t",
+            "team": "oe",
+            "post": "",
+            "word": "toe"
+          },
+          {
+            "pre": "r",
+            "team": "oa",
+            "post": "d",
+            "word": "road"
+          },
+          {
+            "pre": "h",
+            "team": "oe",
+            "post": "",
+            "word": "hoe"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "boat",
+            "choices": [
+              "boat",
+              "foam",
+              "road"
+            ]
+          },
+          {
+            "answer": "float",
+            "choices": [
+              "road",
+              "float",
+              "boat"
+            ]
+          },
+          {
+            "answer": "toe",
+            "choices": [
+              "float",
+              "hoe",
+              "toe"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -1290,6 +1365,81 @@ window.ASR_UNITS["12"] = {
                   "low"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ow can say long o, like in snow.",
+        "keyword": "snow",
+        "picture_subject": "Fresh snow on a mountain peak under a clear blue sky and bright sun. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "snow",
+          "glow",
+          "bowl",
+          "grow"
+        ],
+        "build": [
+          {
+            "pre": "sn",
+            "team": "ow",
+            "post": "",
+            "word": "snow"
+          },
+          {
+            "pre": "gl",
+            "team": "ow",
+            "post": "",
+            "word": "glow"
+          },
+          {
+            "pre": "b",
+            "team": "ow",
+            "post": "l",
+            "word": "bowl"
+          },
+          {
+            "pre": "gr",
+            "team": "ow",
+            "post": "",
+            "word": "grow"
+          },
+          {
+            "pre": "fl",
+            "team": "ow",
+            "post": "",
+            "word": "flow"
+          },
+          {
+            "pre": "cr",
+            "team": "ow",
+            "post": "",
+            "word": "crow"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "snow",
+            "choices": [
+              "snow",
+              "bowl",
+              "flow"
+            ]
+          },
+          {
+            "answer": "glow",
+            "choices": [
+              "flow",
+              "glow",
+              "snow"
+            ]
+          },
+          {
+            "answer": "bowl",
+            "choices": [
+              "snow",
+              "flow",
+              "bowl"
             ]
           }
         ]
@@ -2186,6 +2336,81 @@ window.ASR_UNITS["12"] = {
                   "sigh"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "igh and ie say long i, like in light and tie.",
+        "keyword": "light",
+        "picture_subject": "Rays of sunlight breaking through a forest canopy onto bright green ground. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "light",
+          "tight",
+          "flight",
+          "tie"
+        ],
+        "build": [
+          {
+            "pre": "l",
+            "team": "igh",
+            "post": "t",
+            "word": "light"
+          },
+          {
+            "pre": "t",
+            "team": "igh",
+            "post": "t",
+            "word": "tight"
+          },
+          {
+            "pre": "fl",
+            "team": "igh",
+            "post": "t",
+            "word": "flight"
+          },
+          {
+            "pre": "t",
+            "team": "ie",
+            "post": "",
+            "word": "tie"
+          },
+          {
+            "pre": "br",
+            "team": "igh",
+            "post": "t",
+            "word": "bright"
+          },
+          {
+            "pre": "p",
+            "team": "ie",
+            "post": "",
+            "word": "pie"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "light",
+            "choices": [
+              "light",
+              "flight",
+              "bright"
+            ]
+          },
+          {
+            "answer": "tight",
+            "choices": [
+              "bright",
+              "tight",
+              "light"
+            ]
+          },
+          {
+            "answer": "tie",
+            "choices": [
+              "tight",
+              "pie",
+              "tie"
             ]
           }
         ]

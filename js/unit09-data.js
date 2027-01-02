@@ -432,6 +432,81 @@ window.ASR_UNITS["9"] = {
           }
         ]
       },
+      "direct": {
+        "caption": "ar says /ar/, like in arm.",
+        "keyword": "arm",
+        "picture_subject": "An adult person's bare forearm and hand resting on a sunlit wooden table. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "arm",
+          "part",
+          "card",
+          "sharp"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "ar",
+            "post": "m",
+            "word": "arm"
+          },
+          {
+            "pre": "p",
+            "team": "ar",
+            "post": "t",
+            "word": "part"
+          },
+          {
+            "pre": "c",
+            "team": "ar",
+            "post": "d",
+            "word": "card"
+          },
+          {
+            "pre": "sh",
+            "team": "ar",
+            "post": "p",
+            "word": "sharp"
+          },
+          {
+            "pre": "st",
+            "team": "ar",
+            "post": "",
+            "word": "star"
+          },
+          {
+            "pre": "b",
+            "team": "ar",
+            "post": "k",
+            "word": "bark"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "arm",
+            "choices": [
+              "arm",
+              "card",
+              "star"
+            ]
+          },
+          {
+            "answer": "part",
+            "choices": [
+              "star",
+              "part",
+              "arm"
+            ]
+          },
+          {
+            "answer": "card",
+            "choices": [
+              "arm",
+              "star",
+              "card"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "your",
@@ -1238,6 +1313,81 @@ window.ASR_UNITS["9"] = {
                   "core"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "or says /or/, like in storm. At the end of some words, ore says /or/, like shore.",
+        "keyword": "storm",
+        "picture_subject": "A dramatic storm with sunlit clouds and rain falling over a distant golden plain. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "storm",
+          "corn",
+          "shore",
+          "core"
+        ],
+        "build": [
+          {
+            "pre": "st",
+            "team": "or",
+            "post": "m",
+            "word": "storm"
+          },
+          {
+            "pre": "c",
+            "team": "or",
+            "post": "n",
+            "word": "corn"
+          },
+          {
+            "pre": "sh",
+            "team": "ore",
+            "post": "",
+            "word": "shore"
+          },
+          {
+            "pre": "c",
+            "team": "ore",
+            "post": "",
+            "word": "core"
+          },
+          {
+            "pre": "h",
+            "team": "or",
+            "post": "n",
+            "word": "horn"
+          },
+          {
+            "pre": "f",
+            "team": "or",
+            "post": "m",
+            "word": "form"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "storm",
+            "choices": [
+              "storm",
+              "shore",
+              "horn"
+            ]
+          },
+          {
+            "answer": "corn",
+            "choices": [
+              "horn",
+              "corn",
+              "storm"
+            ]
+          },
+          {
+            "answer": "shore",
+            "choices": [
+              "storm",
+              "horn",
+              "shore"
             ]
           }
         ]
@@ -2079,6 +2229,81 @@ window.ASR_UNITS["9"] = {
                   "rover"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "er says /er/, like in fern.",
+        "keyword": "fern",
+        "picture_subject": "A large green fern unfolding in shafts of sunlight on a forest floor. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "fern",
+          "perch",
+          "river",
+          "hammer"
+        ],
+        "build": [
+          {
+            "pre": "f",
+            "team": "er",
+            "post": "n",
+            "word": "fern"
+          },
+          {
+            "pre": "p",
+            "team": "er",
+            "post": "ch",
+            "word": "perch"
+          },
+          {
+            "pre": "riv",
+            "team": "er",
+            "post": "",
+            "word": "river"
+          },
+          {
+            "pre": "hamm",
+            "team": "er",
+            "post": "",
+            "word": "hammer"
+          },
+          {
+            "pre": "h",
+            "team": "er",
+            "post": "d",
+            "word": "herd"
+          },
+          {
+            "pre": "lett",
+            "team": "er",
+            "post": "",
+            "word": "letter"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "fern",
+            "choices": [
+              "fern",
+              "river",
+              "herd"
+            ]
+          },
+          {
+            "answer": "perch",
+            "choices": [
+              "herd",
+              "perch",
+              "fern"
+            ]
+          },
+          {
+            "answer": "river",
+            "choices": [
+              "fern",
+              "herd",
+              "river"
             ]
           }
         ]
@@ -2969,6 +3194,81 @@ window.ASR_UNITS["9"] = {
                   "fast"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ir, ur, and er can all say /er/, like in bird, surf, and fern.",
+        "keyword": "bird",
+        "picture_subject": "A falcon perched on a sunlit desert rock. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "bird",
+          "dirt",
+          "surf",
+          "fern"
+        ],
+        "build": [
+          {
+            "pre": "b",
+            "team": "ir",
+            "post": "d",
+            "word": "bird"
+          },
+          {
+            "pre": "d",
+            "team": "ir",
+            "post": "t",
+            "word": "dirt"
+          },
+          {
+            "pre": "s",
+            "team": "ur",
+            "post": "f",
+            "word": "surf"
+          },
+          {
+            "pre": "f",
+            "team": "er",
+            "post": "n",
+            "word": "fern"
+          },
+          {
+            "pre": "b",
+            "team": "ur",
+            "post": "n",
+            "word": "burn"
+          },
+          {
+            "pre": "t",
+            "team": "ur",
+            "post": "n",
+            "word": "turn"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "bird",
+            "choices": [
+              "bird",
+              "surf",
+              "burn"
+            ]
+          },
+          {
+            "answer": "dirt",
+            "choices": [
+              "burn",
+              "dirt",
+              "bird"
+            ]
+          },
+          {
+            "answer": "surf",
+            "choices": [
+              "bird",
+              "burn",
+              "surf"
             ]
           }
         ]

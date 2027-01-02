@@ -275,6 +275,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "In an l-blend, you hear both sounds, like bl in blob.",
+        "keyword": "blob",
+        "picture_subject": "A yellow slime mold spreading in branching threads across sunlit bark. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "blob",
+          "flat",
+          "slip",
+          "plant"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "bl",
+            "post": "ob",
+            "word": "blob"
+          },
+          {
+            "pre": "",
+            "team": "fl",
+            "post": "at",
+            "word": "flat"
+          },
+          {
+            "pre": "",
+            "team": "sl",
+            "post": "ip",
+            "word": "slip"
+          },
+          {
+            "pre": "",
+            "team": "pl",
+            "post": "ant",
+            "word": "plant"
+          },
+          {
+            "pre": "",
+            "team": "cl",
+            "post": "am",
+            "word": "clam"
+          },
+          {
+            "pre": "",
+            "team": "sl",
+            "post": "ab",
+            "word": "slab"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "blob",
+            "choices": [
+              "blob",
+              "slip",
+              "clam"
+            ]
+          },
+          {
+            "answer": "flat",
+            "choices": [
+              "clam",
+              "flat",
+              "blob"
+            ]
+          },
+          {
+            "answer": "slip",
+            "choices": [
+              "blob",
+              "clam",
+              "slip"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "maze",
@@ -1057,6 +1132,81 @@
                   "flag"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "In an r-blend, you hear both sounds, like dr in drag.",
+        "keyword": "crab",
+        "picture_subject": "A red-brown sea crab on a sunlit rocky shore, raising one claw. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "drag",
+          "grip",
+          "crab",
+          "drop"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "dr",
+            "post": "ag",
+            "word": "drag"
+          },
+          {
+            "pre": "",
+            "team": "gr",
+            "post": "ip",
+            "word": "grip"
+          },
+          {
+            "pre": "",
+            "team": "cr",
+            "post": "ab",
+            "word": "crab"
+          },
+          {
+            "pre": "",
+            "team": "dr",
+            "post": "op",
+            "word": "drop"
+          },
+          {
+            "pre": "",
+            "team": "gr",
+            "post": "ab",
+            "word": "grab"
+          },
+          {
+            "pre": "",
+            "team": "tr",
+            "post": "ap",
+            "word": "trap"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "drag",
+            "choices": [
+              "drag",
+              "crab",
+              "grab"
+            ]
+          },
+          {
+            "answer": "grip",
+            "choices": [
+              "grab",
+              "grip",
+              "drag"
+            ]
+          },
+          {
+            "answer": "crab",
+            "choices": [
+              "drag",
+              "grab",
+              "crab"
             ]
           }
         ]
@@ -1849,6 +1999,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "In an s-blend, you hear s and the next sound, like st in stem.",
+        "keyword": "stem",
+        "picture_subject": "A sturdy green plant stem rising through bright sunlight, with droplets on its leaves. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "stem",
+          "snap",
+          "spin",
+          "swim"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "st",
+            "post": "em",
+            "word": "stem"
+          },
+          {
+            "pre": "",
+            "team": "sn",
+            "post": "ap",
+            "word": "snap"
+          },
+          {
+            "pre": "",
+            "team": "sp",
+            "post": "in",
+            "word": "spin"
+          },
+          {
+            "pre": "",
+            "team": "sw",
+            "post": "im",
+            "word": "swim"
+          },
+          {
+            "pre": "",
+            "team": "sp",
+            "post": "ot",
+            "word": "spot"
+          },
+          {
+            "pre": "",
+            "team": "sk",
+            "post": "in",
+            "word": "skin"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "stem",
+            "choices": [
+              "stem",
+              "spin",
+              "spot"
+            ]
+          },
+          {
+            "answer": "snap",
+            "choices": [
+              "spot",
+              "snap",
+              "stem"
+            ]
+          },
+          {
+            "answer": "swim",
+            "choices": [
+              "snap",
+              "skin",
+              "swim"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -2593,6 +2818,81 @@
                   "first"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "In an ending blend, you hear both sounds at the end, like mp in jump.",
+        "keyword": "jump",
+        "picture_subject": "A brown wood frog leaping from a sunlit bank toward a forest pool. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "jump",
+          "bend",
+          "lift",
+          "frost"
+        ],
+        "build": [
+          {
+            "pre": "ju",
+            "team": "mp",
+            "post": "",
+            "word": "jump"
+          },
+          {
+            "pre": "be",
+            "team": "nd",
+            "post": "",
+            "word": "bend"
+          },
+          {
+            "pre": "li",
+            "team": "ft",
+            "post": "",
+            "word": "lift"
+          },
+          {
+            "pre": "fro",
+            "team": "st",
+            "post": "",
+            "word": "frost"
+          },
+          {
+            "pre": "sa",
+            "team": "nd",
+            "post": "",
+            "word": "sand"
+          },
+          {
+            "pre": "hu",
+            "team": "nt",
+            "post": "",
+            "word": "hunt"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "jump",
+            "choices": [
+              "jump",
+              "lift",
+              "sand"
+            ]
+          },
+          {
+            "answer": "bend",
+            "choices": [
+              "sand",
+              "bend",
+              "jump"
+            ]
+          },
+          {
+            "answer": "frost",
+            "choices": [
+              "bend",
+              "hunt",
+              "frost"
             ]
           }
         ]

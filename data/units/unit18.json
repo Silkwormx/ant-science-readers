@@ -443,6 +443,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "In kn and wr, the first letter is silent, like in knot and wrap.",
+        "keyword": "knot",
+        "picture_subject": "A thick rope tied in a tight knot on a sunlit wooden dock. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "knot",
+          "knee",
+          "knife",
+          "wrap"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "kn",
+            "post": "ot",
+            "word": "knot"
+          },
+          {
+            "pre": "",
+            "team": "kn",
+            "post": "ee",
+            "word": "knee"
+          },
+          {
+            "pre": "",
+            "team": "kn",
+            "post": "ife",
+            "word": "knife"
+          },
+          {
+            "pre": "",
+            "team": "wr",
+            "post": "ap",
+            "word": "wrap"
+          },
+          {
+            "pre": "",
+            "team": "wr",
+            "post": "ist",
+            "word": "wrist"
+          },
+          {
+            "pre": "",
+            "team": "kn",
+            "post": "ock",
+            "word": "knock"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "knot",
+            "choices": [
+              "knot",
+              "knife",
+              "wrist"
+            ]
+          },
+          {
+            "answer": "knee",
+            "choices": [
+              "wrist",
+              "knee",
+              "knot"
+            ]
+          },
+          {
+            "answer": "wrap",
+            "choices": [
+              "knee",
+              "knock",
+              "wrap"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -1184,6 +1259,81 @@
                   "lamb"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "mb, gn, and gh each have a silent letter, like in limb, sign, and high.",
+        "keyword": "limb",
+        "picture_subject": "A thick fallen tree limb lying across sunlit grass. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "limb",
+          "thumb",
+          "sign",
+          "high"
+        ],
+        "build": [
+          {
+            "pre": "li",
+            "team": "mb",
+            "post": "",
+            "word": "limb"
+          },
+          {
+            "pre": "thu",
+            "team": "mb",
+            "post": "",
+            "word": "thumb"
+          },
+          {
+            "pre": "si",
+            "team": "gn",
+            "post": "",
+            "word": "sign"
+          },
+          {
+            "pre": "h",
+            "team": "igh",
+            "post": "",
+            "word": "high"
+          },
+          {
+            "pre": "cli",
+            "team": "mb",
+            "post": "",
+            "word": "climb"
+          },
+          {
+            "pre": "",
+            "team": "gn",
+            "post": "at",
+            "word": "gnat"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "limb",
+            "choices": [
+              "limb",
+              "sign",
+              "climb"
+            ]
+          },
+          {
+            "answer": "thumb",
+            "choices": [
+              "climb",
+              "thumb",
+              "limb"
+            ]
+          },
+          {
+            "answer": "sign",
+            "choices": [
+              "limb",
+              "climb",
+              "sign"
             ]
           }
         ]

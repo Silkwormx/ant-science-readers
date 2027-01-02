@@ -444,6 +444,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "ei and eigh say long a, like in vein and eight.",
+        "keyword": "vein",
+        "picture_subject": "A close view of branching veins on a green leaf, backlit by warm sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "vein",
+          "eight",
+          "weigh",
+          "veil"
+        ],
+        "build": [
+          {
+            "pre": "v",
+            "team": "ei",
+            "post": "n",
+            "word": "vein"
+          },
+          {
+            "pre": "",
+            "team": "eigh",
+            "post": "t",
+            "word": "eight"
+          },
+          {
+            "pre": "w",
+            "team": "eigh",
+            "post": "",
+            "word": "weigh"
+          },
+          {
+            "pre": "v",
+            "team": "ei",
+            "post": "l",
+            "word": "veil"
+          },
+          {
+            "pre": "r",
+            "team": "ei",
+            "post": "n",
+            "word": "rein"
+          },
+          {
+            "pre": "fr",
+            "team": "eigh",
+            "post": "t",
+            "word": "freight"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "vein",
+            "choices": [
+              "vein",
+              "weigh",
+              "rein"
+            ]
+          },
+          {
+            "answer": "eight",
+            "choices": [
+              "rein",
+              "eight",
+              "vein"
+            ]
+          },
+          {
+            "answer": "veil",
+            "choices": [
+              "eight",
+              "freight",
+              "veil"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -1238,6 +1313,81 @@
                   "stew"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ew says /oo/, like in dew and new. In a few words, like few, it says /yoo/.",
+        "keyword": "dew",
+        "picture_subject": "Clear drops of morning dew on a spider web in bright sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "dew",
+          "new",
+          "few",
+          "crew"
+        ],
+        "build": [
+          {
+            "pre": "d",
+            "team": "ew",
+            "post": "",
+            "word": "dew"
+          },
+          {
+            "pre": "n",
+            "team": "ew",
+            "post": "",
+            "word": "new"
+          },
+          {
+            "pre": "f",
+            "team": "ew",
+            "post": "",
+            "word": "few"
+          },
+          {
+            "pre": "cr",
+            "team": "ew",
+            "post": "",
+            "word": "crew"
+          },
+          {
+            "pre": "gr",
+            "team": "ew",
+            "post": "",
+            "word": "grew"
+          },
+          {
+            "pre": "bl",
+            "team": "ew",
+            "post": "",
+            "word": "blew"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "dew",
+            "choices": [
+              "dew",
+              "few",
+              "grew"
+            ]
+          },
+          {
+            "answer": "new",
+            "choices": [
+              "grew",
+              "new",
+              "dew"
+            ]
+          },
+          {
+            "answer": "few",
+            "choices": [
+              "dew",
+              "grew",
+              "few"
             ]
           }
         ]
@@ -2045,6 +2195,81 @@
                   "though"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ough has several sounds, like in rough, though, and dough.",
+        "keyword": "rough",
+        "picture_subject": "A rough slab of weathered bark with deep ridges, lit by warm sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "rough",
+          "tough",
+          "thought",
+          "though"
+        ],
+        "build": [
+          {
+            "pre": "r",
+            "team": "ough",
+            "post": "",
+            "word": "rough"
+          },
+          {
+            "pre": "t",
+            "team": "ough",
+            "post": "",
+            "word": "tough"
+          },
+          {
+            "pre": "th",
+            "team": "ough",
+            "post": "t",
+            "word": "thought"
+          },
+          {
+            "pre": "th",
+            "team": "ough",
+            "post": "",
+            "word": "though"
+          },
+          {
+            "pre": "d",
+            "team": "ough",
+            "post": "",
+            "word": "dough"
+          },
+          {
+            "pre": "c",
+            "team": "ough",
+            "post": "",
+            "word": "cough"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "rough",
+            "choices": [
+              "rough",
+              "thought",
+              "dough"
+            ]
+          },
+          {
+            "answer": "tough",
+            "choices": [
+              "dough",
+              "tough",
+              "rough"
+            ]
+          },
+          {
+            "answer": "thought",
+            "choices": [
+              "rough",
+              "dough",
+              "thought"
             ]
           }
         ]

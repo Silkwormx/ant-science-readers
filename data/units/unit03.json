@@ -285,6 +285,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "Two letters can spell one sound: sh in fish, ch in chin, th in path.",
+        "keyword": "fish",
+        "picture_subject": "An anglerfish lit clearly by bright submersible lamps, its lure extended above its head. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "fish",
+          "ship",
+          "chin",
+          "path"
+        ],
+        "build": [
+          {
+            "pre": "fi",
+            "team": "sh",
+            "post": "",
+            "word": "fish"
+          },
+          {
+            "pre": "",
+            "team": "sh",
+            "post": "ip",
+            "word": "ship"
+          },
+          {
+            "pre": "",
+            "team": "ch",
+            "post": "in",
+            "word": "chin"
+          },
+          {
+            "pre": "pa",
+            "team": "th",
+            "post": "",
+            "word": "path"
+          },
+          {
+            "pre": "mu",
+            "team": "ch",
+            "post": "",
+            "word": "much"
+          },
+          {
+            "pre": "",
+            "team": "th",
+            "post": "in",
+            "word": "thin"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "fish",
+            "choices": [
+              "fish",
+              "chin",
+              "much"
+            ]
+          },
+          {
+            "answer": "chin",
+            "choices": [
+              "thin",
+              "chin",
+              "ship"
+            ]
+          },
+          {
+            "answer": "path",
+            "choices": [
+              "ship",
+              "thin",
+              "path"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "anglerfish",
@@ -1072,6 +1147,81 @@
                   "lock"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ck says /k/, like in rock. wh says /w/, like in whip.",
+        "keyword": "rock",
+        "picture_subject": "A large dark sea rock covered with pale barnacles, surrounded by bright foaming waves. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "rock",
+          "back",
+          "shock",
+          "whip"
+        ],
+        "build": [
+          {
+            "pre": "ro",
+            "team": "ck",
+            "post": "",
+            "word": "rock"
+          },
+          {
+            "pre": "ba",
+            "team": "ck",
+            "post": "",
+            "word": "back"
+          },
+          {
+            "pre": "sho",
+            "team": "ck",
+            "post": "",
+            "word": "shock"
+          },
+          {
+            "pre": "thi",
+            "team": "ck",
+            "post": "",
+            "word": "thick"
+          },
+          {
+            "pre": "",
+            "team": "wh",
+            "post": "ip",
+            "word": "whip"
+          },
+          {
+            "pre": "",
+            "team": "wh",
+            "post": "en",
+            "word": "when"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "rock",
+            "choices": [
+              "rock",
+              "shock",
+              "whip"
+            ]
+          },
+          {
+            "answer": "shock",
+            "choices": [
+              "when",
+              "shock",
+              "back"
+            ]
+          },
+          {
+            "answer": "when",
+            "choices": [
+              "thick",
+              "back",
+              "when"
             ]
           }
         ]

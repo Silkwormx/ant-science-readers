@@ -251,6 +251,287 @@
       }
     }
 
+    /* ---------------- STOP 1: AUDIO-LED DIRECT INSTRUCTION ---------------- */
+    let directReplay = null;
+    function buildStopDirect() {
+      const d = lesson.direct;
+      const t = lesson.teaching || {};
+      const plan = (window.ASR_DIRECT_AUDIO || {})[lesson.id] || {};
+      const teams = [...new Set(d.build.map((b) => b.team))];
+      const display = plan.display || teams;
+      const steps = [
+        { kind: 'meet' },
+        { kind: 'examples' },
+        ...d.build.map((item, i) => ({ kind: 'build', item, i })),
+        ...d.checks.map((item, i) => ({ kind: 'check', item, i }))
+      ];
+      const beats = t.beats || [];
+      const buildPrompt = (beats.find((b) => b.beat === 2) || {}).prompt || '';
+      const checkPrompt = (beats.find((b) => b.beat === 3) || {}).prompt || '';
+      const box = h('div', { class: 'stop-body direct-body' });
+      let index = 0;
+      let token = 0;
+      let timer = null;
+
+      function ranges(word) {
+        const w = word.toLowerCase();
+        const span = (start, len) => Array.from({ length: len }, (_, i) => start + i);
+        if (lesson.unit === 5 && w.endsWith('e')) {
+          const m = /([aeiou])[^aeiou]e$/.exec(w);
+          if (m) return [m.index, w.length - 1];
+          return [w.length - 1];
+        }
+        const exact = d.build.find((b) => b.word.toLowerCase() === w);
+        if (exact) return span(exact.pre.length, exact.team.length);
+
+        let candidates = teams.slice();
+        if ([1, 4, 7, 20].includes(lesson.unit)) {
+          candidates = candidates.concat((scopeLesson.focus || []).map(norm));
+        }
+        candidates = [...new Set(candidates.filter(Boolean))].sort((a, b) => b.length - a.length);
+
+        // Suffix and prefix lessons mark the beginning or end of the word.
+        const prefixes = d.build.every((b) => !b.pre && b.post);
+        const suffixes = d.build.every((b) => b.pre && !b.post);
+        for (const team of candidates) {
+          if (prefixes && w.startsWith(team)) return span(0, team.length);
+          if (suffixes && w.endsWith(team)) return span(w.length - team.length, team.length);
+        }
+        for (const team of candidates) {
+          const at = w.indexOf(team);
+          if (at >= 0) return span(at, team.length);
+        }
+        return [];
+      }
+
+      function marked(word) {
+        const marks = new Set(ranges(word));
+        const out = [];
+        let run = '';
+        let active = false;
+        const flush = () => {
+          if (!run) return;
+          out.push(active ? h('mark', { class: 'direct-mark' }, run) : run);
+          run = '';
+        };
+        word.split('').forEach((c, i) => {
+          const on = marks.has(i);
+          if (on !== active) { flush(); active = on; }
+          run += c;
+        });
+        flush();
+        return out;
+      }
+
+      function play(list, auto) {
+        clearTimeout(timer);
+        const mine = ++token;
+        const seq = list.filter(Boolean);
+        if (!seq.length) { Snd.stop(); return Promise.resolve(false); }
+        if (auto && window.ASR.S().settings.autoplay === false) return Promise.resolve(false);
+        Snd.manual = true;
+        let result;
+        try { result = Snd.seq(seq, 100); } finally { Snd.manual = false; }
+        const audioId = Snd.id;
+        const retry = () => {
+          if (mine === token && box.isConnected) play(seq, false);
+        };
+        Snd.last = retry;
+        return Promise.resolve(result).then((ok) => {
+          if (!ok && mine === token && Snd.id === audioId && (Snd.pending || Snd.blocked)) {
+            if (Snd.pending) Snd.pending = retry;
+            Snd.last = retry;
+          }
+          return ok;
+        });
+      }
+
+      function introAudio() {
+        const caption = plan.caption || [];
+        const hasSound = caption.some((src) => src.startsWith('audio/ph_'));
+        return hasSound ? caption : caption.concat(plan.sounds || []);
+      }
+
+      function render() {
+        clearTimeout(timer);
+        token++;
+        Snd.stop();
+        box.innerHTML = '';
+        box.dataset.direct = steps[index].kind;
+        const step = steps[index];
+        let replay = [];
+        const next = h('button', {
+          class: 'btn-primary', type: 'button', 'data-action': 'direct-next',
+          onclick: () => { if (index < steps.length - 1) { index++; render(); } }
+        }, 'Next →');
+        const progress = h('div', {
+          class: 'direct-progress', role: 'progressbar',
+          'aria-label': (index + 1) + ' / ' + steps.length,
+          'aria-valuemin': '1', 'aria-valuemax': String(steps.length),
+          'aria-valuenow': String(index + 1)
+        }, steps.map((_, i) => h('span', { class: i < index ? 'is-done' : (i === index ? 'is-current' : '') })));
+        const content = h('div', { class: 'direct-stage' });
+        const setDirection = () => {
+          const label = root.querySelector('.lesson-direction > span');
+          if (!label) return;
+          if (step.kind === 'build') label.textContent = buildPrompt || stopName(stops[stopIdx]);
+          else if (step.kind === 'check') label.textContent = checkPrompt || stopName(stops[stopIdx]);
+          else label.textContent = stopName(stops[stopIdx]);
+        };
+        setDirection();
+
+        if (step.kind === 'meet') {
+          replay = introAudio();
+          const photo = plan.image || null;
+          const picture = h('button', {
+            class: 'direct-picture' + (photo ? '' : ' is-planned'), type: 'button',
+            'aria-label': 'Hear ' + d.keyword,
+            onclick: () => play([wordAudio(d.keyword)])
+          },
+            photo ? h('img', { src: photo, alt: d.keyword }) :
+              h('span', { class: 'direct-planned-label' }, 'Planned image: ' + d.keyword),
+            photo ? h('span', { class: 'direct-picture-word' }, d.keyword) : null
+          );
+          const sound = h('button', {
+            class: 'direct-sound' + (display.length > 2 ? ' has-many' : ''),
+            type: 'button',
+            'aria-label': 'Hear the direction again',
+            onclick: () => play((plan.sounds && plan.sounds.length) ? plan.sounds : introAudio())
+          }, display.map((team) => h('span', { class: 'direct-glyph' }, team)));
+          content.append(
+            h('div', { class: 'direct-meet-grid' }, picture, sound),
+            h('p', { class: 'direct-caption' }, d.caption)
+          );
+          if (NAV.isTeacherMode()) {
+            content.append(h('details', { class: 'direct-teacher' },
+              h('summary', null, 'Teacher notes'),
+              h('p', { class: 'rule-text' }, t.rule || ''),
+              h('p', { class: 'rule-why' }, h('strong', null, 'Why: '), t.why || '')
+            ));
+          }
+        } else if (step.kind === 'examples') {
+          replay = [wordAudio(d.examples[0])];
+          content.append(h('div', { class: 'direct-examples' },
+            d.examples.map((word) => {
+              const b = h('button', {
+                class: 'direct-word', type: 'button', 'data-word': word,
+                'aria-label': 'Hear ' + word,
+                onclick: () => {
+                  b.classList.add('is-heard');
+                  play([wordAudio(word)]);
+                }
+              }, h('span', null, marked(word)), icon('speaker'));
+              return b;
+            })
+          ));
+        } else if (step.kind === 'build') {
+          const it = step.item;
+          replay = [wordAudio(it.word)];
+          let built = false;
+          next.disabled = !NAV.isTeacherMode();
+          const slot = h('span', { class: 'direct-slot', 'aria-label': 'Missing letters' }, '');
+          const frame = h('div', { class: 'direct-frame', 'data-word': it.word },
+            it.pre ? h('span', null, it.pre) : null,
+            slot,
+            it.post ? h('span', null, it.post) : null
+          );
+          // Offer the other teams from this lesson, so the learner has to decode.
+          let options = [it.team];
+          if (teams.length > 1) {
+            const others = teams.filter((team) => team !== it.team);
+            const offset = step.i % others.length;
+            options = [it.team, others[offset], others[(offset + 1) % others.length]];
+            options = [...new Set(options)];
+            const rotation = step.i % options.length;
+            options = options.slice(rotation).concat(options.slice(0, rotation));
+          }
+          const row = h('div', { class: 'direct-tiles' });
+          options.forEach((team) => {
+            const b = h('button', {
+              class: 'direct-tile', type: 'button', 'data-team': team,
+              onclick: () => {
+                if (built) return;
+                if (team === it.team) {
+                  built = true;
+                  slot.replaceChildren(h('mark', { class: 'direct-mark' }, team));
+                  slot.classList.add('is-filled');
+                  b.classList.add('is-ok');
+                  b.setAttribute('aria-pressed', 'true');
+                  next.disabled = false;
+                  play([wordAudio(it.word)]);
+                } else {
+                  b.classList.add('is-err');
+                  b.disabled = true;
+                  play([wordAudio(it.word)]);
+                }
+              }
+            }, team);
+            row.append(b);
+          });
+          content.append(
+            h('p', { class: 'direct-count' }, (step.i + 1) + ' / ' + d.build.length),
+            frame, row
+          );
+        } else {
+          const it = step.item;
+          replay = [wordAudio(it.answer)];
+          let answered = false;
+          next.disabled = !NAV.isTeacherMode();
+          const row = h('div', { class: 'direct-checks' });
+          it.choices.forEach((choice) => {
+            const b = h('button', {
+              class: 'direct-choice', type: 'button', 'data-choice': choice,
+              onclick: () => {
+                if (answered) return;
+                if (choice === it.answer) {
+                  answered = true;
+                  b.classList.add('is-ok');
+                  b.setAttribute('aria-pressed', 'true');
+                  next.disabled = false;
+                  play([wordAudio(it.answer)]);
+                  if (index === steps.length - 1) {
+                    completeStop(0);
+                    // The footer now offers the regular next-stop action.
+                    next.hidden = true;
+                    const markerAction = root.querySelector('.lesson-action-slot [data-action="direct-next"]');
+                    if (markerAction) markerAction.hidden = true;
+                    if (window.ASR_FIT) window.ASR_FIT.refresh();
+                  }
+                } else {
+                  b.classList.add('is-err');
+                  b.disabled = true;
+                  play([wordAudio(it.answer)]);
+                }
+              }
+            }, choice);
+            row.append(b);
+          });
+          content.append(
+            h('p', { class: 'direct-count' }, (step.i + 1) + ' / ' + d.checks.length),
+            row
+          );
+        }
+
+        box.append(progress, content);
+        if (index === steps.length - 1 && step.kind === 'check') {
+          // Teachers may leave early, but students must finish this check.
+          if (!NAV.isTeacherMode()) box.append(next);
+        } else {
+          box.append(next);
+        }
+
+        directReplay = () => play(replay, false);
+        if (box.isConnected && window.ASR_FIT) window.ASR_FIT.refresh();
+        const current = token;
+        timer = setTimeout(() => {
+          if (current === token && box.isConnected) play(replay, true);
+        }, 120);
+      }
+
+      render();
+      return box;
+    }
+
     /* ---------------- STOP 1: TODAY'S MISSION (3 BEATS) ---------------- */
     function buildStopMission() {
       const t = lesson.teaching || {};
@@ -1139,7 +1420,7 @@
     }
 
     function buildStopBody(stopId) {
-      if (stopId === 'mission') return buildStopMission();
+      if (stopId === 'mission') return lesson.direct ? buildStopDirect() : buildStopMission();
       if (stopId === 'hear') return buildStopHear();
       if (stopId === 'match') return buildStopMatch();
       if (stopId === 'sort') return buildStopSort();
@@ -1153,6 +1434,7 @@
 
 
     function hearStopAgain() {
+      if (directReplay) { directReplay(); return; }
       const body = root.querySelector('.stop-body');
       const speaker = body && body.querySelector('.speaker-btn');
       if (speaker) { speaker.click(); return; }
@@ -1162,6 +1444,7 @@
     }
 
     function draw() {
+      directReplay = null;
       root.innerHTML = '';
       const curStop = stops[stopIdx] || { id: 'mission', name: 'Stop', minutes: 2 };
       railEl = h('div', { class: 'stop-rail', role: 'group', 'aria-label': 'Lesson progress' });
@@ -1206,7 +1489,7 @@
           h('div', { class: 'lesson-focus-info' },
             h('p', { class: 'lesson-position', 'data-testid': 'lesson-position' }, NAV.getLessonPosition(lesson.id)),
             h('div', { class: 'lesson-focus-meta' },
-              h('div', { class: 'sound-focus-chip' }, 'Sound focus: ' + (scopeLesson.skill || lesson.skill)),
+              h('div', { class: 'sound-focus-chip' }, 'Sound focus: ' + NAV.soundLabel(scopeLesson).skill),
               topicLabel ? h('span', { class: 'topic-pill' }, topicLabel) : null),
             h('h1', { class: 'visually-hidden' }, lesson.title)
           ),

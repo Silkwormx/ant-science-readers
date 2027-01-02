@@ -439,6 +439,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "oo can say /oo/, like in book and wood.",
+        "keyword": "book",
+        "picture_subject": "An old closed leather-bound book with a completely plain cover, resting on a sunlit wooden table. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "book",
+          "look",
+          "foot",
+          "wood"
+        ],
+        "build": [
+          {
+            "pre": "b",
+            "team": "oo",
+            "post": "k",
+            "word": "book"
+          },
+          {
+            "pre": "l",
+            "team": "oo",
+            "post": "k",
+            "word": "look"
+          },
+          {
+            "pre": "f",
+            "team": "oo",
+            "post": "t",
+            "word": "foot"
+          },
+          {
+            "pre": "w",
+            "team": "oo",
+            "post": "d",
+            "word": "wood"
+          },
+          {
+            "pre": "h",
+            "team": "oo",
+            "post": "k",
+            "word": "hook"
+          },
+          {
+            "pre": "br",
+            "team": "oo",
+            "post": "k",
+            "word": "brook"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "book",
+            "choices": [
+              "book",
+              "foot",
+              "hook"
+            ]
+          },
+          {
+            "answer": "look",
+            "choices": [
+              "hook",
+              "look",
+              "book"
+            ]
+          },
+          {
+            "answer": "wood",
+            "choices": [
+              "look",
+              "brook",
+              "wood"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -1255,6 +1330,81 @@
                   "pool"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "oo can also say the longer sound in moon.",
+        "keyword": "moon",
+        "picture_subject": "A bright full moon in a clear pale morning sky above sunlit hills. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "moon",
+          "pool",
+          "food",
+          "spoon"
+        ],
+        "build": [
+          {
+            "pre": "m",
+            "team": "oo",
+            "post": "n",
+            "word": "moon"
+          },
+          {
+            "pre": "p",
+            "team": "oo",
+            "post": "l",
+            "word": "pool"
+          },
+          {
+            "pre": "f",
+            "team": "oo",
+            "post": "d",
+            "word": "food"
+          },
+          {
+            "pre": "sp",
+            "team": "oo",
+            "post": "n",
+            "word": "spoon"
+          },
+          {
+            "pre": "r",
+            "team": "oo",
+            "post": "f",
+            "word": "roof"
+          },
+          {
+            "pre": "t",
+            "team": "oo",
+            "post": "th",
+            "word": "tooth"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "moon",
+            "choices": [
+              "moon",
+              "food",
+              "roof"
+            ]
+          },
+          {
+            "answer": "pool",
+            "choices": [
+              "roof",
+              "pool",
+              "moon"
+            ]
+          },
+          {
+            "answer": "food",
+            "choices": [
+              "moon",
+              "roof",
+              "food"
             ]
           }
         ]
@@ -2092,6 +2242,81 @@
                   "clue"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ew, ui, and ue can say /oo/, like in new, fruit, and blue.",
+        "keyword": "fruit",
+        "picture_subject": "A split ripe orange and clusters of red fruit hanging from branches in bright sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "fruit",
+          "glue",
+          "blue",
+          "new"
+        ],
+        "build": [
+          {
+            "pre": "fr",
+            "team": "ui",
+            "post": "t",
+            "word": "fruit"
+          },
+          {
+            "pre": "gl",
+            "team": "ue",
+            "post": "",
+            "word": "glue"
+          },
+          {
+            "pre": "bl",
+            "team": "ue",
+            "post": "",
+            "word": "blue"
+          },
+          {
+            "pre": "n",
+            "team": "ew",
+            "post": "",
+            "word": "new"
+          },
+          {
+            "pre": "ch",
+            "team": "ew",
+            "post": "",
+            "word": "chew"
+          },
+          {
+            "pre": "s",
+            "team": "ui",
+            "post": "t",
+            "word": "suit"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "fruit",
+            "choices": [
+              "fruit",
+              "blue",
+              "chew"
+            ]
+          },
+          {
+            "answer": "glue",
+            "choices": [
+              "chew",
+              "glue",
+              "fruit"
+            ]
+          },
+          {
+            "answer": "blue",
+            "choices": [
+              "fruit",
+              "chew",
+              "blue"
             ]
           }
         ]

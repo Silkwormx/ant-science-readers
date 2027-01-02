@@ -439,6 +439,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "ai and ay both say long a, like in rain and day.",
+        "keyword": "rain",
+        "picture_subject": "Bright sunlight cutting through heavy rain over a green forest. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "rain",
+          "trail",
+          "day",
+          "stay"
+        ],
+        "build": [
+          {
+            "pre": "r",
+            "team": "ai",
+            "post": "n",
+            "word": "rain"
+          },
+          {
+            "pre": "tr",
+            "team": "ai",
+            "post": "l",
+            "word": "trail"
+          },
+          {
+            "pre": "d",
+            "team": "ay",
+            "post": "",
+            "word": "day"
+          },
+          {
+            "pre": "st",
+            "team": "ay",
+            "post": "",
+            "word": "stay"
+          },
+          {
+            "pre": "t",
+            "team": "ai",
+            "post": "l",
+            "word": "tail"
+          },
+          {
+            "pre": "cl",
+            "team": "ay",
+            "post": "",
+            "word": "clay"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "rain",
+            "choices": [
+              "rain",
+              "day",
+              "tail"
+            ]
+          },
+          {
+            "answer": "trail",
+            "choices": [
+              "tail",
+              "trail",
+              "rain"
+            ]
+          },
+          {
+            "answer": "day",
+            "choices": [
+              "rain",
+              "tail",
+              "day"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "jaws",
@@ -1349,6 +1424,81 @@
                   "kay"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ee, ea, and ey can say long e, like in tree, sea, and key.",
+        "keyword": "tree",
+        "picture_subject": "A tall broad-leaved tree standing in a sunlit meadow. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "tree",
+          "sea",
+          "key",
+          "reef"
+        ],
+        "build": [
+          {
+            "pre": "tr",
+            "team": "ee",
+            "post": "",
+            "word": "tree"
+          },
+          {
+            "pre": "s",
+            "team": "ea",
+            "post": "",
+            "word": "sea"
+          },
+          {
+            "pre": "k",
+            "team": "ey",
+            "post": "",
+            "word": "key"
+          },
+          {
+            "pre": "r",
+            "team": "ee",
+            "post": "f",
+            "word": "reef"
+          },
+          {
+            "pre": "d",
+            "team": "ee",
+            "post": "p",
+            "word": "deep"
+          },
+          {
+            "pre": "l",
+            "team": "ea",
+            "post": "f",
+            "word": "leaf"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "tree",
+            "choices": [
+              "tree",
+              "key",
+              "deep"
+            ]
+          },
+          {
+            "answer": "sea",
+            "choices": [
+              "deep",
+              "sea",
+              "tree"
+            ]
+          },
+          {
+            "answer": "key",
+            "choices": [
+              "tree",
+              "deep",
+              "key"
             ]
           }
         ]

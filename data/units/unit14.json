@@ -440,6 +440,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "aw, au, and augh say /aw/, like in claw, haul, and caught.",
+        "keyword": "claw",
+        "picture_subject": "A large lobster claw resting among sunlit rocks in clear shallow water. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "claw",
+          "saw",
+          "haul",
+          "caught"
+        ],
+        "build": [
+          {
+            "pre": "cl",
+            "team": "aw",
+            "post": "",
+            "word": "claw"
+          },
+          {
+            "pre": "s",
+            "team": "aw",
+            "post": "",
+            "word": "saw"
+          },
+          {
+            "pre": "h",
+            "team": "au",
+            "post": "l",
+            "word": "haul"
+          },
+          {
+            "pre": "c",
+            "team": "augh",
+            "post": "t",
+            "word": "caught"
+          },
+          {
+            "pre": "str",
+            "team": "aw",
+            "post": "",
+            "word": "straw"
+          },
+          {
+            "pre": "t",
+            "team": "augh",
+            "post": "t",
+            "word": "taught"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "claw",
+            "choices": [
+              "claw",
+              "haul",
+              "straw"
+            ]
+          },
+          {
+            "answer": "saw",
+            "choices": [
+              "straw",
+              "saw",
+              "claw"
+            ]
+          },
+          {
+            "answer": "caught",
+            "choices": [
+              "saw",
+              "taught",
+              "caught"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -1334,6 +1409,81 @@
                   "seat"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ea can say short e, like in bread.",
+        "keyword": "bread",
+        "picture_subject": "A crusty loaf of bread on a sunlit wooden board, broken open beside a knife. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "bread",
+          "thread",
+          "head",
+          "sweat"
+        ],
+        "build": [
+          {
+            "pre": "br",
+            "team": "ea",
+            "post": "d",
+            "word": "bread"
+          },
+          {
+            "pre": "thr",
+            "team": "ea",
+            "post": "d",
+            "word": "thread"
+          },
+          {
+            "pre": "h",
+            "team": "ea",
+            "post": "d",
+            "word": "head"
+          },
+          {
+            "pre": "sw",
+            "team": "ea",
+            "post": "t",
+            "word": "sweat"
+          },
+          {
+            "pre": "spr",
+            "team": "ea",
+            "post": "d",
+            "word": "spread"
+          },
+          {
+            "pre": "d",
+            "team": "ea",
+            "post": "d",
+            "word": "dead"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "bread",
+            "choices": [
+              "bread",
+              "head",
+              "spread"
+            ]
+          },
+          {
+            "answer": "thread",
+            "choices": [
+              "spread",
+              "thread",
+              "bread"
+            ]
+          },
+          {
+            "answer": "head",
+            "choices": [
+              "bread",
+              "spread",
+              "head"
             ]
           }
         ]

@@ -447,6 +447,81 @@ window.ASR_UNITS["17"] = {
           }
         ]
       },
+      "direct": {
+        "caption": "c says /s/ before e, i, or y, like in ice.",
+        "keyword": "ice",
+        "picture_subject": "A clear block of river ice on a sunlit shore, with bright light passing through it. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "ice",
+          "cell",
+          "place",
+          "face"
+        ],
+        "build": [
+          {
+            "pre": "i",
+            "team": "c",
+            "post": "e",
+            "word": "ice"
+          },
+          {
+            "pre": "",
+            "team": "c",
+            "post": "ell",
+            "word": "cell"
+          },
+          {
+            "pre": "pla",
+            "team": "c",
+            "post": "e",
+            "word": "place"
+          },
+          {
+            "pre": "fa",
+            "team": "c",
+            "post": "e",
+            "word": "face"
+          },
+          {
+            "pre": "spa",
+            "team": "c",
+            "post": "e",
+            "word": "space"
+          },
+          {
+            "pre": "",
+            "team": "c",
+            "post": "ent",
+            "word": "cent"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "ice",
+            "choices": [
+              "ice",
+              "place",
+              "space"
+            ]
+          },
+          {
+            "answer": "cell",
+            "choices": [
+              "space",
+              "cell",
+              "ice"
+            ]
+          },
+          {
+            "answer": "place",
+            "choices": [
+              "ice",
+              "space",
+              "place"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -1282,6 +1357,81 @@ window.ASR_UNITS["17"] = {
                   "page"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "g often says /j/ before e, i, or y, like in gem.",
+        "keyword": "gem",
+        "picture_subject": "A large uncut green emerald resting on pale sunlit stone. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "gem",
+          "cage",
+          "huge",
+          "stage"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "g",
+            "post": "em",
+            "word": "gem"
+          },
+          {
+            "pre": "ca",
+            "team": "g",
+            "post": "e",
+            "word": "cage"
+          },
+          {
+            "pre": "hu",
+            "team": "g",
+            "post": "e",
+            "word": "huge"
+          },
+          {
+            "pre": "sta",
+            "team": "g",
+            "post": "e",
+            "word": "stage"
+          },
+          {
+            "pre": "",
+            "team": "g",
+            "post": "iant",
+            "word": "giant"
+          },
+          {
+            "pre": "lar",
+            "team": "g",
+            "post": "e",
+            "word": "large"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "gem",
+            "choices": [
+              "gem",
+              "huge",
+              "giant"
+            ]
+          },
+          {
+            "answer": "cage",
+            "choices": [
+              "giant",
+              "cage",
+              "gem"
+            ]
+          },
+          {
+            "answer": "giant",
+            "choices": [
+              "huge",
+              "gem",
+              "giant"
             ]
           }
         ]

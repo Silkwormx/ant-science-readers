@@ -444,6 +444,81 @@
      }
     ]
    },
+   "direct": {
+    "caption": "oi and oy say /oi/, like in coin and oil.",
+    "keyword": "coin",
+    "picture_subject": "An ancient unmarked gold-colored coin lying on a sunlit stone. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "coin",
+     "oil",
+     "soil",
+     "joint"
+    ],
+    "build": [
+     {
+      "pre": "c",
+      "team": "oi",
+      "post": "n",
+      "word": "coin"
+     },
+     {
+      "pre": "",
+      "team": "oi",
+      "post": "l",
+      "word": "oil"
+     },
+     {
+      "pre": "s",
+      "team": "oi",
+      "post": "l",
+      "word": "soil"
+     },
+     {
+      "pre": "j",
+      "team": "oi",
+      "post": "nt",
+      "word": "joint"
+     },
+     {
+      "pre": "c",
+      "team": "oi",
+      "post": "l",
+      "word": "coil"
+     },
+     {
+      "pre": "enj",
+      "team": "oy",
+      "post": "",
+      "word": "enjoy"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "coin",
+      "choices": [
+       "coin",
+       "soil",
+       "coil"
+      ]
+     },
+     {
+      "answer": "oil",
+      "choices": [
+       "coil",
+       "oil",
+       "coin"
+      ]
+     },
+     {
+      "answer": "soil",
+      "choices": [
+       "coin",
+       "coil",
+       "soil"
+      ]
+     }
+    ]
+   },
    "heart_words_new": [],
    "heart_words_cumulative": [
     "I",
@@ -1246,6 +1321,81 @@
          "loud"
         ]
        }
+      ]
+     }
+    ]
+   },
+   "direct": {
+    "caption": "ou says /ou/, like in cloud.",
+    "keyword": "cloud",
+    "picture_subject": "A towering white cloud above a sunlit mountain range. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "cloud",
+     "out",
+     "loud",
+     "shout"
+    ],
+    "build": [
+     {
+      "pre": "cl",
+      "team": "ou",
+      "post": "d",
+      "word": "cloud"
+     },
+     {
+      "pre": "",
+      "team": "ou",
+      "post": "t",
+      "word": "out"
+     },
+     {
+      "pre": "l",
+      "team": "ou",
+      "post": "d",
+      "word": "loud"
+     },
+     {
+      "pre": "sh",
+      "team": "ou",
+      "post": "t",
+      "word": "shout"
+     },
+     {
+      "pre": "m",
+      "team": "ou",
+      "post": "th",
+      "word": "mouth"
+     },
+     {
+      "pre": "pr",
+      "team": "ou",
+      "post": "d",
+      "word": "proud"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "cloud",
+      "choices": [
+       "cloud",
+       "loud",
+       "mouth"
+      ]
+     },
+     {
+      "answer": "out",
+      "choices": [
+       "mouth",
+       "out",
+       "cloud"
+      ]
+     },
+     {
+      "answer": "mouth",
+      "choices": [
+       "loud",
+       "cloud",
+       "mouth"
       ]
      }
     ]
@@ -2115,6 +2265,81 @@
          "brown"
         ]
        }
+      ]
+     }
+    ]
+   },
+   "direct": {
+    "caption": "ow can say /ou/, like in cow.",
+    "keyword": "cow",
+    "picture_subject": "A brown and white cow standing in a sunlit pasture. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "cow",
+     "owl",
+     "town",
+     "brown"
+    ],
+    "build": [
+     {
+      "pre": "c",
+      "team": "ow",
+      "post": "",
+      "word": "cow"
+     },
+     {
+      "pre": "",
+      "team": "ow",
+      "post": "l",
+      "word": "owl"
+     },
+     {
+      "pre": "t",
+      "team": "ow",
+      "post": "n",
+      "word": "town"
+     },
+     {
+      "pre": "br",
+      "team": "ow",
+      "post": "n",
+      "word": "brown"
+     },
+     {
+      "pre": "d",
+      "team": "ow",
+      "post": "n",
+      "word": "down"
+     },
+     {
+      "pre": "cr",
+      "team": "ow",
+      "post": "d",
+      "word": "crowd"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "cow",
+      "choices": [
+       "cow",
+       "town",
+       "down"
+      ]
+     },
+     {
+      "answer": "owl",
+      "choices": [
+       "down",
+       "owl",
+       "cow"
+      ]
+     },
+     {
+      "answer": "town",
+      "choices": [
+       "cow",
+       "down",
+       "town"
       ]
      }
     ]

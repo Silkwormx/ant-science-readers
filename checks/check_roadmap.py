@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v24) & offline load
+- Service worker precache (asr-20270102-v25) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -281,6 +281,7 @@ def run():
     subprocess.run(["node", str(ROOT / "scripts/build-topics.js"), "--check"], check=True)
     subprocess.run(["node", str(ROOT / "scripts/build-units.js"), "--check"], check=True)
     subprocess.run(["node", str(ROOT / "scripts/build-spelling.js"), "--check"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts/build-direct-audio.py"), "--check"], check=True)
     check_no_hardcoded_topics()
     retired_art = RETIRED_ART
     for rel in ["index.html", "styles.css", "sw.js", "manifest.webmanifest"] + [
@@ -586,21 +587,41 @@ def run():
                     if lesson_id == "15.2":
                         page.evaluate("window.scrollTo(0, 0)")
                         shot("cluster-lesson-header")
-                    # Stop 1: Mission (Beat 1 -> Beat 2 -> Beat 3)
+                    # Stop 1: audio-led Direct Instruction
+                    direct = l1["direct"]
+                    direct_plan = json.loads((ROOT / "data/direct-audio.json").read_text(encoding="utf-8"))["lessons"][lesson_id]
+                    wa = lambda w: "audio/w_" + re.sub(r"[^a-z]", "", w.lower()) + ".mp3"
+
+                    def direct_next():
+                        page.evaluate("ASR_FIT.refresh()")
+                        page.locator('.lesson-footer [data-action="direct-next"]').click()
+                        page.evaluate("ASR_FIT.refresh()")
+
                     layout(page, f"{device} {lesson_id} Stop 1")
-                    page.locator(".keyword-row .word-chip").click()
-                    verify_audio(page, [audio_prefix + "_hook.mp3"], ".hook-block button")
+                    expect(page.locator(".direct-body")).to_have_attribute("data-direct", "meet")
+                    expect(page.locator(".rule-text, .rule-why, .direct-teacher")).to_have_count(0)
+                    verify_audio(page, [direct_plan["caption"][0]], '[data-action="hear-again"]')
+                    if lesson_id in ("1.1", "14.1"):
+                        verify_audio(page, [x for x in direct_plan["caption"] if "/ph_" in x][:1], '[data-action="hear-again"]')
                     if lesson_id == "1.1":
                         shot("05-stop01-mission")
-                    page.get_by_role("button", name="Next: try with help →").click()
-                    for it in l1["teaching"]["beats"][1]["items"]:
-                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').first.click()
-                        page.wait_for_timeout(400)
-                    page.get_by_role("button", name="Next: try on your own →").click()
-                    for it in l1["teaching"]["beats"][2]["items"]:
-                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').first.click()
-                        page.wait_for_timeout(360)
-                    expect(page.locator(".done-banner")).to_be_visible()
+                    direct_next()
+                    expect(page.locator(".direct-word")).to_have_count(4)
+                    for word in direct["examples"]:
+                        verify_audio(page, [wa(word)], f'.direct-word[data-word="{word}"]')
+                    for item in direct["build"]:
+                        direct_next()
+                        expect(page.locator(".direct-frame")).to_have_attribute("data-word", item["word"])
+                        page.locator(f'.direct-tile[data-team="{item["team"]}"]').click()
+                        expect(page.locator(".direct-frame")).to_have_text(item["word"])
+                    for item in direct["checks"]:
+                        direct_next()
+                        expect(page.locator(".direct-body")).to_have_attribute("data-direct", "check")
+                        page.locator(f'.direct-choice[data-choice="{item["answer"]}"]').click()
+                        expect(page.locator(f'.direct-choice[data-choice="{item["answer"]}"]')).to_have_class(re.compile(r"\bis-ok\b"))
+                    page.evaluate("ASR_FIT.refresh()")
+                    assert page.evaluate("id => ASR_NAV.getStopProgress(id).has(0)", lesson_id)
+                    expect(page.locator('[data-action="next-stop"]')).to_be_enabled()
                     assert "Draft topic" not in page.locator("#app").inner_text()
                     layout(page, f"{device} {lesson_id} before next stop")
                     page.locator('[data-action="next-stop"]').click()
@@ -835,10 +856,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v24')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v25')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v24" in keys, keys
-            print("PASS service worker: cache asr-20270102-v24 active.")
+            assert "asr-20270102-v25" in keys, keys
+            print("PASS service worker: cache asr-20270102-v25 active.")
             sw_ctx.close()
             browser.close()
     finally:

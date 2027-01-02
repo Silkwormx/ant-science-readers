@@ -294,6 +294,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "ng spells one sound, like in ring.",
+        "keyword": "ring",
+        "picture_subject": "A simple polished metal ring resting on a sunlit stone beside a green leaf. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "ring",
+          "hang",
+          "cling",
+          "long"
+        ],
+        "build": [
+          {
+            "pre": "r",
+            "team": "ing",
+            "post": "",
+            "word": "ring"
+          },
+          {
+            "pre": "h",
+            "team": "ang",
+            "post": "",
+            "word": "hang"
+          },
+          {
+            "pre": "cl",
+            "team": "ing",
+            "post": "",
+            "word": "cling"
+          },
+          {
+            "pre": "l",
+            "team": "ong",
+            "post": "",
+            "word": "long"
+          },
+          {
+            "pre": "f",
+            "team": "ang",
+            "post": "",
+            "word": "fang"
+          },
+          {
+            "pre": "st",
+            "team": "ing",
+            "post": "",
+            "word": "sting"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "ring",
+            "choices": [
+              "ring",
+              "cling",
+              "fang"
+            ]
+          },
+          {
+            "answer": "hang",
+            "choices": [
+              "fang",
+              "hang",
+              "ring"
+            ]
+          },
+          {
+            "answer": "long",
+            "choices": [
+              "hang",
+              "sting",
+              "long"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "fungus",
@@ -1063,6 +1138,81 @@
                   "lung"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "nk spells the sounds at the end of sink.",
+        "keyword": "sink",
+        "picture_subject": "An empty steel basin catching clear water from a tap in a sunlit workshop. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "sink",
+          "think",
+          "bank",
+          "link"
+        ],
+        "build": [
+          {
+            "pre": "s",
+            "team": "ink",
+            "post": "",
+            "word": "sink"
+          },
+          {
+            "pre": "th",
+            "team": "ink",
+            "post": "",
+            "word": "think"
+          },
+          {
+            "pre": "b",
+            "team": "ank",
+            "post": "",
+            "word": "bank"
+          },
+          {
+            "pre": "l",
+            "team": "ink",
+            "post": "",
+            "word": "link"
+          },
+          {
+            "pre": "st",
+            "team": "ink",
+            "post": "",
+            "word": "stink"
+          },
+          {
+            "pre": "tr",
+            "team": "unk",
+            "post": "",
+            "word": "trunk"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "sink",
+            "choices": [
+              "sink",
+              "bank",
+              "stink"
+            ]
+          },
+          {
+            "answer": "think",
+            "choices": [
+              "stink",
+              "think",
+              "sink"
+            ]
+          },
+          {
+            "answer": "link",
+            "choices": [
+              "think",
+              "trunk",
+              "link"
             ]
           }
         ]

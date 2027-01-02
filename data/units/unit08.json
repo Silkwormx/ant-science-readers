@@ -426,6 +426,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "tch says /ch/, like in match.",
+        "keyword": "match",
+        "picture_subject": "A single unlit wooden match lying on a smooth sunlit stone. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "match",
+          "catch",
+          "stretch",
+          "hatch"
+        ],
+        "build": [
+          {
+            "pre": "ma",
+            "team": "tch",
+            "post": "",
+            "word": "match"
+          },
+          {
+            "pre": "ca",
+            "team": "tch",
+            "post": "",
+            "word": "catch"
+          },
+          {
+            "pre": "stre",
+            "team": "tch",
+            "post": "",
+            "word": "stretch"
+          },
+          {
+            "pre": "ha",
+            "team": "tch",
+            "post": "",
+            "word": "hatch"
+          },
+          {
+            "pre": "swi",
+            "team": "tch",
+            "post": "",
+            "word": "switch"
+          },
+          {
+            "pre": "di",
+            "team": "tch",
+            "post": "",
+            "word": "ditch"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "match",
+            "choices": [
+              "match",
+              "stretch",
+              "switch"
+            ]
+          },
+          {
+            "answer": "catch",
+            "choices": [
+              "switch",
+              "catch",
+              "match"
+            ]
+          },
+          {
+            "answer": "hatch",
+            "choices": [
+              "catch",
+              "ditch",
+              "hatch"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "water",
@@ -1472,6 +1547,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "dge says /j/, like in ridge.",
+        "keyword": "ridge",
+        "picture_subject": "A long rocky mountain ridge under bright morning sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "ridge",
+          "ledge",
+          "edge",
+          "bridge"
+        ],
+        "build": [
+          {
+            "pre": "ri",
+            "team": "dge",
+            "post": "",
+            "word": "ridge"
+          },
+          {
+            "pre": "le",
+            "team": "dge",
+            "post": "",
+            "word": "ledge"
+          },
+          {
+            "pre": "e",
+            "team": "dge",
+            "post": "",
+            "word": "edge"
+          },
+          {
+            "pre": "bri",
+            "team": "dge",
+            "post": "",
+            "word": "bridge"
+          },
+          {
+            "pre": "we",
+            "team": "dge",
+            "post": "",
+            "word": "wedge"
+          },
+          {
+            "pre": "he",
+            "team": "dge",
+            "post": "",
+            "word": "hedge"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "ridge",
+            "choices": [
+              "ridge",
+              "edge",
+              "wedge"
+            ]
+          },
+          {
+            "answer": "ledge",
+            "choices": [
+              "wedge",
+              "ledge",
+              "ridge"
+            ]
+          },
+          {
+            "answer": "bridge",
+            "choices": [
+              "ledge",
+              "hedge",
+              "bridge"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "root",
@@ -2496,6 +2646,81 @@
                   "mist"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "The vowel says its name in wild, cold, find, bolt, and post.",
+        "keyword": "wild",
+        "picture_subject": "A wild moose standing in a sunlit northern wetland. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "wild",
+          "cold",
+          "find",
+          "bolt"
+        ],
+        "build": [
+          {
+            "pre": "w",
+            "team": "ild",
+            "post": "",
+            "word": "wild"
+          },
+          {
+            "pre": "c",
+            "team": "old",
+            "post": "",
+            "word": "cold"
+          },
+          {
+            "pre": "f",
+            "team": "ind",
+            "post": "",
+            "word": "find"
+          },
+          {
+            "pre": "b",
+            "team": "olt",
+            "post": "",
+            "word": "bolt"
+          },
+          {
+            "pre": "k",
+            "team": "ind",
+            "post": "",
+            "word": "kind"
+          },
+          {
+            "pre": "p",
+            "team": "ost",
+            "post": "",
+            "word": "post"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "wild",
+            "choices": [
+              "wild",
+              "find",
+              "kind"
+            ]
+          },
+          {
+            "answer": "cold",
+            "choices": [
+              "kind",
+              "cold",
+              "wild"
+            ]
+          },
+          {
+            "answer": "find",
+            "choices": [
+              "wild",
+              "kind",
+              "find"
             ]
           }
         ]

@@ -349,6 +349,81 @@ window.ASR_UNITS["6"] = {
           }
         ]
       },
+      "direct": {
+        "caption": "Add s for more than one, like rocks. After a hissing sound, add es, like boxes.",
+        "keyword": "rocks",
+        "picture_subject": "Sunlit granite rocks scattered across a mountain slope. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "rocks",
+          "flashes",
+          "branches",
+          "hills"
+        ],
+        "build": [
+          {
+            "pre": "rock",
+            "team": "s",
+            "post": "",
+            "word": "rocks"
+          },
+          {
+            "pre": "flash",
+            "team": "es",
+            "post": "",
+            "word": "flashes"
+          },
+          {
+            "pre": "branch",
+            "team": "es",
+            "post": "",
+            "word": "branches"
+          },
+          {
+            "pre": "hill",
+            "team": "s",
+            "post": "",
+            "word": "hills"
+          },
+          {
+            "pre": "box",
+            "team": "es",
+            "post": "",
+            "word": "boxes"
+          },
+          {
+            "pre": "blast",
+            "team": "s",
+            "post": "",
+            "word": "blasts"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "rocks",
+            "choices": [
+              "rocks",
+              "branches",
+              "boxes"
+            ]
+          },
+          {
+            "answer": "flashes",
+            "choices": [
+              "boxes",
+              "flashes",
+              "rocks"
+            ]
+          },
+          {
+            "answer": "branches",
+            "choices": [
+              "rocks",
+              "boxes",
+              "branches"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "are",
@@ -1385,6 +1460,81 @@ window.ASR_UNITS["6"] = {
           }
         ]
       },
+      "direct": {
+        "caption": "Add ed for something that already happened, like jumped.",
+        "keyword": "jumped",
+        "picture_subject": "A hare in midair over a sunlit grassy field, just after leaving the ground. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "jumped",
+          "mixed",
+          "landed",
+          "hunted"
+        ],
+        "build": [
+          {
+            "pre": "jump",
+            "team": "ed",
+            "post": "",
+            "word": "jumped"
+          },
+          {
+            "pre": "mix",
+            "team": "ed",
+            "post": "",
+            "word": "mixed"
+          },
+          {
+            "pre": "land",
+            "team": "ed",
+            "post": "",
+            "word": "landed"
+          },
+          {
+            "pre": "hunt",
+            "team": "ed",
+            "post": "",
+            "word": "hunted"
+          },
+          {
+            "pre": "help",
+            "team": "ed",
+            "post": "",
+            "word": "helped"
+          },
+          {
+            "pre": "shift",
+            "team": "ed",
+            "post": "",
+            "word": "shifted"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "jumped",
+            "choices": [
+              "jumped",
+              "landed",
+              "helped"
+            ]
+          },
+          {
+            "answer": "mixed",
+            "choices": [
+              "helped",
+              "mixed",
+              "jumped"
+            ]
+          },
+          {
+            "answer": "landed",
+            "choices": [
+              "jumped",
+              "helped",
+              "landed"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "was",
@@ -2380,6 +2530,81 @@ window.ASR_UNITS["6"] = {
                   "bring"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "Add ing for an action happening now, like planting.",
+        "keyword": "planting",
+        "picture_subject": "An adult gardener's hands pressing soil around a young seedling in a sunlit field. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "planting",
+          "tending",
+          "bringing",
+          "fishing"
+        ],
+        "build": [
+          {
+            "pre": "plant",
+            "team": "ing",
+            "post": "",
+            "word": "planting"
+          },
+          {
+            "pre": "tend",
+            "team": "ing",
+            "post": "",
+            "word": "tending"
+          },
+          {
+            "pre": "hunt",
+            "team": "ing",
+            "post": "",
+            "word": "hunting"
+          },
+          {
+            "pre": "fish",
+            "team": "ing",
+            "post": "",
+            "word": "fishing"
+          },
+          {
+            "pre": "crush",
+            "team": "ing",
+            "post": "",
+            "word": "crushing"
+          },
+          {
+            "pre": "nest",
+            "team": "ing",
+            "post": "",
+            "word": "nesting"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "planting",
+            "choices": [
+              "planting",
+              "hunting",
+              "crushing"
+            ]
+          },
+          {
+            "answer": "tending",
+            "choices": [
+              "crushing",
+              "tending",
+              "planting"
+            ]
+          },
+          {
+            "answer": "fishing",
+            "choices": [
+              "tending",
+              "nesting",
+              "fishing"
             ]
           }
         ]

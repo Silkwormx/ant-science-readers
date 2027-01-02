@@ -443,6 +443,81 @@
      }
     ]
    },
+   "direct": {
+    "caption": "Add er to compare two things, like faster. Add est for three or more, like fastest.",
+    "keyword": "faster",
+    "picture_subject": "A cheetah sprinting across a sunlit grassland. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "faster",
+     "fastest",
+     "longer",
+     "smallest"
+    ],
+    "build": [
+     {
+      "pre": "fast",
+      "team": "er",
+      "post": "",
+      "word": "faster"
+     },
+     {
+      "pre": "fast",
+      "team": "est",
+      "post": "",
+      "word": "fastest"
+     },
+     {
+      "pre": "long",
+      "team": "er",
+      "post": "",
+      "word": "longer"
+     },
+     {
+      "pre": "small",
+      "team": "er",
+      "post": "",
+      "word": "smaller"
+     },
+     {
+      "pre": "small",
+      "team": "est",
+      "post": "",
+      "word": "smallest"
+     },
+     {
+      "pre": "long",
+      "team": "est",
+      "post": "",
+      "word": "longest"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "faster",
+      "choices": [
+       "faster",
+       "longer",
+       "smallest"
+      ]
+     },
+     {
+      "answer": "fastest",
+      "choices": [
+       "smallest",
+       "fastest",
+       "faster"
+      ]
+     },
+     {
+      "answer": "longer",
+      "choices": [
+       "faster",
+       "smallest",
+       "longer"
+      ]
+     }
+    ]
+   },
    "heart_words_new": [],
    "heart_words_cumulative": [
     "I",
@@ -1228,6 +1303,81 @@
          "slowly"
         ]
        }
+      ]
+     }
+    ]
+   },
+   "direct": {
+    "caption": "ly tells how, like slowly. ful means full of, like helpful.",
+    "keyword": "slowly",
+    "picture_subject": "A tortoise walking slowly across a sunlit sandy path. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "slowly",
+     "useful",
+     "helpful",
+     "careful"
+    ],
+    "build": [
+     {
+      "pre": "slow",
+      "team": "ly",
+      "post": "",
+      "word": "slowly"
+     },
+     {
+      "pre": "use",
+      "team": "ful",
+      "post": "",
+      "word": "useful"
+     },
+     {
+      "pre": "help",
+      "team": "ful",
+      "post": "",
+      "word": "helpful"
+     },
+     {
+      "pre": "care",
+      "team": "ful",
+      "post": "",
+      "word": "careful"
+     },
+     {
+      "pre": "safe",
+      "team": "ly",
+      "post": "",
+      "word": "safely"
+     },
+     {
+      "pre": "loud",
+      "team": "ly",
+      "post": "",
+      "word": "loudly"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "slowly",
+      "choices": [
+       "slowly",
+       "helpful",
+       "safely"
+      ]
+     },
+     {
+      "answer": "useful",
+      "choices": [
+       "safely",
+       "useful",
+       "slowly"
+      ]
+     },
+     {
+      "answer": "helpful",
+      "choices": [
+       "slowly",
+       "safely",
+       "helpful"
       ]
      }
     ]

@@ -258,6 +258,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "Short a says /a/, like in ant.",
+        "keyword": "ant",
+        "picture_subject": "A realistic black worker ant crossing sunlit sand. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "ant",
+          "jam",
+          "gap",
+          "map"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "a",
+            "post": "nt",
+            "word": "ant"
+          },
+          {
+            "pre": "j",
+            "team": "a",
+            "post": "m",
+            "word": "jam"
+          },
+          {
+            "pre": "g",
+            "team": "a",
+            "post": "p",
+            "word": "gap"
+          },
+          {
+            "pre": "m",
+            "team": "a",
+            "post": "p",
+            "word": "map"
+          },
+          {
+            "pre": "v",
+            "team": "a",
+            "post": "n",
+            "word": "van"
+          },
+          {
+            "pre": "c",
+            "team": "a",
+            "post": "b",
+            "word": "cab"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "ant",
+            "choices": [
+              "ant",
+              "gap",
+              "van"
+            ]
+          },
+          {
+            "answer": "jam",
+            "choices": [
+              "van",
+              "jam",
+              "ant"
+            ]
+          },
+          {
+            "answer": "gap",
+            "choices": [
+              "ant",
+              "van",
+              "gap"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "I",
@@ -1046,6 +1121,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "Short i says /i/, like in lid. Short o says /o/, like in log.",
+        "keyword": "log",
+        "picture_subject": "A mossy fallen log across a sunlit forest floor. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "lid",
+          "sit",
+          "log",
+          "drop"
+        ],
+        "build": [
+          {
+            "pre": "l",
+            "team": "i",
+            "post": "d",
+            "word": "lid"
+          },
+          {
+            "pre": "s",
+            "team": "i",
+            "post": "t",
+            "word": "sit"
+          },
+          {
+            "pre": "l",
+            "team": "o",
+            "post": "g",
+            "word": "log"
+          },
+          {
+            "pre": "",
+            "team": "i",
+            "post": "f",
+            "word": "if"
+          },
+          {
+            "pre": "p",
+            "team": "o",
+            "post": "t",
+            "word": "pot"
+          },
+          {
+            "pre": "h",
+            "team": "o",
+            "post": "t",
+            "word": "hot"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "lid",
+            "choices": [
+              "lid",
+              "log",
+              "pot"
+            ]
+          },
+          {
+            "answer": "log",
+            "choices": [
+              "hot",
+              "log",
+              "sit"
+            ]
+          },
+          {
+            "answer": "hot",
+            "choices": [
+              "if",
+              "sit",
+              "hot"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "is",
@@ -1808,6 +1958,81 @@
                   "sand"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "Short u says /u/, like in mud. Short e says /e/, like in net.",
+        "keyword": "mud",
+        "picture_subject": "Sunlit wet mud on a riverbank with small ripples. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "mud",
+          "lump",
+          "wet",
+          "net"
+        ],
+        "build": [
+          {
+            "pre": "m",
+            "team": "u",
+            "post": "d",
+            "word": "mud"
+          },
+          {
+            "pre": "l",
+            "team": "u",
+            "post": "mp",
+            "word": "lump"
+          },
+          {
+            "pre": "b",
+            "team": "u",
+            "post": "g",
+            "word": "bug"
+          },
+          {
+            "pre": "s",
+            "team": "u",
+            "post": "n",
+            "word": "sun"
+          },
+          {
+            "pre": "w",
+            "team": "e",
+            "post": "t",
+            "word": "wet"
+          },
+          {
+            "pre": "n",
+            "team": "e",
+            "post": "t",
+            "word": "net"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "mud",
+            "choices": [
+              "mud",
+              "bug",
+              "wet"
+            ]
+          },
+          {
+            "answer": "lump",
+            "choices": [
+              "wet",
+              "lump",
+              "mud"
+            ]
+          },
+          {
+            "answer": "net",
+            "choices": [
+              "sun",
+              "lump",
+              "net"
             ]
           }
         ]
@@ -2641,6 +2866,81 @@
                   "pat"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "After one short vowel, end a short word with double f, l, or s, like wall.",
+        "keyword": "wall",
+        "picture_subject": "An ancient weathered stone and concrete wall in warm sunlight, with cracks through the stones. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "wall",
+          "fill",
+          "off",
+          "pass"
+        ],
+        "build": [
+          {
+            "pre": "wa",
+            "team": "ll",
+            "post": "",
+            "word": "wall"
+          },
+          {
+            "pre": "fi",
+            "team": "ll",
+            "post": "",
+            "word": "fill"
+          },
+          {
+            "pre": "o",
+            "team": "ff",
+            "post": "",
+            "word": "off"
+          },
+          {
+            "pre": "pa",
+            "team": "ss",
+            "post": "",
+            "word": "pass"
+          },
+          {
+            "pre": "cli",
+            "team": "ff",
+            "post": "",
+            "word": "cliff"
+          },
+          {
+            "pre": "mo",
+            "team": "ss",
+            "post": "",
+            "word": "moss"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "wall",
+            "choices": [
+              "wall",
+              "off",
+              "cliff"
+            ]
+          },
+          {
+            "answer": "off",
+            "choices": [
+              "moss",
+              "off",
+              "fill"
+            ]
+          },
+          {
+            "answer": "pass",
+            "choices": [
+              "fill",
+              "moss",
+              "pass"
             ]
           }
         ]

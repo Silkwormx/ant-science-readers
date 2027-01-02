@@ -394,6 +394,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "Two words can join to make a compound word, like anthill.",
+        "keyword": "anthill",
+        "picture_subject": "A tall mound of soil and pine needles built by ants in a sunlit meadow. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "anthill",
+          "inside",
+          "sunset",
+          "cobweb"
+        ],
+        "build": [
+          {
+            "pre": "ant",
+            "team": "hill",
+            "post": "",
+            "word": "anthill"
+          },
+          {
+            "pre": "in",
+            "team": "side",
+            "post": "",
+            "word": "inside"
+          },
+          {
+            "pre": "sun",
+            "team": "set",
+            "post": "",
+            "word": "sunset"
+          },
+          {
+            "pre": "cob",
+            "team": "web",
+            "post": "",
+            "word": "cobweb"
+          },
+          {
+            "pre": "cat",
+            "team": "fish",
+            "post": "",
+            "word": "catfish"
+          },
+          {
+            "pre": "back",
+            "team": "pack",
+            "post": "",
+            "word": "backpack"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "anthill",
+            "choices": [
+              "anthill",
+              "sunset",
+              "catfish"
+            ]
+          },
+          {
+            "answer": "sunset",
+            "choices": [
+              "backpack",
+              "sunset",
+              "inside"
+            ]
+          },
+          {
+            "answer": "cobweb",
+            "choices": [
+              "inside",
+              "backpack",
+              "cobweb"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [
         {
           "word": "one",
@@ -1417,6 +1492,81 @@
                   "inside"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "Split between the two middle consonants, like insect and tunnel. Both vowels stay short.",
+        "keyword": "insect",
+        "picture_subject": "A green praying mantis perched on a sunlit grass blade. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "insect",
+          "tunnel",
+          "helmet",
+          "signal"
+        ],
+        "build": [
+          {
+            "pre": "in",
+            "team": "sect",
+            "post": "",
+            "word": "insect"
+          },
+          {
+            "pre": "tun",
+            "team": "nel",
+            "post": "",
+            "word": "tunnel"
+          },
+          {
+            "pre": "hel",
+            "team": "met",
+            "post": "",
+            "word": "helmet"
+          },
+          {
+            "pre": "sig",
+            "team": "nal",
+            "post": "",
+            "word": "signal"
+          },
+          {
+            "pre": "mag",
+            "team": "net",
+            "post": "",
+            "word": "magnet"
+          },
+          {
+            "pre": "bas",
+            "team": "ket",
+            "post": "",
+            "word": "basket"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "insect",
+            "choices": [
+              "insect",
+              "helmet",
+              "magnet"
+            ]
+          },
+          {
+            "answer": "tunnel",
+            "choices": [
+              "magnet",
+              "tunnel",
+              "insect"
+            ]
+          },
+          {
+            "answer": "helmet",
+            "choices": [
+              "insect",
+              "magnet",
+              "helmet"
             ]
           }
         ]
@@ -2491,6 +2641,81 @@
                   "opened"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "An open syllable ends in a long vowel, like ro in robot. A closed one stays short, like got.",
+        "keyword": "robot",
+        "picture_subject": "A metal submersible robot resting on a bright sunlit dock. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "robot",
+          "open",
+          "begin",
+          "cabin"
+        ],
+        "build": [
+          {
+            "pre": "r",
+            "team": "o",
+            "post": "bot",
+            "word": "robot"
+          },
+          {
+            "pre": "",
+            "team": "o",
+            "post": "pen",
+            "word": "open"
+          },
+          {
+            "pre": "b",
+            "team": "e",
+            "post": "gin",
+            "word": "begin"
+          },
+          {
+            "pre": "c",
+            "team": "a",
+            "post": "bin",
+            "word": "cabin"
+          },
+          {
+            "pre": "f",
+            "team": "e",
+            "post": "male",
+            "word": "female"
+          },
+          {
+            "pre": "m",
+            "team": "e",
+            "post": "t",
+            "word": "met"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "robot",
+            "choices": [
+              "robot",
+              "begin",
+              "female"
+            ]
+          },
+          {
+            "answer": "open",
+            "choices": [
+              "female",
+              "open",
+              "robot"
+            ]
+          },
+          {
+            "answer": "cabin",
+            "choices": [
+              "open",
+              "met",
+              "cabin"
             ]
           }
         ]

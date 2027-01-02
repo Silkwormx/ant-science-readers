@@ -442,6 +442,81 @@
      }
     ]
    },
+   "direct": {
+    "caption": "The ending tion says /shun/, like in station.",
+    "keyword": "station",
+    "picture_subject": "An old railway station platform with empty tracks, in warm morning sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "station",
+     "action",
+     "motion",
+     "protection"
+    ],
+    "build": [
+     {
+      "pre": "sta",
+      "team": "tion",
+      "post": "",
+      "word": "station"
+     },
+     {
+      "pre": "ac",
+      "team": "tion",
+      "post": "",
+      "word": "action"
+     },
+     {
+      "pre": "mo",
+      "team": "tion",
+      "post": "",
+      "word": "motion"
+     },
+     {
+      "pre": "protec",
+      "team": "tion",
+      "post": "",
+      "word": "protection"
+     },
+     {
+      "pre": "loca",
+      "team": "tion",
+      "post": "",
+      "word": "location"
+     },
+     {
+      "pre": "cau",
+      "team": "tion",
+      "post": "",
+      "word": "caution"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "station",
+      "choices": [
+       "station",
+       "motion",
+       "location"
+      ]
+     },
+     {
+      "answer": "action",
+      "choices": [
+       "location",
+       "action",
+       "station"
+      ]
+     },
+     {
+      "answer": "motion",
+      "choices": [
+       "station",
+       "location",
+       "motion"
+      ]
+     }
+    ]
+   },
    "heart_words_new": [],
    "heart_words_cumulative": [
     "I",
@@ -1221,6 +1296,81 @@
      }
     ]
    },
+   "direct": {
+    "caption": "The ending ture says /cher/, like in nature.",
+    "keyword": "nature",
+    "picture_subject": "A sunlit forest stream flowing between mossy rocks and green trees. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "nature",
+     "structure",
+     "creature",
+     "mixture"
+    ],
+    "build": [
+     {
+      "pre": "na",
+      "team": "ture",
+      "post": "",
+      "word": "nature"
+     },
+     {
+      "pre": "struc",
+      "team": "ture",
+      "post": "",
+      "word": "structure"
+     },
+     {
+      "pre": "crea",
+      "team": "ture",
+      "post": "",
+      "word": "creature"
+     },
+     {
+      "pre": "mix",
+      "team": "ture",
+      "post": "",
+      "word": "mixture"
+     },
+     {
+      "pre": "pic",
+      "team": "ture",
+      "post": "",
+      "word": "picture"
+     },
+     {
+      "pre": "cap",
+      "team": "ture",
+      "post": "",
+      "word": "capture"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "nature",
+      "choices": [
+       "nature",
+       "creature",
+       "picture"
+      ]
+     },
+     {
+      "answer": "structure",
+      "choices": [
+       "picture",
+       "structure",
+       "nature"
+      ]
+     },
+     {
+      "answer": "creature",
+      "choices": [
+       "nature",
+       "picture",
+       "creature"
+      ]
+     }
+    ]
+   },
    "heart_words_new": [],
    "heart_words_cumulative": [
     "I",
@@ -1951,6 +2101,81 @@
          "movement"
         ]
        }
+      ]
+     }
+    ]
+   },
+   "direct": {
+    "caption": "The ending ment attaches to a base word, like move to movement.",
+    "keyword": "movement",
+    "picture_subject": "A herd of wild horses moving together across a sunlit plain. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "movement",
+     "treatment",
+     "payment",
+     "shipment"
+    ],
+    "build": [
+     {
+      "pre": "move",
+      "team": "ment",
+      "post": "",
+      "word": "movement"
+     },
+     {
+      "pre": "treat",
+      "team": "ment",
+      "post": "",
+      "word": "treatment"
+     },
+     {
+      "pre": "pay",
+      "team": "ment",
+      "post": "",
+      "word": "payment"
+     },
+     {
+      "pre": "ship",
+      "team": "ment",
+      "post": "",
+      "word": "shipment"
+     },
+     {
+      "pre": "state",
+      "team": "ment",
+      "post": "",
+      "word": "statement"
+     },
+     {
+      "pre": "base",
+      "team": "ment",
+      "post": "",
+      "word": "basement"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "movement",
+      "choices": [
+       "movement",
+       "payment",
+       "statement"
+      ]
+     },
+     {
+      "answer": "treatment",
+      "choices": [
+       "statement",
+       "treatment",
+       "movement"
+      ]
+     },
+     {
+      "answer": "payment",
+      "choices": [
+       "movement",
+       "statement",
+       "payment"
       ]
      }
     ]

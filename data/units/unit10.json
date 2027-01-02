@@ -431,6 +431,81 @@
           }
         ]
       },
+      "direct": {
+        "caption": "air and are both say /air/, like in hair and share.",
+        "keyword": "hair",
+        "picture_subject": "The long mane of a horse blowing in the wind, backlit by warm sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "hair",
+          "bare",
+          "air",
+          "stairs"
+        ],
+        "build": [
+          {
+            "pre": "h",
+            "team": "air",
+            "post": "",
+            "word": "hair"
+          },
+          {
+            "pre": "b",
+            "team": "are",
+            "post": "",
+            "word": "bare"
+          },
+          {
+            "pre": "",
+            "team": "air",
+            "post": "",
+            "word": "air"
+          },
+          {
+            "pre": "st",
+            "team": "air",
+            "post": "s",
+            "word": "stairs"
+          },
+          {
+            "pre": "p",
+            "team": "air",
+            "post": "",
+            "word": "pair"
+          },
+          {
+            "pre": "fl",
+            "team": "are",
+            "post": "",
+            "word": "flare"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "hair",
+            "choices": [
+              "hair",
+              "air",
+              "pair"
+            ]
+          },
+          {
+            "answer": "bare",
+            "choices": [
+              "pair",
+              "bare",
+              "hair"
+            ]
+          },
+          {
+            "answer": "stairs",
+            "choices": [
+              "bare",
+              "flare",
+              "stairs"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -1301,6 +1376,81 @@
                   "dear"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "ear says /ear/, like in ear.",
+        "keyword": "ear",
+        "picture_subject": "A close view of an adult human ear, with short hair tucked behind it, in warm natural light. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "ear",
+          "hear",
+          "near",
+          "gear"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "ear",
+            "post": "",
+            "word": "ear"
+          },
+          {
+            "pre": "h",
+            "team": "ear",
+            "post": "",
+            "word": "hear"
+          },
+          {
+            "pre": "n",
+            "team": "ear",
+            "post": "",
+            "word": "near"
+          },
+          {
+            "pre": "g",
+            "team": "ear",
+            "post": "",
+            "word": "gear"
+          },
+          {
+            "pre": "cl",
+            "team": "ear",
+            "post": "",
+            "word": "clear"
+          },
+          {
+            "pre": "sp",
+            "team": "ear",
+            "post": "",
+            "word": "spear"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "ear",
+            "choices": [
+              "ear",
+              "near",
+              "clear"
+            ]
+          },
+          {
+            "answer": "hear",
+            "choices": [
+              "clear",
+              "hear",
+              "ear"
+            ]
+          },
+          {
+            "answer": "gear",
+            "choices": [
+              "hear",
+              "spear",
+              "gear"
             ]
           }
         ]

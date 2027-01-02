@@ -445,6 +445,81 @@ window.ASR_UNITS["21"] = {
           }
         ]
       },
+      "direct": {
+        "caption": "un and dis mean not, or the opposite, like unlock and disconnect.",
+        "keyword": "unlock",
+        "picture_subject": "An adult hand turning a key to open an old metal lock on a sunlit wooden gate. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "unlock",
+          "unseen",
+          "unable",
+          "disagree"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "un",
+            "post": "lock",
+            "word": "unlock"
+          },
+          {
+            "pre": "",
+            "team": "un",
+            "post": "seen",
+            "word": "unseen"
+          },
+          {
+            "pre": "",
+            "team": "un",
+            "post": "able",
+            "word": "unable"
+          },
+          {
+            "pre": "",
+            "team": "dis",
+            "post": "agree",
+            "word": "disagree"
+          },
+          {
+            "pre": "",
+            "team": "dis",
+            "post": "connect",
+            "word": "disconnect"
+          },
+          {
+            "pre": "",
+            "team": "un",
+            "post": "pack",
+            "word": "unpack"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "unlock",
+            "choices": [
+              "unlock",
+              "unable",
+              "disconnect"
+            ]
+          },
+          {
+            "answer": "unseen",
+            "choices": [
+              "disconnect",
+              "unseen",
+              "unlock"
+            ]
+          },
+          {
+            "answer": "disagree",
+            "choices": [
+              "unseen",
+              "unpack",
+              "disagree"
+            ]
+          }
+        ]
+      },
       "heart_words_new": [],
       "heart_words_cumulative": [
         "I",
@@ -1260,6 +1335,81 @@ window.ASR_UNITS["21"] = {
                   "return"
                 ]
               }
+            ]
+          }
+        ]
+      },
+      "direct": {
+        "caption": "re means again, like rebuild. pre means before, like preheat.",
+        "keyword": "rebuild",
+        "picture_subject": "Two unnamed adults rebuilding a stone wall of an old tower in bright sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+        "examples": [
+          "rebuild",
+          "refill",
+          "preheat",
+          "return"
+        ],
+        "build": [
+          {
+            "pre": "",
+            "team": "re",
+            "post": "build",
+            "word": "rebuild"
+          },
+          {
+            "pre": "",
+            "team": "re",
+            "post": "fill",
+            "word": "refill"
+          },
+          {
+            "pre": "",
+            "team": "pre",
+            "post": "heat",
+            "word": "preheat"
+          },
+          {
+            "pre": "",
+            "team": "re",
+            "post": "turn",
+            "word": "return"
+          },
+          {
+            "pre": "",
+            "team": "pre",
+            "post": "view",
+            "word": "preview"
+          },
+          {
+            "pre": "",
+            "team": "re",
+            "post": "paint",
+            "word": "repaint"
+          }
+        ],
+        "checks": [
+          {
+            "answer": "rebuild",
+            "choices": [
+              "rebuild",
+              "preheat",
+              "preview"
+            ]
+          },
+          {
+            "answer": "refill",
+            "choices": [
+              "preview",
+              "refill",
+              "rebuild"
+            ]
+          },
+          {
+            "answer": "preheat",
+            "choices": [
+              "rebuild",
+              "preview",
+              "preheat"
             ]
           }
         ]

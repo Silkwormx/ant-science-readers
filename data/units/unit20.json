@@ -442,6 +442,81 @@
      }
     ]
    },
+   "direct": {
+    "caption": "Double the last letter after one short vowel, like dig to digging.",
+    "keyword": "digging",
+    "picture_subject": "An adult archaeologist digging into sunlit soil beside ancient stones, using a hand trowel. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "digging",
+     "planned",
+     "bigger",
+     "stopped"
+    ],
+    "build": [
+     {
+      "pre": "dig",
+      "team": "ging",
+      "post": "",
+      "word": "digging"
+     },
+     {
+      "pre": "plan",
+      "team": "ned",
+      "post": "",
+      "word": "planned"
+     },
+     {
+      "pre": "big",
+      "team": "ger",
+      "post": "",
+      "word": "bigger"
+     },
+     {
+      "pre": "stop",
+      "team": "ped",
+      "post": "",
+      "word": "stopped"
+     },
+     {
+      "pre": "sit",
+      "team": "ting",
+      "post": "",
+      "word": "sitting"
+     },
+     {
+      "pre": "drop",
+      "team": "ped",
+      "post": "",
+      "word": "dropped"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "digging",
+      "choices": [
+       "digging",
+       "bigger",
+       "sitting"
+      ]
+     },
+     {
+      "answer": "planned",
+      "choices": [
+       "sitting",
+       "planned",
+       "digging"
+      ]
+     },
+     {
+      "answer": "bigger",
+      "choices": [
+       "digging",
+       "sitting",
+       "bigger"
+      ]
+     }
+    ]
+   },
    "heart_words_new": [],
    "heart_words_cumulative": [
     "I",
@@ -1278,6 +1353,81 @@
      }
     ]
    },
+   "direct": {
+    "caption": "Drop the silent e before an ending that starts with a vowel, like make to making.",
+    "keyword": "closing",
+    "picture_subject": "A Venus flytrap closing its green trap around a fly in bright sunlight. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "closing",
+     "making",
+     "hoping",
+     "saved"
+    ],
+    "build": [
+     {
+      "pre": "clos",
+      "team": "ing",
+      "post": "",
+      "word": "closing"
+     },
+     {
+      "pre": "mak",
+      "team": "ing",
+      "post": "",
+      "word": "making"
+     },
+     {
+      "pre": "hop",
+      "team": "ing",
+      "post": "",
+      "word": "hoping"
+     },
+     {
+      "pre": "sav",
+      "team": "ed",
+      "post": "",
+      "word": "saved"
+     },
+     {
+      "pre": "slid",
+      "team": "ing",
+      "post": "",
+      "word": "sliding"
+     },
+     {
+      "pre": "rid",
+      "team": "ing",
+      "post": "",
+      "word": "riding"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "closing",
+      "choices": [
+       "closing",
+       "hoping",
+       "sliding"
+      ]
+     },
+     {
+      "answer": "making",
+      "choices": [
+       "sliding",
+       "making",
+       "closing"
+      ]
+     },
+     {
+      "answer": "saved",
+      "choices": [
+       "making",
+       "riding",
+       "saved"
+      ]
+     }
+    ]
+   },
    "heart_words_new": [],
    "heart_words_cumulative": [
     "I",
@@ -2100,6 +2250,81 @@
          "babies"
         ]
        }
+      ]
+     }
+    ]
+   },
+   "direct": {
+    "caption": "Change y to i before es or ed, like carry to carried.",
+    "keyword": "tried",
+    "picture_subject": "An adult climber reaching for a hold on a sunlit rock face. Bright, photoreal, cinematic nature-documentary image with warm sunlight, a low camera angle, and natural color. No text, letters, labels, logos, or watermarks.",
+    "examples": [
+     "carried",
+     "tried",
+     "dried",
+     "flies"
+    ],
+    "build": [
+     {
+      "pre": "carr",
+      "team": "ied",
+      "post": "",
+      "word": "carried"
+     },
+     {
+      "pre": "tr",
+      "team": "ied",
+      "post": "",
+      "word": "tried"
+     },
+     {
+      "pre": "dr",
+      "team": "ied",
+      "post": "",
+      "word": "dried"
+     },
+     {
+      "pre": "fl",
+      "team": "ies",
+      "post": "",
+      "word": "flies"
+     },
+     {
+      "pre": "happ",
+      "team": "iest",
+      "post": "",
+      "word": "happiest"
+     },
+     {
+      "pre": "stud",
+      "team": "ied",
+      "post": "",
+      "word": "studied"
+     }
+    ],
+    "checks": [
+     {
+      "answer": "carried",
+      "choices": [
+       "carried",
+       "dried",
+       "happiest"
+      ]
+     },
+     {
+      "answer": "tried",
+      "choices": [
+       "happiest",
+       "tried",
+       "carried"
+      ]
+     },
+     {
+      "answer": "dried",
+      "choices": [
+       "carried",
+       "happiest",
+       "dried"
       ]
      }
     ]
