@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v12) & offline load
+- Service worker precache (asr-20270102-v13) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -221,6 +221,7 @@ def run():
                     folder = ROOT / args.screenshots
                     folder.mkdir(parents=True, exist_ok=True)
                     page.evaluate("document.fonts.ready")
+                    page.mouse.move(0, 0)
                     page.wait_for_timeout(200)
                     page.screenshot(path=str(folder / f"{device}-{name}.png"), full_page=False)
 
@@ -275,6 +276,14 @@ def run():
                 expect(page.locator(".lesson-head-card")).to_have_count(0)
                 page.goto(base + "#/units", wait_until="networkidle")
 
+                imported = json.loads((ROOT / "data/imported-units.json").read_text(encoding="utf-8"))["units"]
+                assert page.evaluate("Object.keys(ASR_UNITS).map(Number).sort((a,b)=>a-b)") == imported
+                assert 4 not in imported
+                assert not page.evaluate("ASR_NAV.isLessonUnlocked('5.1')")
+                page.goto(base + "#/lesson/4.1", wait_until="networkidle")
+                expect(page.locator(".lesson-head-card")).to_have_count(0)
+                page.goto(base + "#/units", wait_until="networkidle")
+
                 # Student Mode enforcement: clicking 1.2 shows lock notice and stays on #/units
                 page.locator('#units-map .mini-lesson-pill[data-lesson="1.2"]').click()
                 expect(page.locator(".lock-notice")).to_be_visible()
@@ -304,6 +313,10 @@ def run():
                     layout(page, f"{device} Lesson {final_id} Passage")
                 page.goto(base + "#/unit/2", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="2.1"] .title-draft')).to_have_count(0)
+                for missing in ["4.1", "4.2"]:
+                    page.goto(base + f"#/lesson/{missing}", wait_until="networkidle")
+                    expect(page.locator(".placeholder-lesson-card")).to_contain_text("coming")
+                    layout(page, f"{device} Unit 4 placeholder {missing}")
                 page.goto(base + "#/unit/13", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="13.3"] .title-draft')).to_be_visible()
                 expect(page.locator('.lesson-card[data-lesson="13.1"] .title-draft')).to_have_count(0)
@@ -488,14 +501,20 @@ def run():
                     assert sorted(done_stops) == list(range(10)), (lesson_id, done_stops)
                     if lesson_id == "1.4":
                         assert page.evaluate("ASR_NAV.isUnitUnlocked(2)")
+                    if lesson_id == "3.2":
+                        assert page.evaluate("ASR_NAV.isUnitUnlocked(5)")
+                        assert not page.evaluate("ASR_NAV.isLessonUnlocked('5.2')")
+                        assert page.evaluate("ASR_NAV.nextStudentLesson().id") == "5.1"
+                        assert page.evaluate("ASR_NAV.nextLessonAfter('3.2').id") == "5.1"
+                        expect(page.locator(".done-card")).to_contain_text("Lesson 5.1 is now unlocked.")
                     print(f"PASS {device}: lesson {lesson_id}, all 10 stops", flush=True)
 
 
                 # Confirm 1.2 is now unlocked in Student Mode!
                 page.goto(base + "#/unit/1", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="1.2"]')).to_have_attribute("data-unlocked", "true")
-                page.goto(base + "#/unit/3", wait_until="networkidle")
-                expect(page.locator('.lesson-card[data-lesson="3.1"]')).to_have_attribute("data-unlocked", "true")
+                page.goto(base + "#/unit/6", wait_until="networkidle")
+                expect(page.locator('.lesson-card[data-lesson="6.1"]')).to_have_attribute("data-unlocked", "true")
                 page.goto(base + "#/sources", wait_until="networkidle")
                 expected_sources = sum(1 for l in all_lessons for f in l["passage"]["facts"] if f.get("source"))
                 expect(page.locator(".sources-list li")).to_have_count(expected_sources)
@@ -508,10 +527,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v12')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v13')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v12" in keys, keys
-            print("PASS service worker: cache asr-20270102-v12 active.")
+            assert "asr-20270102-v13" in keys, keys
+            print("PASS service worker: cache asr-20270102-v13 active.")
             sw_ctx.close()
             browser.close()
     finally:
