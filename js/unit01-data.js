@@ -136,7 +136,7 @@ window.ASR_UNITS["1"] = {
       "introduced": "1.2"
     },
     {
-      "word": "eye",
+      "word": "tardigrade",
       "introduced": "1.2"
     },
     {
@@ -148,15 +148,7 @@ window.ASR_UNITS["1"] = {
       "introduced": "1.3"
     },
     {
-      "word": "shark",
-      "introduced": "1.3"
-    },
-    {
-      "word": "fish",
-      "introduced": "1.3"
-    },
-    {
-      "word": "bones",
+      "word": "whale",
       "introduced": "1.3"
     },
     {
@@ -166,7 +158,7 @@ window.ASR_UNITS["1"] = {
   ],
   "cover_art": {
     "kind": "bright",
-    "prompt": "Bright, sunny photoreal wide scene combining the unit's worlds: a sunlit forest trail with realistic black ants, all the same size, crossing a twig, a clear turquoise sea with a shark fin in the distance, and a hiker's whistle and map on a rock in the foreground, vivid natural colors, no people, no text, no letters."
+    "prompt": "Bright, sunny photoreal wide scene combining the unit's worlds: a sunlit forest trail with realistic black ants, all the same size, crossing a twig; a clear water droplet on moss with a tiny tardigrade; a whale at the surface of a bright blue sea; and a sunlit ancient stone wall in the foreground, vivid natural colors, no people, no text, no letters."
   },
   "lessons": [
     {
@@ -957,10 +949,10 @@ window.ASR_UNITS["1"] = {
         "i",
         "o"
       ],
-      "topic": "Human Body",
-      "title": "Why Your Eyes Blink All Day",
-      "hook": "Why do your eyes shut for a split second, over and over, all day long?",
-      "hook_note": "Spoken hook with the photo.",
+      "topic": "Extreme Survivors",
+      "title": "The Tiny Animal That Survived Open Space",
+      "hook": "How can a tiny animal dry out, stop, and survive the vacuum of space?",
+      "hook_note": "Spoken hook with the photo. Say the fuller fact: in 2007 about 3,000 tardigrades spent 12 days in orbit, and the vacuum of space, with its extreme drying, did not kill them. In the passage, 'stop' stands for that shut-down state, because 'dry', 'space', and 'survive' are not decodable yet.",
       "teaching": {
         "rule": "Short i is the sound in the middle of lid and sit. Short o is the sound in the middle of top and not. When a consonant closes the syllable, i and o say their short sounds.",
         "why": "A closed vowel stays short. The consonant after the vowel closes it in, so the vowel says its short sound.",
@@ -1067,13 +1059,13 @@ window.ASR_UNITS["1"] = {
           "line": "Memorize: of sounds like /uv/. The f says /v/."
         },
         {
-          "word": "eye",
+          "word": "tardigrade",
           "tricky": [
-            0,
+            1,
             3
           ],
-          "tricky_part": "eye",
-          "line": "Memorize: eye says /ie/. The whole word is tricky. It is a topic word for this lesson."
+          "tricky_part": "ar",
+          "line": "Memorize for now: ar says /ar/, and the a_e at the end says long a. Bossy r is Unit 9 and silent e is Unit 5. Topic word."
         }
       ],
       "heart_words_cumulative": [
@@ -1084,7 +1076,7 @@ window.ASR_UNITS["1"] = {
         "no",
         "is",
         "of",
-        "eye"
+        "tardigrade"
       ],
       "warmup": {
         "review_sounds": [
@@ -1114,8 +1106,7 @@ window.ASR_UNITS["1"] = {
             "l",
             "i",
             "d"
-          ],
-          "meaning": "The eyelid."
+          ]
         },
         {
           "word": "sit",
@@ -1131,22 +1122,6 @@ window.ASR_UNITS["1"] = {
             "d",
             "i",
             "d"
-          ]
-        },
-        {
-          "word": "lip",
-          "map": [
-            "l",
-            "i",
-            "p"
-          ]
-        },
-        {
-          "word": "rib",
-          "map": [
-            "r",
-            "i",
-            "b"
           ]
         },
         {
@@ -1174,6 +1149,15 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
+          "word": "stop",
+          "map": [
+            "s",
+            "t",
+            "o",
+            "p"
+          ]
+        },
+        {
           "word": "drop",
           "map": [
             "d",
@@ -1183,29 +1167,27 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "spot",
+          "word": "hot",
           "map": [
-            "s",
-            "p",
+            "h",
             "o",
             "t"
           ]
         },
         {
-          "word": "flap",
+          "word": "log",
           "map": [
-            "f",
             "l",
-            "a",
-            "p"
+            "o",
+            "g"
           ]
         },
         {
-          "word": "tap",
+          "word": "dog",
           "map": [
-            "t",
-            "a",
-            "p"
+            "d",
+            "o",
+            "g"
           ]
         },
         {
@@ -1217,15 +1199,32 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "cap",
+          "word": "cold",
           "map": [
             "c",
+            "o",
+            "l",
+            "d"
+          ],
+          "note": "ends in ld; both consonants keep their sound"
+        },
+        {
+          "word": "if",
+          "map": [
+            "i",
+            "f"
+          ]
+        },
+        {
+          "word": "ant",
+          "map": [
             "a",
-            "p"
+            "n",
+            "t"
           ]
         }
       ],
-      "word_list_note": "drop and spot start with two consonants that each keep their sound; Unit 2 teaches blends as a pattern.",
+      "word_list_note": "stop and drop start with two consonants that each keep their sound; Unit 2 teaches blends as a pattern. cold ends in ld; both letters keep their sound.",
       "chains": [
         {
           "steps": [
@@ -1267,68 +1266,67 @@ window.ASR_UNITS["1"] = {
         "note": "Not used in Island Readers Unit 1 lessons."
       },
       "sentences": [
-        "A lid is on top of an eye.",
-        "The lid can flap.",
-        "It is not a cap.",
-        "Did the lid flap?",
-        "An ant can sit, and an ant can nap.",
-        "A lid can flap a lot."
+        "Is it an ant? No, it is a tardigrade.",
+        "A tardigrade can sit in a drop.",
+        "A tardigrade can stop.",
+        "It is not a nap.",
+        "If it is hot, a tardigrade can stop.",
+        "It can stop on top of a log."
       ],
       "passage": {
-        "title": "Why Your Eyes Blink All Day",
+        "title": "The Tiny Animal That Survived Open Space",
         "paragraphs": [
-          "Can a lid nap? A lid is not a cap. Can a lid sit?",
-          "A lid sits on top of an eye. It is a lid, and it can flap. A lid can flap, and flap, and flap.",
-          "Is it a cap? No, it is a lid. It sits on top of an eye, and it can flap.",
-          "Did it flap? It did. It can flap, and it can tap. A lid can flap a lot.",
-          "Is it a nap? No, it is a lid. It sits on top of an eye, and it can flap."
+          "Is it an ant? No, it is a tardigrade. A tardigrade is not an ant, and it is not a dog. It can sit in a drop.",
+          "A tardigrade can stop. It is not a nap. If it is hot, a tardigrade can stop. If it is cold, a tardigrade can stop.",
+          "It can stop on top of a log, and it can stop in a drop. It can stop, and stop, and stop.",
+          "Is it a nap? No. A tardigrade can stop, and it can sit. It can stop in a drop, and it can stop on top."
         ],
         "facts": [
           {
-            "text": "A person blinks an average of 15 times a minute to keep the eyes healthy; blinking helps keep harmful substances such as smoke out of the eyes, and the eyelid moves lubricating fluid from the tear gland across the eye.",
-            "source": "https://medlineplus.gov/ency/anatomyvideos/000010.htm",
-            "source_name": "MedlinePlus Medical Encyclopedia, Blinking (health video overview)",
+            "text": "In 2007 about 3,000 tardigrades spent 12 days in orbit on ESA's Foton-M3 mission; the space vacuum, with its extreme dehydration, and cosmic radiation were not a problem for them.",
+            "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space",
+            "source_name": "European Space Agency, Tiny animals survive exposure to space",
             "checked": true
           }
         ],
-        "teacher_note": "'blink' (bl blend, nk glued sound) is not decodable until Units 2 and 4, so the passage calls the blink 'the lid can flap'. The title is read by the teacher or audio. The numbers (about 15 times a minute) and the tear-fluid reason are given in the spoken hook and in the question explanations.",
+        "teacher_note": "'Tardigrade' is a topic heart word. 'Dry', 'space', and 'survive' are not decodable in Unit 1, so the passage uses 'stop' for the dried, shut-down state. Give the space fact in the spoken hook and in the last question.",
         "check": {
-          "word_count": 96,
-          "fk_grade": -1.29,
+          "word_count": 99,
+          "fk_grade": -0.1,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "Can a lid nap?",
-          "a": "No. It is not a nap.",
-          "evidence": "Is it a nap? No, it is a lid."
+          "q": "Is it an ant?",
+          "a": "No. It is a tardigrade.",
+          "evidence": "Is it an ant? No, it is a tardigrade."
         },
         {
-          "q": "Where is the lid?",
-          "a": "On top of an eye.",
-          "evidence": "A lid sits on top of an eye."
+          "q": "Where can a tardigrade sit?",
+          "a": "In a drop.",
+          "evidence": "It can sit in a drop."
         },
         {
-          "q": "What can the lid do?",
-          "a": "It can flap, and it can tap.",
-          "evidence": "It can flap, and it can tap."
+          "q": "Is it a nap?",
+          "a": "No.",
+          "evidence": "Is it a nap? No."
         },
         {
-          "q": "Why do your eyes blink all day?",
-          "a": "Blinking keeps harmful things like smoke out and spreads tear fluid across the eye, about 15 times a minute.",
-          "evidence": "Spoken hook; MedlinePlus."
+          "q": "What happened to tardigrades that spent 12 days in space?",
+          "a": "The vacuum of space, extreme drying, and cosmic radiation did not kill them.",
+          "evidence": "Spoken hook; European Space Agency."
         }
       ],
       "dictation": {
         "words": [
-          "lid",
           "sit",
-          "top",
-          "flap"
+          "stop",
+          "drop",
+          "top"
         ],
-        "sentence": "A lid is on top of an eye.",
-        "sentence_note": "Replaces spelling-games.json 'The lid is on the pot.' so the sentence matches this lesson's topic. All words are decodable or heart words taught by 1.2."
+        "sentence": "A tardigrade can sit in a drop.",
+        "sentence_note": "Matches the new Extreme Survivors topic. 'tardigrade' is a heart word for this lesson."
       },
       "games": {
         "hear_and_tap": [
@@ -1383,28 +1381,28 @@ window.ASR_UNITS["1"] = {
         ],
         "picture_match": [
           {
-            "word": "lid",
-            "image": "photo: close-up of a closed human eye showing the eyelid, natural skin texture, soft daylight"
-          },
-          {
-            "word": "lip",
-            "image": "photo: close-up of lips, natural skin"
-          },
-          {
-            "word": "rib",
-            "image": "photo: anatomical rib model on a white table in daylight"
-          },
-          {
-            "word": "cap",
-            "image": "photo: a baseball cap on a bench"
-          },
-          {
             "word": "drop",
-            "image": "photo: a single water drop on a green leaf"
+            "image": "photo: a single clear water drop on a green moss leaf in sunlight"
           },
           {
-            "word": "pot",
-            "image": "photo: a cooking pot on a sunny counter"
+            "word": "log",
+            "image": "photo: a mossy log on a sunny forest floor"
+          },
+          {
+            "word": "dog",
+            "image": "photo: a dog sitting on grass in sunlight"
+          },
+          {
+            "word": "lid",
+            "image": "photo: a metal pot lid on a sunny counter"
+          },
+          {
+            "word": "ant",
+            "image": "photo: one realistic black ant on a twig in sunlight"
+          },
+          {
+            "word": "top",
+            "image": "photo: the top of a smooth stone in sunlight"
           }
         ],
         "sort": {
@@ -1527,25 +1525,25 @@ window.ASR_UNITS["1"] = {
         ],
         "read_and_choose": [
           {
-            "text": "A ___ is on top of an eye.",
-            "answer": "lid",
+            "text": "Is it an ant? No, it is a ___.",
+            "answer": "tardigrade",
             "choices": [
-              "lid",
-              "lot",
-              "lad"
+              "tardigrade",
+              "dog",
+              "log"
             ]
           },
           {
-            "text": "The lid can ___.",
-            "answer": "flap",
+            "text": "A tardigrade can ___ in a drop.",
+            "answer": "sit",
             "choices": [
-              "flap",
-              "flip",
-              "flop"
+              "sit",
+              "sat",
+              "sob"
             ]
           },
           {
-            "text": "It is ___ a cap.",
+            "text": "It is ___ a nap.",
             "answer": "not",
             "choices": [
               "not",
@@ -1554,12 +1552,12 @@ window.ASR_UNITS["1"] = {
             ]
           },
           {
-            "text": "___ the lid flap?",
-            "answer": "Did",
+            "text": "It can stop on ___ of a log.",
+            "answer": "top",
             "choices": [
-              "Did",
-              "Dad",
-              "Dot"
+              "top",
+              "tap",
+              "tip"
             ]
           }
         ],
@@ -1591,17 +1589,17 @@ window.ASR_UNITS["1"] = {
         {
           "kind": "bright",
           "use": "Hook / Stop 1",
-          "prompt": "Bright, sunny photoreal close-up portrait of an adult's face outdoors in morning light, eyes open, eyelashes and natural skin texture visible, soft blue sky behind, calm expression, no text, no letters."
+          "prompt": "Bright, sunny photoreal macro photograph of a plump, translucent tardigrade with eight short legs and tiny claws, clinging to wet green moss beside a clear water droplet, sunlight sparkling on the moss, vivid natural colors, no text, no letters."
         },
         {
           "kind": "bright",
           "use": "Passage",
-          "prompt": "Bright photoreal macro of a human eye in the middle of a blink, eyelid half closed, a thin glistening layer of tear fluid on the eye surface, natural daylight, realistic skin and lashes, no text."
+          "prompt": "Bright photoreal macro of a tardigrade resting inside a sunlit water droplet on moss, realistic segmented body and legs, fresh green background, no text."
         },
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene: camera moving across the surface of a human eye as the eyelid sweeps down, a thin film of tear fluid spreading in a soft cyan glow, tiny amber highlights where the fluid meets the lashes, dark background, photoreal, no text, no labels."
+          "prompt": "Glowing micro-scale science-dive scene: a tardigrade floating in darkness as if in open space, its body drawn in and still, a soft cyan glow along its eight legs and an amber rim of light around it, tiny stars far behind, photoreal, no text, no labels."
         }
       ],
       "decodability_other": {
@@ -1701,10 +1699,10 @@ window.ASR_UNITS["1"] = {
         "u",
         "e"
       ],
-      "topic": "Sharks",
-      "title": "The Fish With No Bones",
-      "hook": "How can a huge fish hunt, swim, and bite with no bones in its body?",
-      "hook_note": "Spoken hook with the photo.",
+      "topic": "Deep Sea",
+      "title": "The Feast That Falls From Above",
+      "hook": "What happens on the deep ocean floor when a dead whale sinks to the mud?",
+      "hook_note": "Spoken hook with the photo. Say the fuller fact: one whale fall can deliver as much organic material to the deep-sea floor as several thousand years' worth of marine snow.",
       "teaching": {
         "rule": "Short u is the sound in the middle of mud and sun. Short e is the sound in the middle of leg and net. Now all five short vowels are known: a, e, i, o, u.",
         "why": "A closed vowel stays short. The consonant after the vowel closes it in, so u and e say their short sounds.",
@@ -1811,31 +1809,13 @@ window.ASR_UNITS["1"] = {
           "line": "Memorize the tricky part: t is regular, but the o says /oo/."
         },
         {
-          "word": "shark",
+          "word": "whale",
           "tricky": [
-            2,
-            4
-          ],
-          "tricky_part": "ar",
-          "line": "Memorize for now: ar says /ar/. Bossy r is taught in Unit 9. Topic word."
-        },
-        {
-          "word": "fish",
-          "tricky": [
-            2,
-            4
-          ],
-          "tricky_part": "sh",
-          "line": "Memorize for now: sh says /sh/. Digraphs are taught in Unit 3. Topic word."
-        },
-        {
-          "word": "bones",
-          "tricky": [
-            1,
+            0,
             2
           ],
-          "tricky_part": "o",
-          "line": "Memorize for now: the o says its name because of the silent e at the end. Silent e is taught in Unit 5. Topic word."
+          "tricky_part": "wh",
+          "line": "Memorize for now: wh says /w/, and the silent e makes the a say its name. wh is Unit 3 and silent e is Unit 5. Topic word."
         }
       ],
       "heart_words_cumulative": [
@@ -1846,12 +1826,10 @@ window.ASR_UNITS["1"] = {
         "no",
         "is",
         "of",
-        "eye",
+        "tardigrade",
         "has",
         "to",
-        "shark",
-        "fish",
-        "bones"
+        "whale"
       ],
       "warmup": {
         "review_sounds": [
@@ -1877,7 +1855,7 @@ window.ASR_UNITS["1"] = {
           "no",
           "is",
           "of",
-          "eye"
+          "tardigrade"
         ],
         "note": "Mix short a, i, o words. Listen for the middle vowel."
       },
@@ -1917,12 +1895,29 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
+          "word": "lump",
+          "map": [
+            "l",
+            "u",
+            "m",
+            "p"
+          ]
+        },
+        {
           "word": "dusk",
           "map": [
             "d",
             "u",
             "s",
             "k"
+          ]
+        },
+        {
+          "word": "bug",
+          "map": [
+            "b",
+            "u",
+            "g"
           ]
         },
         {
@@ -1934,11 +1929,11 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "net",
+          "word": "end",
           "map": [
-            "n",
             "e",
-            "t"
+            "n",
+            "d"
           ]
         },
         {
@@ -1950,19 +1945,21 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "red",
+          "word": "crab",
           "map": [
+            "c",
             "r",
-            "e",
-            "d"
+            "a",
+            "b"
           ]
         },
         {
-          "word": "fin",
+          "word": "drop",
           "map": [
-            "f",
-            "i",
-            "n"
+            "d",
+            "r",
+            "o",
+            "p"
           ]
         },
         {
@@ -1975,39 +1972,23 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "bug",
+          "word": "dim",
           "map": [
-            "b",
+            "d",
+            "i",
+            "m"
+          ]
+        },
+        {
+          "word": "dud",
+          "map": [
+            "d",
             "u",
-            "g"
-          ]
-        },
-        {
-          "word": "but",
-          "map": [
-            "b",
-            "u",
-            "t"
-          ]
-        },
-        {
-          "word": "can",
-          "map": [
-            "c",
-            "a",
-            "n"
-          ]
-        },
-        {
-          "word": "hop",
-          "map": [
-            "h",
-            "o",
-            "p"
+            "d"
           ]
         }
       ],
-      "word_list_note": "dusk ends in sk; both letters keep their sound. 'smell' from the scope list ends in floss ll, so it moves to 1.4.",
+      "word_list_note": "dusk ends in sk; both letters keep their sound. lump ends in mp. crab, drop, and swim start with two consonants that each keep their sound.",
       "chains": [
         {
           "steps": [
@@ -2049,68 +2030,67 @@ window.ASR_UNITS["1"] = {
         "note": "Not used in Island Readers Unit 1 lessons."
       },
       "sentences": [
-        "A shark is a fish.",
-        "A shark has no bones.",
-        "A fish has fins, and it can swim.",
-        "A shark can hunt at dusk.",
-        "It is not a bug, and it is not a cat.",
-        "A shark can hunt, and a shark can swim fast."
+        "A whale is big, and a whale can swim.",
+        "A whale can drop to the mud.",
+        "A crab can hunt it.",
+        "A bug can gulp it.",
+        "It is not a log, and it is not a bag.",
+        "The mud is dim, but it is not a dud."
       ],
       "passage": {
-        "title": "The Fish With No Bones",
+        "title": "The Feast That Falls From Above",
         "paragraphs": [
-          "Can a fish hop? A fish can swim, but it can not hop. A fish has fins, and it can swim.",
-          "Is a shark a fish? It is. A shark can swim, and a shark can hunt.",
-          "A fish has fins. A fish is not a bug, and it is not a cat. A shark is a fish.",
-          "A shark has no bones. It has fins, and it can swim. A shark is a fish, but it has no bones.",
-          "Can a shark hunt? It can. It has no bones, but it can swim fast, and it can hunt."
+          "A whale is big, and a whale can swim. But a whale can not swim up. If a whale is at the end, it can drop.",
+          "A whale can drop to the mud. It is a big lump in the mud. It is not a log, and it is not a bag.",
+          "A bug can hunt it. A crab can hunt it. A crab can gulp it, and a bug can gulp it.",
+          "The mud is dim, but it is not a dud. A whale in the mud is a big, big lump. A bug can hunt, and a crab can gulp."
         ],
         "facts": [
           {
-            "text": "Sharks do not have bones; they are elasmobranchs, fish made of cartilaginous tissue, the firm, flexible tissue in human ears and the tip of the nose.",
-            "source": "https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you",
-            "source_name": "NOAA Fisheries, 12 Shark Facts That May Surprise You",
+            "text": "One whale fall can deliver as much organic material as several thousand years' worth of marine snow.",
+            "source": "https://www.mbari.org/news/whale-falls-islands-of-abundance-and-diversity-in-the-deep-sea/",
+            "source_name": "MBARI, Whale falls: islands of abundance and diversity in the deep sea",
             "checked": true
           }
         ],
-        "teacher_note": "The word for the tissue, cartilage, is not decodable here; give it in the spoken hook: a shark's skeleton is cartilage, lighter and more flexible than bone.",
+        "teacher_note": "'Whale' is a topic heart word. 'Dead', 'sink', and 'ocean' are not decodable here, so the passage says a whale 'can not swim up' and 'can drop to the mud'. 'Bug' stands for the small animals that feed on a whale fall. Give the MBARI comparison in the spoken hook and the last question.",
         "check": {
-          "word_count": 99,
-          "fk_grade": -0.82,
+          "word_count": 102,
+          "fk_grade": -0.47,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "Is a shark a fish?",
-          "a": "Yes. A shark is a fish.",
-          "evidence": "Is a shark a fish? It is."
+          "q": "Can a whale swim up if it is at the end?",
+          "a": "No. It can drop.",
+          "evidence": "But a whale can not swim up. If a whale is at the end, it can drop."
         },
         {
-          "q": "Has a shark bones?",
-          "a": "No. A shark has no bones.",
-          "evidence": "A shark has no bones."
+          "q": "Where can a whale drop?",
+          "a": "To the mud.",
+          "evidence": "A whale can drop to the mud."
         },
         {
-          "q": "Can a fish hop?",
-          "a": "No. A fish can swim, but it can not hop.",
-          "evidence": "A fish can swim, but it can not hop."
+          "q": "Who can hunt it?",
+          "a": "A bug and a crab.",
+          "evidence": "A bug can hunt it. A crab can hunt it."
         },
         {
-          "q": "What is a shark's skeleton made of, if not bone?",
-          "a": "Cartilage, a firm, flexible tissue like the tissue in your ears and the tip of your nose.",
-          "evidence": "Spoken hook; NOAA Fisheries."
+          "q": "How much food can one whale fall bring to the deep-sea floor?",
+          "a": "As much organic material as several thousand years' worth of marine snow.",
+          "evidence": "Spoken hook; MBARI."
         }
       ],
       "dictation": {
         "words": [
           "mud",
-          "leg",
+          "lump",
           "hunt",
-          "swim"
+          "gulp"
         ],
-        "sentence": "A shark has no bones.",
-        "sentence_note": "Replaces spelling-games.json 'The mud is on the leg.' to match the topic. 'bones' is a heart word for this lesson."
+        "sentence": "A whale can drop to the mud.",
+        "sentence_note": "Matches the new Deep Sea topic. 'whale' is a heart word for this lesson."
       },
       "games": {
         "hear_and_tap": [
@@ -2165,28 +2145,28 @@ window.ASR_UNITS["1"] = {
         ],
         "picture_match": [
           {
-            "word": "fin",
-            "image": "photo: a shark's dorsal fin cutting the surface of blue water in sunlight"
+            "word": "mud",
+            "image": "photo: wet dark mud on a shore in sunlight"
           },
           {
-            "word": "mud",
-            "image": "photo: wet brown mud on a riverbank"
+            "word": "crab",
+            "image": "photo: a crab on wet sand in sunlight"
+          },
+          {
+            "word": "bug",
+            "image": "photo: a small beetle on a leaf in sunlight"
           },
           {
             "word": "sun",
             "image": "photo: bright sun over the ocean"
           },
           {
-            "word": "net",
-            "image": "photo: a fishing net drying on a dock"
-          },
-          {
             "word": "leg",
-            "image": "photo: a person's leg walking on sand"
+            "image": "photo: a crab leg on wet sand"
           },
           {
-            "word": "bug",
-            "image": "photo: a beetle on a leaf"
+            "word": "log",
+            "image": "photo: a driftwood log on a sunny beach"
           }
         ],
         "sort": {
@@ -2321,25 +2301,25 @@ window.ASR_UNITS["1"] = {
         ],
         "read_and_choose": [
           {
-            "text": "A shark is a ___.",
-            "answer": "fish",
+            "text": "A ___ is big, and a whale can swim.",
+            "answer": "whale",
             "choices": [
-              "fish",
-              "bug",
-              "cat"
+              "whale",
+              "crab",
+              "bug"
             ]
           },
           {
-            "text": "A shark has no ___.",
-            "answer": "bones",
+            "text": "A whale can ___ to the mud.",
+            "answer": "drop",
             "choices": [
-              "bones",
-              "fins",
-              "legs"
+              "drop",
+              "drip",
+              "drum"
             ]
           },
           {
-            "text": "A shark can ___ at dusk.",
+            "text": "A crab can ___ it.",
             "answer": "hunt",
             "choices": [
               "hunt",
@@ -2348,12 +2328,12 @@ window.ASR_UNITS["1"] = {
             ]
           },
           {
-            "text": "A fish has ___, and it can swim.",
-            "answer": "fins",
+            "text": "It is not a ___, and it is not a bag.",
+            "answer": "log",
             "choices": [
-              "fins",
-              "legs",
-              "lips"
+              "log",
+              "leg",
+              "lag"
             ]
           }
         ],
@@ -2429,17 +2409,17 @@ window.ASR_UNITS["1"] = {
         {
           "kind": "bright",
           "use": "Hook / Stop 1",
-          "prompt": "Bright, sunny photoreal underwater photograph of a reef shark swimming over a sunlit coral reef, clear turquoise water, sun rays from above, realistic skin texture, no text, no letters."
+          "prompt": "Bright, sunny photoreal photograph of a large whale at the ocean surface in clear blue water, sunlight glittering on the waves, realistic skin texture, no boats, no people, no text, no letters."
         },
         {
           "kind": "bright",
           "use": "Passage",
-          "prompt": "Bright photoreal side view of a shark gliding in clear, sunlit shallow water, fins spread, natural gray and white coloring, sandy bottom below, no text."
+          "prompt": "Bright photoreal view from above of a whale swimming just under sunlit turquoise water, realistic body and tail, vivid natural colors, no text."
         },
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene: a translucent shark silhouette in dark water with its inner skeleton lit up as smooth, flexible cyan cartilage rods instead of bone, soft amber glow along the spine and fin supports, cinematic, photoreal, no text, no labels."
+          "prompt": "Glowing science-dive scene on the dark deep-sea floor: a whale skeleton resting in the mud, small crabs and deep-sea animals gathered on the bones, soft cyan glow in the water and amber light tracing the ribs, photoreal, no text, no labels."
         }
       ],
       "decodability_other": {
@@ -2540,10 +2520,10 @@ window.ASR_UNITS["1"] = {
         "ll",
         "ss"
       ],
-      "topic": "Survival",
-      "title": "If You Get Lost, Stay Put",
-      "hook": "If you get lost on a trail, why can staying still be the smartest move?",
-      "hook_note": "Spoken hook with the photo.",
+      "topic": "Lost Tech & Earth Mysteries",
+      "title": "The Wall That Fills Its Own Splits",
+      "hook": "How can a 2,000-year-old Roman wall fill its own splits?",
+      "hook_note": "Spoken hook with the photo. Say the fuller fact: in Roman concrete, calcium-rich lime clasts give the material self-healing properties, and hot mixing with quicklime was key to its durability.",
       "teaching": {
         "rule": "At the end of a short, one-syllable word, right after one short vowel, f, l, and s are usually doubled: off, hill, still, pass, mess.",
         "why": "The two letters spell one sound. Doubling shows the vowel before them is short, and it keeps short words from ending in a single f, l, or s.",
@@ -2638,12 +2618,6 @@ window.ASR_UNITS["1"] = {
           ],
           "tricky_part": "ou",
           "line": "Memorize the tricky part: y is regular, but ou says /oo/."
-        },
-        {
-          "word": "lost",
-          "tricky": null,
-          "tricky_part": null,
-          "line": "lost is decodable: /l/ /o/ /s/ /t/. Listed as tricky in the scope plan, but it follows short o. No memorizing needed."
         }
       ],
       "heart_words_cumulative": [
@@ -2654,12 +2628,10 @@ window.ASR_UNITS["1"] = {
         "no",
         "is",
         "of",
-        "eye",
+        "tardigrade",
         "has",
         "to",
-        "shark",
-        "fish",
-        "bones",
+        "whale",
         "you"
       ],
       "warmup": {
@@ -2700,10 +2672,18 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "hill",
+          "word": "fill",
           "map": [
-            "h",
+            "f",
             "i",
+            "ll"
+          ]
+        },
+        {
+          "word": "wall",
+          "map": [
+            "w",
+            "a",
             "ll"
           ]
         },
@@ -2748,63 +2728,38 @@ window.ASR_UNITS["1"] = {
           ]
         },
         {
-          "word": "yell",
+          "word": "slab",
           "map": [
-            "y",
-            "e",
-            "ll"
-          ]
-        },
-        {
-          "word": "lost",
-          "map": [
+            "s",
             "l",
-            "o",
-            "s",
-            "t"
+            "a",
+            "b"
           ]
         },
         {
-          "word": "get",
-          "map": [
-            "g",
-            "e",
-            "t"
-          ]
-        },
-        {
-          "word": "sit",
+          "word": "split",
           "map": [
             "s",
+            "p",
+            "l",
             "i",
             "t"
           ]
         },
         {
-          "word": "spot",
+          "word": "gap",
           "map": [
-            "s",
-            "p",
-            "o",
-            "t"
-          ]
-        },
-        {
-          "word": "help",
-          "map": [
-            "h",
-            "e",
-            "l",
+            "g",
+            "a",
             "p"
           ]
         },
         {
-          "word": "smell",
+          "word": "old",
           "map": [
-            "s",
-            "m",
-            "e",
-            "ll"
+            "o",
+            "l",
+            "d"
           ]
         },
         {
@@ -2813,9 +2768,16 @@ window.ASR_UNITS["1"] = {
             "i",
             "f"
           ]
+        },
+        {
+          "word": "up",
+          "map": [
+            "u",
+            "p"
+          ]
         }
       ],
-      "word_list_note": "if ends in one f: a common exception to the floss rule, used as a contrast in Pattern Choice. Code Lab Unit 1 lists ff, ll, ss only, so zz is not taught.",
+      "word_list_note": "if ends in one f: a common exception to the floss rule, used as a contrast. split and slab start with consonants that each keep their sound. Code Lab Unit 1 lists ff, ll, ss only, so zz is not taught.",
       "chains": [
         {
           "steps": [
@@ -2857,74 +2819,67 @@ window.ASR_UNITS["1"] = {
         "note": "Not used in Island Readers Unit 1 lessons."
       },
       "sentences": [
-        "If you get lost, sit still.",
-        "A cliff is big.",
-        "You can not jog off a cliff.",
-        "Help can pass, and help can spot you.",
-        "You can yell.",
-        "Is it bad to sit still? No."
+        "A wall can split.",
+        "A slab can split.",
+        "A gap can fill.",
+        "The wall is still.",
+        "It is not a mess.",
+        "A gap can fill up."
       ],
       "passage": {
-        "title": "If You Get Lost, Stay Put",
+        "title": "The Wall That Fills Its Own Splits",
         "paragraphs": [
-          "If you get lost, can you jog off? No. If you get lost, sit still.",
-          "A hill is big. A cliff is big. You can not jog off a cliff. You can not jog past a hill.",
-          "If you get lost, sit still. Sit still, and sit still. You can get lost if you jog off.",
-          "Is it bad to sit still? No. If you get lost, sit still. Help can pass, and help can spot you.",
-          "You can yell. You can sit still. If you get lost, sit still."
+          "A wall can split. A slab can split. If a wall is old, it can split, and if a slab is old, it can split.",
+          "Can a gap fill? It can. A gap can fill, and a gap can fill up. It is not a mess.",
+          "If a gap is in the slab, it can fill. If a gap is in the wall, it can fill. A gap can fill, and the wall is still.",
+          "Is it a mess? No. The wall is still, and the slab is still. A gap can fill, and it can fill up."
         ],
         "facts": [
           {
-            "text": "If you are lost and cannot retrace your steps: call 911, and stay put. Changing location will make it difficult for authorities to find you. Move only if there is an immediate threat to life.",
-            "source": "https://www.nps.gov/articles/gtgemergencyplan.htm",
-            "source_name": "U.S. National Park Service, Outdoor Emergency Plan",
-            "checked": true
-          },
-          {
-            "text": "For children: Hug-A-Tree. Find a tree, hug it, and stay put; the important thing is to stay in one place. Make yourself big: blow a whistle, wave your arms, flash a flashlight.",
-            "source": "https://www.nps.gov/articles/gtgemergencyplan.htm",
-            "source_name": "U.S. National Park Service, Outdoor Emergency Plan",
+            "text": "In Roman concrete, calcium-rich lime clasts give the material self-healing properties, and hot mixing with quicklime was key to its durability.",
+            "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+            "source_name": "MIT News, Riddle solved: Why was Roman concrete so durable?",
             "checked": true
           }
         ],
-        "teacher_note": "'stay' and 'put' are not decodable in Unit 1, so the passage says 'sit still'. The spoken hook gives the official wording: stay put, call 911 if you can, and move only if there is an immediate threat to life. NPS also says to retrace your steps first if it is safe to do so.",
+        "teacher_note": "'Crack' uses ck, taught in Unit 3, so the passage says 'split' and 'gap'. 'Concrete', 'Roman', and 'lime' are not decodable in Unit 1; name them in the spoken hook. The passage says a gap can fill; the MIT finding is that lime clasts can dissolve and recrystallize to fill cracks.",
         "check": {
-          "word_count": 90,
-          "fk_grade": -1.45,
+          "word_count": 98,
+          "fk_grade": -0.6,
           "non_decodable": []
         }
       },
       "questions": [
         {
-          "q": "If you get lost, can you jog off?",
-          "a": "No. Sit still.",
-          "evidence": "If you get lost, can you jog off? No."
+          "q": "Can a wall split?",
+          "a": "Yes. A wall can split.",
+          "evidence": "A wall can split."
         },
         {
-          "q": "What can help do?",
-          "a": "Help can pass, and help can spot you.",
-          "evidence": "Help can pass, and help can spot you."
+          "q": "Can a gap fill?",
+          "a": "Yes. A gap can fill.",
+          "evidence": "Can a gap fill? It can."
         },
         {
-          "q": "Is it bad to sit still?",
-          "a": "No.",
-          "evidence": "Is it bad to sit still? No."
+          "q": "Is it a mess?",
+          "a": "No. The wall is still, and the slab is still.",
+          "evidence": "Is it a mess? No. The wall is still, and the slab is still."
         },
         {
-          "q": "What does the National Park Service say to do if you are lost and cannot retrace your steps?",
-          "a": "Call 911 and stay put. Move only if there is an immediate threat to life.",
-          "evidence": "Spoken hook; NPS Outdoor Emergency Plan."
+          "q": "What helps Roman concrete heal its own cracks?",
+          "a": "Calcium-rich lime clasts. Hot mixing with quicklime was also key to its durability.",
+          "evidence": "Spoken hook; MIT News."
         }
       ],
       "dictation": {
         "words": [
           "still",
-          "hill",
-          "off",
-          "pass"
+          "fill",
+          "wall",
+          "mess"
         ],
-        "sentence": "If you get lost, sit still.",
-        "sentence_note": "Replaces spelling-games.json 'The ants still pass the hill.' to match the topic."
+        "sentence": "A gap can fill, and the wall is still.",
+        "sentence_note": "Matches the new Lost Tech topic. All words are decodable by 1.4."
       },
       "games": {
         "hear_and_tap": [
@@ -2979,28 +2934,28 @@ window.ASR_UNITS["1"] = {
         ],
         "picture_match": [
           {
+            "word": "wall",
+            "image": "photo: an old stone wall in bright sunlight"
+          },
+          {
+            "word": "slab",
+            "image": "photo: a flat stone slab on sunny ground"
+          },
+          {
             "word": "hill",
             "image": "photo: a green hill under a blue sky"
           },
           {
-            "word": "cliff",
-            "image": "photo: a rocky cliff above the sea in sunlight"
-          },
-          {
-            "word": "mess",
-            "image": "photo: scattered gear spilled from an open backpack on a trail"
-          },
-          {
-            "word": "bell",
-            "image": "photo: a brass trail bell"
-          },
-          {
             "word": "moss",
-            "image": "photo: green moss on a rock"
+            "image": "photo: green moss on an old stone wall"
           },
           {
             "word": "well",
             "image": "photo: an old stone well in a sunny yard"
+          },
+          {
+            "word": "cliff",
+            "image": "photo: a rocky cliff above the sea in sunlight"
           }
         ],
         "sort": {
@@ -3122,7 +3077,25 @@ window.ASR_UNITS["1"] = {
         ],
         "read_and_choose": [
           {
-            "text": "If you get lost, sit ___.",
+            "text": "A wall can ___.",
+            "answer": "split",
+            "choices": [
+              "split",
+              "still",
+              "spill"
+            ]
+          },
+          {
+            "text": "A gap can ___.",
+            "answer": "fill",
+            "choices": [
+              "fill",
+              "fell",
+              "full"
+            ]
+          },
+          {
+            "text": "The wall is ___.",
             "answer": "still",
             "choices": [
               "still",
@@ -3131,30 +3104,12 @@ window.ASR_UNITS["1"] = {
             ]
           },
           {
-            "text": "You can not jog ___ a cliff.",
-            "answer": "off",
+            "text": "It is not a ___.",
+            "answer": "mess",
             "choices": [
-              "off",
-              "of",
-              "on"
-            ]
-          },
-          {
-            "text": "Help can ___, and help can spot you.",
-            "answer": "pass",
-            "choices": [
-              "pass",
-              "past",
-              "mess"
-            ]
-          },
-          {
-            "text": "A ___ is big.",
-            "answer": "cliff",
-            "choices": [
-              "cliff",
-              "clip",
-              "club"
+              "mess",
+              "miss",
+              "moss"
             ]
           }
         ],
@@ -3321,17 +3276,17 @@ window.ASR_UNITS["1"] = {
         {
           "kind": "bright",
           "use": "Hook / Stop 1",
-          "prompt": "Bright, sunny photoreal photograph of a hiking trail winding through tall pines on a clear day, a trail signpost without any writing, dappled sunlight, vivid greens, no people, no text, no letters."
+          "prompt": "Bright, sunny photoreal photograph of a massive ancient Roman stone-and-concrete wall under a clear blue sky, rough gray surface with small pale chunks visible, warm sunlight, vivid natural colors, no people, no text, no letters."
         },
         {
           "kind": "bright",
           "use": "Passage",
-          "prompt": "Bright photoreal view of a sunny forest clearing beside a large tree and a big rock, a whistle and a small flashlight resting on the rock, calm and safe mood, no people, no text."
+          "prompt": "Bright photoreal close-up of an old concrete slab in sunlight, a narrow gap in the surface partly filled with pale mineral deposits, realistic stone texture, no text."
         },
         {
           "kind": "wow",
           "use": "One wow moment after the passage",
-          "prompt": "Glowing micro-scale science-dive scene: a dark forest floor seen from above at dusk, a single small glowing amber point staying in place beside a tree while soft cyan search beams sweep across the ground toward it, cinematic, photoreal, no people visible, no text, no labels."
+          "prompt": "Glowing micro-scale science-dive scene inside ancient concrete: small white lime chunks glowing amber, thin mineral crystals growing across a narrow gap and sealing it, soft cyan light in the surrounding stone, dark background, photoreal, no text, no labels."
         }
       ],
       "decodability_other": {

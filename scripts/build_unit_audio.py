@@ -65,7 +65,16 @@ def collect_jobs():
                         words.add(it["answer"])
                     for ch in it.get("choices") or []:
                         words.add(ch)
-            for w in words:
+            keyword = (l.get("teaching") or {}).get("keyword")
+            if keyword:
+                nw = norm(keyword)
+                if nw:
+                    jobs[f"w_{nw}.mp3"] = nw + "." if not any(c in keyword for c in ", ") else keyword + "."
+            for para in paras:
+                words.update(re.findall(r"[A-Za-z]+", para))
+            for hw in l.get("heart_words_cumulative") or []:
+                words.add(hw)
+            for w in sorted(words):
                 nw = norm(w)
                 if nw:
                     spoken = "I." if nw == "i" else ("uh." if nw == "a" else nw + ".")
@@ -73,20 +82,49 @@ def collect_jobs():
     return jobs
 
 
+MANIFEST = ROOT / "data" / "unit-audio-text.json"
+
+
 async def synth(sem, text, out_path):
     async with sem:
         comm = edge_tts.Communicate(text, VOICE)
-        await comm.save(str(out_path))
-        return out_path.exists() and out_path.stat().st_size > 400
+        tmp = out_path.with_suffix(".tmp")
+        try:
+            await comm.save(str(tmp))
+            if tmp.exists() and tmp.stat().st_size > 400:
+                tmp.replace(out_path)
+                return True
+            return False
+        finally:
+            if tmp.exists():
+                tmp.unlink()
+
+
+def sentence_clips(jobs):
+    return {fn: txt for fn, txt in sorted(jobs.items()) if not fn.startswith("w_")}
 
 
 async def main():
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     jobs = collect_jobs()
+    previous = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    stale = {fn for fn, txt in sentence_clips(jobs).items() if previous.get(fn) != txt}
     reused = 0
+    def ready(fn):
+        out = AUDIO_DIR / fn
+        return fn not in stale and out.exists() and out.stat().st_size > 400
+
+    def save_manifest():
+        # Keep old entries for clips that still failed, so the next run retries.
+        saved = dict(previous)
+        for fn, txt in sentence_clips(jobs).items():
+            if ready(fn):
+                saved[fn] = txt
+        MANIFEST.write_text(json.dumps(dict(sorted(saved.items())), indent=2, ensure_ascii=False) + "\n")
+
     for fn in list(jobs.keys()):
         out = AUDIO_DIR / fn
-        if out.exists() and out.stat().st_size > 400:
+        if ready(fn):
             continue
         if fn.startswith("w_"):
             alt = AUDIO_DIR / ("l1w_" + fn[2:])
@@ -98,7 +136,7 @@ async def main():
     created = 0
     for round_num in range(1, 5):
         todo = [(fn, txt) for fn, txt in sorted(jobs.items())
-                if not ((AUDIO_DIR / fn).exists() and (AUDIO_DIR / fn).stat().st_size > 400)]
+                if not ready(fn)]
         if not todo:
             break
         failed = []
@@ -106,6 +144,7 @@ async def main():
             nonlocal created
             try:
                 if await synth(sem, txt, AUDIO_DIR / fn):
+                    stale.discard(fn)
                     created += 1
             except Exception as e:
                 failed.append((fn, str(e)))
@@ -118,8 +157,9 @@ async def main():
         if failed:
             await asyncio.sleep(3.0)
 
-    missing = [fn for fn in sorted(jobs.keys())
-               if not ((AUDIO_DIR / fn).exists() and (AUDIO_DIR / fn).stat().st_size > 400)]
+    save_manifest()
+
+    missing = [fn for fn in sorted(jobs.keys()) if not ready(fn)]
     if missing:
         raise RuntimeError(f"Still missing {len(missing)} clips: {missing[:10]}")
     print(f"Unit audio ready: {len(jobs)} total clips ({reused} reused from l1w_, {created} newly generated).")
