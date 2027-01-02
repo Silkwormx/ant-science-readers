@@ -625,8 +625,7 @@
           "title": "The Ants That Store Food in Their Bodies",
           "topicId": "ants",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -777,8 +776,7 @@
           "title": "The Gorilla Half the Viewers Missed",
           "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "17.2",
@@ -790,8 +788,8 @@
             "gy"
           ],
           "blurb": "When g is followed by e, i, or y, it is soft. It says /j/, as in gem and giant.",
-          "title": null,
-          "topicId": null,
+          "title": "The Person Who Sees Colors in Letters",
+          "topicId": "strange-brains",
           "lessonKey": null,
           "status": "upcoming"
         }
@@ -847,11 +845,10 @@
             "er"
           ],
           "blurb": "A suffix is a word part at the end of a word. -er compares two things, as in taller. -est compares three or more, as in tallest.",
-          "title": "The Workers That Run the Colony",
-          "topicId": "ants",
+          "title": "The Desert Drawings Made to Be Seen From Above",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "19.2",
@@ -862,11 +859,10 @@
             "ly"
           ],
           "blurb": "-ly tells how something is done, as in slowly and softly. -ful means full of, as in helpful and careful.",
-          "title": "The Slime Mold That Drew a Rail Map, Part 2",
-          "topicId": "weird-life",
+          "title": "The Stranger Who Was Swapped Behind a Door",
+          "topicId": "strange-brains",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -912,8 +908,8 @@
             "er"
           ],
           "blurb": "When a word ends in a silent e, drop the e before an ending that starts with a vowel: hope, hoping. Cute, cutest.",
-          "title": "The Stone Circles Older Than Stonehenge",
-          "topicId": "lost-tech-earth-mysteries",
+          "title": "The Eel That Leaps to Shock",
+          "topicId": "weird-life",
           "lessonKey": null,
           "status": "upcoming"
         },
@@ -929,8 +925,8 @@
             "ily"
           ],
           "blurb": "When a word ends in a consonant and y, change the y to i before -es, -ed, -er, -est, or -ly: happy, happiest. Cry, cried. Keep the y before -ing: crying.",
-          "title": "The Eel That Leaps to Shock",
-          "topicId": "weird-life",
+          "title": "The Lichen That Lived Outside the Space Station",
+          "topicId": "extreme-survivors",
           "lessonKey": null,
           "status": "upcoming"
         }
@@ -950,11 +946,10 @@
             "un"
           ],
           "blurb": "The prefixes un- and dis- mean not, or the opposite: lock, unlock. Agree, disagree. Cover the prefix and a real word is left.",
-          "title": "The Plant That Curls Up and Waits",
-          "topicId": "extreme-survivors",
+          "title": "The Colony That Looks Like One Animal",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "21.2",
@@ -965,11 +960,10 @@
             "re"
           ],
           "blurb": "The prefix re- means again: build, rebuild. The prefix pre- means before: heat, preheat. Cover the prefix and a real word is left.",
-          "title": "The Octopus With Ears That Cannot See Images",
-          "topicId": "deep-sea",
+          "title": "The Night the Telegraphs Ran Without Batteries",
+          "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     },
@@ -1000,11 +994,10 @@
             "ture"
           ],
           "blurb": "The ending -ture says /cher/. Read the first part, then /cher/: pic, picture. Na, nature. Ad, ven, adventure.",
-          "title": "The Structure of an Underground Nest",
-          "topicId": "ants",
+          "title": "The Lake That Sits on the Seafloor",
+          "topicId": "deep-sea",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         },
         {
           "id": "22.3",
@@ -1016,11 +1009,10 @@
             "ture"
           ],
           "blurb": "The ending -ment goes on a base word: pay, payment. Move, movement. Cover -ment and a real word is left.",
-          "title": "The Lake That Sits on the Seafloor",
-          "topicId": "deep-sea",
+          "title": "The Flower With No Leaves, Roots, or Stem",
+          "topicId": "weird-life",
           "lessonKey": null,
-          "status": "upcoming",
-          "titleDraft": true
+          "status": "upcoming"
         }
       ]
     }

@@ -257,7 +257,7 @@ def run():
                 for u in scope["units"]:
                     for sl in u["lessons"]:
                         pill = page.locator(f'#units-map .mini-lesson-pill[data-lesson="{sl["id"]}"]')
-                        expect(pill.locator(".title-draft")).to_have_count(1 if sl["id"] in ["13.3", "17.1", "19.1", "19.2", "21.1", "21.2", "22.2", "22.3"] else 0)
+                        expect(pill.locator(".title-draft")).to_have_count(1 if sl.get("titleDraft") else 0)
                         if sl.get("title"):
                             expect(pill).to_contain_text(sl["title"])
                 layout(page, f"{device} Unit Map")
@@ -318,7 +318,7 @@ def run():
                     expect(page.locator(".placeholder-lesson-card")).to_contain_text("coming")
                     layout(page, f"{device} Unit 4 placeholder {missing}")
                 page.goto(base + "#/unit/13", wait_until="networkidle")
-                expect(page.locator('.lesson-card[data-lesson="13.3"] .title-draft')).to_be_visible()
+                expect(page.locator('.lesson-card[data-lesson="13.3"] .title-draft')).to_have_count(0)
                 expect(page.locator('.lesson-card[data-lesson="13.1"] .title-draft')).to_have_count(0)
 
 

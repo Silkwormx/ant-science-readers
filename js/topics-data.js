@@ -26,9 +26,7 @@ window.ASR_TOPICS = {
         "11.1",
         "13.3",
         "16.1",
-        "19.1",
-        "20.1",
-        "22.2"
+        "20.1"
       ]
     },
     {
@@ -47,7 +45,7 @@ window.ASR_TOPICS = {
         "13.2",
         "15.2",
         "18.1",
-        "21.1"
+        "20.3"
       ]
     },
     {
@@ -67,14 +65,14 @@ window.ASR_TOPICS = {
         "12.1",
         "15.3",
         "18.2",
-        "21.2",
-        "22.3"
+        "21.1",
+        "22.2"
       ]
     },
     {
       "id": "weird-life",
       "name": "Weird Life",
-      "blurb": "Strange organisms and relationships: slime molds, zombie-ant fungus, bombardier beetles, mycorrhizal networks (only what is proven), pistol shrimp, weaver ants.",
+      "blurb": "Strange organisms and relationships: slime molds, zombie-ant fungus, bombardier beetles, mycorrhizal networks, pistol shrimp, weaver ants.",
       "image": "img/topic-weird-facts.jpg",
       "wowImage": "img/topic-weird-facts.jpg",
       "alt": "Translucent comb jelly with rows of glowing cells",
@@ -88,8 +86,8 @@ window.ASR_TOPICS = {
         "12.3",
         "14.2",
         "16.3",
-        "19.2",
-        "20.3"
+        "20.2",
+        "22.3"
       ]
     },
     {
@@ -106,6 +104,8 @@ window.ASR_TOPICS = {
         "13.1",
         "15.1",
         "17.1",
+        "17.2",
+        "19.2",
         "22.1"
       ]
     },
@@ -124,7 +124,8 @@ window.ASR_TOPICS = {
         "12.2",
         "14.1",
         "16.2",
-        "20.2"
+        "19.1",
+        "21.2"
       ]
     }
   ]

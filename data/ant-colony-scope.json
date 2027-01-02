@@ -65,7 +65,7 @@
        "source": "https://elifesciences.org/articles/48945"
       }
      ],
-     "status": "built (draft)",
+     "status": "written",
      "headline": "ant traffic"
     },
     {
@@ -92,7 +92,7 @@
        "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "tardigrades in space"
     },
     {
@@ -119,7 +119,7 @@
        "source": "https://www.mbari.org/news/whale-falls-islands-of-abundance-and-diversity-in-the-deep-sea/"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "whale fall"
     },
     {
@@ -146,7 +146,7 @@
        "source": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "Roman concrete"
     }
    ]
@@ -181,7 +181,7 @@
        "source": "https://www.nature.com/articles/35035159"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "slime mold"
     },
     {
@@ -208,7 +208,7 @@
        "source": "https://www.stri.si.edu/story/blind-spots"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "leafcutter load"
     },
     {
@@ -234,7 +234,7 @@
        "source": "https://www.scientificamerican.com/article/its-all-done-with-mirrors/"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "phantom limb"
     },
     {
@@ -264,7 +264,7 @@
        "source": "https://www.earth.com/animals/how-wood-frogs-survive-winter-freezes/"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "wood frog"
     }
    ]
@@ -299,7 +299,7 @@
        "source": "https://www.wired.com/story/the-anglerfish-deleted-its-immune-system-to-fuse-with-its-mate/"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "anglerfish fusion"
     },
     {
@@ -329,7 +329,7 @@
        "source": "https://www.britannica.com/topic/Antikythera-mechanism"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "Antikythera mechanism"
     }
    ]
@@ -339,7 +339,7 @@
    "name": "Glued Sounds",
    "patterns": "ng nk",
    "outcome": "Reads the glued sounds ang, ing, ong, ung and ank, ink, onk, unk.",
-   "splitNote": "Island Readers data shows 4.1 ng and 4.2 nk, plus a mixed ng/nk Unit Review. The 71-lesson plan counts 3 lessons, so 4.3 is that mixed review.",
+   "splitNote": "Matches Island Readers origin/main data_u4.js: 4.1 ng (ang, ing, ong, ung) and 4.2 nk (ank, ink, onk, unk). The old 4.3 ng/nk review is removed. Its topic, synesthesia, moves to 17.2.",
    "lessons": [
     {
      "id": "4.1",
@@ -364,7 +364,7 @@
        "source": "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "zombie-ant fungus"
     },
     {
@@ -391,34 +391,8 @@
        "source": "https://www.britannica.com/animal/ant"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "ant alarm pheromone"
-    },
-    {
-     "id": "4.3",
-     "patterns": "ng and nk review",
-     "topic": "Strange Brains",
-     "title": "The Person Who Sees Colors in Letters",
-     "hook": "Why would the letter A look red to one person and blue to another?",
-     "words": [
-      "sing",
-      "song",
-      "long",
-      "ring",
-      "think",
-      "pink"
-     ],
-     "tricky": [
-      "synesthesia"
-     ],
-     "facts": [
-      {
-       "text": "Synesthesia is when the brain routes sensory information through multiple unrelated senses, so a person experiences more than one sense at once, for example linking colors to numbers and letters.",
-       "source": "https://my.clevelandclinic.org/health/symptoms/24995-synesthesia"
-      }
-     ],
-     "status": "planned",
-     "headline": "synesthesia"
     }
    ]
   },
@@ -452,7 +426,7 @@
        "source": "https://www.livescience.com/58765-naked-mole-rats-survive-without-oxygen.html"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "naked mole-rat oxygen"
     },
     {
@@ -478,7 +452,7 @@
        "source": "https://www.noaa.gov/hydrothermal-vents-fact-sheet"
       }
      ],
-     "status": "planned",
+     "status": "written",
      "headline": "hydrothermal vents"
     }
    ]
@@ -1073,7 +1047,7 @@
    "name": "The oo Sounds",
    "patterns": "oo ew ui ue",
    "outcome": "Reads both oo sounds (book and moon) and ew, ue, and ui.",
-   "splitNote": "Island Readers data has 3 lessons: 13.1 oo, u (book) · 13.2 oo (moon) · 13.3 ew, ui, ue. The 71-lesson plan counts 4, so 13.3 keeps ew, ue and 13.4 takes ui.",
+   "splitNote": "Matches Island Readers origin/main data_u13.js: 13.1 oo, u (book) · 13.2 oo (moon) · 13.3 ew, ui, ue.",
    "lessons": [
     {
      "id": "13.1",
@@ -1129,17 +1103,17 @@
     },
     {
      "id": "13.3",
-     "patterns": "ew, ue",
+     "patterns": "ew, ui, ue",
      "topic": "Ants",
      "title": "The Ants That Store Food in Their Bodies",
      "hook": "Why would some ants swell up like grapes and hang in the nest?",
      "words": [
       "few",
       "new",
-      "dew",
       "chew",
       "clue",
-      "glue"
+      "suit",
+      "fruit"
      ],
      "tricky": [
       "they",
@@ -1153,32 +1127,6 @@
      ],
      "status": "planned",
      "headline": "honeypot ants"
-    },
-    {
-     "id": "13.4",
-     "patterns": "ui",
-     "topic": "Deep Sea",
-     "title": "The Crab That Farms Food on Its Own Arms",
-     "hook": "Why would a deep-sea crab grow bacteria on its own arms?",
-     "words": [
-      "suit",
-      "fruit",
-      "juice",
-      "bruise",
-      "cruise",
-      "build"
-     ],
-     "tricky": [
-      "bacteria"
-     ],
-     "facts": [
-      {
-       "text": "The yeti crab Kiwa puravida farms bacteria on its long, hairy arms and eats them.",
-       "source": "https://www.nationalgeographic.com/science/article/111202-yeti-crab-bacteria-farming-oceans-science-animals"
-      }
-     ],
-     "status": "planned",
-     "headline": "yeti crab"
     }
    ]
   },
@@ -1423,11 +1371,11 @@
    "name": "Soft c and g",
    "patterns": "soft c, soft g",
    "outcome": "Reads c as /s/ and g as /j/ before e, i, or y.",
-   "splitNote": "The 71-lesson plan counts 1 lesson, so soft c and soft g share it. Note: current Island Readers main later split this into 17.1 soft c and 17.2 soft g.",
+   "splitNote": "Matches Island Readers origin/main data_u17.js: 17.1 soft c (ce, ci, cy) · 17.2 soft g (ge, gi, gy). 17.2 takes synesthesia, moved from the removed 4.3.",
    "lessons": [
     {
      "id": "17.1",
-     "patterns": "Soft c and soft g",
+     "patterns": "soft c (ce, ci, cy)",
      "topic": "Strange Brains",
      "title": "The Gorilla Half the Viewers Missed",
      "hook": "How can half the people watching a video miss a gorilla walking through the scene?",
@@ -1436,8 +1384,8 @@
       "face",
       "city",
       "since",
-      "giant",
-      "page"
+      "cent",
+      "space"
      ],
      "tricky": [
       "illusion"
@@ -1450,6 +1398,32 @@
      ],
      "status": "planned",
      "headline": "inattentional blindness"
+    },
+    {
+     "id": "17.2",
+     "patterns": "soft g (ge, gi, gy)",
+     "topic": "Strange Brains",
+     "title": "The Person Who Sees Colors in Letters",
+     "hook": "Why would the letter A look red to one person and blue to another?",
+     "words": [
+      "gem",
+      "giant",
+      "page",
+      "cage",
+      "huge",
+      "gentle"
+     ],
+     "tricky": [
+      "synesthesia"
+     ],
+     "facts": [
+      {
+       "text": "Synesthesia is when the brain routes sensory information through multiple unrelated senses, so a person experiences more than one sense at once, for example linking colors to numbers and letters.",
+       "source": "https://my.clevelandclinic.org/health/symptoms/24995-synesthesia"
+      }
+     ],
+     "status": "planned",
+     "headline": "synesthesia"
     }
    ]
   },
@@ -1519,47 +1493,21 @@
    "name": "Suffixes",
    "patterns": "-er -est -ly -ful",
    "outcome": "Reads and understands words with the suffixes -er, -est, -ly, and -ful.",
-   "splitNote": "Island Readers data has 2 lessons: 19.1 -er, -est · 19.2 -ly, -ful. The 71-lesson plan counts 6, so each suffix gets its own lesson, then two mixed lessons.",
+   "splitNote": "Matches Island Readers origin/main data_u19.js: 19.1 -er, -est · 19.2 -ly, -ful.",
    "lessons": [
     {
      "id": "19.1",
-     "patterns": "-er",
-     "topic": "Ants",
-     "title": "The Workers That Run the Colony",
-     "hook": "Who does almost all the work inside an ant colony?",
-     "words": [
-      "worker",
-      "builder",
-      "hunter",
-      "larger",
-      "smaller",
-      "faster"
-     ],
-     "tricky": [
-      "colony"
-     ],
-     "facts": [
-      {
-       "text": "The essential work in an ant colony is done by the workers, all of whom are female; they build nests, feed and tend the young, and defend the colony.",
-       "source": "https://www.britannica.com/animal/ant"
-      }
-     ],
-     "status": "planned",
-     "headline": "ant workers"
-    },
-    {
-     "id": "19.2",
-     "patterns": "-est",
+     "patterns": "-er, -est",
      "topic": "Lost Tech & Earth Mysteries",
      "title": "The Desert Drawings Made to Be Seen From Above",
      "hook": "Who drew huge animals across a desert plain more than 2,000 years ago?",
      "words": [
+      "larger",
+      "smaller",
+      "faster",
       "largest",
       "biggest",
-      "longest",
-      "smallest",
-      "fastest",
-      "slowest"
+      "longest"
      ],
      "tricky": [
       "concrete"
@@ -1574,45 +1522,18 @@
      "headline": "Nazca Lines"
     },
     {
-     "id": "19.3",
-     "patterns": "-ly",
-     "topic": "Weird Life",
-     "title": "The Slime Mold That Drew a Rail Map, Part 2",
-     "hook": "Can a slime mold lay out a network that looks like a real rail system?",
-     "words": [
-      "slowly",
-      "quickly",
-      "smoothly",
-      "softly",
-      "loudly",
-      "safely"
-     ],
-     "tricky": [
-      "route"
-     ],
-     "facts": [
-      {
-       "text": "When oat flakes were placed like 36 cities around Tokyo, the slime mold Physarum polycephalum grew a network connecting the food that looked much like the real rail system, balancing cost and efficiency.",
-       "source": "https://www.scientificamerican.com/blog/observations/slime-mold-validates-efficiency-of-tokyo-rail-network/"
-      }
-     ],
-     "status": "planned",
-     "headline": "slime mold",
-     "part2": true
-    },
-    {
-     "id": "19.4",
-     "patterns": "-ful",
+     "id": "19.2",
+     "patterns": "-ly, -ful",
      "topic": "Strange Brains",
      "title": "The Stranger Who Was Swapped Behind a Door",
      "hook": "How can someone fail to notice that the person they are talking to has changed?",
      "words": [
-      "powerful",
+      "slowly",
+      "quickly",
+      "safely",
       "careful",
-      "painful",
-      "harmful",
-      "useful",
-      "helpful"
+      "helpful",
+      "useful"
      ],
      "tricky": [
       "phantom"
@@ -1625,58 +1546,6 @@
      ],
      "status": "planned",
      "headline": "change blindness"
-    },
-    {
-     "id": "19.5",
-     "patterns": "Mixed suffixes review",
-     "topic": "Extreme Survivors",
-     "title": "The Lichen That Lived Outside the Space Station",
-     "hook": "Can a lichen survive months in open space?",
-     "words": [
-      "safest",
-      "deeper",
-      "slowly",
-      "careful",
-      "quickly",
-      "stronger"
-     ],
-     "tricky": [
-      "orbit"
-     ],
-     "facts": [
-      {
-       "text": "ESA reports that both lichens and tardigrades have spent months attached outside the International Space Station and returned to Earth alive.",
-       "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Exobiology"
-      }
-     ],
-     "status": "planned",
-     "headline": "lichens in space"
-    },
-    {
-     "id": "19.6",
-     "patterns": "Mixed suffixes review",
-     "topic": "Deep Sea",
-     "title": "The Colony That Looks Like One Animal",
-     "hook": "How can many separate animals live as one body?",
-     "words": [
-      "longest",
-      "larger",
-      "slowly",
-      "careful",
-      "sharper",
-      "useful"
-     ],
-     "tricky": [
-      "skeleton"
-     ],
-     "facts": [
-      {
-       "text": "A siphonophore looks like a single organism but is a colony of individual hydrozoans, each specialized for a different function such as swimming, feeding, or reproduction.",
-       "source": "https://oceanexplorer.noaa.gov/multimedia/siphonophore-6/"
-      }
-     ],
-     "status": "planned",
-     "headline": "siphonophore"
     }
    ]
   },
@@ -1685,7 +1554,7 @@
    "name": "Suffix Spelling Rules",
    "patterns": "double, drop e, y to i",
    "outcome": "Spells and reads words where a suffix means doubling the last letter, dropping the e, or changing y to i.",
-   "splitNote": "Real split from Island Readers data_u20: 20.1 Double the last letter · 20.2 Drop the e · 20.3 Change y to i. The 71-lesson plan counts 4, so 20.4 is a mixed review.",
+   "splitNote": "Matches Island Readers origin/main data_u20.js: 20.1 Double the last letter · 20.2 Drop the e · 20.3 Change y to i.",
    "lessons": [
     {
      "id": "20.1",
@@ -1716,32 +1585,6 @@
     {
      "id": "20.2",
      "patterns": "Drop the e",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Stone Circles Older Than Stonehenge",
-     "hook": "Who raised carved stone pillars thousands of years before Stonehenge?",
-     "words": [
-      "making",
-      "using",
-      "hoped",
-      "closed",
-      "safer",
-      "paving"
-     ],
-     "tricky": [
-      "harbor"
-     ],
-     "facts": [
-      {
-       "text": "Gobekli Tepe in southeastern Turkey has T-shaped limestone megaliths, some over 16 feet high and weighing up to 50 tons, arranged in circles and dated to the 9th-10th millennium BCE, about 6,000 years before Stonehenge.",
-       "source": "https://www.britannica.com/topic/Gobekli-Tepe"
-      }
-     ],
-     "status": "planned",
-     "headline": "Gobekli Tepe"
-    },
-    {
-     "id": "20.3",
-     "patterns": "Change y to i",
      "topic": "Weird Life",
      "title": "The Eel That Leaps to Shock",
      "hook": "Why would an electric eel jump out of the water to shock a threat?",
@@ -1766,30 +1609,30 @@
      "headline": "electric eel leap"
     },
     {
-     "id": "20.4",
-     "patterns": "Mixed spelling rules review",
-     "topic": "Strange Brains",
-     "title": "The Circle That Looks Bigger Than Its Twin",
-     "hook": "Why can two circles of exactly the same size look different?",
+     "id": "20.3",
+     "patterns": "Change y to i",
+     "topic": "Extreme Survivors",
+     "title": "The Lichen That Lived Outside the Space Station",
+     "hook": "Can a lichen survive months in open space?",
      "words": [
-      "planning",
-      "shopping",
-      "hoped",
-      "saved",
+      "babies",
       "carried",
-      "tried"
+      "tried",
+      "happier",
+      "easier",
+      "studied"
      ],
      "tricky": [
-      "illusion"
+      "orbit"
      ],
      "facts": [
       {
-       "text": "In the Ebbinghaus illusion, two circles of identical size are shown together; the one surrounded by large circles appears smaller than the one surrounded by small circles.",
-       "source": "https://en.wikipedia.org/wiki/Ebbinghaus_illusion"
+       "text": "ESA reports that both lichens and tardigrades have spent months attached outside the International Space Station and returned to Earth alive.",
+       "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Exobiology"
       }
      ],
      "status": "planned",
-     "headline": "Ebbinghaus illusion"
+     "headline": "lichens in space"
     }
    ]
   },
@@ -1798,98 +1641,46 @@
    "name": "Prefixes",
    "patterns": "un- pre- re- dis-",
    "outcome": "Reads words with the prefixes un-, dis-, re-, and pre- and uses them to work out meaning.",
-   "splitNote": "Island Readers data has 2 lessons: 21.1 un- and dis- · 21.2 re- and pre-. The 71-lesson plan counts 5, so each prefix gets its own lesson, then a mixed review.",
+   "splitNote": "Matches Island Readers origin/main data_u21.js: 21.1 un- and dis- · 21.2 re- and pre-.",
    "lessons": [
     {
      "id": "21.1",
-     "patterns": "un-",
-     "topic": "Extreme Survivors",
-     "title": "The Plant That Curls Up and Waits",
-     "hook": "How can a desert plant dry into a ball, wait for years, and open again?",
+     "patterns": "un- and dis-",
+     "topic": "Deep Sea",
+     "title": "The Colony That Looks Like One Animal",
+     "hook": "How can many separate animals live as one body?",
      "words": [
       "unlock",
-      "uncover",
-      "unsafe",
       "unpack",
       "unable",
-      "undo"
+      "discover",
+      "disagree",
+      "disappear"
      ],
      "tricky": [
-      "resurrection"
+      "skeleton"
      ],
      "facts": [
       {
-       "text": "During dry periods, the resurrection plant Selaginella lepidophylla curls its stems into a ball and enters dormancy; it can survive for years in this state and can revive even if its roots are detached.",
-       "source": "https://www.britannica.com/plant/resurrection-plant"
+       "text": "A siphonophore looks like a single organism but is a colony of individual hydrozoans, each specialized for a different function such as swimming, feeding, or reproduction.",
+       "source": "https://oceanexplorer.noaa.gov/multimedia/siphonophore-6/"
       }
      ],
      "status": "planned",
-     "headline": "resurrection plant"
+     "headline": "siphonophore"
     },
     {
      "id": "21.2",
-     "patterns": "dis-",
-     "topic": "Ants",
-     "title": "The Ants That Steal Another Colony's Young",
-     "hook": "Why would ants raid another nest and carry off its young?",
-     "words": [
-      "dislike",
-      "discover",
-      "distrust",
-      "disagree",
-      "disconnect",
-      "disorder"
-     ],
-     "tricky": [
-      "slavemaker"
-     ],
-     "facts": [
-      {
-       "text": "Slavemaker ants raid the nests of other ants and steal their young; the kidnapped ants then do most of the work of excavating, finding food, and caring for the kidnapper queen and her offspring.",
-       "source": "https://www.livescience.com/40916-new-slavemaker-ant-species.html"
-      }
-     ],
-     "status": "planned",
-     "headline": "slavemaker ants"
-    },
-    {
-     "id": "21.3",
-     "patterns": "re-",
-     "topic": "Deep Sea",
-     "title": "The Octopus With Ears That Cannot See Images",
-     "hook": "Why does a deep-sea octopus have ear-like fins and eyes that cannot form images?",
-     "words": [
-      "return",
-      "rebuild",
-      "refill",
-      "reuse",
-      "replay",
-      "rejoin"
-     ],
-     "tricky": [
-      "anglerfish"
-     ],
-     "facts": [
-      {
-       "text": "The dumbo octopus Cirrothauma murrayi is often called the blind octopod because its eyes lack a lens and have a reduced retina, so they can detect light but cannot form images; finned deep-sea octopods swim mainly with their ear-like fins.",
-       "source": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20201106/"
-      }
-     ],
-     "status": "planned",
-     "headline": "Dumbo octopus"
-    },
-    {
-     "id": "21.4",
-     "patterns": "pre-",
+     "patterns": "re- and pre-",
      "topic": "Lost Tech & Earth Mysteries",
      "title": "The Night the Telegraphs Ran Without Batteries",
      "hook": "How could telegraph lines carry messages after operators disconnected their batteries?",
      "words": [
+      "return",
+      "rebuild",
+      "reuse",
       "predict",
-      "preheat",
       "preview",
-      "pretest",
-      "prehistoric",
       "preset"
      ],
      "tricky": [
@@ -1903,32 +1694,6 @@
      ],
      "status": "planned",
      "headline": "Carrington event"
-    },
-    {
-     "id": "21.5",
-     "patterns": "Mixed prefixes review",
-     "topic": "Weird Life",
-     "title": "The Wasp That Steers a Cockroach",
-     "hook": "How can a wasp turn a cockroach into a willing meal for its young?",
-     "words": [
-      "unseen",
-      "discover",
-      "rebuild",
-      "preview",
-      "unable",
-      "return"
-     ],
-     "tricky": [
-      "chamber"
-     ],
-     "facts": [
-      {
-       "text": "The jewel wasp stings a cockroach and injects mind-altering venom into two areas of the ganglia, the insect equivalent of a brain, taking away the cockroach's fear or will to escape.",
-       "source": "https://www.scientificamerican.com/article/how-a-wasp-turns-cockroaches-into-zombies/"
-      }
-     ],
-     "status": "planned",
-     "headline": "jewel wasp"
     }
    ]
   },
@@ -1937,7 +1702,7 @@
    "name": "Big Endings",
    "patterns": "-tion -ture -ment",
    "outcome": "Reads long words ending in -tion, -ture, and -ment by chunking them.",
-   "splitNote": "Real split from Island Readers data_u22: 22.1 -tion · 22.2 -ture · 22.3 -ment. The 71-lesson plan counts 6, so -tion and -ment each get two lessons, -ture gets one, and 22.6 is a final mixed review.",
+   "splitNote": "Matches Island Readers origin/main data_u22.js: 22.1 -tion · 22.2 -ture · 22.3 -ment.",
    "lessons": [
     {
      "id": "22.1",
@@ -1967,36 +1732,10 @@
     },
     {
      "id": "22.2",
-     "patterns": "-tion",
-     "topic": "Ants",
-     "title": "The Raft of Living Ants",
-     "hook": "How can a whole fire ant colony float through a flood?",
-     "words": [
-      "hibernation",
-      "formation",
-      "direction",
-      "generation",
-      "population",
-      "protection"
-     ],
-     "tricky": [
-      "raft"
-     ],
-     "facts": [
-      {
-       "text": "Fire ants form life rafts out of their own bodies to escape flooding, locking legs with their neighbours; as many as 100,000 ants can form a raft that floats for weeks.",
-       "source": "https://www.bbcearth.com/news/ant-overboard-the-extraordinary-flooded-fire-ant"
-      }
-     ],
-     "status": "planned",
-     "headline": "fire ant raft"
-    },
-    {
-     "id": "22.3",
      "patterns": "-ture",
-     "topic": "Ants",
-     "title": "The Structure of an Underground Nest",
-     "hook": "How many chambers can one ant nest have?",
+     "topic": "Deep Sea",
+     "title": "The Lake That Sits on the Seafloor",
+     "hook": "How can a lake exist under the ocean?",
      "words": [
       "structure",
       "nature",
@@ -2004,36 +1743,6 @@
       "picture",
       "mixture",
       "future"
-     ],
-     "tricky": [
-      "chamber"
-     ],
-     "facts": [
-      {
-       "text": "Leafcutter nests can have over 1,000 chambers and house millions of ants.",
-       "source": "https://www.britannica.com/animal/leafcutter-ant"
-      },
-      {
-       "text": "Ant nests can be in the ground, under rocks, or above ground, and underground nests can be extensive networks of tunnels and chambers.",
-       "source": "https://www.britannica.com/animal/ant"
-      }
-     ],
-     "status": "planned",
-     "headline": "leafcutter nest"
-    },
-    {
-     "id": "22.4",
-     "patterns": "-ment",
-     "topic": "Deep Sea",
-     "title": "The Lake That Sits on the Seafloor",
-     "hook": "How can a lake exist under the ocean?",
-     "words": [
-      "movement",
-      "pavement",
-      "statement",
-      "amazement",
-      "nourishment",
-      "development"
      ],
      "tricky": [
       "vampire"
@@ -2048,11 +1757,11 @@
      "headline": "brine pool"
     },
     {
-     "id": "22.5",
+     "id": "22.3",
      "patterns": "-ment",
-     "topic": "Lost Tech & Earth Mysteries",
-     "title": "The Jar Some Call a Battery",
-     "hook": "Was the so-called Baghdad battery really a battery?",
+     "topic": "Weird Life",
+     "title": "The Flower With No Leaves, Roots, or Stem",
+     "hook": "How can the world's largest flower live hidden inside another plant?",
      "words": [
       "movement",
       "treatment",
@@ -2060,32 +1769,6 @@
       "amazement",
       "measurement",
       "judgment"
-     ],
-     "tricky": [
-      "eruption"
-     ],
-     "facts": [
-      {
-       "text": "The Baghdad battery claim is disputed: the jar was sealed with asphalt, which would make refilling impractical, it lacks accessible terminals, and no wires have been found; similar copper cylinders held scroll fragments, suggesting a storage use.",
-       "source": "https://skeptoid.com/episodes/4640"
-      }
-     ],
-     "status": "planned",
-     "headline": "Baghdad battery claims"
-    },
-    {
-     "id": "22.6",
-     "patterns": "Mixed big endings review",
-     "topic": "Weird Life",
-     "title": "The Flower With No Leaves, Roots, or Stem",
-     "hook": "How can the world's largest flower live hidden inside another plant?",
-     "words": [
-      "protection",
-      "motion",
-      "structure",
-      "movement",
-      "direction",
-      "creature"
      ],
      "tricky": [
       "fungus"
@@ -2117,7 +1800,7 @@
   },
   {
    "name": "Weird Life",
-   "about": "Strange organisms and relationships: slime molds, zombie-ant fungus, bombardier beetles, mycorrhizal networks (only what is proven), pistol shrimp, weaver ants."
+   "about": "Strange organisms and relationships: slime molds, zombie-ant fungus, bombardier beetles, mycorrhizal networks, pistol shrimp, weaver ants."
   },
   {
    "name": "Strange Brains",
@@ -2128,5 +1811,5 @@
    "about": "Lost technology and Earth mysteries: the Antikythera mechanism, self-healing Roman concrete, the Tunguska event, Lake Nyos, the sailing stones."
   }
  ],
- "topicNote": "Six topic worlds chosen by Justine (Jan 2, 2027): Ants, Extreme Survivors, Deep Sea, Weird Life, Strange Brains, and Lost Tech & Earth Mysteries. Sharks, Human Body, Survival, Weird Animals, and Weird Facts are no longer worlds. Units, patterns, and the 71 lessons are unchanged."
+ "topicNote": "Six topic worlds chosen by Justine (Jan 2, 2027): Ants, Extreme Survivors, Deep Sea, Weird Life, Strange Brains, and Lost Tech & Earth Mysteries. The lesson split matches Island Readers origin/main: 22 units, 59 lessons, no Foundations."
 }
