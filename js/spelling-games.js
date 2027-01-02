@@ -84,9 +84,19 @@
     return null;
   }
 
+  function findDictationSentenceAudio(word, unit) {
+    if (!unit || !unit.dictation) return null;
+    const target = normWord(word);
+    for (let i = 0; i < unit.dictation.length; i++) {
+      const tokens = String(unit.dictation[i].sentence || '').toLowerCase().match(/[a-z]+/g) || [];
+      if (tokens.includes(target)) return 'audio/dict_u' + unit.n + '_' + i + '.mp3';
+    }
+    return null;
+  }
+
   function playDictation(word, unit) {
     const wSrc = wordAudio(word);
-    const midSrc = findDetectiveSentenceAudio(word, unit) || 'audio/prompt_spell.mp3';
+    const midSrc = findDictationSentenceAudio(word, unit) || findDetectiveSentenceAudio(word, unit) || 'audio/prompt_spell.mp3';
     return Snd.seq([wSrc, midSrc, wSrc], 180);
   }
 
@@ -846,7 +856,7 @@
         stage = h('div', { class: 'sor-card game-done' },
           h('span', { class: 'hud-label amber' }, 'Unit ' + unit.n + ' complete'),
           h('h2', { class: 'sor-h2' }, 'Spelling Detective finished'),
-          h('p', { class: 'muted' }, 'You found and fixed all ' + items.length + ' ant-fact sentences for Unit ' + unit.n + ': ' + unit.name + '.'),
+          h('p', { class: 'muted' }, 'You found and fixed all ' + items.length + ' science-fact sentences for Unit ' + unit.n + ': ' + unit.name + '.'),
           h('div', { class: 'btn-row' },
             h('button', { class: 'btn-primary', type: 'button', onclick: () => { idx = 0; draw(); } }, 'Play again'),
             h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/review') }, 'Open Review List'),
@@ -862,9 +872,9 @@
         let fixed = false;
         let showSoundBoxes = false;
 
-        const status = h('p', { class: 'sor-status', role: 'status', 'aria-live': 'polite' }, 'Tap the misspelled word in this real ant fact.');
+        const status = h('p', { class: 'sor-status', role: 'status', 'aria-live': 'polite' }, 'Tap the misspelled word in this real science fact.');
         const fixArea = h('div', { class: 'det-fix-area' });
-        const sentenceBox = h('div', { class: 'det-sentence', role: 'group', 'aria-label': 'Ant fact sentence' });
+        const sentenceBox = h('div', { class: 'det-sentence', role: 'group', 'aria-label': 'Science fact sentence' });
 
         function renderSentence() {
           sentenceBox.innerHTML = '';
@@ -911,7 +921,7 @@
           if (fixed) {
             fixArea.append(
               h('div', { class: 'det-fact-card' },
-                h('span', { class: 'hud-label' }, 'Checked ant fact'),
+                h('span', { class: 'hud-label' }, 'Checked science fact'),
                 h('p', { class: 'sor-copy' }, det.fact),
                 h('a', { class: 'source-link', href: det.fact_source, target: '_blank', rel: 'noopener noreferrer' }, det.fact_source)
               ),

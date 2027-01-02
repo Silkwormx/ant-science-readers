@@ -193,6 +193,11 @@ def run():
                     for err in det["errors"]:
                         all_words.add(re.sub(r"[^a-z]", "", err["right"].lower()))
                     det_files.append(f"audio/det_u{u['n']}_{di}.mp3")
+                recorded = json.loads((ROOT / "data" / "spelling-dictation-audio.json").read_text(encoding="utf-8"))
+                for di, d in enumerate(u.get("dictation", [])):
+                    fn = f"dict_u{u['n']}_{di}.mp3"
+                    assert recorded.get(fn) == d["sentence"], f"Stale dictation audio: {fn}"
+                    det_files.append("audio/" + fn)
 
             audio_files = (
                 ["audio/prompt_spell.mp3"]

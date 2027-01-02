@@ -903,6 +903,16 @@ window.ASR_SPELLING = {
             "ch"
           ],
           "level": "challenge"
+        },
+        {
+          "word": "smell",
+          "map": [
+            "s",
+            "m",
+            "e",
+            "ll"
+          ],
+          "level": "challenge"
         }
       ],
       "heart": [
@@ -1581,6 +1591,26 @@ window.ASR_SPELLING = {
             "l",
             "o",
             "s",
+            "e"
+          ],
+          "level": "challenge"
+        },
+        {
+          "word": "make",
+          "map": [
+            "m",
+            "a",
+            "k",
+            "e"
+          ],
+          "level": "challenge"
+        },
+        {
+          "word": "live",
+          "map": [
+            "l",
+            "i",
+            "v",
             "e"
           ],
           "level": "challenge"
@@ -3193,7 +3223,7 @@ window.ASR_SPELLING = {
         },
         {
           "lesson": "9.2",
-          "sentence": "The storm is in the north."
+          "sentence": "The north wind is strong."
         },
         {
           "lesson": "9.3",
@@ -3518,11 +3548,11 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "10.1",
-          "sentence": "The hare has long hair."
+          "sentence": "The pair is in the air."
         },
         {
           "lesson": "10.2",
-          "sentence": "The ear can hear a sound near."
+          "sentence": "I hear a sound near."
         }
       ]
     },
@@ -3665,6 +3695,15 @@ window.ASR_SPELLING = {
             "qu",
             "ee",
             "n"
+          ],
+          "level": "challenge"
+        },
+        {
+          "word": "keep",
+          "map": [
+            "k",
+            "ee",
+            "p"
           ],
           "level": "challenge"
         }
@@ -4560,7 +4599,7 @@ window.ASR_SPELLING = {
       "dictation": [
         {
           "lesson": "13.1",
-          "sentence": "The foot is good."
+          "sentence": "The book is good."
         },
         {
           "lesson": "13.2",
@@ -4721,6 +4760,26 @@ window.ASR_SPELLING = {
             "aw"
           ],
           "level": "challenge"
+        },
+        {
+          "word": "jaws",
+          "map": [
+            "j",
+            "aw",
+            "s"
+          ],
+          "level": "challenge"
+        },
+        {
+          "word": "larval",
+          "map": [
+            "l",
+            "ar",
+            "v",
+            "a",
+            "l"
+          ],
+          "level": "challenge"
         }
       ],
       "heart": [
@@ -4771,7 +4830,7 @@ window.ASR_SPELLING = {
           "pattern": "aw au augh",
           "misspelling": "caut",
           "correct": "caught",
-          "type": "missing letters",
+          "type": "missing letter",
           "cue": "caught uses augh."
         },
         {
@@ -4890,7 +4949,7 @@ window.ASR_SPELLING = {
         },
         {
           "lesson": "14.2",
-          "sentence": "The head can sweat."
+          "sentence": "The thread is red."
         }
       ]
     },
@@ -5265,7 +5324,7 @@ window.ASR_SPELLING = {
         },
         {
           "lesson": "15.3",
-          "sentence": "The brown owl is down."
+          "sentence": "The brown cow is down."
         }
       ]
     },
@@ -5448,7 +5507,7 @@ window.ASR_SPELLING = {
           "pattern": "ei eigh",
           "misspelling": "wae",
           "correct": "weigh",
-          "type": "missing letters",
+          "type": "missing letter",
           "cue": "weigh ends in eigh."
         },
         {
@@ -6534,7 +6593,7 @@ window.ASR_SPELLING = {
         },
         {
           "lesson": "19.2",
-          "sentence": "The largest fish is long."
+          "sentence": "The largest wall is long."
         },
         {
           "lesson": "19.3",
@@ -6550,7 +6609,7 @@ window.ASR_SPELLING = {
         },
         {
           "lesson": "19.6",
-          "sentence": "The longest tooth is sharper."
+          "sentence": "The longest bone is deep."
         }
       ]
     },

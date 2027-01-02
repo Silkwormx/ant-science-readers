@@ -4,6 +4,7 @@ Generates:
   - audio/w_<word>.mp3       for every unique word in spelling-games.json (skips existing)
   - audio/det_u<n>_<i>.mp3   for every corrected Spelling Detective ant-fact sentence
   - audio/ph_<grapheme>.mp3  for every unique grapheme/sound box in spelling-games.json
+  - audio/dict_u<n>_<i>.mp3  for every dictation sentence (regenerated when text changes)
   - audio/prompt_spell.mp3   shared dictation carrier ("Spell this word.")
 """
 import asyncio
@@ -159,6 +160,18 @@ async def main():
             for err in det.get("errors", []):
                 words.add(err["right"])
             det_tasks.append((f"det_u{u['n']}_{di}.mp3", fix_sentence(det)))
+
+    dict_path = ROOT / "data" / "spelling-dictation-audio.json"
+    recorded = json.loads(dict_path.read_text(encoding="utf-8")) if dict_path.exists() else {}
+    dictation = {}
+    for u in data["units"]:
+        for i, d in enumerate(u.get("dictation", [])):
+            fn = f"dict_u{u['n']}_{i}.mp3"
+            dictation[fn] = d["sentence"]
+            det_tasks.append((fn, d["sentence"]))
+            if recorded.get(fn) != d["sentence"]:
+                (AUDIO_DIR / fn).unlink(missing_ok=True)
+    dict_path.write_text(json.dumps(dictation, indent=2, ensure_ascii=False) + "\n")
 
     pending = [("Spell this word.", AUDIO_DIR / "prompt_spell.mp3", "-6%")]
     for w in sorted(words):
