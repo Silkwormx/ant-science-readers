@@ -5,8 +5,8 @@
 - 22 units (1..22), 59 lessons, zero Foundations entries
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
-- Full 10-stop playthrough of Lesson 1.1 + Unit 1 lessons 1.2-1.4 draft-topic badges
-- Service worker precache (asr-20270102-v10) & offline load
+- Full 10-stop playthrough of all four Unit 1 lessons
+- Service worker precache (asr-20270102-v11) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -35,20 +35,55 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def check_no_hardcoded_topics():
+RETIRED_TOPICS = [
+    "Sharks", "Human Body", "Tornado", "Tornadoes", "Octopus", "Octopuses",
+    "Weird Facts", "Weird Animals", "Survival"
+]
+
+
+def topic_patterns():
     topics = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))["topics"]
-    names = [t["name"] for t in topics]
-    pat = re.compile(r"\b(" + "|".join(re.escape(n) for n in names) + r")\b")
-    files = [ROOT / "index.html"] + [ROOT / "js" / f for f in sorted(NON_DATA_JS) if (ROOT / "js" / f).exists()]
+
+    def expr(name):
+        return r"[\s_-]+".join(re.escape(part) for part in name.split())
+
+    # Current topic names are matched as labels; lowercase "ant" remains a valid decoding word.
+    current = re.compile(r"(?<!\w)(" + "|".join(expr(t["name"]) for t in topics) + r")(?!\w)")
+    retired = re.compile(r"(?<!\w)(" + "|".join(expr(n) for n in RETIRED_TOPICS) + r")(?!\w)", re.IGNORECASE)
+    return current, retired
+
+
+def find_topic(line, patterns):
+    for pat in patterns:
+        m = pat.search(line)
+        if m:
+            return m.group(0)
+    return None
+
+
+def check_no_hardcoded_topics():
+    patterns = topic_patterns()
+    for name in RETIRED_TOPICS:
+        assert find_topic(name, patterns), f"Topic guard does not detect retired topic: {name}"
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    loaded = re.findall(r'<script\s+src="(js/[^"]+)"', html)
+    files = [ROOT / "index.html", ROOT / "manifest.webmanifest", ROOT / "styles.css"]
+    for rel in loaded:
+        if rel.endswith("-data.js"):
+            continue
+        files.append(ROOT / rel)
     hits = []
     for path in files:
         txt = path.read_text(encoding="utf-8")
+        # js/data.js retains legacy decoding practice sentences about ants.
+        # It must still contain no retired topic labels.
+        file_patterns = patterns[1:] if path == ROOT / "js/data.js" else patterns
         for lineno, line in enumerate(txt.splitlines(), 1):
-            m = pat.search(line)
+            m = find_topic(line, file_patterns)
             if m:
-                hits.append(f"{path.relative_to(ROOT)}:{lineno}: {m.group(0)}")
+                hits.append(f"{path.relative_to(ROOT)}:{lineno}: {m}")
     assert not hits, "Hard-coded topic names found outside data files:\n" + "\n".join(hits)
-    print(f"PASS topic guard: 0 hard-coded topic names across {len(files)} code files.")
+    print(f"PASS topic guard: 0 current or retired topic names across {len(files)} code files.")
 
 
 def layout(page, label):
@@ -74,6 +109,40 @@ def layout(page, label):
     assert not problems, label + ": " + "; ".join(problems)
 
 
+def scroll_to(page, selector):
+    page.locator(selector).first.evaluate("""el => {
+      const bar = document.querySelector('.site-bar');
+      const top = bar && ['sticky', 'fixed'].includes(getComputedStyle(bar).position)
+        ? bar.getBoundingClientRect().height : 0;
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - top - 8);
+    }""")
+
+
+def verify_audio(page, files, selector):
+    page.evaluate("window.__audioPlayed = []")
+    page.locator(selector).first.click()
+    for f in files:
+        page.wait_for_function(
+            "f => (window.__audioPlayed || []).some(src => src.endsWith('/' + f))",
+            arg=f, timeout=10000)
+
+
+AUDIO_MONITOR = """
+window.__audioPlayed = [];
+document.addEventListener('playing', e => {
+  const src = e.target && (e.target.currentSrc || e.target.src);
+  if (src) window.__audioPlayed.push(src);
+}, true);
+HTMLMediaElement.prototype.play = ((original) => function(...args) {
+  this.addEventListener('playing', () => {
+    const src = this.currentSrc || this.src;
+    if (src) window.__audioPlayed.push(src);
+  });
+  return original.apply(this, args);
+})(HTMLMediaElement.prototype.play);
+"""
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", type=Path)
@@ -84,6 +153,28 @@ def run():
     subprocess.run(["node", str(ROOT / "scripts/build-units.js"), "--check"], check=True)
     subprocess.run(["node", str(ROOT / "scripts/build-spelling.js"), "--check"], check=True)
     check_no_hardcoded_topics()
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+    assets = set(json.JSONDecoder().raw_decode(sw.split("const ASSETS = ", 1)[1])[0])
+    missing_assets = [a for a in sorted(assets) if a != "./" and not (ROOT / a).is_file()]
+    assert not missing_assets, f"Missing cached assets: {missing_assets}"
+    unit_audio = json.loads((ROOT / "data/unit-audio-text.json").read_text(encoding="utf-8"))
+    dict_audio = json.loads((ROOT / "data/spelling-dictation-audio.json").read_text(encoding="utf-8"))
+    for l in json.loads((ROOT / "data/units/unit01.json").read_text(encoding="utf-8"))["lessons"]:
+        prefix = f"u1_{l['lesson']}"
+        expected = {
+            f"{prefix}_hook.mp3": l["hook"],
+            f"{prefix}_passage.mp3": " ".join(l["passage"]["paragraphs"]),
+            f"{prefix}_dict.mp3": l["dictation"]["sentence"],
+        }
+        for fn, text in expected.items():
+            assert unit_audio.get(fn) == text, f"Stale audio: {fn}"
+        for para in l["passage"]["paragraphs"]:
+            for word in re.findall(r"[A-Za-z]+", para):
+                assert (ROOT / f"audio/w_{word.lower()}.mp3").is_file(), f"Missing passage audio: {word}"
+    for fn in list(unit_audio) + list(dict_audio):
+        assert (ROOT / "audio" / fn).is_file(), fn
+        assert "audio/" + fn in assets, f"Not precached: {fn}"
+
 
     scope = json.loads((ROOT / "data/scope-and-sequence.json").read_text(encoding="utf-8"))
     topics = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))["topics"]
@@ -111,6 +202,7 @@ def run():
                     is_mobile=mobile, has_touch=mobile,
                     reduced_motion="reduce", service_workers="block"
                 )
+                ctx.add_init_script(AUDIO_MONITOR)
                 page = ctx.new_page()
                 errors = []
                 page.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
@@ -136,14 +228,39 @@ def run():
                 assert rendered_topics == [t["name"] for t in topics], rendered_topics
                 layout(page, f"{device} Home")
                 shot("01-home")
+                picker = page.locator('[data-testid="topic-picker"]')
+                page.locator('[data-testid="topic-picker"] .topic-card').first.scroll_into_view_if_needed()
+                page.evaluate("""() => {
+                  const el = document.querySelector('[data-testid="topic-picker"]');
+                  const bar = document.querySelector('.site-bar');
+                  window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (bar ? bar.getBoundingClientRect().height : 0) - 8);
+                }""")
+                page.locator('[data-testid="topic-picker"] img').evaluate_all(
+                    "els => els.forEach(e => { e.loading = 'eager'; })")
+                page.wait_for_function("""() => [...document.querySelectorAll('[data-testid="topic-picker"] img')]
+                    .every(e => e.complete && e.naturalWidth > 0)""")
+                expect(picker.locator(".topic-thumb-placeholder")).to_have_count(sum(1 for t in topics if not t["image"]))
+                layout(page, f"{device} topic picker")
+                shot("01-topic-picker")
+
 
                 # 2. 22-Unit Map (Student Mode: 1.1 unlocked, 1.2 locked)
                 page.goto(base + "#/units", wait_until="networkidle")
                 unit_nums = page.locator("#units-map .unit-card").evaluate_all("els => els.map(e => Number(e.dataset.unit))")
                 assert unit_nums == list(range(1, 23)), unit_nums
                 assert "Foundations" not in page.locator("#app").inner_text()
+                for u in scope["units"]:
+                    for sl in u["lessons"]:
+                        pill = page.locator(f'#units-map .mini-lesson-pill[data-lesson="{sl["id"]}"]')
+                        expect(pill.locator(".title-draft")).to_have_count(1 if u["n"] > 1 and sl.get("title") else 0)
+                        if sl.get("title"):
+                            expect(pill).to_contain_text(sl["title"])
                 layout(page, f"{device} Unit Map")
+                page.evaluate("window.scrollTo(0, 0)")
                 shot("02-unit-map")
+                scroll_to(page, '.unit-card[data-unit="2"]')
+                shot("02-unit-map-draft-titles")
+
 
                 # Student Mode enforcement: clicking 1.2 shows lock notice and stays on #/units
                 page.locator('#units-map .mini-lesson-pill[data-lesson="1.2"]').click()
@@ -164,11 +281,17 @@ def run():
                 layout(page, f"{device} Unit 1 Landing")
                 shot("04-unit1-landing")
 
-                # Verify 1.2-1.4 draft topic badges open cleanly in Teacher Mode
-                for draft_id in ["1.2", "1.3", "1.4"]:
-                    page.goto(base + f"#/lesson/{draft_id}/7", wait_until="networkidle")
-                    expect(page.locator(".art-badge.is-draft").first).to_be_visible()
-                    layout(page, f"{device} Lesson {draft_id} Passage")
+                # Verify final topics in Teacher Mode and draft titles after Unit 1
+                for final_lesson in unit1["lessons"][1:]:
+                    final_id = final_lesson["id"]
+                    page.goto(base + f"#/lesson/{final_id}/7", wait_until="networkidle")
+                    expect(page.locator(".passage-title")).to_have_text(final_lesson["passage"].get("title") or final_lesson["title"])
+                    expect(page.locator(".lesson-head-card .topic-pill")).to_have_text(final_lesson["topic"])
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} Lesson {final_id} Passage")
+                page.goto(base + "#/unit/2", wait_until="networkidle")
+                expect(page.locator('.lesson-card[data-lesson="2.1"] .title-draft')).to_be_visible()
+
 
                 # Switch back to Student Mode and play ALL 10 stops of Lesson 1.1 end-to-end!
                 page.locator('[data-testid="teacher-mode-toggle"]').click()
@@ -179,111 +302,184 @@ def run():
                 page.locator('.stop-pill[data-stop="1"]').click()
                 expect(page.locator(".lock-notice")).to_be_visible()
 
-                l1 = unit1["lessons"][0]
-                # Stop 1: Mission (Beat 1 -> Beat 2 -> Beat 3)
-                layout(page, f"{device} 1.1 Stop 1")
-                shot("05-stop01-mission")
-                page.get_by_role("button", name="Continue to Beat 2: We do →").click()
-                for it in l1["teaching"]["beats"][1]["items"]:
-                    page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
-                    page.wait_for_timeout(400)
-                page.get_by_role("button", name="Continue to Beat 3: You do →").click()
-                for it in l1["teaching"]["beats"][2]["items"]:
-                    page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
-                    page.wait_for_timeout(360)
-                expect(page.locator(".done-banner")).to_be_visible()
-                page.locator('[data-action="next-stop"]').click()
+                for lesson_index, l1 in enumerate(unit1["lessons"]):
+                    lesson_id = l1["id"]
+                    audio_prefix = "audio/u" + lesson_id.replace(".", "_")
+                    if lesson_index > 0:
+                        page.goto(base + "#/unit/1", wait_until="networkidle")
+                        card = page.locator(f'.lesson-card[data-lesson="{lesson_id}"]')
+                        expect(card).to_have_attribute("data-unlocked", "true")
+                        card.click()
+                        expect(page.locator(".lesson-head-card .page-title")).to_have_text(l1["title"])
+                    # Stop 1: Mission (Beat 1 -> Beat 2 -> Beat 3)
+                    layout(page, f"{device} {lesson_id} Stop 1")
+                    page.locator(".keyword-row .word-chip").click()
+                    verify_audio(page, [audio_prefix + "_hook.mp3"], ".hook-block button")
+                    if lesson_id == "1.1":
+                        shot("05-stop01-mission")
+                    page.get_by_role("button", name="Continue to Beat 2: We do →").click()
+                    for it in l1["teaching"]["beats"][1]["items"]:
+                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
+                        page.wait_for_timeout(400)
+                    page.get_by_role("button", name="Continue to Beat 3: You do →").click()
+                    for it in l1["teaching"]["beats"][2]["items"]:
+                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
+                        page.wait_for_timeout(360)
+                    expect(page.locator(".done-banner")).to_be_visible()
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} {lesson_id} before next stop")
+                    page.locator('[data-action="next-stop"]').click()
 
-                # Stop 2: Hear and Tap
-                layout(page, f"{device} 1.1 Stop 2")
-                shot("06-stop02-hear")
-                for it in l1["games"]["hear_and_tap"]:
-                    page.locator(f'.choice-btn[data-choice="{it["word"]}"]').click()
-                    page.wait_for_timeout(340)
-                page.locator('[data-action="next-stop"]').click()
+                    # Stop 2: Hear and Tap
+                    layout(page, f"{device} {lesson_id} Stop 2")
+                    if lesson_id == "1.1":
+                        shot("06-stop02-hear")
+                    for it in l1["games"]["hear_and_tap"]:
+                        page.locator(f'.choice-btn[data-choice="{it["word"]}"]').click()
+                        page.wait_for_timeout(340)
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} {lesson_id} before next stop")
+                    page.locator('[data-action="next-stop"]').click()
 
-                # Stop 3: Picture Match
-                layout(page, f"{device} 1.1 Stop 3")
-                shot("07-stop03-match")
-                for it in l1["games"]["picture_match"]:
-                    page.locator(f'.choice-btn[data-choice="{it["word"]}"]').click()
-                    page.wait_for_timeout(360)
-                page.locator('[data-action="next-stop"]').click()
+                    # Stop 3: Picture Match
+                    layout(page, f"{device} {lesson_id} Stop 3")
+                    if lesson_id == "1.1":
+                        shot("07-stop03-match")
+                    for it in l1["games"]["picture_match"]:
+                        page.locator(f'.choice-btn[data-choice="{it["word"]}"]').click()
+                        page.wait_for_timeout(360)
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} {lesson_id} before next stop")
+                    page.locator('[data-action="next-stop"]').click()
 
-                # Stop 4: Sort
-                layout(page, f"{device} 1.1 Stop 4")
-                shot("08-stop04-sort")
-                for it in l1["games"]["sort"]["items"]:
-                    page.locator(f'.choice-btn[data-bin="{it["bin"]}"]').click()
-                    page.wait_for_timeout(310)
-                page.locator('[data-action="next-stop"]').click()
+                    # Stop 4: Sort
+                    layout(page, f"{device} {lesson_id} Stop 4")
+                    if lesson_id == "1.1":
+                        shot("08-stop04-sort")
+                    for it in l1["games"]["sort"]["items"]:
+                        page.locator(f'.choice-btn[data-bin="{it["bin"]}"]').click()
+                        page.wait_for_timeout(310)
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} {lesson_id} before next stop")
+                    page.locator('[data-action="next-stop"]').click()
 
-                # Stop 5: Build a Word
-                layout(page, f"{device} 1.1 Stop 5")
-                shot("09-stop05-build")
-                wmap = {w["word"]: w["map"] for w in l1["word_list"]}
-                for it in l1["games"]["build"]:
-                    for g in wmap[it["word"]]:
-                        page.locator(f'.sbf-tiles .letter-tile[data-tile="{g}"]').first.click()
-                    page.get_by_role("button", name="Check word").click()
-                    page.wait_for_timeout(380)
-                page.locator('[data-action="next-stop"]').click()
+                    # Stop 5: Build a Word
+                    layout(page, f"{device} {lesson_id} Stop 5")
+                    if lesson_id == "1.1":
+                        shot("09-stop05-build")
+                    wmap = {w["word"]: w["map"] for w in l1["word_list"]}
+                    for it in l1["games"]["build"]:
+                        expected = wmap.get(it["word"])
+                        if expected is None:
+                            # Derive the spelling from the tiles supplied by this activity.
+                            choices = sorted(set(it["tiles"]), key=len, reverse=True)
+                            def segment(rest):
+                                if not rest:
+                                    return []
+                                for tile in choices:
+                                    if rest.startswith(tile):
+                                        tail = segment(rest[len(tile):])
+                                        if tail is not None:
+                                            return [tile] + tail
+                                return None
+                            expected = segment(it["word"])
+                            assert expected, (lesson_id, it)
+                        assert len(page.locator(".sbf-boxes .sbf-box").all()) == len(expected), (lesson_id, it["word"], expected)
+                        for g in expected:
+                            page.locator(f'.sbf-tiles .letter-tile[data-tile="{g}"]').first.click()
+                        page.get_by_role("button", name="Check word").click()
+                        page.wait_for_timeout(380)
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} {lesson_id} before next stop")
+                    page.locator('[data-action="next-stop"]').click()
 
-                # Stop 6: Change One Sound
-                layout(page, f"{device} 1.1 Stop 6")
-                shot("10-stop06-chain")
-                total_steps = sum(len(c["steps"]) for c in l1["chains"])
-                for _ in range(total_steps):
-                    page.locator(".stop-body .btn-primary").click()
-                page.locator('[data-action="next-stop"]').click()
+                    # Stop 6: Change One Sound
+                    layout(page, f"{device} {lesson_id} Stop 6")
+                    if lesson_id == "1.1":
+                        shot("10-stop06-chain")
+                    total_steps = sum(len(c["steps"]) for c in l1["chains"])
+                    for _ in range(total_steps):
+                        page.locator(".stop-body .btn-primary").click()
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} {lesson_id} before next stop")
+                    page.locator('[data-action="next-stop"]').click()
 
-                # Stop 7: Read and Choose
-                layout(page, f"{device} 1.1 Stop 7")
-                shot("11-stop07-read-choose")
-                for it in l1["games"]["read_and_choose"]:
-                    page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
-                    page.wait_for_timeout(380)
-                page.locator('[data-action="next-stop"]').click()
+                    # Stop 7: Read and Choose
+                    layout(page, f"{device} {lesson_id} Stop 7")
+                    if lesson_id == "1.1":
+                        shot("11-stop07-read-choose")
+                    for it in l1["games"]["read_and_choose"]:
+                        page.locator(f'.choice-btn[data-choice="{it["answer"]}"]').click()
+                        page.wait_for_timeout(380)
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} {lesson_id} before next stop")
+                    page.locator('[data-action="next-stop"]').click()
 
-                # Stop 8: Passage (Heart words + sunny photo + WOW dark science-dive frame)
-                expect(page.locator(".heart-box")).to_be_visible()
-                expect(page.locator(".art-frame.is-wow")).to_be_visible()
-                layout(page, f"{device} 1.1 Stop 8")
-                shot("12-stop08-passage")
-                page.locator('[data-action="finish-passage"]').click()
+                    # Stop 8: Passage (Heart words + sunny photo + WOW dark science-dive frame)
+                    expect(page.locator(".heart-box")).to_be_visible()
+                    expect(page.locator(".art-frame.is-wow")).to_be_visible()
+                    actual_heart = page.locator(".hw-chip .hw-word").all_text_contents()
+                    assert actual_heart == [w["word"] for w in l1["heart_words_new"]], (lesson_id, actual_heart)
+                    verify_audio(page, [audio_prefix + "_passage.mp3"], ".passage-head button")
+                    if lesson_id != "1.1":
+                        for chip in page.locator(".hw-chip").all():
+                            chip.click()
+                            page.wait_for_timeout(80)
+                        seen = set()
+                        for word in page.locator(".passage-word").all():
+                            key = re.sub(r"[^a-z]", "", word.inner_text().lower())
+                            if key not in seen and (len(seen) < 3 or key in {w["word"] for w in l1["heart_words_new"]}):
+                                seen.add(key)
+                                word.click()
+                    layout(page, f"{device} {lesson_id} Stop 8")
+                    scroll_to(page, ".passage-card")
+                    shot("12-stop08-passage" if lesson_id == "1.1" else f"lesson-{lesson_id}-passage")
+                    scroll_to(page, ".art-frame.is-wow")
+                    shot("lesson-" + lesson_id + "-wow")
+                    page.locator('[data-action="finish-passage"]').click()
 
-                # Stop 9: Questions
-                layout(page, f"{device} 1.1 Stop 9")
-                shot("13-stop09-questions")
-                for _ in range(len(l1["questions"])):
-                    page.locator(".q-reveal").first.click()
-                page.locator('[data-action="next-stop"]').click()
+                    # Stop 9: Questions
+                    layout(page, f"{device} {lesson_id} Stop 9")
+                    if lesson_id == "1.1":
+                        shot("13-stop09-questions")
+                    for _ in range(len(l1["questions"])):
+                        page.locator(".q-reveal").first.click()
+                    assert "Draft topic" not in page.locator("#app").inner_text()
+                    layout(page, f"{device} {lesson_id} before next stop")
+                    page.locator('[data-action="next-stop"]').click()
 
-                # Stop 10: Lesson Check (Dictation -> completes 1.1 and unlocks 1.2!)
-                layout(page, f"{device} 1.1 Stop 10")
-                shot("14-stop10-check")
-                for w in l1["dictation"]["words"]:
-                    page.locator(".check-input").fill(w)
-                    page.locator(".check-submit").click()
-                    page.wait_for_timeout(310)
-                expect(page.locator(".done-card")).to_be_visible()
+                    # Stop 10: Lesson Check (Dictation -> completes 1.1 and unlocks 1.2!)
+                    layout(page, f"{device} {lesson_id} Stop 10")
+                    if lesson_id == "1.1":
+                        shot("14-stop10-check")
+                    for w in l1["dictation"]["words"]:
+                        page.locator(".check-input").fill(w)
+                        page.locator(".check-submit").click()
+                        page.wait_for_timeout(310)
+                    expect(page.locator(".done-card")).to_be_visible()
+                    expect(page.locator(".done-card")).to_contain_text(l1["title"])
+                    verify_audio(page, [audio_prefix + "_dict.mp3"], ".dict-sent-box button")
+                    layout(page, f"{device} {lesson_id} complete")
+                    page.wait_for_timeout(100)
+                    print(f"PASS {device}: lesson {lesson_id}, all 10 stops", flush=True)
+
 
                 # Confirm 1.2 is now unlocked in Student Mode!
                 page.goto(base + "#/unit/1", wait_until="networkidle")
                 expect(page.locator('.lesson-card[data-lesson="1.2"]')).to_have_attribute("data-unlocked", "true")
 
                 assert not errors, f"{device} errors: " + "\n".join(errors)
-                print(f"PASS {device} {width}x{height}: 22 units, 59 lessons, Student/Teacher Mode, all 10 stops of 1.1, 1.2-1.4 draft badges, 0 errors.")
+                print(f"PASS {device} {width}x{height}: 22 units, 59 lessons, Student/Teacher Mode, all 10 stops of lessons 1.1-1.4, 0 errors.")
                 ctx.close()
 
             # Service worker offline check
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v10')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v11')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v10" in keys, keys
-            print("PASS service worker: cache asr-20270102-v10 active.")
+            assert "asr-20270102-v11" in keys, keys
+            print("PASS service worker: cache asr-20270102-v11 active.")
             sw_ctx.close()
             browser.close()
     finally:
