@@ -278,7 +278,7 @@ window.ASR_SCOPE = {
             "s"
           ],
           "blurb": "UFLI endings -s and -es: more than one.",
-          "title": "The Blast That Flattened a Forest and Left No Crater",
+          "title": "The Blast That Flattened a Forest",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
           "status": "upcoming"
