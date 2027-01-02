@@ -566,6 +566,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .badge-solid svg { width: 14px; height: 14px; }
 
 .unit-picker-row { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 16px; max-width: 420px; }
+#games-unit-select { width: 100%; max-width: 100%; min-width: 0; }
 
 /* Six topic worlds: labeled placeholders and draft titles */
 .topic-thumb-placeholder {

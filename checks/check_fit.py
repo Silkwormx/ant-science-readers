@@ -397,6 +397,30 @@ def run_job(job):
                               "#/games/choice/1", "#/games/detective/1"]:
                     go(route)
                     check(route)
+                    if route.startswith("#/games/"):
+                        # Check the returned hub immediately, before fit.js runs,
+                        # and again after the screen settles.
+                        page.evaluate("""config => {
+                          const measure = new Function('return (' + config.overflow + ')')();
+                          window.returnedHubErrors = null;
+                          window.addEventListener('hashchange', () => {
+                            queueMicrotask(() => {
+                              const errors = measure(config.width);
+                              if (location.hash !== '#/games' || !document.querySelector('#games-unit-select'))
+                                errors.push('did not return to Practice Games hub');
+                              window.returnedHubErrors = errors;
+                            });
+                          }, {once:true});
+                        }""", {"overflow": OVERFLOW, "width": width})
+                        page.evaluate("ASR_FIT.go(0)")
+                        settle()
+                        page.get_by_role("button", name="Practice Games", exact=True).click()
+                        page.wait_for_function("Array.isArray(window.returnedHubErrors)")
+                        name = "hub after returning from " + route
+                        label[0] = device + " " + name + " (initial)"
+                        for error in page.evaluate("window.returnedHubErrors"):
+                            fail(error)
+                        check(name)
                 go("#/home")
                 page.locator('[data-home-panel="welcome"]').click()
                 check("Home About panel")
