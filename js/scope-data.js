@@ -168,7 +168,7 @@ window.ASR_SCOPE = {
           "title": "The Male That Fuses to His Mate for Life",
           "topicId": "deep-sea",
           "lessonKey": "ep02",
-          "status": "upcoming"
+          "status": "built"
         },
         {
           "id": "3.2",
@@ -182,7 +182,7 @@ window.ASR_SCOPE = {
           "title": "The Computer Pulled From a Shipwreck",
           "topicId": "lost-tech-earth-mysteries",
           "lessonKey": null,
-          "status": "upcoming"
+          "status": "built"
         }
       ]
     },
