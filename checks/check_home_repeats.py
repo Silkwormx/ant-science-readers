@@ -279,6 +279,8 @@ def check_upcoming(device, width, height, shots):
             page.goto(BASE + "#/units", wait_until="networkidle")
             expect(page.locator('.map-current [data-testid="lesson-position"]')).to_have_text(expected_position)
             page.goto(BASE + f"#/lesson/{lid}/0", wait_until="networkidle")
+            from check_intro_stories import continue_if_intro
+            continue_if_intro(page)
             expect(page.locator('.lesson-head-card [data-testid="lesson-position"]')).to_have_text(expected_position)
             layout(page, f"{label} lesson")
             assert not errors, (label, errors)

@@ -34,6 +34,9 @@ def check_passage_data(root, assets):
             assert 0 <= start <= end and start >= last, (fn, i, start, end)
             last = start
         for token in tokens:
+            # Intro stories are listening-level; their individual words are not tappable.
+            if "_intro_" in fn:
+                break
             f = f"audio/w_{norm(token)}.mp3"
             assert (root / f).is_file() and f in assets, f"Missing word clip: {f}"
     print(f"PASS passage timings: all {len(passages)} passages match their audio and words.")

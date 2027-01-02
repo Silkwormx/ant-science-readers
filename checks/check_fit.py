@@ -298,10 +298,13 @@ def run_job(job):
                     d["errors"].extend(page.evaluate("""() => {
                       const errors=[];
                       const expected=[];
-                      for(const u of Object.values(ASR_UNITS || {}))
+                      for(const u of Object.values(ASR_UNITS || {})) {
                         for(const l of u.lessons || [])
                           for(const f of (l.passage && l.passage.facts) || [])
                             if(f.source) expected.push(f.source);
+                        for(const s of (u.intro_story && u.intro_story.sources) || [])
+                          expected.push(s.url);
+                      }
                       const links=[...document.querySelectorAll('.sources-list a')];
                       if(!links.length) errors.push('Sources has no links');
                       for(const a of links) {

@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v31) & offline load
+- Service worker precache (asr-20270102-v32) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -151,6 +151,26 @@ def layout(page, label):
     assert not small, label + ": tap targets under 44px: " + "; ".join(small)
     if page.locator(".home-wrap").count():
         assert_home_structure(page)
+    if page.locator(".intro-story").count():
+        intro = page.locator(".intro-story")
+        n = intro.get_attribute("data-unit")
+        index = int(intro.get_attribute("data-intro-page"))
+        expected = page.evaluate("""n => {
+          const u=ASR_UNITS[n];
+          return {position:'Unit '+n+' · '+u.name, sound:'Sound focus: '+ASR_INTRO_STORY.soundFor(u.intro_story),
+                  pages:u.intro_story.pages.length};
+        }""", n)
+        head = page.locator(".lesson-head-card")
+        expect(head.locator(".sound-focus-chip")).to_have_text(expected["sound"])
+        expect(head.locator(".lesson-position")).to_have_text(expected["position"])
+        label = "Word check" if index == expected["pages"] else f"Story {index+1} of {expected['pages']}"
+        expect(head.locator(".stop-progress")).to_be_visible()
+        expect(head.locator(".stop-progress-label")).to_have_text(label)
+        expect(head.locator(".lesson-jump")).to_have_count(0)
+        expect(head.locator('[data-action="exit-lesson"]')).to_be_visible()
+        expect(page.locator("#app .site-nav")).to_have_count(0)
+        expect(page.locator(".lesson-footer button:visible")).to_have_count(1)
+        return
     if page.locator(".lesson-head-card").count():
         chip = page.locator(".lesson-head-card .sound-focus-chip")
         expect(chip).to_be_visible()
@@ -348,7 +368,8 @@ def run():
     heart_words = {}
     for lesson in all_lessons:
         for hw in lesson.get("heart_words_new", []):
-            heart_words[re.sub(r"[^a-z]", "", hw["word"].lower())] = hw
+            if not hw.get("tap_to_hear"):
+                heart_words[re.sub(r"[^a-z]", "", hw["word"].lower())] = hw
 
 
     scope = json.loads((ROOT / "data/scope-and-sequence.json").read_text(encoding="utf-8"))
@@ -560,12 +581,15 @@ def run():
                 page.locator('[data-testid="teacher-mode-toggle"]').click()
                 expect(page.locator(".teacher-banner")).to_have_count(0)
                 page.goto(base + "#/lesson/1.1", wait_until="networkidle")
+                from check_intro_stories import finish_intro
+                finish_intro(page, all_lessons[0], layout, device)
                 shot("lesson-1.1-header")
 
                 # Student Mode stop locking: Next stays disabled until Stop 1 is done
                 expect(page.locator('[data-action="next-stop"]')).to_be_disabled()
                 expect(page.locator('.lesson-jump')).to_have_count(0)
 
+                units_for_intro = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/units").glob("unit*.json"))]
                 for lesson_index, l1 in enumerate(all_lessons):
                     lesson_id = l1["id"]
                     audio_prefix = "audio/u" + lesson_id.replace(".", "_")
@@ -589,6 +613,11 @@ def run():
                             shot("cluster-unit-map")
                             page.goto(base + f"#/unit/{l1['unit']}", wait_until="networkidle")
                         card.click()
+                        if l1["id"] == next(u for u in units_for_intro if u["unit"] == l1["unit"])["lessons"][0]["id"]:
+                            from check_intro_stories import finish_intro
+                            finish_intro(page, l1, layout, device)
+                        else:
+                            expect(page.locator(".intro-story")).to_have_count(0)
                         expect(page.locator(".lesson-head-card h1")).to_have_text(l1["title"])
                     scoped_lesson = next(x for u in scope["units"] for x in u["lessons"] if x["id"] == lesson_id)
                     source_lesson = next(x for x in colony_lessons if x["id"] == lesson_id)
@@ -783,6 +812,8 @@ def run():
                         expected_next = "1.2" if lesson_id == "1.1" else "2.1"
                         expect(page.locator(".lesson-head-card")).to_be_visible()
                         assert f"#/lesson/{expected_next}" in page.url, page.url
+                        if expected_next == "2.1":
+                            expect(page.locator(".intro-story")).to_have_attribute("data-unit", "2")
                     if lesson_id == "1.4":
                         assert page.evaluate("ASR_NAV.isUnitUnlocked(2)")
                     if lesson_id == "3.2":
@@ -856,6 +887,8 @@ def run():
                 expect(page.locator('.lesson-card[data-lesson="6.1"]')).to_have_attribute("data-unlocked", "true")
                 page.goto(base + "#/sources", wait_until="networkidle")
                 expected_sources = sum(1 for l in all_lessons for f in l["passage"]["facts"] if f.get("source"))
+                expected_sources += sum(len((u.get("intro_story") or {}).get("sources") or [])
+                                        for u in (json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/units").glob("unit*.json"))))
                 expect(page.locator(".sources-list li")).to_have_count(expected_sources)
 
                 assert not errors, f"{device} errors: " + "\n".join(errors)
@@ -866,10 +899,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v31')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v32')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v31" in keys, keys
-            print("PASS service worker: cache asr-20270102-v31 active.")
+            assert "asr-20270102-v32" in keys, keys
+            print("PASS service worker: cache asr-20270102-v32 active.")
             sw_ctx.close()
             browser.close()
     finally:

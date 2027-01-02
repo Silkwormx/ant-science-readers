@@ -386,10 +386,21 @@
       h('span', { class: 'unit-accordion-name' }, 'Unit ' + u.n + ' · ' + u.name),
       h('span', { class: 'unit-accordion-state' }, ...state)
     );
+    const unitData = (window.ASR_UNITS || {})[String(u.n)];
+    const storyButton = unitData && unitData.intro_story && !locked ? h('button', {
+      class: 'unit-story-replay', type: 'button',
+      'data-testid': kind + '-story',
+      'aria-label': 'Hear the story for Unit ' + u.n,
+      onclick: () => {
+        closeLessons(false);
+        window.ASR.Snd.stop();
+        nav('#/story/' + u.n);
+      }
+    }, icon('speaker'), h('span', null, 'Hear the story')) : null;
     const panel = h('div', {
       id: id, class: 'unit-accordion-panel sidebar-tiles', role: 'region',
       'aria-labelledby': id + '-button', hidden: !initialOpen
-    }, u.lessons.map(item => lessonTile(u, item, selectedId, kind)));
+    }, storyButton, u.lessons.map(item => lessonTile(u, item, selectedId, kind)));
     section.classList.toggle('is-open', !!initialOpen);
     section.append(h(kind === 'sidebar' ? 'h2' : 'h3', { class: 'unit-accordion-heading' }, button), panel);
     return section;
@@ -974,6 +985,13 @@
           title: (NAV.isTeacherMode() ? ('Lesson ' + l.id + ' · ') : '') + window.ASR.sourceLabel(f.source_name, f.source),
           url: f.source
         }))));
+    Object.values(window.ASR_UNITS || {}).forEach((u) => {
+      if (!u.intro_story) return;
+      (u.intro_story.sources || []).forEach((src) => sources.push({
+        title: (NAV.isTeacherMode() ? ('Unit ' + u.unit + ' story · ') : 'Unit story · ') + window.ASR.sourceLabel(src.source_name, src.url),
+        url: src.url
+      }));
+    });
     root.append(
       NAV.renderTopBar('units', nav),
       h('section', { class: 'page-wrap' },
@@ -1009,6 +1027,12 @@
 
     const unitM = /^#\/unit\/(\d+)(?:\/(\d+\.\d+))?$/.exec(hash);
     if (unitM) { renderUnitLanding(app, Number(unitM[1]), unitM[2]); return; }
+
+    const storyM = /^#\/story\/(\d+)$/.exec(hash);
+    if (storyM) {
+      window.ASR_INTRO_STORY.render(app, Number(storyM[1]), nav, true);
+      return;
+    }
 
     const lessonM = /^#\/lesson\/([0-9]+\.[0-9]+|ep\d+)(?:\/(\d+))?$/.exec(hash);
     if (lessonM) {

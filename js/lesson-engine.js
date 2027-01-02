@@ -85,19 +85,53 @@
     );
   }
 
+  function tapWords(lesson) {
+    const result = {};
+    (lesson.heart_words_new || []).forEach(hw => {
+      if (hw.tap_to_hear) result[norm(hw.word)] = hw;
+    });
+    return result;
+  }
+
+  function taughtWords(lesson) {
+    const taught = {};
+    Object.values(window.ASR_UNITS || {}).sort((a, b) => Number(a.unit) - Number(b.unit)).forEach(u => {
+      (u.lessons || []).forEach(l => {
+        const previous = Number(l.unit) < Number(lesson.unit) ||
+          (Number(l.unit) === Number(lesson.unit) && Number(l.lesson) < Number(lesson.lesson));
+        if (!previous) return;
+        (l.heart_words_new || []).forEach(hw => {
+          if (!hw.tap_to_hear) taught[norm(hw.word)] = hw;
+        });
+      });
+    });
+    return taught;
+  }
+
+  function heartParts(hw) {
+    const w = hw.word || '';
+    let range = Array.isArray(hw.tricky) ? hw.tricky : [0, w.length];
+    // The imported lesson-only words mark the whole word; that is not a specific tricky part.
+    if (hw.tap_to_hear && (!Array.isArray(hw.tricky) || (range[0] <= 0 && range[1] >= w.length))) {
+      return [document.createTextNode(w)];
+    }
+    const [s, e] = range;
+    return [
+      s > 0 ? h('span', { class: 'hw-reg' }, w.slice(0, s)) : null,
+      h('span', { class: 'hw-tricky', title: 'Tricky part' }, w.slice(s, e)),
+      e < w.length ? h('span', { class: 'hw-reg' }, w.slice(e)) : null
+    ].filter(Boolean);
+  }
+
   function renderHeartWord(hw) {
     const w = hw.word || '';
-    const [s, e] = Array.isArray(hw.tricky) ? hw.tricky : [0, w.length];
-    const parts = [];
-    if (s > 0) parts.push(h('span', { class: 'hw-reg' }, w.slice(0, s)));
-    parts.push(h('span', { class: 'hw-tricky', title: 'Tricky part' }, w.slice(s, e)));
-    if (e < w.length) parts.push(h('span', { class: 'hw-reg' }, w.slice(e)));
     return h('button', {
-      class: 'hw-chip',
+      class: 'hw-chip' + (hw.tap_to_hear ? ' tap-to-hear-chip' : ''),
       type: 'button',
+      'data-tap-word': hw.tap_to_hear ? w : null,
       onclick: () => say(wordAudio(w))
     },
-      h('span', { class: 'hw-word' }, parts),
+      h('span', { class: 'hw-word' }, heartParts(hw)),
       h('span', { class: 'hw-note' }, hw.line || '')
     );
   }
@@ -177,8 +211,12 @@
       return;
     }
 
-    window.ASR.markStarted();
     const { unitData, lesson } = hit;
+    if (window.ASR_INTRO_STORY && window.ASR_INTRO_STORY.shouldOpen(lesson, initialStop)) {
+      window.ASR_INTRO_STORY.render(root, lesson.unit, nav, false);
+      return;
+    }
+    window.ASR.markStarted();
     const stops = lesson.stops || [];
     const totalMin = stops.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
     const topicObj = NAV.getTopicForLesson(lesson.id);
@@ -828,7 +866,7 @@
         }
         const it = items[idx];
         const knownElsewhere = !wordMap[norm(it.word)] && (unitData.lessons || [])
-          .flatMap((other) => other.word_list || []).find((w) => norm(w.word) === norm(it.word) && w.map);
+          .flatMap((other) => (other.word_list || []).filter(w => other.id === lesson.id || !tapWords(other)[norm(w.word)])).find((w) => norm(w.word) === norm(it.word) && w.map);
         let expected = wordMap[norm(it.word)] || (knownElsewhere && knownElsewhere.map)
           || tilesForWord(norm(it.word), it.tiles) || it.word.split('');
         // Split silent-e sound boxes may not match the written-order tiles supplied.
@@ -1001,14 +1039,8 @@
       const timing = (window.ASR_PASSAGE_TIMINGS || {})[file];
       const timed = timing && timing.text === (p.paragraphs || []).join(' ') ? timing.words : [];
       const words = [];
-      const hearts = {};
-      Object.keys(window.ASR_UNITS || {}).sort((a, b) => Number(a) - Number(b)).forEach((k) => {
-        (window.ASR_UNITS[k].lessons || []).forEach((l) => {
-          const available = Number(l.unit) < Number(lesson.unit) ||
-            (Number(l.unit) === Number(lesson.unit) && Number(l.lesson) <= Number(lesson.lesson));
-          if (available) (l.heart_words_new || []).forEach((hw) => { hearts[norm(hw.word)] = hw; });
-        });
-      });
+      const hearts = taughtWords(lesson);
+      (lesson.heart_words_new || []).forEach((hw) => { hearts[norm(hw.word)] = hw; });
 
       const readKey = 'passage_' + lesson.id;
       const state = window.ASR.S();
@@ -1198,15 +1230,10 @@
         if (hw) {
           const w = hw.word;
           const word = h('span', { class: 'hw-word passage-heart' });
-          if (Array.isArray(hw.tricky)) {
-            const [s, e] = hw.tricky;
-            word.append(document.createTextNode(w.slice(0, s)),
-              h('span', { class: 'hw-tricky' }, w.slice(s, e)),
-              document.createTextNode(w.slice(e)));
-          } else word.textContent = w;
+          word.append(...heartParts(hw));
           helper.append(
             h('div', { class: 'passage-heart-head' },
-              h('span', null, plain('Word to learn:', 'Heart word:')), word),
+              h('span', null, hw.tap_to_hear ? 'Tap to hear:' : plain('Word to learn:', 'Heart word:')), word),
             hw.line ? h('p', { class: 'passage-heart-note' }, hw.line) : ''
           );
         } else {
@@ -1245,6 +1272,21 @@
                 });
               }
             }, part);
+            const currentTap = tapWords(lesson)[nw];
+            if (currentTap) {
+              button.classList.add('tap-to-hear');
+              button.setAttribute('data-tap-word', currentTap.word);
+              button.title = 'Tap to hear "' + currentTap.word + '"';
+              const markedParts = heartParts(currentTap);
+              if (markedParts.some(x => x.nodeType === 1 && x.classList.contains('hw-tricky'))) {
+                const at = part.toLowerCase().indexOf(currentTap.word.toLowerCase());
+                if (at >= 0) {
+                  button.replaceChildren(part.slice(0, at),
+                    ...heartParts(Object.assign({}, currentTap, { word: part.slice(at, at + currentTap.word.length) })),
+                    part.slice(at + currentTap.word.length));
+                }
+              }
+            }
             words.push(button);
             return button;
           })
@@ -1443,6 +1485,104 @@
       say(audioPrefix + '_hook.mp3');
     }
 
+    // Exercises redraw individual items, so mark new exercise text as it appears.
+    let tapObserver = null;
+    function decorateTapWords(body) {
+      if (tapObserver) tapObserver.disconnect();
+      const taps = tapWords(lesson);
+      if (!Object.keys(taps).length) return;
+      const listen = (key) => {
+        if (currentPassageReader) currentPassageReader.interrupt();
+        return say(wordAudio(key));
+      };
+      function mark(span, hw, text, key) {
+        const parts = heartParts(hw);
+        const hasPart = parts.some(p => p.nodeType === 1 && p.classList.contains('hw-tricky'));
+        if (hasPart && hw.word.length === text.length) span.append(...heartParts(Object.assign({}, hw, { word: text })));
+        else span.append(text);
+      }
+      function scan() {
+        const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const n = walker.currentNode;
+          const p = n.parentElement;
+          if (!p || !n.nodeValue.trim()) continue;
+          if (p.closest('.passage-word, .tap-to-hear, .heart-box, .word-help-bar, .source-link, .art-frame, .visually-hidden, svg, script, style, select, option, textarea, input')) continue;
+          nodes.push(n);
+        }
+        for (const n of nodes) {
+          const text = n.nodeValue;
+          const re = /[A-Za-z]+/g;
+          let m, last = 0;
+          const frag = document.createDocumentFragment();
+          let changed = false;
+          while ((m = re.exec(text))) {
+            const key = norm(m[0]);
+            const hw = taps[key];
+            if (!hw) continue;
+            changed = true;
+            frag.append(document.createTextNode(text.slice(last, m.index)));
+            const control = n.parentElement.closest('button, a, [role="button"]');
+            const span = h('span', {
+              class: 'tap-to-hear',
+              'data-tap-word': hw.word,
+              title: 'Tap to hear "' + hw.word + '"'
+            });
+            mark(span, hw, m[0], key);
+            if (!control) {
+              span.setAttribute('role', 'button');
+              span.setAttribute('tabindex', '0');
+              span.setAttribute('aria-label', 'Hear "' + m[0] + '"');
+              span.addEventListener('click', e => { e.stopPropagation(); listen(key); });
+              span.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  listen(key);
+                }
+              });
+              frag.append(span);
+            } else {
+              const whole = norm(control.textContent) === key;
+              // A button that is itself the word keeps its original action.
+              // Its separate speaker marker plays the word without answering.
+              if (!whole) span.addEventListener('click', e => {
+                e.stopPropagation();
+                listen(key);
+              });
+              frag.append(span);
+              if (whole) {
+                const hear = h('span', {
+                  class: 'tap-hear-marker',
+                  title: 'Tap to hear "' + hw.word + '"',
+                  'aria-hidden': 'true',
+                  onclick: e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    listen(key);
+                  }
+                }, icon('speaker'));
+                frag.append(hear);
+              }
+            }
+            last = m.index + m[0].length;
+          }
+          if (changed) {
+            frag.append(document.createTextNode(text.slice(last)));
+            n.replaceWith(frag);
+          }
+        }
+      }
+      scan();
+      tapObserver = new MutationObserver(() => {
+        if (!body.isConnected) { tapObserver.disconnect(); return; }
+        scan();
+        tapObserver.takeRecords();
+      });
+      tapObserver.observe(body, { childList: true, subtree: true, characterData: true });
+    }
+
     function draw() {
       directReplay = null;
       root.innerHTML = '';
@@ -1470,6 +1610,7 @@
       updateNavButtons();
 
       const body = buildStopBody(curStop.id);
+      decorateTapWords(body);
       const direction = speakerBtn(() => hearStopAgain(), 'Hear the direction again');
       direction.setAttribute('data-action', 'hear-again');
       direction.classList.add('lesson-direction-speaker');
@@ -1512,5 +1653,5 @@
     draw();
   }
 
-  window.ASR_LESSON_ENGINE = { renderLesson, findUnitLesson };
+  window.ASR_LESSON_ENGINE = { renderLesson, findUnitLesson, taughtWords };
 })();

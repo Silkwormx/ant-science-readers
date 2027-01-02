@@ -236,6 +236,8 @@ def run():
                         set_progress(lid)
                         go("#/home")
                         go(f"#/lesson/{lid}/0")
+                        from check_intro_stories import continue_if_intro
+                        continue_if_intro(page)
                         label=f"direct {lid}"
                         try:
                             expect(page.locator(".direct-body")).to_have_attribute("data-direct","meet")
@@ -288,6 +290,14 @@ def run():
                                 expect(page.locator('.lesson-footer [data-action="direct-next"]')).to_be_disabled()
                                 act('[data-action="hear-again"]',word_audio(c["answer"]))
                                 wrong=next(x for x in c["choices"] if x!=c["answer"])
+                                for marker in page.locator(".direct-choice .tap-hear-marker").all():
+                                    word=marker.evaluate("e=>e.previousElementSibling.dataset.tapWord")
+                                    choice=marker.locator("xpath=..")
+                                    page.evaluate("window.__requests=[]")
+                                    marker.click()
+                                    assert requested()==[word_audio(word)], (lid,word,requested())
+                                    expect(choice).to_be_enabled()
+                                    expect(page.locator('.lesson-footer [data-action="direct-next"]')).to_be_disabled()
                                 act(f'.direct-choice[data-choice="{wrong}"]',word_audio(c["answer"]))
                                 expect(page.locator(f'.direct-choice[data-choice="{wrong}"]')).to_be_disabled()
                                 if i==0: inspect(lid,"04-check",True)

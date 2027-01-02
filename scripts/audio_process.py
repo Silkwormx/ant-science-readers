@@ -208,6 +208,16 @@ def process(path):
                 check_lufs, _ = loudness(decode(tmp))
                 if not LUFS_RANGE[0] <= check_lufs <= LUFS_RANGE[1]:
                     raise RuntimeError(f"Could not normalize {path}: {check_lufs} LUFS")
+        # Some encoded passages can exceed the true-peak limit after MP3 encoding.
+        # Reduce gain without changing the timeline when that happens.
+        analysis = analyze(tmp)
+        if analysis["peak"] > -0.5:
+            reduction = -1.0 - analysis["peak"]
+            factor = 10 ** (reduction / 20)
+            encode(array("f", (x * factor for x in decode(tmp))), tmp)
+            analysis = analyze(tmp)
+            if analysis["peak"] > -0.5 or not LUFS_RANGE[0] <= analysis["lufs"] <= LUFS_RANGE[1]:
+                raise RuntimeError(f"Could not correct audio peak for {path}: {analysis}")
         tmp.replace(path)
     finally:
         tmp.unlink(missing_ok=True)

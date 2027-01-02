@@ -140,6 +140,22 @@ def collect_jobs():
                     spoken = "I." if nw == "i" else ("uh." if nw == "a" else nw + ".")
                     jobs[f"w_{nw}.mp3"] = spoken
 
+    for path in sorted(UNITS_DIR.glob("unit*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        story = data.get("intro_story")
+        if not story:
+            continue
+        u = data["unit"]
+        for i, page_text in enumerate(story["pages"], 1):
+            jobs[f"u{u}_intro_{i}_passage.mp3"] = page_text
+        patterns = list(dict.fromkeys(f["pattern"].strip("-") for f in story["focus_words"]))
+        sound = patterns[0] if len(patterns) == 1 else ", ".join(patterns[:-1]) + " or " + patterns[-1]
+        jobs[f"u{u}_intro_check.mp3"] = "Tap the words with " + sound + "."
+        for word in story["tap_check"]["targets"] + story["tap_check"]["distractors"]:
+            nw = norm(word)
+            if nw and f"w_{nw}.mp3" not in jobs:
+                jobs[f"w_{nw}.mp3"] = nw + "."
+
     hints = {}
     for path in sorted(UNITS_DIR.glob("unit*.json")):
         for l in json.loads(path.read_text(encoding="utf-8")).get("lessons", []):
@@ -198,6 +214,8 @@ def passages():
             paras = (l.get("passage") or {}).get("paragraphs") or []
             if paras:
                 result[f"u{data['unit']}_{l['lesson']}_passage.mp3"] = l
+        for i, page_text in enumerate((data.get("intro_story") or {}).get("pages") or [], 1):
+            result[f"u{data['unit']}_intro_{i}_passage.mp3"] = {"passage": {"paragraphs": [page_text]}}
     return result
 
 

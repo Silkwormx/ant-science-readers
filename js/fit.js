@@ -167,7 +167,7 @@
 
   function updateLessonActions() {
     if (!footer) return;
-    const final = footer.querySelector('[data-action="next-stop"]');
+    const final = footer.querySelector('[data-action="next-stop"], [data-action="intro-next"]');
     const available = movedActions.map(x => x.button).filter(b => !b.hidden);
     const doneCard = content && content.querySelector('.done-card');
     // Before the first read, the passage's main action is to confirm reading.
@@ -242,6 +242,12 @@
       if (p.checkVisibility && !p.checkVisibility()) continue;
       range.selectNodeContents(n);
       for (const r of range.getClientRects()) add(r, 2);
+    }
+    // Passage words are inline-block buttons. Their full boxes include padding
+    // and underlines, which must stay on one page and above the footer.
+    for (const e of content.querySelectorAll('.passage-word')) {
+      if (e.checkVisibility && !e.checkVisibility()) continue;
+      add(e.getBoundingClientRect(), 0);
     }
     list.sort((a, b) => a[0] - b[0]);
     const merged = [];
