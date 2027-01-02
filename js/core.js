@@ -278,9 +278,28 @@
     return b;
   }
 
+  function hasStarted() {
+    const any = value => !!value && Object.keys(value).length > 0;
+    return !!(
+      (S.codelab && S.codelab.started) ||
+      Object.values(S.stops || {}).some(v => Array.isArray(v) ? v.length : !!v) ||
+      any(S.progress && S.progress.activities) ||
+      any(S.lessons) || any(S.reads) ||
+      (S.placement && (S.placement.done || S.placement.skipped))
+    );
+  }
+
+  function markStarted() {
+    S.codelab = S.codelab || {};
+    if (!S.codelab.started) {
+      S.codelab.started = true;
+      save();
+    }
+  }
+
   window.ASR = {
     CFG, h, $, $$, sleep, shuffle, pick, icon, ICON,
-    S: () => S, save, load, resetAll, touchStreak,
+    S: () => S, save, load, resetAll, hasStarted, markStarted, touchStreak,
     recordActivity, isDone, activityStars, totalStars,
     applySettings, reduced, Snd, newScreen, speakerBtn
   };

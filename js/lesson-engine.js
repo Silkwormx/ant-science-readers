@@ -177,6 +177,7 @@
       return;
     }
 
+    window.ASR.markStarted();
     const { unitData, lesson } = hit;
     const stops = lesson.stops || [];
     const totalMin = stops.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
@@ -232,31 +233,22 @@
     function renderRail() {
       if (!railEl) return;
       railEl.innerHTML = '';
-      const doneSet = NAV.getStopProgress(lesson.id);
       const st = stops[stopIdx] || { id: 'mission', name: 'Stop' };
-      const label = 'Stop ' + (stopIdx + 1) + ' of ' + stops.length + ': ' + stopName(st);
+      const label = 'Step ' + (stopIdx + 1) + ' of ' + stops.length;
       railEl.append(
-        h('h2', { class: 'stop-progress-label' }, label),
+        h('h2', { class: 'stop-progress-label', title: stopName(st) }, label),
         h('progress', { class: 'stop-progress', max: String(stops.length || 1), value: String(stopIdx + 1), 'aria-label': label })
       );
-      if (!NAV.isTeacherMode()) return;
-      const list = h('nav', { class: 'stop-list', 'aria-label': 'Lesson stops' });
-      stops.forEach((item, i) => {
-        const isDone = doneSet.has(i);
-        const isCur = i === stopIdx;
-        list.append(h('button', {
-          class: 'stop-pill' + (isCur ? ' is-current' : '') + (isDone ? ' is-done' : ''),
-          type: 'button',
-          'data-stop': String(i),
-          'aria-current': isCur ? 'step' : null,
-          'aria-label': 'Stop ' + (i + 1) + ': ' + item.name + (isDone ? ' (done)' : ''),
-          onclick: () => goStop(i)
-        },
-          h('span', { class: 'stop-num' }, isDone ? '✓' : String(i + 1)),
-          h('span', { class: 'stop-name' }, item.name)
-        ));
-      });
-      railEl.append(list);
+      if (NAV.isTeacherMode()) {
+        const jump = h('select', {
+          class: 'lesson-jump', 'aria-label': 'Jump to stop',
+          onchange: e => goStop(Number(e.target.value))
+        }, stops.map((item, i) => h('option', {
+          value: String(i), selected: i === stopIdx
+        }, (i + 1) + '. ' + item.name)));
+        jump.value = String(stopIdx);
+        railEl.append(jump);
+      }
     }
 
     /* ---------------- STOP 1: TODAY'S MISSION (3 BEATS) ---------------- */
@@ -276,23 +268,15 @@
 
       function drawBeat() {
         box.innerHTML = '';
-        const beatBar = NAV.isTeacherMode()
-          ? h('div', { class: 'beat-tabs', role: 'tablist' },
-            [1, 2, 3].map((n) => h('button', {
-              class: 'beat-tab' + (beat === n ? ' is-active' : ''),
-              type: 'button',
-              onclick: () => { beat = n; drawBeat(); }
-            }, 'Beat ' + n + ': ' + (n === 1 ? 'I do' : n === 2 ? 'We do' : 'You do')))
-          )
-          : h('p', { class: 'learn-step' }, ['Listen and read', 'Try it with help', 'Try it on your own'][beat - 1]);
-        box.append(beatBar);
+        const beatBar = h('p', { class: 'learn-step' }, ['Listen and read', 'Try it with help', 'Try it on your own'][beat - 1]);
+      box.append(beatBar);
 
         if (beat === 1) {
           box.append(
             artFrame(artCfg.hook, hookArt ? hookArt.prompt : '', { label: artLabel }),
             h('div', { class: 'hook-block' },
-              h('p', { class: 'hook-question' }, lesson.hook || ''),
-              speakerBtn(() => say(audioPrefix + '_hook.mp3'), plain('Hear the question', 'Hear the hook'), plain('Hear the question', 'Hear the hook'))
+              speakerBtn(() => say(audioPrefix + '_hook.mp3'), plain('Hear the question', 'Hear the hook')),
+              h('p', { class: 'hook-question' }, lesson.hook || '')
             ),
             h('div', { class: 'rule-card' },
               h('div', { class: 'rule-pill' }, t.rule_pill || lesson.skill),
@@ -368,9 +352,7 @@
                 ? plain('Done. Read this part again if you need help, then go on.', 'Checkpoint complete (' + (items.length - b3Misses) + '/' + items.length + '). Replay Beat 1 once before moving on.')
                 : plain('Done. Go to the next stop.', 'Today’s Mission complete (' + (items.length - b3Misses) + '/' + items.length + '). Ready for Stop 2.')
             ),
-            b3Misses >= 2 ? h('div', { class: 'btn-row' },
-              h('button', { class: 'btn-secondary', type: 'button', onclick: () => { beat = 1; b3Idx = 0; b3Misses = 0; drawBeat(); } }, plain('Read again', 'Replay Beat 1'))
-            ) : null
+            null
           );
           return;
         }
@@ -521,7 +503,7 @@
         const status = h('p', { class: 'status-line', role: 'status' }, plain('Tap the group this word goes in.', 'Tap the bin that matches this word.'));
         box.append(
           h('p', { class: 'muted small' }, 'Word ' + (idx + 1) + ' of ' + items.length),
-          remaining === 3 ? h('div', { class: 'checkpoint-note' }, plain('Say the rule out loud, then sort the last 3 words: "', 'Checkpoint: say the rule aloud before sorting the last 3 words — "') + ((lesson.teaching && lesson.teaching.rule_pill) || lesson.skill) + '"') : null,
+          remaining === 3 ? h('div', { class: 'checkpoint-note' }, plain('Say the rule out loud, then sort the last 3 words: "', 'Checkpoint: say the rule aloud before sorting the last 3 words — "') + ((lesson.teaching && lesson.teaching.rule_pill) || lesson.skill) + '"') : '',
           h('div', { class: 'sort-word-card' },
             h('span', { class: 'sort-word-text' }, it.word),
             speakerBtn(() => say(wordAudio(it.word)), 'Hear word', 'Hear')
@@ -626,7 +608,6 @@
           ),
           h('div', { class: 'btn-row' },
             h('button', { class: 'btn-primary', type: 'button', onclick: checkWord }, 'Check word'),
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => { slots[active] = ''; renderBoxes(null); } }, 'Clear box')
           ),
           status
         );
@@ -657,13 +638,11 @@
 
         box.append(
           h('p', { class: 'muted small' }, 'Chain ' + (cIdx + 1) + ' of ' + chains.length + ' · Step ' + (sIdx + 1) + ' of ' + steps.length),
-          h('div', { class: 'chain-strip' },
-            steps.map((w, i) => h('button', {
-              class: 'chain-step' + (i === sIdx ? ' is-current' : '') + (i < sIdx ? ' is-done' : ''),
-              type: 'button',
-              onclick: () => say(wordAudio(w))
-            }, w))
-          ),
+          sIdx > 0 ? h('div', { class: 'chain-strip' },
+            h('span', { class: 'chain-step is-done' }, steps[sIdx - 1]),
+            h('span', { 'aria-hidden': 'true' }, '→'),
+            h('span', { class: 'chain-step is-current' }, curWord)
+          ) : '',
           h('div', { class: 'chain-focus-card' },
             h('span', { class: 'kicker' }, prevChange),
             h('div', { class: 'chain-big-word' }, curWord),
@@ -774,9 +753,13 @@
         const top = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, helper.getBoundingClientRect().bottom) + 8;
         let bottom = footer ? Math.min(window.innerHeight, footer.getBoundingClientRect().top) : window.innerHeight;
         if (controls.classList.contains('is-active')) bottom = Math.min(bottom, controls.getBoundingClientRect().top);
-        const r = el.getBoundingClientRect();
-        if (r.top < top || r.bottom > bottom - 8) {
-          window.scrollBy(0, r.top - Math.max(top, (bar ? bar.getBoundingClientRect().bottom : 0) + helper.offsetHeight + 20));
+        if (window.ASR_FIT) {
+          window.ASR_FIT.reveal(el);
+        } else {
+          const r = el.getBoundingClientRect();
+          if (r.top < top || r.bottom > bottom - 8) {
+            window.scrollBy(0, r.top - Math.max(top, (bar ? bar.getBoundingClientRect().bottom : 0) + helper.offsetHeight + 20));
+          }
         }
       }
 
@@ -895,18 +878,25 @@
         stopReading();
         read = false;
         renderControls();
-        card.scrollIntoView({ block: 'start' });
+          if (window.ASR_FIT) window.ASR_FIT.reveal(paragraphs[0] || card);
+          else card.scrollIntoView({ block: 'start' });
       });
       const readHint = h('p', { class: 'passage-read-hint' }, 'Read it on your own first.');
       const controls = h('div', { class: 'passage-reading-controls' }, readHint, readBtn, hearBtn, stopBtn, againBtn);
 
       function renderControls() {
         const available = read || NAV.isTeacherMode();
+        againBtn.hidden = !read || mode !== 'idle';
         readHint.hidden = available;
         readBtn.hidden = available;
         hearBtn.hidden = !available;
         stopBtn.hidden = !available || mode === 'idle';
-        hearBtn.textContent = mode === 'playing' ? 'Pause' : mode === 'paused' ? 'Resume' : 'Hear it read';
+        const hearLabel = mode === 'playing' ? 'Pause' : mode === 'paused' ? 'Resume' : 'Hear it read';
+        const accessible = mode === 'playing' ? 'Pause reading' : hearLabel;
+        hearBtn.setAttribute('aria-label', accessible);
+        hearBtn.title = accessible;
+        hearBtn.replaceChildren(icon(mode === 'playing' ? 'pause' : 'speaker'),
+          h('span', { class: 'visually-hidden' }, hearLabel));
         controls.classList.toggle('is-active', mode !== 'idle');
       }
 
@@ -1036,30 +1026,40 @@
       const qs = lesson.questions || [];
       const revealed = new Set();
       const box = h('div', { class: 'stop-body' });
+      let index = 0;
 
       function drawQs() {
         box.innerHTML = '';
-        qs.forEach((q, i) => {
-          const isOpen = revealed.has(i);
-          box.append(h('div', { class: 'q-card' },
-            h('p', { class: 'q-text' }, (i + 1) + '. ' + q.q),
+        if (!qs.length) return;
+        const q = qs[index];
+        const isOpen = revealed.has(index);
+        box.append(
+          h('p', { class: 'muted small' }, 'Question ' + (index + 1) + ' of ' + qs.length),
+          h('div', { class: 'q-card' },
+            h('p', { class: 'q-text' }, (index + 1) + '. ' + q.q),
             isOpen
               ? h('div', { class: 'q-answer' },
                   h('p', null, h('strong', null, 'Answer: '), q.a),
                   q.evidence ? h('p', { class: 'muted small' }, h('strong', null, plain('Found in: ', 'Evidence: ')), q.evidence) : null
                 )
               : h('button', {
-                  class: 'btn-secondary q-reveal',
+                  class: 'btn-primary q-reveal',
                   type: 'button',
                   onclick: () => {
-                    revealed.add(i);
+                    revealed.add(index);
                     if (revealed.size >= qs.length) completeStop(8);
                     drawQs();
                   }
                 }, plain('Show answer', 'Check answer & evidence'))
-          ));
-        });
-        if (revealed.size >= qs.length) {
+          )
+        );
+        if (isOpen && index + 1 < qs.length) {
+          box.append(h('div', { class: 'btn-row' },
+            h('button', {
+              class: 'btn-primary', type: 'button',
+              onclick: () => { index++; drawQs(); }
+            }, 'Next question →')));
+        } else if (revealed.size >= qs.length) {
           box.append(h('div', { class: 'done-banner' }, 'All ' + qs.length + ' questions checked. Ready for Stop 10: Lesson Check.'));
         }
       }
@@ -1088,14 +1088,14 @@
               h('h2', { class: 'sor-h2' }, lesson.title),
               dict.sentence ? h('div', { class: 'dict-sent-box' },
                 h('span', { class: 'muted small' }, plain('Sentence to hear:', 'Dictation sentence:')),
-                h('p', { class: 'sentence-card' }, dict.sentence),
-                speakerBtn(() => say(audioPrefix + '_dict.mp3'), 'Hear dictation sentence', 'Hear sentence')
+                h('div', { class: 'dict-spoken-line' },
+                  speakerBtn(() => say(audioPrefix + '_dict.mp3'), 'Hear dictation sentence', 'Hear sentence'),
+                  h('p', { class: 'sentence-card' }, dict.sentence))
               ) : null,
               h('p', { class: 'muted' }, nextL ? (NAV.isTeacherMode() ? ('Lesson ' + nextL.id + ' is now unlocked.') : 'The next lesson is now unlocked.') : 'All lessons complete.'),
               h('div', { class: 'btn-row' },
                 h('button', { class: 'btn-secondary', type: 'button', 'data-action': 'read-story-again', onclick: () => nav('#/lesson/' + lesson.id + '/7') }, 'Read the story again'),
                 nextL ? h('button', { class: 'btn-primary', type: 'button', onclick: () => nav('#/lesson/' + nextL.id) }, NAV.isTeacherMode() ? ('Next: Lesson ' + nextL.id + ' →') : 'Continue →') : null,
-                h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/games/soundbox/' + lesson.unit) }, 'Word games')
               )
             )
           );
@@ -1156,7 +1156,7 @@
       const body = root.querySelector('.stop-body');
       const speaker = body && body.querySelector('.speaker-btn');
       if (speaker) { speaker.click(); return; }
-      const hear = body && body.querySelector('[data-action="passage-hear"]');
+      const hear = root.querySelector('[data-action="passage-hear"]');
       if (hear && !hear.hidden) { hear.click(); return; }
       say(audioPrefix + '_hook.mp3');
     }
@@ -1167,15 +1167,6 @@
       railEl = h('div', { class: 'stop-rail', role: 'group', 'aria-label': 'Lesson progress' });
       renderRail();
       lockNoticeEl = h('p', { class: 'lock-notice', role: 'status', hidden: true });
-
-      const prevBtn = h('button', {
-        class: 'btn-secondary',
-        type: 'button',
-        onclick: () => {
-          if (stopIdx === 0) nav('#/unit/' + lesson.unit);
-          else goStop(stopIdx - 1);
-        }
-      }, '← Back');
 
       footerNextBtn = h('button', {
         class: 'btn-primary',
@@ -1188,45 +1179,49 @@
           } else {
             NAV.markStopDone(lesson.id, stopIdx);
             NAV.markLessonDone(lesson.id);
-            nav('#/unit/' + lesson.unit);
+            nav('#/home');
           }
         }
       }, stopIdx + 1 < stops.length ? 'Next →' : 'Finish lesson →');
 
       updateNavButtons();
 
+      const body = buildStopBody(curStop.id);
+      const direction = speakerBtn(() => hearStopAgain(), 'Hear the direction again');
+      direction.setAttribute('data-action', 'hear-again');
+      direction.classList.add('lesson-direction-speaker');
+
       root.append(
-        NAV.renderTopBar('units', nav),
-        h('section', { class: 'page-wrap lesson-wrap' },
-          h('div', { class: 'where-bar' },
-            h('button', { class: 'btn-secondary', type: 'button', onclick: () => nav('#/unit/' + lesson.unit) }, '← Back to unit'),
-            h('nav', { class: 'where-crumb', 'aria-label': 'Current location' },
-              (NAV.isTeacherMode() ? ('Unit ' + lesson.unit + ' · ' + (NAV.getScopeUnit(lesson.unit) || unitData).name + ' › Lesson ' + lesson.id + ' › ') : '') + 'Stop ' + (stopIdx + 1))
-          ),
-          h('div', { class: 'lesson-head-card' },
+        h('header', { class: 'site-bar lesson-focus-bar lesson-head-card' },
+          h('button', {
+            class: 'lesson-exit', type: 'button', 'data-action': 'exit-lesson',
+            'aria-label': 'Leave lesson', title: 'Leave lesson',
+            onclick: () => {
+              if (window.confirm('Leave lesson? We save your spot.')) {
+                Snd.stop();
+                nav('#/home');
+              }
+            }
+          }, h('span', { 'aria-hidden': 'true' }, '×')),
+          h('div', { class: 'lesson-focus-info' },
             h('p', { class: 'lesson-position', 'data-testid': 'lesson-position' }, NAV.getLessonPosition(lesson.id)),
-            h('div', { class: 'card-meta-row' },
-              h('div', { class: 'sound-focus-chip' },
-                'Sound focus: ' + (scopeLesson.skill || lesson.skill),
-                (scopeLesson.focus || []).length ? h('span', { class: 'sound-focus-graphemes' }, (scopeLesson.focus || []).join('  ')) : null
-              ),
-              topicLabel ? h('span', { class: 'topic-pill' }, topicLabel) : null,
-            ),
-            h('h1', { class: 'page-title' }, lesson.title),
-            railEl,
-            lockNoticeEl
+            h('div', { class: 'lesson-focus-meta' },
+              h('div', { class: 'sound-focus-chip' }, 'Sound focus: ' + (scopeLesson.skill || lesson.skill)),
+              topicLabel ? h('span', { class: 'topic-pill' }, topicLabel) : null),
+            h('h1', { class: 'visually-hidden' }, lesson.title)
           ),
-          h('div', { class: 'card stop-card' },
-            NAV.isTeacherMode() ? h('div', { class: 'stop-card-head' },
-              h('span', { class: 'kicker' }, 'About ' + curStop.minutes + ' min · lesson about ' + totalMin + ' min')
-            ) : null,
-            buildStopBody(curStop.id),
-            h('div', { class: 'repeat-row', 'data-testid': 'repeat-controls' },
-              h('button', { class: 'btn-secondary', type: 'button', 'data-action': 'hear-again', onclick: hearStopAgain }, 'Hear it again'),
-              h('button', { class: 'btn-secondary', type: 'button', 'data-action': 'do-again', onclick: () => draw() }, 'Do it again')
-            )
+          railEl
+        ),
+        h('section', { class: 'page-wrap lesson-wrap' },
+          lockNoticeEl,
+          h('div', { class: 'lesson-direction' },
+            direction,
+            h('span', null, stopName(curStop))
           ),
-          h('div', { class: 'stop-footer lesson-footer' }, prevBtn, footerNextBtn)
+          h('div', { class: 'card stop-card' }, body),
+          h('div', { class: 'stop-footer lesson-footer' },
+            h('div', { class: 'lesson-action-slot' }),
+            footerNextBtn)
         )
       );
     }

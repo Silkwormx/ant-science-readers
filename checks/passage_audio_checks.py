@@ -45,6 +45,7 @@ def check_passage(page, lesson, heart_words, audio_prefix, device, shot, layout)
     hear = page.locator('[data-action="passage-hear"]')
     read = page.locator('[data-action="passage-read"]')
     stop = page.locator('[data-action="passage-stop"]')
+    page.evaluate("ASR_FIT.refresh(); ASR_FIT.go(ASR_FIT.state().pages - 1)")
     expect(read).to_be_visible()
     expect(hear).to_have_count(1)
     assert page.locator('[data-action="passage-hear"]:visible').count() == 0
@@ -78,7 +79,7 @@ def check_passage(page, lesson, heart_words, audio_prefix, device, shot, layout)
     read.click()
     expect(read).to_be_hidden()
     expect(hear).to_be_visible()
-    expect(hear).to_have_text("Hear it read")
+    expect(hear).to_have_attribute("aria-label", "Hear it read")
     page.wait_for_timeout(150)
     assert page.locator("audio[data-passage-reader]").count() == 0, "Read-aloud must not auto-play"
     if full:
@@ -104,7 +105,7 @@ def check_passage(page, lesson, heart_words, audio_prefix, device, shot, layout)
     hear.click()
     f = "/" + audio_prefix + "_passage.mp3"
     page.wait_for_function("f => (window.__audioPlayed || []).some(s => s.endsWith(f))", arg=f, timeout=10000)
-    expect(hear).to_have_text("Pause")
+    expect(hear).to_have_attribute("aria-label", "Pause reading")
 
     if full:
         page.evaluate("document.querySelector('audio[data-passage-reader]').playbackRate = 3")
@@ -113,21 +114,21 @@ def check_passage(page, lesson, heart_words, audio_prefix, device, shot, layout)
             "m => Number(document.querySelector('.passage-word.is-reading')?.dataset.wordIndex ?? -1) >= m",
             arg=mid, timeout=30000)
         hear.click()
-        expect(hear).to_have_text("Resume")
+        expect(hear).to_have_attribute("aria-label", "Resume")
         shot("highlight-mid-read")
         paused = page.evaluate("document.querySelector('audio[data-passage-reader]').currentTime")
         page.wait_for_timeout(200)
         assert abs(page.evaluate("document.querySelector('audio[data-passage-reader]').currentTime") - paused) < .03
         expect(page.locator(".passage-word.is-reading")).to_have_count(1)
         hear.click()
-        expect(hear).to_have_text("Pause")
+        expect(hear).to_have_attribute("aria-label", "Pause reading")
         page.evaluate("document.querySelector('audio[data-passage-reader]').playbackRate = 3")
     else:
         page.wait_for_function("window.__highlights.length >= 2", timeout=10000)
 
     # Tapping a word pauses the passage, plays that word, and preserves the place.
     tap(heart)
-    expect(hear).to_have_text("Resume")
+    expect(hear).to_have_attribute("aria-label", "Resume")
     expect(helper.locator(".hw-tricky")).to_have_text(hw["word"][start:end])
     assert page.evaluate("document.querySelector('audio[data-passage-reader]').paused")
     position = page.evaluate("document.querySelector('audio[data-passage-reader]').currentTime")
@@ -138,7 +139,7 @@ def check_passage(page, lesson, heart_words, audio_prefix, device, shot, layout)
 
     if full:
         page.evaluate("document.querySelector('audio[data-passage-reader]').playbackRate = 3")
-        expect(hear).to_have_text("Hear it read", timeout=30000)
+        expect(hear).to_have_attribute("aria-label", "Hear it read", timeout=30000)
         highlights = page.evaluate("window.__highlights")
         # Accelerated playback can pass a very short word between animation frames.
         assert highlights == sorted(set(highlights)), (device, highlights)
@@ -176,7 +177,7 @@ def check_passage(page, lesson, heart_words, audio_prefix, device, shot, layout)
         assert highlights == list(range(len(highlights))), (device, lesson["id"], highlights)
 
     stop.click()
-    expect(hear).to_have_text("Hear it read")
+    expect(hear).to_have_attribute("aria-label", "Hear it read")
     expect(stop).to_be_hidden()
     expect(page.locator(".passage-word.is-reading")).to_have_count(0)
     assert page.evaluate("() => {const a=document.querySelector('audio[data-passage-reader]'); return a.paused && a.currentTime === 0;}")

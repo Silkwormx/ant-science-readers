@@ -1,5 +1,5 @@
 /* Service worker: code is network-first; media is cache-first. */
-const CACHE = 'asr-20270102-v23';
+const CACHE = 'asr-20270102-v24';
 const ASSETS = [
   "./",
   "index.html",
@@ -2648,7 +2648,19 @@ const ASSETS = [
   "js/unit19-data.js",
   "js/unit20-data.js",
   "js/unit21-data.js",
-  "js/unit22-data.js"
+  "js/unit22-data.js",
+  "js/fit.js",
+  "js/intro-data.js",
+  "art/intro/intro-hero.jpg",
+  "art/intro/intro-what.jpg",
+  "art/intro/intro-how.jpg",
+  "art/intro/intro-who.jpg",
+  "art/intro/intro-science.jpg",
+  "audio/intro_headline.mp3",
+  "audio/intro_what.mp3",
+  "audio/intro_how.mp3",
+  "audio/intro_who.mp3",
+  "audio/intro_science.mp3"
 ];
 
 self.addEventListener('install', (e) => {

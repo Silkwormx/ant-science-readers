@@ -15,6 +15,11 @@ import traceback
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright, expect
+import sys as _paged_sys
+from pathlib import Path as _PagedPath
+_paged_sys.path.insert(0, str(_PagedPath(__file__).resolve().parent))
+from paged_checks import install as _install_paged_checks
+_install_paged_checks()
 
 ROOT = Path(__file__).resolve().parents[1]
 

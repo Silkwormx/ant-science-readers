@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v23) & offline load
+- Service worker precache (asr-20270102-v24) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -23,6 +23,11 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright, expect
+import sys as _paged_sys
+from pathlib import Path as _PagedPath
+_paged_sys.path.insert(0, str(_PagedPath(__file__).resolve().parent))
+from paged_checks import install as _install_paged_checks
+_install_paged_checks()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from passage_audio_checks import check_passage_data, check_passage
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -100,6 +105,13 @@ def expected_topic_label(sl):
     return name
 
 
+def assert_home_structure(page):
+    children = page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")
+    assert len(children) == 2 and children[0] == "home-sidebar" and children[1] in {"home-main", "home-main has-selection"}, children
+    main = page.locator(".home-main").evaluate("el => [...el.children].map(c => c.className)")
+    assert set(main) <= {"card next-story", "card next-story locked-story", "up-next", "home-about", "welcome", "welcome is-detail", "home-panel"}, main
+
+
 def layout(page, label):
     problems = page.evaluate(r"""() => {
       const out = [];
@@ -129,7 +141,7 @@ def layout(page, label):
       .map(el => el.className + ': ' + el.textContent.trim().slice(0, 40))""")
     assert not small, label + ": tap targets under 44px: " + "; ".join(small)
     if page.locator(".home-wrap").count():
-        assert set(page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")) <= {"card next-story", "up-next"}
+        assert_home_structure(page)
     if page.locator(".lesson-head-card").count():
         chip = page.locator(".lesson-head-card .sound-focus-chip")
         expect(chip).to_be_visible()
@@ -149,16 +161,12 @@ def layout(page, label):
         }""")
         expect(chip).to_contain_text(expected["sound"])
         expect(page.locator('.lesson-head-card [data-testid="lesson-position"]')).to_have_text(expected["position"])
-        crumb = page.locator(".lesson-wrap .where-crumb")
-        if expected["teacher"]:
-            expect(crumb).to_contain_text(expected["unit"] + " › " + expected["lesson"] + " › Stop ")
-        else:
-            expect(crumb).to_contain_text("Stop ")
-            assert expected["lesson"] not in crumb.inner_text()
         expect(page.locator(".lesson-head-card .stop-progress")).to_be_visible()
-        expect(page.locator(".lesson-head-card .stop-progress-label")).to_contain_text(re.compile(r"Stop \d+ of 10: "))
-        expect(page.locator(".lesson-head-card .stop-pill")).to_have_count(10 if expected["teacher"] else 0)
-        expect(page.locator(".lesson-footer").get_by_role("button", name="← Back")).to_be_visible()
+        expect(page.locator(".lesson-head-card .stop-progress-label")).to_contain_text(re.compile(r"Step \d+ of 10"))
+        expect(page.locator(".lesson-head-card .lesson-jump")).to_have_count(1 if expected["teacher"] else 0)
+        expect(page.locator('.lesson-head-card [data-action="exit-lesson"]')).to_be_visible()
+        expect(page.locator("#app .site-nav")).to_have_count(0)
+        expect(page.locator('[data-action="do-again"]')).to_have_count(0)
         if not expected["teacher"]:
             text = page.locator(".lesson-wrap").inner_text()
             assert not re.search(r"\bBeat [123]\b|Continue to Beat", text), (label, text)
@@ -166,10 +174,18 @@ def layout(page, label):
 
 def scroll_to(page, selector):
     page.locator(selector).first.evaluate("""el => {
-      const bar = document.querySelector('.site-bar');
-      const top = bar && ['sticky', 'fixed'].includes(getComputedStyle(bar).position)
-        ? bar.getBoundingClientRect().height : 0;
-      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - top - 8);
+      const unit = el.closest('.unit-accordion');
+      if (unit) {
+        const toggle = unit.querySelector('.unit-accordion-toggle');
+        const panel = unit.querySelector('.unit-accordion-panel');
+        if (panel && panel.contains(el) && panel.hidden) toggle.click();
+      }
+      if (window.ASR_FIT && el.closest('.fit-content')) {
+        ASR_FIT.refresh();
+        ASR_FIT.reveal(el);
+      }
+      const box = el.closest('#lessons-dropdown .lessons-dropdown-scroll, .home-sidebar');
+      if (box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
     }""")
 
 
@@ -419,18 +435,27 @@ def run():
 
                 # 1. Home (Student Mode)
                 page.goto(base, wait_until="networkidle")
+                expect(page.locator('[data-testid="welcome"]')).to_be_visible()
+                layout(page, f"{device} welcome")
+                page.evaluate("() => { ASR.markStarted(); window.dispatchEvent(new Event('codelab:modechange')); }")
                 expect(page.locator('[data-testid="current-lesson"]')).to_be_visible()
                 assert "Foundations" not in page.locator("#app").inner_text()
                 expect(page.locator('[data-testid="topic-picker"]')).to_have_count(0)
-                assert set(page.locator(".home-wrap").evaluate("el => [...el.children].map(c => c.className)")) <= {"card next-story", "up-next"}
+                assert_home_structure(page)
                 nav_text = page.locator(".site-nav").inner_text()
                 assert "Lessons" in nav_text and "Find My Start" in nav_text, nav_text
                 assert "Units" not in nav_text and "Sound Check" not in nav_text, nav_text
                 check_home("1.1", 0, "home-fresh")
                 expect(page.locator(".next-story-start-label")).to_have_text("Start: Today's Mission")
                 expect(page.locator(".next-story-start-sub")).to_have_text("Step 1 of 10 · Stop any time. We save your spot.")
-                expect(page.locator('[data-testid="up-next"] h2')).to_have_text("Up next")
-                expect(page.locator('[data-testid="up-next-box"]')).to_have_count(2)
+                if page.evaluate("innerWidth") >= 1024:
+                    expect(page.locator('[data-testid="home-sidebar"]')).to_be_visible()
+                    expect(page.locator('[data-testid="sidebar-tile"]')).to_have_count(len(all_lessons))
+                    expect(page.locator('[data-testid="up-next"]')).to_be_hidden()
+                else:
+                    expect(page.locator('[data-testid="home-sidebar"]')).to_be_hidden()
+                    expect(page.locator('[data-testid="up-next"] h2')).to_have_text("Up next")
+                    expect(page.locator('[data-testid="up-next-box"]')).to_have_count(3)
                 home_text = page.locator("#app").inner_text()
                 assert "Pick a topic" not in home_text
                 assert "ART PLACEHOLDER" not in home_text.upper()
@@ -443,32 +468,34 @@ def run():
 
                 # 2. 22-Unit Map (Student Mode: 1.1 unlocked, 1.2 locked)
                 page.goto(base + "#/units", wait_until="networkidle")
-                unit_nums = page.locator("#units-map .unit-card").evaluate_all("els => els.map(e => Number(e.dataset.unit))")
+                unit_nums = page.locator("#units-map .unit-accordion").evaluate_all("els => els.map(e => Number(e.dataset.unit))")
                 assert unit_nums == list(range(1, 23)), unit_nums
                 assert "Foundations" not in page.locator("#app").inner_text()
                 for u in scope["units"]:
                     for sl in u["lessons"]:
-                        pill = page.locator(f'#units-map .mini-lesson-pill[data-lesson="{sl["id"]}"]')
+                        pill = page.locator(f'#units-map .accordion-tile[data-lesson="{sl["id"]}"]')
                         expect(pill.locator(".title-draft")).to_have_count(0)
                         if sl.get("title"):
-                            expect(pill).to_contain_text(sl["title"])
+                            expect(pill.locator(".up-next-teaser")).not_to_be_empty()
+                        expect(pill.locator(".dropdown-lesson-skill")).to_contain_text(sl["skill"])
                         map_cluster = pill.locator(".mini-lesson-topic")
                         if sl.get("cluster"):
                             expect(map_cluster).to_have_text(expected_topic_label(sl))
                         else:
                             expect(map_cluster).to_have_count(0)
                 layout(page, f"{device} Unit Map")
-                expect(page.locator("#app .btn-primary")).to_have_count(1)
+                expect(page.locator("#lessons-dropdown .btn-primary")).to_have_count(1)
                 expect(page.locator(".map-current .btn-primary")).to_have_text("Continue →")
-                expect(page.locator(".page-wrap .where-crumb")).to_have_text("Home › Lessons")
+                expect(page.locator("#lessons-toggle")).to_have_attribute("aria-expanded", "true")
+                expect(page.locator('#units-map .unit-accordion-toggle[aria-expanded="true"]')).to_have_count(1)
                 page.evaluate("window.scrollTo(0, 0)")
                 shot("02-unit-map")
-                scroll_to(page, '.unit-card[data-unit="2"]')
+                scroll_to(page, '#units-map .unit-accordion[data-unit="2"]')
                 shot("02-unit-map-draft-titles")
 
 
                 # Unit 2 exists but remains locked until Unit 1 is finished.
-                expect(page.locator('.unit-card[data-unit="2"]')).to_have_class(re.compile(r"\bis-locked\b"))
+                expect(page.locator('#units-map .unit-accordion[data-unit="2"]')).to_have_class(re.compile(r"\bis-locked\b"))
                 page.goto(base + "#/unit/2", wait_until="networkidle")
                 for ul in [x for x in all_lessons if x["unit"] == 2]:
                     expect(page.locator(f'.lesson-card[data-lesson="{ul["id"]}"]')).to_have_attribute("data-unlocked", "false")
@@ -481,10 +508,11 @@ def run():
                 assert not page.evaluate("ASR_NAV.isLessonUnlocked('4.1')")
                 assert not page.evaluate("ASR_NAV.isLessonUnlocked('5.1')")
 
-                # Student Mode enforcement: clicking 1.2 shows lock notice and stays on #/units
-                page.locator('#units-map .mini-lesson-pill[data-lesson="1.2"]').click()
-                expect(page.locator(".lock-notice")).to_be_visible()
-                assert "#/units" in page.url
+                # Student Mode enforcement: clicking 1.2 shows locked overview on Home.
+                page.locator('#units-map .accordion-tile[data-lesson="1.2"]').click()
+                expect(page.locator('[data-testid="locked-overview"] .lock-notice')).to_be_visible()
+                assert "#/home" in page.url, page.url
+                page.goto(base + "#/units", wait_until="networkidle")
 
                 # 3. Toggle Teacher Mode ON -> opens any unit/lesson directly!
                 page.locator('[data-testid="teacher-mode-toggle"]').click()
@@ -525,7 +553,7 @@ def run():
 
                 # Student Mode stop locking: Next stays disabled until Stop 1 is done
                 expect(page.locator('[data-action="next-stop"]')).to_be_disabled()
-                expect(page.locator('.stop-pill')).to_have_count(0)
+                expect(page.locator('.lesson-jump')).to_have_count(0)
 
                 for lesson_index, l1 in enumerate(all_lessons):
                     lesson_id = l1["id"]
@@ -545,12 +573,12 @@ def run():
                             layout(page, f"{device} clustered home")
                             shot("cluster-home")
                             page.goto(base + "#/units", wait_until="networkidle")
-                            scroll_to(page, '#units-map .mini-lesson-pill[data-lesson="15.1"]')
+                            scroll_to(page, '#units-map .accordion-tile[data-lesson="15.1"]')
                             layout(page, f"{device} clustered unit map")
                             shot("cluster-unit-map")
                             page.goto(base + f"#/unit/{l1['unit']}", wait_until="networkidle")
                         card.click()
-                        expect(page.locator(".lesson-head-card .page-title")).to_have_text(l1["title"])
+                        expect(page.locator(".lesson-head-card h1")).to_have_text(l1["title"])
                     scoped_lesson = next(x for u in scope["units"] for x in u["lessons"] if x["id"] == lesson_id)
                     source_lesson = next(x for x in colony_lessons if x["id"] == lesson_id)
                     assert source_lesson["topic"] == l1["topic"], lesson_id
@@ -646,7 +674,7 @@ def run():
                         shot("10-stop06-chain")
                     total_steps = sum(len(c["steps"]) for c in l1["chains"])
                     for _ in range(total_steps):
-                        page.locator(".stop-body .btn-primary").click()
+                        page.locator(".lesson-action-slot .btn-primary").click()
                     assert "Draft topic" not in page.locator("#app").inner_text()
                     layout(page, f"{device} {lesson_id} before next stop")
                     page.locator('[data-action="next-stop"]').click()
@@ -690,8 +718,11 @@ def run():
                     layout(page, f"{device} {lesson_id} Stop 9")
                     if lesson_id == "1.1":
                         shot("13-stop09-questions")
-                    for _ in range(len(l1["questions"])):
+                    for qi in range(len(l1["questions"])):
+                        expect(page.locator(".q-card")).to_have_count(1)
                         page.locator(".q-reveal").first.click()
+                        if qi + 1 < len(l1["questions"]):
+                            page.get_by_role("button", name="Next question →").click()
                     assert "Draft topic" not in page.locator("#app").inner_text()
                     layout(page, f"{device} {lesson_id} before next stop")
                     page.locator('[data-action="next-stop"]').click()
@@ -742,10 +773,11 @@ def run():
                 page.reload(wait_until="networkidle")
                 expect(page.locator('[data-action="passage-hear"]')).to_be_visible()
                 verify_audio(page, ["audio/u1_2_passage.mp3"], '[data-action="passage-hear"]')
-                expect(page.locator('[data-action="passage-hear"]')).to_have_text("Pause")
+                expect(page.locator('[data-action="passage-hear"]')).to_have_attribute("aria-label", "Pause reading")
 
                 page.evaluate("ASR_NAV.setTeacherMode(false)")
                 expect(page.locator('[data-action="passage-hear"]')).to_be_hidden()
+                page.evaluate("ASR_FIT.refresh(); ASR_FIT.go(ASR_FIT.state().pages - 1)")
                 expect(page.locator('[data-action="passage-read"]')).to_be_visible()
                 assert page.locator("audio[data-passage-reader]").count() == 0
 
@@ -803,10 +835,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v23')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v24')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v23" in keys, keys
-            print("PASS service worker: cache asr-20270102-v23 active.")
+            assert "asr-20270102-v24" in keys, keys
+            print("PASS service worker: cache asr-20270102-v24 active.")
             sw_ctx.close()
             browser.close()
     finally:

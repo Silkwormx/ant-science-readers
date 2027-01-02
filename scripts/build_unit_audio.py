@@ -154,6 +154,12 @@ def collect_jobs():
                     raise ValueError(f"Conflicting say_as hints for {word!r}: {hints[fn]!r} and {hint!r}")
                 hints[fn] = hint
     jobs.update(hints)
+    intro_path = ROOT / "data/intro.json"
+    if intro_path.exists():
+        intro = json.loads(intro_path.read_text(encoding="utf-8"))
+        jobs["intro_headline.mp3"] = intro["headline"]
+        for section in intro["sections"]:
+            jobs[f"intro_{section['id']}.mp3"] = section["title"] + ". " + section["body"]
     return jobs
 
 

@@ -191,7 +191,15 @@
           h('span', { class: 'brand-name' }, 'Code Lab')
         ),
         h('nav', { class: 'site-nav', 'aria-label': 'Main navigation' },
-          links.map((lk) => h('a', {
+          links.map((lk) => lk.id === 'units' ? h('button', {
+            class: 'site-nav-link lessons-toggle' + (active === lk.id ? ' is-active' : ''),
+            id: 'lessons-toggle', type: 'button',
+            'aria-expanded': 'false', 'aria-controls': 'lessons-dropdown'
+          },
+            h('span', { class: 'site-nav-label' }, lk.label,
+              h('span', { class: 'lessons-chevron', 'aria-hidden': 'true' }, '▾')),
+            h('span', { class: 'site-nav-sub' }, lk.sub)
+          ) : h('a', {
             class: 'site-nav-link' + (active === lk.id ? ' is-active' : ''),
             href: lk.hash,
             'aria-current': active === lk.id ? 'page' : null,
