@@ -33,8 +33,8 @@
     {
       id: 'detective/1',
       title: 'Spelling Detective',
-      skill: 'Ant-fact editing',
-      desc: 'Find and fix the misspelled word in a real, verified ant-fact sentence.',
+      skill: 'Science-fact editing',
+      desc: 'Find and fix the misspelled word in a real, verified science-fact sentence.',
       tag: '22 units'
     },
     {
@@ -114,11 +114,11 @@
         onclick: () => nav('#/games/detective/' + curUnit.n)
       },
         h('div', { class: 'game-card-top' },
-          h('span', { class: 'hud-label' }, 'Ant-fact editing'),
+          h('span', { class: 'hud-label' }, 'Science-fact editing'),
           h('span', { class: 'game-tag' }, (curUnit.detective || []).length + ' facts')
         ),
         h('h2', { class: 'game-card-title' }, 'Spelling Detective'),
-        h('p', { class: 'game-card-desc' }, 'Spot and fix the misspelled word in a real ant-fact sentence, with Sound Box Fix available.'),
+        h('p', { class: 'game-card-desc' }, 'Spot and fix the misspelled word in a real science-fact sentence, with Sound Box Fix available.'),
         h('span', { class: 'game-card-cta' }, 'Play Unit ' + curUnit.n)
       ),
       h('button', {
@@ -174,7 +174,7 @@
     { w: 'shock', choices: ['shop', 'shock', 'shed'] },
     { w: 'safe', choices: ['same', 'safe', 'save'] },
     { w: 'wide', choices: ['hide', 'wide', 'side'] },
-    { w: 'spark', choices: ['sharp', 'spark', 'shark'] },
+    { w: 'spark', choices: ['sharp', 'spark', 'park'] },
     { w: 'firm', choices: ['farm', 'firm', 'form'] },
     { w: 'brain', choices: ['train', 'brain', 'trail'] },
     { w: 'meal', choices: ['meat', 'meal', 'seal'] },

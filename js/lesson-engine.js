@@ -19,43 +19,10 @@
     return r;
   }
 
-  /* Map existing repo photos to Unit 1 art slots without inventing or purchasing images.
-     Slots without a matching bright photo render a clean labeled art-prompt placeholder. */
-  const LESSON_ART = {
-    '1.1': {
-      hook: 'img/hero-scent.jpg',
-      passage: 'img/ep01-road.jpg',
-      wow: 'img/hero-codelab.jpg',
-      draftTopic: false
-    },
-    '1.2': {
-      hook: null,
-      passage: null,
-      wow: 'img/hook-l4-heart.jpg',
-      draftTopic: true
-    },
-    '1.3': {
-      hook: 'img/topic-sharks.jpg',
-      passage: null,
-      wow: 'img/hook-l2-sharks.jpg',
-      draftTopic: true
-    },
-    '1.4': {
-      hook: 'img/topic-survival.jpg',
-      passage: null,
-      wow: 'img/hook-l3-tornado.jpg',
-      draftTopic: true
-    }
-  };
-
   /* Existing photoreal thumbnails for Picture Match words that match current img/ assets. */
   const MATCH_PHOTOS = {
     ant: 'img/ep01-macro.jpg',
-    hill: 'img/ep01-hero.jpg',
-    cliff: 'img/ep01-hero.jpg',
-    sun: 'img/ep01-road.jpg',
-    mud: 'img/ep01-macro.jpg',
-    fin: 'img/topic-sharks.jpg'
+    sun: 'img/ep01-road.jpg'
   };
 
   function findUnitLesson(code) {
@@ -73,14 +40,14 @@
     const cls = 'art-frame' + (o.wow ? ' is-wow' : ' is-bright');
     const badges = [];
     if (o.wow) badges.push(h('span', { class: 'art-badge is-wow' }, 'Science Dive'));
-    if (o.draftTopic) badges.push(h('span', { class: 'art-badge is-draft' }, 'Draft topic'));
     if (!imgSrc) {
       return h('figure', { class: cls + ' is-placeholder' },
         badges.length ? h('div', { class: 'art-badges' }, badges) : null,
         h('div', { class: 'art-placeholder-body' },
           h('span', { class: 'art-placeholder-kicker' }, 'Art placeholder'),
-          h('p', { class: 'art-placeholder-prompt' }, promptText || 'Photo coming from Ant Colony.')
-        )
+          h('p', { class: 'art-placeholder-prompt' }, o.label || promptText || 'Image coming soon.')
+        ),
+        o.caption ? h('figcaption', { class: 'art-caption' }, o.caption) : null
       );
     }
     return h('figure', { class: cls },
@@ -156,9 +123,10 @@
             h('div', { class: 'card-meta-row' },
               h('span', { class: 'kicker' }, 'Unit ' + scopeLesson.unit + ': ' + (u ? u.name : '')),
               topic ? h('span', { class: 'topic-pill' }, topic.name) : null,
+              scopeLesson.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null,
               h('span', { class: 'art-badge is-draft' }, 'Content coming from Ant Colony')
             ),
-            h('h1', { class: 'page-title' }, 'Lesson ' + scopeLesson.id + ': ' + scopeLesson.skill),
+            h('h1', { class: 'page-title' }, 'Lesson ' + scopeLesson.id + ': ' + (scopeLesson.title || scopeLesson.skill)),
             scopeLesson.blurb ? h('p', { class: 'lead-copy' }, scopeLesson.blurb) : null,
             h('p', { class: 'muted' }, 'Full 10-stop lesson content for Unit ' + scopeLesson.unit + ' is coming from Ant Colony. You can practice this unit’s spelling patterns right now in the 4 Spelling Games.'),
             h('div', { class: 'btn-row' },
@@ -175,8 +143,9 @@
     const { unitData, lesson } = hit;
     const stops = lesson.stops || [];
     const totalMin = stops.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
-    const artCfg = LESSON_ART[lesson.id] || { hook: null, passage: null, wow: null, draftTopic: true };
     const topicObj = NAV.getTopicForLesson(lesson.id);
+    const artCfg = (topicObj && topicObj.lessonArt && topicObj.lessonArt[lesson.id]) || { hook: null, passage: null, wow: null };
+    const artLabel = (topicObj ? topicObj.name + ' · ' : '') + lesson.title;
     const topicLabel = topicObj ? topicObj.name : (lesson.topic || '');
     const wordMap = buildWordMapIndex(lesson);
     const audioPrefix = 'audio/u' + lesson.unit + '_' + lesson.lesson;
@@ -268,7 +237,7 @@
 
         if (beat === 1) {
           box.append(
-            artFrame(artCfg.hook, hookArt ? hookArt.prompt : '', { draftTopic: artCfg.draftTopic }),
+            artFrame(artCfg.hook, hookArt ? hookArt.prompt : '', { label: artLabel }),
             h('div', { class: 'hook-block' },
               h('p', { class: 'hook-question' }, lesson.hook || ''),
               speakerBtn(() => say(audioPrefix + '_hook.mp3'), 'Hear the hook', 'Hear the hook')
@@ -454,7 +423,7 @@
 
         box.append(
           h('p', { class: 'muted small' }, 'Match ' + (idx + 1) + ' of ' + items.length),
-          artFrame(photo, it.image || it.word, { draftTopic: artCfg.draftTopic && !photo }),
+          artFrame(photo, it.image || it.word),
           h('div', { class: 'choice-row' },
             choices.map((ch) => h('button', {
               class: 'choice-btn',
@@ -737,13 +706,12 @@
           h('div', { class: 'hw-grid' }, lesson.heart_words_new.map(renderHeartWord))
         ) : null,
 
-        artFrame(artCfg.passage, passArt ? passArt.prompt : '', { draftTopic: artCfg.draftTopic }),
+        artFrame(artCfg.passage, passArt ? passArt.prompt : '', { label: artLabel }),
 
         h('article', { class: 'passage-card' },
           h('div', { class: 'passage-head' },
             h('div', null,
               h('h2', { class: 'passage-title' }, p.title || lesson.title),
-              artCfg.draftTopic ? h('span', { class: 'art-badge is-draft' }, 'Draft topic') : null
             ),
             speakerBtn(() => say(audioPrefix + '_passage.mp3'), 'Read passage aloud', 'Read along')
           ),
@@ -754,7 +722,7 @@
         /* One glowing dark science-dive WOW moment per lesson, right after the passage */
         wowArt ? artFrame(artCfg.wow, wowArt.prompt, {
           wow: true,
-          draftTopic: artCfg.draftTopic,
+          label: artLabel,
           caption: (p.facts && p.facts[0]) ? p.facts[0].text : null
         }) : null,
 
@@ -941,7 +909,6 @@
             h('div', { class: 'card-meta-row' },
               h('span', { class: 'kicker' }, 'Unit ' + lesson.unit + ' · ' + lesson.skill),
               topicLabel ? h('span', { class: 'topic-pill' }, topicLabel) : null,
-              artCfg.draftTopic ? h('span', { class: 'art-badge is-draft' }, 'Draft topic') : null
             ),
             h('h1', { class: 'page-title' }, lesson.title),
             railEl,

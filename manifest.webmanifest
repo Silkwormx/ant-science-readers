@@ -1,7 +1,7 @@
 {
-  "name": "Ants Already Solved It: Science Reading",
-  "short_name": "Ant Science",
-  "description": "High-interest real science reading for ages 9 to 15, taught through real ant colonies.",
+  "name": "Code Lab: Science of Reading",
+  "short_name": "Code Lab",
+  "description": "Real science. Step-by-step phonics for older kids, teens, and adults.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

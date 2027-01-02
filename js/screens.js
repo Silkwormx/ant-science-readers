@@ -6,7 +6,6 @@
   'use strict';
   const { h, $, icon, S, resetAll, applySettings, newScreen } = window.ASR;
   const NAV = window.ASR_NAV;
-  const DATA = window.ASR_DATA;
 
   const SUNNY_BANNERS = [
     'img/ep01-road.jpg',
@@ -100,7 +99,11 @@
               'data-topic-id': t.id,
               onclick: () => { activeTopicFilter = t.id; nav('#/units'); }
             },
-              h('img', { class: 'topic-thumb', src: t.image, alt: t.alt || t.name, loading: 'lazy' }),
+              t.image
+                ? h('img', { class: 'topic-thumb', src: t.image, alt: t.alt || t.name, loading: 'lazy' })
+                : h('div', { class: 'topic-thumb topic-thumb-placeholder' },
+                    h('strong', null, t.name),
+                    h('span', null, 'Art placeholder')),
               h('div', { class: 'topic-card-body' },
                 h('span', { class: 'topic-card-name' }, t.name),
                 h('span', { class: 'topic-card-blurb' }, t.blurb)
@@ -174,7 +177,7 @@
       h('span', { class: 'lesson-card-skill' }, l.skill),
       h('div', { class: 'lesson-card-meta' },
         topic ? h('span', { class: 'topic-pill' }, topic.name) : null,
-        l.draftTopic ? h('span', { class: 'art-badge is-draft' }, 'Draft topic') : null,
+        l.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null,
         isBuilt ? h('span', { class: 'muted small' }, stopsDone + '/10 stops') : null
       )
     );
@@ -225,6 +228,10 @@
           }, t.name))
         ) : null,
 
+        activeTopicFilter !== 'all' && NAV.getTopic(activeTopicFilter)
+          ? h('p', { class: 'muted filter-description' }, NAV.getTopic(activeTopicFilter).blurb)
+          : null,
+
         lockNotice,
 
         h('div', { class: 'units-grid', id: 'units-map' },
@@ -261,7 +268,15 @@
                       }
                       nav('#/lesson/' + l.id);
                     }
-                  }, l.id + ' ' + l.skill);
+                  },
+                    h('span', { class: 'mini-lesson-skill' }, l.id + ' ' + l.skill),
+                    (() => {
+                      const t = NAV.getTopicForLesson(l.id);
+                      return t ? h('span', { class: 'mini-lesson-topic' }, t.name) : null;
+                    })(),
+                    l.title ? h('span', { class: 'mini-lesson-title' }, l.title,
+                      l.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null) : null
+                  );
                 })
               ),
               h('div', { class: 'unit-card-actions' },
@@ -362,7 +377,12 @@
   }
 
   function renderSources(root) {
-    const sources = (DATA && DATA.sources) || [];
+    const sources = Object.values(window.ASR_UNITS || {}).flatMap((u) =>
+      (u.lessons || []).flatMap((l) =>
+        ((l.passage && l.passage.facts) || []).filter((f) => f.source).map((f) => ({
+          title: 'Lesson ' + l.id + ' · ' + (f.source_name || l.title),
+          url: f.source
+        }))));
     root.append(
       NAV.renderTopBar('home', nav),
       h('section', { class: 'page-wrap' },

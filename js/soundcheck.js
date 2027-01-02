@@ -132,15 +132,21 @@
         list.append(row);
       });
 
-      const order = [['basics', 1], ['short_vowels', 1], ['blends', 1], ['digraphs', 2], ['vowels_r', 4], ['syllables', 5]];
+      const order = [['basics', '1.1'], ['short_vowels', '1.1'], ['blends', '1.1'], ['digraphs', '3.1'], ['vowels_r', '9.1'], ['syllables', '11.2']];
       let num = null;
       for (const [band, n] of order) {
         const b = pl.bands && pl.bands[band];
         if (b && b.needsLab) { num = n; break; }
       }
       const allSolid = num == null;
-      if (num == null) num = 1;
-      const lesson = DATA.unit1.lessons.find((l) => l.num === num);
+      if (num == null) num = '1.1';
+      const current = window.ASR_NAV.getScopeLesson(num);
+      const lesson = {
+        code: current.id,
+        title: current.title || current.skill,
+        skill: current.skill,
+        skillDetail: (current.focus || []).join(', ')
+      };
 
       const view = h('section', { class: 'panel' },
         h('div', { class: 'top-row' },
@@ -150,8 +156,9 @@
         h('h1', { class: 'page-title' }, 'Your Sound Check profile'),
         h('div', { class: 'sc-reco' },
           h('span', { class: 'hud-label' }, 'Suggested start'),
-          h('strong', { class: 'sc-reco-title' }, 'Lesson ' + lesson.code + ': ' + (lesson.pathTitle || lesson.title)),
-          h('span', { class: 'muted small' }, 'Skill: ' + lesson.skill + ' (' + lesson.skillDetail + ')'),
+          h('strong', { class: 'sc-reco-title' }, 'Lesson ' + lesson.code + ': ' + lesson.title),
+          current.titleDraft ? h('span', { class: 'title-draft' }, 'title draft') : null,
+          h('span', { class: 'muted small' }, 'Skill: ' + lesson.skill + (lesson.skillDetail ? ' (' + lesson.skillDetail + ')' : '')),
           h('p', { class: 'small' }, allSolid
             ? 'Every skill checked out solid. You can start at Lesson 1.1 or choose any lesson on the reading path.'
             : 'This is the first lesson that teaches a skill to practice. Earlier lessons are still good review.')
