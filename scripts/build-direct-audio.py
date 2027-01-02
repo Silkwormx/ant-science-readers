@@ -9,7 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VOICE = "en-US-AndrewNeural"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tts_voice import communicate, current, record, save
 MANIFEST = ROOT / "data/direct-audio.json"
 JS = ROOT / "js/direct-audio-data.js"
 
@@ -149,7 +150,7 @@ async def main():
     pending.update(jobs)
     missing = [
         (fn, text) for fn, text in sorted(pending.items())
-        if not (ROOT / "audio" / fn).exists() or
+        if not current(ROOT / "audio" / fn) or
         (fn in jobs and old.get(fn) != text)
     ]
     if "--check" in sys.argv:
@@ -159,7 +160,6 @@ async def main():
             raise SystemExit("Direct audio data is out of sync")
         print(f"OK: direct audio for {len(plans)} lessons.")
         return
-    import edge_tts
     sem = asyncio.Semaphore(4)
     failures = []
 
@@ -169,10 +169,11 @@ async def main():
             tmp = out.with_suffix(".tmp")
             for attempt in range(4):
                 try:
-                    await edge_tts.Communicate(text, VOICE).save(str(tmp))
+                    await communicate(text).save(str(tmp))
                     if tmp.stat().st_size <= 400:
                         raise RuntimeError("empty audio")
                     tmp.replace(out)
+                    record(out, text)
                     return
                 except Exception as e:
                     if tmp.exists():
@@ -183,6 +184,7 @@ async def main():
                         await asyncio.sleep(1 + attempt)
 
     await asyncio.gather(*(run(fn, text) for fn, text in missing))
+    save()
     if failures:
         raise SystemExit(f"Audio generation failed: {failures}")
     data = {"lessons": plans, "text": dict(sorted(jobs.items()))}

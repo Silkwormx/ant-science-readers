@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate missing audio clips for data/units/unit*.json using free edge-tts (en-US-AndrewNeural).
+"""Generate missing audio clips for data/units/unit*.json using free edge-tts.
 Run: python3 scripts/build_unit_audio.py
 """
 import asyncio
@@ -9,9 +9,8 @@ import json
 import re
 import shutil
 from pathlib import Path
-import edge_tts
 
-VOICE = "en-US-AndrewNeural"
+from tts_voice import communicate, copy_record, current, record, save
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "audio"
 UNITS_DIR = ROOT / "data" / "units"
@@ -239,7 +238,7 @@ def align_boundaries(tokens, events):
 async def synth(sem, text, out_path):
     async with sem:
         lesson = passages().get(out_path.name)
-        comm = edge_tts.Communicate(text, VOICE, **({"boundary": "WordBoundary"} if lesson else {}))
+        comm = communicate(text, **({"boundary": "WordBoundary"} if lesson else {}))
         tmp = out_path.with_suffix(".tmp")
         try:
             if lesson:
@@ -260,6 +259,7 @@ async def synth(sem, text, out_path):
                 await comm.save(str(tmp))
             if tmp.exists() and tmp.stat().st_size > 400:
                 tmp.replace(out_path)
+                record(out_path, text)
                 if lesson:
                     entry = {
                         "text": " ".join(lesson["passage"]["paragraphs"]),
@@ -305,9 +305,10 @@ async def main():
     reused = 0
     def ready(fn):
         out = AUDIO_DIR / fn
-        return fn not in stale and out.exists() and out.stat().st_size > 400
+        return fn not in stale and current(out)
 
     def save_manifest():
+        save()
         # Keep old entries for clips that still failed, so the next run retries.
         saved = dict(previous)
         for fn in sorted(tracked):
@@ -323,8 +324,9 @@ async def main():
             continue
         if fn.startswith("w_"):
             alt = AUDIO_DIR / ("l1w_" + fn[2:])
-            if fn not in tracked and alt.exists() and alt.stat().st_size > 400:
+            if fn not in tracked and current(alt):
                 shutil.copyfile(alt, out)
+                copy_record(alt, out)
                 reused += 1
 
     sem = asyncio.Semaphore(3)

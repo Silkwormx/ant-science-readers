@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-import asyncio, json, os, re
-import edge_tts
+import asyncio, json, os, re, sys
+from pathlib import Path
 
-VOICE = "en-US-AndrewNeural"
-AUDIO_DIR = "/workspace/ant-science-readers/audio"
-TIMINGS_PATH = "/workspace/ant-science-readers/js/timings.js"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tts_voice import communicate, current, record
+
+AUDIO_DIR = str(Path(__file__).resolve().parents[1] / "audio")
+TIMINGS_PATH = str(Path(__file__).resolve().parents[1] / "js/timings.js")
 os.makedirs(AUDIO_DIR, exist_ok=True)
 
 HOOKS = {
@@ -144,38 +146,42 @@ for w in EXTRA_WORDS:
 
 sem = asyncio.Semaphore(4)
 
-async def gen_clip(text, out_path, rate="-4%", capture_timings=False):
-    if not capture_timings and os.path.exists(out_path) and os.path.getsize(out_path) > 400:
+async def gen_clip(text, out_path, capture_timings=False):
+    if not capture_timings and current(out_path):
         return None
     async with sem:
         for attempt in range(3):
             try:
-                comm = edge_tts.Communicate(text, VOICE, rate=rate)
+                kwargs = {"boundary": "WordBoundary"} if capture_timings else {}
+                comm = communicate(text, **kwargs)
                 timings = []
-                with open(out_path, "wb") as f:
-                    async for chunk in comm.stream():
-                        if chunk["type"] == "audio":
-                            f.write(chunk["data"])
-                        elif capture_timings and chunk["type"] == "WordBoundary":
-                            st = round(chunk["offset"] / 1e7, 3)
-                            en = round((chunk["offset"] + chunk["duration"]) / 1e7, 3)
-                            timings.append([chunk["text"], st, en])
+                audio = bytearray()
+                async for chunk in comm.stream():
+                    if chunk["type"] == "audio":
+                        audio.extend(chunk["data"])
+                    elif capture_timings and chunk["type"] == "WordBoundary":
+                        st = round(chunk["offset"] / 1e7, 3)
+                        en = round((chunk["offset"] + chunk["duration"]) / 1e7, 3)
+                        timings.append([chunk["text"], st, en])
+                if len(audio) <= 400 or (capture_timings and not timings):
+                    raise RuntimeError("empty audio or missing timings")
+                Path(out_path).write_bytes(audio)
+                record(out_path, text)
                 return timings if capture_timings else None
             except Exception as e:
                 if attempt == 2:
-                    print("FAILED:", out_path, text, e)
-                    return [] if capture_timings else None
+                    raise RuntimeError(f"FAILED: {out_path} {text}: {e}") from e
                 await asyncio.sleep(1.2 * (attempt + 1))
 
 async def main():
     tasks = []
     # Hooks, chains, spells
     for key, txt in {**HOOKS, **CHAINS, **SPELLS}.items():
-        tasks.append(gen_clip(txt, os.path.join(AUDIO_DIR, f"{key}.mp3"), rate="-4%"))
+        tasks.append(gen_clip(txt, os.path.join(AUDIO_DIR, f"{key}.mp3")))
     # Single words
     for w in sorted(words):
-        # Spoken clearly; add period so AndrewNeural doesn't clip short words
-        tasks.append(gen_clip(w + ".", os.path.join(AUDIO_DIR, f"w_{w}.mp3"), rate="-8%"))
+        # Spoken clearly; add period so the voice doesn't clip short words
+        tasks.append(gen_clip(w + ".", os.path.join(AUDIO_DIR, f"w_{w}.mp3")))
 
     await asyncio.gather(*tasks)
     print(f"Generated {len(tasks)} non-passage clips (words={len(words)})")
@@ -190,7 +196,7 @@ async def main():
     p_keys = list(PASSAGES.keys())
     for k in p_keys:
         out_p = os.path.join(AUDIO_DIR, f"{PASSAGE_FILES[k]}.mp3")
-        p_tasks.append(gen_clip(PASSAGES[k], out_p, rate="-6%", capture_timings=True))
+        p_tasks.append(gen_clip(PASSAGES[k], out_p, capture_timings=True))
     p_res = await asyncio.gather(*p_tasks)
     for k, t in zip(p_keys, p_res):
         existing[k] = t

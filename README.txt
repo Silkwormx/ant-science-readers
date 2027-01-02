@@ -24,7 +24,7 @@ WHAT IS INSIDE
 - Sources: 22 verified published citations in-app.
 
 CREDITS
-Andika font (SIL Open Font License 1.1). Voices generated with edge-tts (en-US-AndrewNeural).
+Andika font (SIL Open Font License 1.1). Voices generated with edge-tts (en-US-RogerNeural).
 
 UPDATE 2026-12-27 (v0.2)
 - Home screen is now a clean Unit 1 reading path with the reading skill for each lesson.

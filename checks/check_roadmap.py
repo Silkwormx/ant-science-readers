@@ -6,7 +6,7 @@
 - Student Mode sequential locking (lesson & stop order)
 - Teacher Mode direct access (any unit, lesson, stop)
 - Full 10-stop playthrough of all four Unit 1 lessons
-- Service worker precache (asr-20270102-v27) & offline load
+- Service worker precache (asr-20270102-v28) & offline load
 - 0 console errors, 0 failed requests, 0 layout cutoffs/overlap
 
 Run: python3 checks/check_roadmap.py [--screenshots review-shots-v8]
@@ -31,6 +31,7 @@ _install_paged_checks()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from passage_audio_checks import check_passage_data, check_passage
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import check_tts_voice
 from build_unit_audio import spoken_passage, spoken_teaser
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -330,6 +331,7 @@ def run():
         assert (ROOT / "audio" / fn).is_file(), fn
         assert "audio/" + fn in assets, f"Not precached: {fn}"
     check_passage_data(ROOT, assets)
+    check_tts_voice.run()
     for lesson in all_lessons:
         for word, hint in (lesson.get("say_as") or {}).items():
             fn = "w_" + (re.sub(r"[^a-z]", "", word.lower()) or re.sub(r"[^0-9]", "", word)) + ".mp3"
@@ -856,10 +858,10 @@ def run():
             sw_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             sw_page = sw_ctx.new_page()
             sw_page.goto(base, wait_until="networkidle")
-            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v27')", timeout=30000)
+            sw_page.wait_for_function("async () => (await caches.keys()).includes('asr-20270102-v28')", timeout=30000)
             keys = sw_page.evaluate("caches.keys()")
-            assert "asr-20270102-v27" in keys, keys
-            print("PASS service worker: cache asr-20270102-v27 active.")
+            assert "asr-20270102-v28" in keys, keys
+            print("PASS service worker: cache asr-20270102-v28 active.")
             sw_ctx.close()
             browser.close()
     finally:

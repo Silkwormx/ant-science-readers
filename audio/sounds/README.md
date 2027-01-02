@@ -7,6 +7,6 @@ Copied unchanged from [Island Readers](https://github.com/Silkwormx/island-reade
 
 The two older computer-made files `audio/phonemes/ee.mp3` and `audio/phonemes/oh.mp3` in Island Readers were not copied.
 
-The mapping is in `js/sound-map.js`. Sounds with no matching Island Readers clip keep the existing Code Lab text-to-speech files `audio/ph_*.mp3` (edge-tts `en-US-AndrewNeural`).
+The mapping is in `js/sound-map.js`. Sounds with no matching Island Readers clip keep the existing Code Lab text-to-speech files `audio/ph_*.mp3` (edge-tts `en-US-RogerNeural`).
 
 Run `python3 checks/check_sounds.py` to list every sound key and its source. After changing the mapping, run `python3 scripts/build-direct-audio.py`.

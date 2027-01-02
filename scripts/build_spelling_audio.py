@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate spelling game audio clips using free edge-tts (en-US-AndrewNeural).
+"""Generate spelling game audio clips using free edge-tts.
 Generates:
   - audio/w_<word>.mp3       for every unique word in spelling-games.json (skips existing)
   - audio/det_u<n>_<i>.mp3   for every corrected Spelling Detective ant-fact sentence
@@ -12,9 +12,8 @@ import json
 import os
 import re
 from pathlib import Path
-import edge_tts
 
-VOICE = "en-US-AndrewNeural"
+from tts_voice import communicate, current, record
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "audio"
 DATA_PATH = ROOT / "data" / "spelling-games.json"
@@ -116,21 +115,21 @@ def fix_sentence(det: dict) -> str:
     return s
 
 
-async def synth(sem: asyncio.Semaphore, text: str, out_path: Path, rate: str = "-6%"):
-    if out_path.exists() and out_path.stat().st_size > 400:
+async def synth(sem: asyncio.Semaphore, text: str, out_path: Path):
+    if current(out_path):
         return False
     spoken = text if text.endswith(('.', '!', '?')) else text + '.'
     async with sem:
         for attempt in range(5):
             try:
-                use_rate = rate if attempt < 3 else "+0%"
-                comm = edge_tts.Communicate(spoken, VOICE, rate=use_rate)
+                comm = communicate(spoken)
                 data = bytearray()
                 async for chunk in comm.stream():
                     if chunk["type"] == "audio":
                         data.extend(chunk["data"])
                 if len(data) > 400:
                     out_path.write_bytes(data)
+                    record(out_path, spoken)
                     await asyncio.sleep(0.15)
                     return True
                 raise RuntimeError("Empty audio stream")
@@ -173,39 +172,39 @@ async def main():
                 (AUDIO_DIR / fn).unlink(missing_ok=True)
     dict_path.write_text(json.dumps(dictation, indent=2, ensure_ascii=False) + "\n")
 
-    pending = [("Spell this word.", AUDIO_DIR / "prompt_spell.mp3", "-6%")]
+    pending = [("Spell this word.", AUDIO_DIR / "prompt_spell.mp3")]
     for w in sorted(words):
-        pending.append((w, AUDIO_DIR / f"w_{norm_word(w)}.mp3", "-6%"))
+        pending.append((w, AUDIO_DIR / f"w_{norm_word(w)}.mp3"))
     for fname, sent in det_tasks:
-        pending.append((sent, AUDIO_DIR / fname, "-4%"))
+        pending.append((sent, AUDIO_DIR / fname))
     for g in sorted(graphemes):
         prompt = PHONEME_PROMPTS.get(g, g)
-        pending.append((prompt, AUDIO_DIR / f"ph_{g}.mp3", "-8%"))
+        pending.append((prompt, AUDIO_DIR / f"ph_{g}.mp3"))
 
     sem = asyncio.Semaphore(3)
     created = 0
     for round_num in range(1, 5):
-        todo = [(t, p, r) for (t, p, r) in pending if not (p.exists() and p.stat().st_size > 400)]
+        todo = [(t, p) for (t, p) in pending if not current(p)]
         if not todo:
             break
         failed = []
-        async def run_one(t, p, r):
+        async def run_one(t, p):
             nonlocal created
             try:
-                if await synth(sem, t, p, r):
+                if await synth(sem, t, p):
                     created += 1
             except Exception as e:
-                failed.append((t, p, r, str(e)))
+                failed.append((t, p, str(e)))
         # Run in chunks of 25 with a brief pause between chunks
         for i in range(0, len(todo), 25):
             chunk = todo[i:i+25]
-            await asyncio.gather(*(run_one(t, p, r) for (t, p, r) in chunk))
+            await asyncio.gather(*(run_one(t, p) for (t, p) in chunk))
             if i + 25 < len(todo):
                 await asyncio.sleep(1.0)
         print(f"Round {round_num}: todo={len(todo)}, failed={len(failed)}", flush=True)
         if failed:
             await asyncio.sleep(5.0)
-    missing = [p.name for (_, p, _) in pending if not (p.exists() and p.stat().st_size > 400)]
+    missing = [p.name for (_, p) in pending if not current(p)]
     if missing:
         raise RuntimeError(f"Still missing {len(missing)} clips: {missing[:10]}")
     print(f"Audio ready: {len(pending)} total spelling clips verified, {created} newly generated.")
